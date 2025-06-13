@@ -274,12 +274,12 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         validationGroup: ValidarGestionCalendarioNom,
         validationRules: [{
             type: "required",
-            message: "El periodo es requerido."
+            message: "Periodo requerido."
         }, {
             type: "stringLength",
             max: 2,
             min: 1,
-            message: "El periodo sólo permite 2 dígitos",
+            message: "Periodo sólo permite 2 dígitos",
 
         }]
 
@@ -296,7 +296,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         validationGroup: ValidarGestionCalendarioNom,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar el año."
+            message: "Año requerido."
         }]
     });
 
@@ -309,29 +309,23 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
             if (data.value) {
                 Datos_CalendarioNom_DatFechaInicial = new Date(data.value).toDateString();
                 $("#txtCalendarioNom_FechaFinal").dxDateBox({ min: Datos_CalendarioNom_DatFechaInicial });
-                //$("#txtCalendarioNom_FechaInicial").dxDateBox({ min: Datos_CalendarioNom_DatFechaInicial });
             }
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_DatFechaInicial == '' || Datos_CalendarioNom_DatFechaInicial == null) {
-                $('#txtCalendarioNom_FechaInicial').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'La fecha inicial es requerida.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_FechaInicial').dxDateBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Fecha Inicial requerida.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionCalendarioNom,
         validationRules: [{
             type: "required",
-            message: "La fecha inicial es requerida."
+            message: "Fecha Inicial requerida."
         }]
-
     });
 
 
@@ -343,30 +337,23 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         onValueChanged: function (data) {
             if (data.value) {
                 Datos_CalendarioNom_DatFechaFinal = new Date(data.value).toDateString();
-
-                //$("#txtCalendarioNom_FechaFinal").dxDateBox({ min: Datos_CalendarioNom_DatFechaInicial });
             }
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_DatFechaFinal == '' || Datos_CalendarioNom_DatFechaFinal == null) {
-                $('#txtCalendarioNom_FechaFinal').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'La fecha final es requerida.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_FechaFinal').dxDateBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Fecha Final requerida.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionCalendarioNom,
         validationRules: [{
             type: "required",
-            message: "La fecha final es requerida."
+            message: "Fecha Final requerida."
         }]
-
     });
 
 
@@ -376,57 +363,44 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         onValueChanged: function (data) {
             Datos_CalendarioNom_IntDias = data.value;
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_IntDias == '' || Datos_CalendarioNom_IntDias == null) {
-                $('#txtCalendarioNom_Dias').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'El día es requerido.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_Dias').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Días requeridos.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionCalendarioNom,
         validationRules: [{
             type: "required",
-            message: "El día es requerido."
+            message: "Días requeridos."
         }]
-
     });
-
 
     $("#txtCalendarioNom_Horas").dxNumberBox({
         tabIndex: 25301346,
         label: "Horas",
         onValueChanged: function (data) {
             Datos_CalendarioNom_IntHoras = data.value;
-
-            // Validar campo vacío
-            if (Datos_CalendarioNom_IntHoras == '' || Datos_CalendarioNom_IntHoras == null) {
-                $('#txtCalendarioNom_Horas').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'La hora es requerida.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_Horas').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Horas requeridas.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionCalendarioNom,
         validationRules: [{
             type: "required",
-            message: "La hora es requerida."
+            message: "Horas requeridas."
         }]
-
     });
-
 
     $("#txtCalendarioNom_Mes").dxNumberBox({
         tabIndex: 25301347,
@@ -435,27 +409,21 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         min: 1,
         onValueChanged: function (data) {
             Datos_CalendarioNom_IntMes = data.value;
-
-            // Validar campo vacío
-            if (Datos_CalendarioNom_IntMes == '' || Datos_CalendarioNom_IntMes == null) {
-                $('#txtCalendarioNom_Mes').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'El mes es requerido.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_Mes').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Mes requerido.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionCalendarioNom,
         validationRules: [{
             type: "required",
-            message: "El mes es requerido."
+            message: "Mes requerido."
         }]
-
     });
 
 
@@ -467,40 +435,34 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         onValueChanged: function (data) {
             Datos_CalendarioNom_IntEvento = data.value;
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_IntEvento == '' || Datos_CalendarioNom_IntEvento == null) {
-                $('#txtCalendarioNom_Numero').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'El número es requerido.'
-                    }, {
-                        type: "stringLength",
-                        max: 1,
-                        min: 1,
-                        message: "El campo número sólo permite un digito.",
-
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_Numero').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Número requerido.'
+                }, {
+                    type: "stringLength",
+                    max: 1,
+                    min: 1,
+                    message: "Número sólo permite un digito.",
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionCalendarioNom,
         validationRules: [{
             type: "required",
-            message: "El número es requerido.",
+            message: "El número requerido.",
 
         }, {
             type: "stringLength",
             max: 1,
             min: 1,
-            message: "El campo número sólo permite un digito.",
+            message: "Número sólo permite un digito.",
 
         }]
     });
-
 
     $("#txtCalendarioNom_Festivos").dxNumberBox({
         tabIndex: 25301343,
@@ -509,7 +471,6 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
             Datos_CalendarioNom_IntFestivos = data.value;
         }
     });
-
 
     $("#txtCalendarioNom_Descipcion").dxTextBox({
         tabIndex: 25301349,
@@ -523,8 +484,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
             type: "stringLength",
             max: 100,
             min: 0,
-            message: "La descripción no puede ser mayor a los 100 caracteres."
-
+            message: "Descripción no puede ser mayor a los 100 caracteres."
         }]
     });
 
@@ -546,89 +506,65 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         validationGroup: ValidarGestionCalendarioNom,
         onClick: function (e) {
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_DatFechaInicial == '' || Datos_CalendarioNom_DatFechaInicial == null) {
-                $('#txtCalendarioNom_FechaInicial').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'La fecha inicial es requerida.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_FechaInicial').dxDateBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Fecha Inicial requerida.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_DatFechaFinal == '' || Datos_CalendarioNom_DatFechaFinal == null) {
-                $('#txtCalendarioNom_FechaFinal').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'La fecha final es requerida.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_FechaFinal').dxDateBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Fecha Final requerida.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_IntDias == '' || Datos_CalendarioNom_IntDias == null) {
-                $('#txtCalendarioNom_Dias').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'El día es requerido.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_Dias').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Días es requeridos.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_IntHoras == '' || Datos_CalendarioNom_IntHoras == null) {
-                $('#txtCalendarioNom_Horas').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'La hora es requerida.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_Horas').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Horas requeridas.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_IntMes == '' || Datos_CalendarioNom_IntMes == null) {
-                $('#txtCalendarioNom_Mes').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'El mes es requerido.'
-                    }]
-                });
-            }
+            $('#txtCalendarioNom_Mes').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Mes requerido.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_CalendarioNom_IntEvento == '' || Datos_CalendarioNom_IntEvento == null) {
-                $('#txtCalendarioNom_Numero').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendarioNom,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'El número es requerido.'
-                    }, {
-                        type: "stringLength",
-                        max: 1,
-                        min: 1,
-                        message: "El campo número sólo permite un digito.",
+            $('#txtCalendarioNom_Numero').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendarioNom,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Número requerido.'
+                }, {
+                    type: "stringLength",
+                    max: 1,
+                    min: 1,
+                    message: "Número sólo permite un digito.",
 
-                    }]
-                });
-            }
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

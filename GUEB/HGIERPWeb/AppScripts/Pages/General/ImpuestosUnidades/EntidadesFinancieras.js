@@ -263,51 +263,46 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 	var ValidarGestionEntidadesFinancieras = "ValidarGestionEntidadesFinancieras";
 	$("#summary_EntidadesFinancieras").dxValidationSummary({ validationGroup: ValidarGestionEntidadesFinancieras });
 
-
 	$("#txtIdEntidad").dxTextBox({
 	    tabIndex: 23101480,
         label: "Código",
 		accessKey: "StrIdEntidad",
 		onValueChanged: function (data) {
 			Datos_EntidadFinanciera_StrIdEntidad = data.value;
-
-            // Validar campo vacío
-			if (Datos_EntidadFinanciera_StrIdEntidad == '' || Datos_EntidadFinanciera_StrIdEntidad == null || Datos_EntidadFinanciera_StrIdEntidad.length > 50) {
-			    $('#txtStrIdSucursaltxtIdEntidad').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionEntidadesFinancieras,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código de la Entidad Financiera.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Entidad Financiera no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+			$('#txtStrIdSucursaltxtIdEntidad').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionEntidadesFinancieras,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		}, 
-        //onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenEntidadesFinancieras, "StrIdEntidad", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
-
 	}).dxValidator({
 		validationGroup: ValidarGestionEntidadesFinancieras,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar el código de la Entidad Financiera."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código de la Entidad Financiera no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 
@@ -317,44 +312,38 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_EntidadFinanciera_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_EntidadFinanciera_StrDescripcion == '' || Datos_EntidadFinanciera_StrDescripcion == null || Datos_EntidadFinanciera_StrDescripcion.length > 50) {
-		        $('#txtEntidadFinanciera_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionEntidadesFinancieras,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del a Entidad Financiera.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 0,
-                        message: 'La descripción de la Entidad Financiera no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtEntidadFinanciera_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionEntidadesFinancieras,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionEntidadesFinancieras,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción del a Entidad Financiera."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción de la Entidad Financiera no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	$("#txtEntidadFinanciera_CodigoAch").dxTextBox({
 	    tabIndex: 23101482,
-        label: "ACN CENIT",
-		name: "ACH CENIT",
+        label: "Ach Cenit",
+		name: "Ach Cenit",
 		onValueChanged: function (data) {
 			Datos_EntidadFinanciera_StrCodigoAch = data.value;
 		}
@@ -364,14 +353,14 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "El Ach Cenit de la Entidades Financieras no puede ser mayor a 50 caracteres"
+			message: "Ach Cenit no puede ser mayor a 50 caracteres"
 		}]
 	});
 
 	$("#txtEntidadFinanciera_CodigoAch1").dxTextBox({
 	    tabIndex: 23101483,
-        label: "ACH Colombia",
-		name: "ACH Colombia",
+        label: "Ach Colombia",
+		name: "Ach Colombia",
 		onValueChanged: function (data) {
 			Datos_EntidadFinanciera_StrCodigoAch1 = data.value;
 		}
@@ -381,7 +370,7 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "El Ach Colombia de la Entidades Financieras no puede ser mayor a 50 caracteres"
+			message: "Ach Colombia no puede ser mayor a 50 caracteres"
 		}]
 	});
 
@@ -395,45 +384,37 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 		validationGroup: ValidarGestionEntidadesFinancieras,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_EntidadFinanciera_StrIdEntidad == '' || Datos_EntidadFinanciera_StrIdEntidad == null || Datos_EntidadFinanciera_StrIdEntidad.length > 50) {
-		        $('#txtIdEntidad').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionEntidadesFinancieras,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código de la Entidad Financiera.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Entidad Financiera no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtIdEntidad').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionEntidadesFinancieras,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_EntidadFinanciera_StrDescripcion == '' || Datos_EntidadFinanciera_StrDescripcion == null || Datos_EntidadFinanciera_StrDescripcion.length > 50) {
-		        $('#txtEntidadFinanciera_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionEntidadesFinancieras,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del a Entidad Financiera.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 0,
-                        message: 'La descripción de la Entidad Financiera no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtEntidadFinanciera_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionEntidadesFinancieras,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

@@ -279,43 +279,39 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         accessKey: "StrIdGrupo",
         onValueChanged: function (data) {
             DatosGrupo_StrIdGrupo = data.value;
-
-            // Validar campo vacío
-            if (DatosGrupo_StrIdGrupo == '' || DatosGrupo_StrIdGrupo == null || DatosGrupo_StrIdGrupo.length > 50) {
-                $('#txtIdGrupo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionGrupos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del Grupo de Productos'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del Grupo de Productos no puede ser mayor a 50 caracteres'
-                    }
-                    ]
-                });
-            }
+            $('#txtIdGrupo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionGrupos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         }
-		//, onFocusOut: function (data) {
-		//    if (Proceso == "Nuevo") {
-		//        MaestroExiste(AlmacenGrupos, "StrIdGrupo", "StrDescripcion", data.component._changedValue);
-		//    }
-		//}
-
     }).dxValidator({
         validationGroup: ValidarGestionGrupos,
-        validationRules: [{
-            type: "required",
-            message: "Debe Indicar el código del Grupo de Productos"
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "El código del Grupo de Productos no puede ser mayor a 50 caracteres"
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -325,37 +321,31 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         name: "Descripcion",
         onValueChanged: function (data) {
             DatosGrupo_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (DatosGrupo_StrDescripcion == '' || DatosGrupo_StrDescripcion == null || DatosGrupo_StrDescripcion.length > 50) {
-                $('#txtGrupo_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionGrupos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del Grupo de Productos'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del Grupo de Productos no puede ser mayor a 50 caracteres'
-                    }
-                    ]
-                });
-            }
+            $('#txtGrupo_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionGrupos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionGrupos,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar la descripción del Grupo de Productos"
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
-            min: 0,
-            message: "La descripción del Grupo de Productos no puede ser mayor a 50 caracteres"
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
 
@@ -370,45 +360,37 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         validationGroup: ValidarGestionGrupos,
         onClick: function (e) {
 
-            // Validar campo vacío
-            if (DatosGrupo_StrIdGrupo == '' || DatosGrupo_StrIdGrupo == null || DatosGrupo_StrIdGrupo.length > 50) {
-                $('#txtIdGrupo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionGrupos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del Grupo de Productos'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del Grupo de Productos no puede ser mayor a 50 caracteres'
-                    }
-                    ]
-                });
-            }
+            $("#txtIdGrupo").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionGrupos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (DatosGrupo_StrDescripcion == '' || DatosGrupo_StrDescripcion == null || DatosGrupo_StrDescripcion.length > 50) {
-                $('#txtGrupo_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionGrupos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del Grupo de Productos'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del Grupo de Productos no puede ser mayor a 50 caracteres'
-                    }
-                    ]
-                });
-            }
+            $("#txtGrupo_Descripcion").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionGrupos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

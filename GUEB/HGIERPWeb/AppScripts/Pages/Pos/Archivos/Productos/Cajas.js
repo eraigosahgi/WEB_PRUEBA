@@ -641,43 +641,41 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         tabIndex: codpermiso_Cajas + '0',
         accessKey: 'Cajas_StrIdCaja',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Cajas_StrIdCaja = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_StrIdCaja == '' || Datos_Cajas_StrIdCaja == null || Datos_Cajas_StrIdCaja.length > 50) {
-                $('#txtCajas_StrIdCaja').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCajas_StrIdCaja').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCajas,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCajas,
         validationRules: [
         {
-            type: 'required',
-            message: 'Código requerido(a)'
-        },
-        {
+            type: "required",
+            message: "Código requerido."
+        }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "Código permite máximo 50 caracteres."
-        }
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtCajas_StrDescripcion').dxTextBox({
@@ -685,43 +683,33 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         tabIndex: codpermiso_Cajas + '1',
         accessKey: 'Cajas_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Cajas_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_StrDescripcion == '' || Datos_Cajas_StrDescripcion == null || Datos_Cajas_StrDescripcion.length > 50) {
-                $('#txtCajas_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCajas_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCajas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCajas,
         validationRules: [
         {
             type: 'required',
-            message: 'Descripción requerido(a)'
-        },
-        {
-            type: "stringLength",
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     $('#txtCajas_IntTopeRetiro').dxNumberBox({
@@ -733,41 +721,35 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
             precision: ptro_gen_valor_decimales
         },
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Cajas_IntTopeRetiro = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntTopeRetiro == '' || Datos_Cajas_IntTopeRetiro == null || Datos_Cajas_IntTopeRetiro > 18.0) {
-                $('#txtCajas_IntTopeRetiro').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tope Retiro requerido(a)'
-                    },
-                    {
-                        type: "numeric",
-                        max: 18.0,
-                        min: 1,
-                        message: "Tope Retiro permite máximo 18 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCajas_IntTopeRetiro').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCajas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Tope Retiro requerido.'
+                },
+                {
+                    type: "numeric",
+                    max: 18.0,
+                    min: 1,
+                    message: "Tope Retiro no puede ser mayor a 18 caracteres."
+                }
+                ]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCajas,
         validationRules: [
         {
             type: 'required',
-            message: 'Tope Retiro requerido(a)'
+            message: 'Tope Retiro requerido.'
         },
         {
             type: "numeric",
             max: 18.0,
             min: 1,
-            message: "Tope Retiro permite máximo 18 caracteres."
+            message: "Tope Retiro no puede ser mayor a 18 caracteres."
         }
         ]
     });
@@ -783,39 +765,34 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Cajas_IntValorTope = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntValorTope == '' || Datos_Cajas_IntValorTope == null) {
-                $('#txtCajas_IntValorTope').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tope Venta requerido(a)'
-                    },
-                    {
-                        type: "numeric",
-                        max: 18.0,
-                        min: 1,
-                        message: "Tope Venta permite máximo 18 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCajas_IntValorTope').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCajas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Tope Venta requerido.'
+                },
+                {
+                    type: "numeric",
+                    max: 18.0,
+                    min: 1,
+                    message: "Tope Venta  no puede ser mayor a 18 caracteres."
+                }
+                ]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCajas,
         validationRules: [
         {
             type: 'required',
-            message: 'Tope Venta requerido(a)'
+            message: 'Tope Venta requerido.'
         },
         {
             type: "numeric",
             max: 18.0,
             min: 1,
-            message: "Tope Venta permite máximo 18 caracteres."
+            message: "Tope Venta  no puede ser mayor a 18 caracteres."
         }
         ]
     });
@@ -872,7 +849,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                             type: "stringLength",
                             max: 50,
                             min: 1,
-                            message: "Placa caja permite máximo 50 caracteres."
+                            message: "Placa Caja no puede ser mayor a 50 caracteres."
                         }
                     ]
                 });
@@ -885,7 +862,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 type: "stringLength",
                 max: 50,
                 min: 1,
-                message: "Placa caja permite máximo 50 caracteres."
+                message: "Placa Caja no puede ser mayor a 50 caracteres."
             }
         ]
     });
@@ -908,7 +885,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                             type: "stringLength",
                             max: 50,
                             min: 1,
-                            message: "Ubicación permite máximo 50 caracteres."
+                            message: "Ubicación no puede ser mayor a 50 caracteres."
                         }
                     ]
                 });
@@ -921,7 +898,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 type: "stringLength",
                 max: 50,
                 min: 1,
-                message: "Ubicación permite máximo 50 caracteres."
+                message: "Ubicación no puede ser mayor a 50 caracteres."
             }
         ]
     });
@@ -944,7 +921,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                             type: "stringLength",
                             max: 50,
                             min: 1,
-                            message: "Tipo caja permite máximo 50 caracteres."
+                            message: "Tipo Caja no puede ser mayor a 50 caracteres."
                         }
                     ]
                 });
@@ -957,7 +934,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 type: "stringLength",
                 max: 50,
                 min: 1,
-                message: "Tipo caja permite máximo 50 caracteres."
+                message: "Tipo Caja no puede ser mayor a 50 caracteres."
             }
         ]
     });
@@ -970,45 +947,37 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         type: "default",
         validationGroup: ValidarGestionCajas,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_Cajas_StrIdCaja == '' || Datos_Cajas_StrIdCaja == null) {
-                $('#txtCajas_StrIdCaja').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCajas_StrIdCaja').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCajas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Cajas_StrDescripcion == '' || Datos_Cajas_StrDescripcion == null) {
-                $('#txtCajas_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCajas_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCajas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

@@ -257,85 +257,77 @@ app.controller('GestionSectoresController', function GestionSectoresController($
         label: "Código",
 		accessKey: "StrIdSector",
 		onValueChanged: function (data) {
-			Datos_Sector_StrIdSector = data.value;
-
-            // Validar campo vacío
-			if (Datos_Sector_StrIdSector == '' || Datos_Sector_StrIdSector == null || Datos_Sector_StrIdSector.length > 50) {
-			    $('#txtSector_Codigo').dxTextBox({}).dxValidator({
-			        validationGroup: ValidarGestionSectores,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de el Sector.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de el Sector no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		Datos_Sector_StrIdSector = data.value;
+			$('#txtSector_Codigo').dxTextBox({}).dxValidator({
+			    validationGroup: ValidarGestionSectores,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenSectores, "StrIdSector", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionSectores,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el código de el Sector."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código de el Sector no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtSector_Codigo").focus();
+
 	$("#txtSector_Descripcion").dxTextBox({
 	    tabIndex: 23101351,
         label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_Sector_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Sector_StrDescripcion == '' || Datos_Sector_StrDescripcion == null || Datos_Sector_StrDescripcion.length > 50) {
-		        $('#txtSector_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSectores,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de el Sector.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de el Sector no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtSector_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSectores,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionSectores,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción de el Sector."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción de el Sector no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	//Botón guardar
@@ -346,46 +338,37 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 		type: "default",
 		validationGroup: ValidarGestionSectores,
 		onClick: function (e) {
+		    $('#txtSector_Codigo').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSectores,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_Sector_StrIdSector == '' || Datos_Sector_StrIdSector == null || Datos_Sector_StrIdSector.length > 50) {
-		        $('#txtSector_Codigo').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSectores,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de el Sector.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de el Sector no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
-
-		    // Validar campo vacío
-		    if (Datos_Sector_StrDescripcion == '' || Datos_Sector_StrDescripcion == null || Datos_Sector_StrDescripcion.length > 50) {
-		        $('#txtSector_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSectores,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de el Sector.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de el Sector no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtSector_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSectores,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

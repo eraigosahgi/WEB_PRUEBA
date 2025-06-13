@@ -254,47 +254,41 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
         tabIndex: codpermiso_DocParametro1 + '0',
         accessKey: 'DocParametro1_StrIdCodigo',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_DocParametro1_StrIdCodigo = data.value;
-
-            // Validar campo vacío
-            if (Datos_DocParametro1_StrIdCodigo == '' || Datos_DocParametro1_StrIdCodigo == null || Datos_DocParametro1_StrIdCodigo.length > 50) {
-                $('#txtDocParametro1_StrIdCodigo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDocParametro1,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Código requerido(a)'
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Código permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            $('#txtDocParametro1_StrIdCodigo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionDocParametro1,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == 'Nuevo') {
-        //        MaestroExiste_v2(AlmacenDocParametro1, 'StrIdCodigo', data.component._changedValue, 'DocParametro1');
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionDocParametro1,
         validationRules: [
-            {
-                type: 'required',
-                message: 'Código requerido(a)'
-            },
-            {
-                type: "stringLength",
-                max: 50,
-                min: 1,
-                message: "Código permite máximo 50 caracteres."
-            }
-        ]
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     // Descripción
@@ -303,42 +297,33 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
         tabIndex: codpermiso_DocParametro1 + '1',
         accessKey: 'DocParametro1_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_DocParametro1_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_DocParametro1_StrDescripcion == '' || Datos_DocParametro1_StrDescripcion == null || Datos_DocParametro1_StrDescripcion.length > 50) {
-                $('#txtDocParametro1_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDocParametro1,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Descripción requerido(a)'
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Descripción permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            $('#txtDocParametro1_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionDocParametro1,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionDocParametro1,
         validationRules: [
-            {
-                type: 'required',
-                message: 'Descripción requerido(a)'
-            },
-            {
-                type: "stringLength",
-                max: 50,
-                min: 1,
-                message: "Descripción permite máximo 50 caracteres."
-            }
-        ]
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     // Tercero
@@ -389,43 +374,37 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
         type: "default",
         validationGroup: ValidarGestionDocParametro1,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_DocParametro1_StrIdCodigo == '' || Datos_DocParametro1_StrIdCodigo == null || Datos_DocParametro1_StrIdCodigo.length > 50) {
-                $('#txtDocParametro1_StrIdCodigo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDocParametro1,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Código requerido(a)'
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Código permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            $('#txtDocParametro1_StrIdCodigo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionDocParametro1,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_DocParametro1_StrDescripcion == '' || Datos_DocParametro1_StrDescripcion == null || Datos_DocParametro1_StrDescripcion.length > 50) {
-                $('#txtDocParametro1_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDocParametro1,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Descripción requerido(a)'
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Descripción permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            $('#txtDocParametro1_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionDocParametro1,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             //// Validar campo vacío
             //if (Datos_DocParametro1_StrTercero == '' || Datos_DocParametro1_StrTercero == null || Datos_DocParametro1_StrTercero.length > 50) {

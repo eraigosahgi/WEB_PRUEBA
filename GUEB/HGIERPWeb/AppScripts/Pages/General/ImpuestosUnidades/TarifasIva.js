@@ -243,43 +243,40 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		accessKey: "IntIdIva",
 		onValueChanged: function (data) {
 			Datos_TarifaIva_IntIdIva = data.value;
-
-            // Validar campo vacío
-			if (Datos_TarifaIva_IntIdIva == '' || Datos_TarifaIva_IntIdIva == null || Datos_TarifaIva_IntIdIva.length > 50) {
-			    $('#txtTarifaIva_Id').dxTextBox({}).dxValidator({
-			        validationGroup: ValidarGestionTarifasIva,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 6 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+			$('#txtTarifaIva_Id').dxTextBox({}).dxValidator({
+			    validationGroup: ValidarGestionTarifasIva,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenTarifasIva, "IntIdIva", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasIva,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar el código."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código no puede ser mayor a 6 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtTarifaIva_Descripcion").dxTextBox({
@@ -288,38 +285,32 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
         label: "Descripción",
 		onValueChanged: function (data) {
 		    Datos_TarifaIva_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_TarifaIva_StrDescripcion == '' || Datos_TarifaIva_StrDescripcion == null || Datos_TarifaIva_StrDescripcion.length > 50) {
-		        $('#txtTarifaIva_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasIva,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaIva_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasIva,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasIva,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "La descripción no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	$("#txtTarifaIva_Porcentaje").dxNumberBox({
@@ -360,46 +351,37 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		type: "default",
 		validationGroup: ValidarGestionTarifasIva,
 		onClick: function (e) {
+		    $('#txtTarifaIva_Id').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasIva,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_TarifaIva_IntIdIva == '' || Datos_TarifaIva_IntIdIva == null || Datos_TarifaIva_IntIdIva.length > 50) {
-		        $('#txtTarifaIva_Id').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasIva,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 6 caracteres.'
-                    }
-		            ]
-		        });
-		    }
-
-		    // Validar campo vacío
-		    if (Datos_TarifaIva_StrDescripcion == '' || Datos_TarifaIva_StrDescripcion == null || Datos_TarifaIva_StrDescripcion.length > 50) {
-		        $('#txtTarifaIva_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasIva,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaIva_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasIva,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

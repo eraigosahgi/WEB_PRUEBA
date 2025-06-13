@@ -409,37 +409,39 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
         accessKey: "StrIdMoneda",
         onValueChanged: function (data) {
             Datos_Moneda_StrIdMoneda = data.value;
-
-            // Validar campo vacío
-            if (Datos_Moneda_StrIdMoneda == '' || Datos_Moneda_StrIdMoneda == null || Datos_Moneda_StrIdMoneda.length > 50) {
-                $('#txtMoneda_Id').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionMonedas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtMoneda_Id').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionMonedas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionMonedas,
-        validationRules: [{
-            type: 'required',
-            message: 'Código requerido.'
+        validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "Código permite máximo 50 caracteres."
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -450,37 +452,31 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Moneda_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Moneda_StrDescripcion == '' || Datos_Moneda_StrDescripcion == null || Datos_Moneda_StrDescripcion.length > 50) {
-                $('#txtMoneda_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionMonedas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripcion requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtMoneda_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionMonedas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionMonedas,
-        validationRules: [{
+        validationRules: [
+        {
             type: 'required',
-            message: 'Descripcion requerida.'
+            message: 'Descripción requerida.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "Descripción permite máximo 50 caracteres."
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
 
@@ -494,21 +490,16 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
             showTitle: true,
         },
         onValueChanged: function (e) {
-            // Obtener valor del campo
             Datos_Moneda_StrCodigoMonedaIso = e.value;
-
-            // Validar campo vacío
-            if (Datos_Moneda_StrCodigoMonedaIso == '' || Datos_Moneda_StrCodigoMonedaIso == null) {
-                $('#txtMoneda_CodigoFE_ISO').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionMonedas,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Debe seleccionar Codigo ISO'
-                        },
-                    ]
-                });
-            }
+            $('#txtMoneda_CodigoFE_ISO').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionMonedas,
+                validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código ISO requerido.'
+                    },
+                ]
+            });
         },
         onClosed: function (data) {
             var index = $("#txtMoneda_CodigoFE_ISO").dxLookup("instance").option().tabIndex;
@@ -519,7 +510,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
         validationRules: [
             {
                 type: 'required',
-                message: 'Debe seleccionar Codigo ISO'
+                message: 'Código ISO requerido.'
             },
         ]
     });
@@ -532,58 +523,47 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
         type: "default",
         validationGroup: ValidarGestionMonedas,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_Moneda_StrIdMoneda == '' || Datos_Moneda_StrIdMoneda == null) {
-                $('#txtMoneda_Id').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionMonedas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
+            $('#txtMoneda_Id').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionMonedas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
+
+            $('#txtMoneda_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionMonedas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
+
+            $('#txtMoneda_CodigoFE_ISO').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionMonedas,
+                validationRules: [
                     {
                         type: 'required',
-                        message: 'Código requerido.'
+                        message: 'Código ISO requerido.'
                     },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Moneda_StrDescripcion == '' || Datos_Moneda_StrDescripcion == null) {
-                $('#txtMoneda_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionMonedas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripcion requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Moneda_StrCodigoMonedaIso == '' || Datos_Moneda_StrCodigoMonedaIso == null) {
-                $('#txtMoneda_CodigoFE_ISO').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionMonedas,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Debe seleccionar Codigo ISO'
-                        },
-                    ]
-                });
-            }
+                ]
+            });
             
             var result = e.validationGroup.validate();
             if (result.isValid) {

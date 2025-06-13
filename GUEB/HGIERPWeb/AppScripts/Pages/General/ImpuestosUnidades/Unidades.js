@@ -220,38 +220,39 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
         accessKey: "StrIdUnidad",
         onValueChanged: function (data) {
             Datos_Unidad_StrIdUnidad = data.value;
-
-            // Validar campo vacío
-            if (Datos_Unidad_StrIdUnidad == '' || Datos_Unidad_StrIdUnidad == null || Datos_Unidad_StrIdUnidad.length > 6) {
-                $('#txtUnidad_Id').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionUnidades,
-                    validationRules: [{
-                        type: "required",
-                        message: "Debe Indicar el Código de la unidad"
-                    }, {
-                        type: "stringLength",
-                        max: 6,
-                        min: 1,
-                        message: "El código de la unidad no puede ser mayor a 6 caracteres"
-                    }]
-                });
-            }
+            $('#txtUnidad_Id').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionUnidades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //	if (Proceso == "Nuevo") {
-        //		MaestroExiste(AlmacenUnidades, "StrIdUnidad", "StrDescripcion", data.component._changedValue);
-        //	}
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionUnidades,
-        validationRules: [{
+        validationRules: [
+        {
             type: "required",
-            message: "Debe Indicar el Código de la unidad"
+            message: "Código requerido."
         }, {
             type: "stringLength",
-            max: 6,
+            max: 50,
             min: 1,
-            message: "El código de la unidad no puede ser mayor a 6 caracteres"
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -262,33 +263,31 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
         name: "txtUnidad_Descripcion",
         onValueChanged: function (data) {
             Datos_Unidad_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Unidad_StrDescripcion == '' || Datos_Unidad_StrDescripcion == null || Datos_Unidad_StrDescripcion.length > 50) {
-                $('#txtUnidad_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionUnidades,
-                    validationRules: [{
-                        type: "required",
-                        message: "Debe Indicar la descripción de la unidad"
-                    }, {
-                        type: "stringLength",
-                        max: 50,
-                        min: 0,
-                        message: "La descripción de la unidad no puede ser mayor a 50 caracteres"
-                    }]
-                });
-            }
+            $('#txtUnidad_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionUnidades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionUnidades,
-        validationRules: [{
-            type: "required",
-            message: "Debe Indicar la descripción de la unidad"
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
-            min: 0,
-            message: "La descripción de la unidad no puede ser mayor a 50 caracteres"
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
 
@@ -303,21 +302,16 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
             showTitle: true,
         },
         onValueChanged: function (e) {
-            // Obtener valor del campo
             Datos_Unidad_StrCodigoDIAN = e.value;
-
-            // Validar campo vacío
-            if (Datos_Unidad_StrCodigoDIAN == '' || Datos_Unidad_StrCodigoDIAN == null) {
-                $('#txtUnidad_Codigo_DIAN').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionUnidades,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Debe seleccionar Unidades de Medida DIAN'
-                        },
-                    ]
-                });
-            }
+            $('#txtUnidad_Codigo_DIAN').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionUnidades,
+                validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Unidades de Medida DIAN requerida.'
+                    },
+                ]
+            });
         },
         onClosed: function (data) {
             var index = $("#txtUnidad_Codigo_DIAN").dxLookup("instance").option().tabIndex;
@@ -328,7 +322,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
         validationRules: [
             {
                 type: 'required',
-                message: 'Debe seleccionar Unidades de Medida DIAN'
+                message: 'Código DIAN requerido.'
             },
         ]
     });
@@ -341,51 +335,47 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
         type: "default",
         validationGroup: ValidarGestionUnidades,
         onClick: function (e) {
+            $('#txtUnidad_Id').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionUnidades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Unidad_StrIdUnidad == '' || Datos_Unidad_StrIdUnidad == null || Datos_Unidad_StrIdUnidad.length > 6) {
-                $('#txtUnidad_Id').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionUnidades,
-                    validationRules: [{
-                        type: "required",
-                        message: "Debe Indicar el Código de la unidad"
-                    }, {
-                        type: "stringLength",
-                        max: 6,
-                        min: 1,
-                        message: "El código de la unidad no puede ser mayor a 6 caracteres"
-                    }]
-                });
-            }
+            $('#txtUnidad_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionUnidades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Unidad_StrDescripcion == '' || Datos_Unidad_StrDescripcion == null || Datos_Unidad_StrDescripcion.length > 50) {
-                $('#txtUnidad_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionUnidades,
-                    validationRules: [{
-                        type: "required",
-                        message: "Debe Indicar la descripción de la unidad"
-                    }, {
-                        type: "stringLength",
-                        max: 50,
-                        min: 0,
-                        message: "La descripción de la unidad no puede ser mayor a 50 caracteres"
-                    }]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Unidad_StrCodigoDIAN == '' || Datos_Unidad_StrCodigoDIAN == null) {
-                $('#txtUnidad_Codigo_DIAN').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionUnidades,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Debe seleccionar Unidades de Medida DIAN'
-                        },
-                    ]
-                });
-            }
+            $('#txtUnidad_Codigo_DIAN').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionUnidades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código DIAN requerido.'
+                },
+                ]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

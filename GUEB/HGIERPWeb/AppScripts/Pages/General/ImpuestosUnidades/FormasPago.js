@@ -275,44 +275,39 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
                 validationRules: [
                     {
                         type: "required",
-                        message: "Código requerido(a)"
+                        message: "Código requerido."
                     },
                     {
                         type: "stringLength",
                         max: 4,
                         min: 0,
-                        message: "El código no permite más 4 caracteres"
+                        message: "Código no puede ser mayor a 4 caracteres."
                     },
                     {
                         type: "pattern",
                         pattern: "^[0-9]+$",
-                        message: "El código no debe contener letras ni caracteres especiales."
+                        message: "Código no permite caracteres especiales."
                     }
                 ]
             });
         },
-        //onFocusOut: function (data) {
-        //	if (Proceso == "Nuevo") {
-        //		MaestroExiste(AlmacenFormasPago, "IntIdFormaPago", "StrDescripcion", data.component._changedValue);
-        //	}
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionFormasPago,
         validationRules: [
             {
                 type: "required",
-                message: "Código requerido(a)"
+                message: "Código requerido."
             },
             {
                 type: "stringLength",
                 max: 4,
                 min: 0,
-                message: "El código no permite más 4 caracteres"
+                message: "Código no puede ser mayor a 4 caracteres."
             },
             {
                 type: "pattern",
                 pattern: "^[0-9]+$",
-                message: "El código no debe contener letras ni caracteres especiales."
+                message: "Código no permite caracteres especiales."
             }
         ]
     });
@@ -324,40 +319,32 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
         tabIndex: 23101431,
         onValueChanged: function (data) {
             Datos_FormaPago_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_FormaPago_StrDescripcion == '' || Datos_FormaPago_StrDescripcion == null || Datos_FormaPago_StrDescripcion.length > 50) {
-                $('#txtFormaPago_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionFormasPago,
-                    validationRules: [
-                        {
-                            type: "required",
-                            message: "Descripción requerido(a)"
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 0,
-                            message: "El campo descripción no permite más 50 caracteres"
-                        }
-                    ]
-                });
-            }
+            $('#txtFormaPago_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionFormasPago,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionFormasPago,
         validationRules: [
-            {
-                type: "required",
-                message: "Descripción requerido(a)"
-            },
-            {
-                type: "stringLength",
-                max: 50,
-                min: 0,
-                message: "El campo descripción no permite más 50 caracteres"
-            }
-        ]
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     // Grupo
@@ -370,21 +357,16 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
             showTitle: true,
         },
         onValueChanged: function (e) {
-            // Obtener valor del campo
             Datos_FormaPago_IntFpGrupo = e.value;
-
-            // Validar campo vacío
-            if (Datos_FormaPago_IntFpGrupo == '' || Datos_FormaPago_IntFpGrupo == null) {
-                $('#txtFormaPago_Grupo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionFormasPago,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Grupo requerido(a)'
-                        },
-                    ]
-                });
-            }
+            $('#txtFormaPago_Grupo').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionFormasPago,
+                validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Grupo requerido.'
+                    },
+                ]
+            });
         },
         onClosed: function (data) {
             var index = $("#txtFormaPago_Grupo").dxLookup("instance").option().tabIndex;
@@ -395,7 +377,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
         validationRules: [
             {
                 type: 'required',
-                message: 'Grupo requerido(a)'
+                message: 'Grupo requerido.'
             },
         ]
     });
@@ -482,21 +464,16 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
             showTitle: true,
         },
         onValueChanged: function (e) {
-            // Obtener valor del campo
             Datos_FormaPago_Banco = e.value;
-
-            // Validar campo vacío
-            if (Datos_FormaPago_Banco == '' || Datos_FormaPago_Banco == null) {
-                $('#FormasPago_Banco').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionFormasPago,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Banco requerido(a)'
-                        },
-                    ]
-                });
-            }
+            $('#FormasPago_Banco').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionFormasPago,
+                validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Banco requerido.'
+                    },
+                ]
+            });
         },
         onClosed: function (data) {
             var index = $("#FormasPago_Banco").dxLookup("instance").option().tabIndex;
@@ -507,7 +484,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
         validationRules: [
             {
                 type: 'required',
-                message: 'Banco requerido(a)'
+                message: 'Banco requerido.'
             },
         ]
     }).dxLookup('instance');
@@ -541,65 +518,59 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
                 validationRules: [
                     {
                         type: "required",
-                        message: "Código requerido(a)"
+                        message: "Código requerido."
                     },
                     {
                         type: "stringLength",
                         max: 4,
                         min: 0,
-                        message: "El código no permite más 4 caracteres"
+                        message: "Código no puede ser mayor a 4 caracteres."
                     },
                     {
                         type: "pattern",
                         pattern: "^[0-9]+$",
-                        message: "El código no debe contener letras ni caracteres especiales."
+                        message: "Código no permite caracteres especiales."
                     }
                 ]
             });
 
             // Validar campo vacío
-                $('#txtFormaPago_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionFormasPago,
-                    validationRules: [
-                        {
-                            type: "required",
-                            message: "Descripción requerido(a)"
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 0,
-                            message: "El campo descripción no permite más 50 caracteres"
-                        }
-                    ]
-                });
+            $('#txtFormaPago_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionFormasPago,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
 
             // Validar campo vacío
-            if (Datos_FormaPago_IntFpGrupo == '' || Datos_FormaPago_IntFpGrupo == null) {
-                $('#txtFormaPago_Grupo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionFormasPago,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Grupo requerido(a)'
-                        },
-                    ]
-                });
-            }
+            $('#txtFormaPago_Grupo').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionFormasPago,
+                validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Grupo requerido.'
+                    },
+                ]
+            });
 
             // Validar campo vacío
-            if (Datos_FormaPago_Banco == '' || Datos_FormaPago_Banco == null) {
-                $('#FormasPago_Banco').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionFormasPago,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Banco requerido(a)'
-                        },
-                    ]
-                });
-            }
+            $('#FormasPago_Banco').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionFormasPago,
+                validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Banco requerido.'
+                    },
+                ]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

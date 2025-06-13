@@ -321,43 +321,40 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		accessKey: "StrIdClase",
 		onValueChanged: function (data) {
 		    Datos_Clase_StrIdClase = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Clase_StrIdClase == '' || Datos_Clase_StrIdClase == null || Datos_Clase_StrIdClase.length > 50) {
-		        $('#txtStrIdClase').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionClases,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código de la Clase'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Clase no puede ser mayor a 50 caracteres'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtStrIdClase').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionClases,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenClases, "StrIdClase", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionClases,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar el código de la Clase"
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código de la Clase no puede ser mayor a 50 caracteres"
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
     // Descripción
@@ -367,38 +364,32 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_Clase_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Clase_StrDescripcion == '' || Datos_Clase_StrDescripcion == null || Datos_Clase_StrDescripcion.length > 50) {
-		        $('#txtClase_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionClases,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de la Clase'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de la Clase no puede ser mayor a 50 caracteres'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtClase_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionClases,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionClases,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción de la Clase"
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción de la Clase no puede ser mayor a 50 caracteres"
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	CargarListaLookup("/api/ConceptosPago/ConsultarNew?valida_permiso=false", "txtClases_StrConcepto", "", "StrIdConceptoPago", "StrDescripcion", 23101132);
@@ -413,12 +404,9 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	    },
 	    onValueChanged: function (data) {
 	        Datos_Clase_StrConcepto = data.value;
-
-	        if (Datos_Clase_StrConcepto == '' || Datos_Clase_StrConcepto == null) {
-	            $('#txtClases_StrConcepto').dxLookup({}).dxValidator({
-	                validationGroup: ValidarGestionClases
-	            });
-	        }
+	        $('#txtClases_StrConcepto').dxLookup({}).dxValidator({
+	            validationGroup: ValidarGestionClases
+	        });
 	    },
 	    onClosed: function (data) {
 	        envia_foco_al_siguiente_campo(23101132);
@@ -505,21 +493,16 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	    tabIndex: 23101133,
 	    label: "Tipo",
 	    onValueChanged: function (data) {
-	        // Obtener valor campo
 	        Datos_Clase_IntTipo = data.value;
-	        // Validar campo vacío
-	        if (Datos_Clase_IntTipo == '' || Datos_Clase_IntTipo == null) {
-	            $('#txtClases_IntTipo').dxLookup({}).dxValidator({
-	                validationGroup: ValidarGestionClases,
-	                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-	                validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
-	                ]
-	            });
-	        }
+	        $('#txtClases_IntTipo').dxLookup({}).dxValidator({
+	            validationGroup: ValidarGestionClases,
+	            validationRules: [
+                {
+                    type: 'required',
+                    message: 'Tipo requerido.'
+                },
+	            ]
+	        });
 	    },
 	    onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101133);
@@ -530,8 +513,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
         {
             type: 'required',
             message: 'Tipo requerido.'
-        },
-	    ]
+        }]
 	});
 
 	//Botón guardar
@@ -543,59 +525,45 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		validationGroup: ValidarGestionClases,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_Clase_StrIdClase == '' || Datos_Clase_StrIdClase == null || Datos_Clase_StrIdClase.length > 50) {
-		        $('#txtStrIdClase').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionClases,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código de la Clase'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Clase no puede ser mayor a 50 caracteres'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtStrIdClase').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionClases,
+		        validationRules: [{
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_Clase_StrDescripcion == '' || Datos_Clase_StrDescripcion == null || Datos_Clase_StrDescripcion.length > 50) {
-		        $('#txtClase_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionClases,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de la Clase'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de la Clase no puede ser mayor a 50 caracteres'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtClase_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionClases,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_Clase_IntTipo == '' || Datos_Clase_IntTipo == null) {
-		        $('#txtClases_IntTipo').dxLookup({}).dxValidator({
-		            validationGroup: ValidarGestionClases,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
-		            ]
-		        });
-		    }
+		    $('#txtClases_IntTipo').dxLookup({}).dxValidator({
+		        validationGroup: ValidarGestionClases,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Tipo requerido.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

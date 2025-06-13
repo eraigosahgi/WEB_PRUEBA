@@ -314,43 +314,40 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		accessKey: "StrIdConceptoPago",
 		onValueChanged: function (data) {
 			Datos_ConceptoPago_StrIdConceptoPago = data.value;
-
-		    // Validar campo vacío
-			if (Datos_ConceptoPago_StrIdConceptoPago == '' || Datos_ConceptoPago_StrIdConceptoPago == null || Datos_ConceptoPago_StrIdConceptoPago.length > 50) {
-			    $('#txtStrIdConceptoPago').dxTextBox({}).dxValidator({
-			        validationGroup: ValidarGestionConceptosPago,
-			        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-			        validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de Conceptos de Pago.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de Conceptos de Pago no puede ser mayor a 50 caracteres.'
-                    }
-			        ]
-			    });
-			}
+			$('#txtStrIdConceptoPago').dxTextBox({}).dxValidator({
+			    validationGroup: ValidarGestionConceptosPago,
+			    validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+			});
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenConceptosPago, "StrIdConceptoPago", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionConceptosPago,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el código de Conceptos de Pago."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código de Conceptos de Pago no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
     // Descripción
@@ -360,38 +357,32 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		name: "Descripcion",
 		onValueChanged: function (data) {
 		    Datos_ConceptoPago_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_ConceptoPago_StrDescripcion == '' || Datos_ConceptoPago_StrDescripcion == null || Datos_ConceptoPago_StrDescripcion.length > 50) {
-		        $('#txtConceptoPago_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionConceptosPago,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de Conceptos de Pago.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de Conceptos de Pago no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtConceptoPago_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionConceptosPago,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionConceptosPago,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción del Conceptos de Pago."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción del Conceptos de Pago no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	CargarListaLookup("", "txtConceptoPago_Tipo", "", "ID", "Descripcion");
@@ -407,19 +398,15 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 	    label: "Tipo",
 	    accessKey: 'txtConceptoPago_Tipo',
 	    onValueChanged: function (data) {
-	        // Obtener valor campo
 	        Datos_ConceptoPago_IntTipoConcepto = data.value;
-	        // Validar campo vacío
-	        if (Datos_ConceptoPago_IntTipoConcepto == '' || Datos_ConceptoPago_IntTipoConcepto == null) {
-	            $('#txtConceptoPago_Tipo').dxLookup({}).dxValidator({
-	                validationGroup: ValidarGestionConceptosPago,
-	                validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el tipo de Conceptos de Pago.'
-                    }]
-	            });
-	        }
+	        $('#txtConceptoPago_Tipo').dxLookup({}).dxValidator({
+	            validationGroup: ValidarGestionConceptosPago,
+	            validationRules: [
+                {
+                    type: 'required',
+                    message: 'Tipo Concepto Pago requerido.'
+                }]
+	        });
 	    },
 	    onClosed: function (data) {
 	        envia_foco_al_siguiente_campo(23101442);
@@ -429,7 +416,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 	    validationRules: [
         {
             type: 'required',
-            message: 'Debe indicar el tipo de Conceptos de Pago.'
+            message: 'Tipo Concepto Pago requerido.'
         }]
 	});
 
@@ -461,23 +448,19 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
         },
         onValueChanged: function (data) {
             Datos_ConceptoPago_StrCuentaPCGA = data.value;
-
-            //Validar campo vacio
-            if (Datos_ConceptoPago_StrCuentaPCGA == '' || Datos_ConceptoPago_StrCuentaPCGA == null || Datos_ConceptoPago_StrCuentaPCGA.length > 50) {
-                $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionConceptosPago,
-                    validationRules: [{
-                        type: "required",
-                        message: "Cuenta PCGA requerida."
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Cuenta PCGA permite máximo 50 caracteres."
-                    }]
-                });
-            }
+            $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionConceptosPago,
+                validationRules: [{
+                    type: "required",
+                    message: "Cuenta PCGA requerida."
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Cuenta PCGA no puede ser mayor a 50 caracteres."
+                }]
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101444);
@@ -492,7 +475,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
                         type: "stringLength",
                         max: 50,
                         min: 1,
-                        message: "Cuenta PCGA permite máximo 50 caracteres."
+                        message: "Cuenta PCGA no puede ser mayor a 50 caracteres."
                     }]
     });
 
@@ -508,23 +491,19 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
         },
         onValueChanged: function (data) {
             Datos_ConceptoPago_StrCuentaNIIF = data.value;
-
-            //Validar campo vacio
-            if (Datos_ConceptoPago_StrCuentaNIIF == '' || Datos_ConceptoPago_StrCuentaNIIF == null || Datos_ConceptoPago_StrCuentaNIIF.length > 50) {
-                $('#txtMaestroConceptosPago_CuentaNIIF').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionConceptosPago,
-                    validationRules: [{
-	                    type: "required",
-	                    message: "Cuenta NIIF requerida."
-	                },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Cuenta NIIF permite máximo 50 caracteres."
-                    }]
-                });
-            }
+            $('#txtMaestroConceptosPago_CuentaNIIF').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionConceptosPago,
+                validationRules: [{
+	                type: "required",
+	                message: "Cuenta NIIF requerida."
+	            },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Cuenta NIIF no puede ser mayor a 50 caracteres."
+                }]
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101445);
@@ -535,12 +514,12 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
             type: "required",
             message: "Cuenta NIIF requerida."
         },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Cuenta NIIF permite máximo 50 caracteres."
-                    }]
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Cuenta NIIF no puede ser mayor a 50 caracteres."
+        }]
     });
 
 	$("#txtConceptosPago_IntCartera").dxCheckBox({
@@ -632,90 +611,74 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		validationGroup: ValidarGestionConceptosPago,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_ConceptoPago_StrIdConceptoPago == '' || Datos_ConceptoPago_StrIdConceptoPago == null || Datos_ConceptoPago_StrIdConceptoPago.length > 50) {
-		        $('#txtStrIdConceptoPago').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionConceptosPago,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de Conceptos de Pago.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de Conceptos de Pago no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtStrIdConceptoPago').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionConceptosPago,
+		        validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_ConceptoPago_StrDescripcion == '' || Datos_ConceptoPago_StrDescripcion == null || Datos_ConceptoPago_StrDescripcion.length > 50) {
-		        $('#txtConceptoPago_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionConceptosPago,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de Conceptos de Pago.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de Conceptos de Pago no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtConceptoPago_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionConceptosPago,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
-		    if (Datos_ConceptoPago_IntTipoConcepto == '' || Datos_ConceptoPago_IntTipoConcepto == null) {
-		        $('#txtConceptoPago_Tipo').dxLookup({}).dxValidator({
-		            validationGroup: ValidarGestionConceptosPago,
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el tipo de Conceptos de Pago.'
-                    }]
-		        });
-		    }
+		    $('#txtConceptoPago_Tipo').dxLookup({}).dxValidator({
+		        validationGroup: ValidarGestionConceptosPago,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Tipo Concepto Pago requerido.'
+                }]
+		    });
 
-		    //Validar campo vacio
-		    if (Datos_ConceptoPago_StrCuentaPCGA == '' || Datos_ConceptoPago_StrCuentaPCGA == null || Datos_ConceptoPago_StrCuentaPCGA.length > 50) {
-		        $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({}).dxValidator({
-		            validationGroup: ValidarGestionConceptosPago,
-		            validationRules: [{
-		                type: "required",
-		                message: "Cuenta PCGA requerida."
-		            },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Cuenta PCGA permite máximo 50 caracteres."
-                    }]
-		        });
-		    }
+		    $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({}).dxValidator({
+		        validationGroup: ValidarGestionConceptosPago,
+		        validationRules: [{
+		            type: "required",
+		            message: "Cuenta PCGA requerida."
+		        },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Cuenta PCGA no puede ser mayor a 50 caracteres."
+                }]
+		    });
 
-		    //Validar campo vacio
-		    if (Datos_ConceptoPago_StrCuentaNIIF == '' || Datos_ConceptoPago_StrCuentaNIIF == null || Datos_ConceptoPago_StrCuentaNIIF.length > 50) {
-		        $('#txtMaestroConceptosPago_CuentaNIIF').dxLookup({}).dxValidator({
-		            validationGroup: ValidarGestionConceptosPago,
-		            validationRules: [{
-		                type: "required",
-		                message: "Cuenta NIIF requerida."
-		            },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Cuenta NIIF permite máximo 50 caracteres."
-                    }]
-		        });
-		    }
+		    $('#txtMaestroConceptosPago_CuentaNIIF').dxLookup({}).dxValidator({
+		        validationGroup: ValidarGestionConceptosPago,
+		        validationRules: [{
+		            type: "required",
+		            message: "Cuenta NIIF requerida."
+		        },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Cuenta NIIF no puede ser mayor a 50 caracteres."
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

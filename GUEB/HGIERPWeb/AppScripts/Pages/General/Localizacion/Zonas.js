@@ -261,84 +261,76 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		accessKey: "StrIdZona",
 		onValueChanged: function (data) {
 		    Datos_Zona_StrIdZona = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Zona_StrIdZona == '' || Datos_Zona_StrIdZona == null || Datos_Zona_StrIdZona.length > 50) {
-		        $('#txtZona_Codigo').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionZonas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de el Zona.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de el Zona no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtZona_Codigo').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionZonas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenZonas, "StrIdZona", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionZonas,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el código de el Zona."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código de el Zona no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtZona_Codigo").focus();
+
 	$("#txtZona_Descripcion").dxTextBox({
 	    tabIndex: 23101321,
         label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_Zona_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Zona_StrDescripcion == '' || Datos_Zona_StrDescripcion == null || Datos_Zona_StrDescripcion.length > 50) {
-		        $('#txtZona_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionZonas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de el Zona.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de el Zona no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtZona_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionZonas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionZonas,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción de el Zona."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción de el Zona no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	//Botón guardar
@@ -350,45 +342,37 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		validationGroup: ValidarGestionZonas,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_Zona_StrIdZona == '' || Datos_Zona_StrIdZona == null || Datos_Zona_StrIdZona.length > 50) {
-		        $('#txtZona_Codigo').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionZonas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de el Zona.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de el Zona no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtZona_Codigo').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionZonas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_Zona_StrDescripcion == '' || Datos_Zona_StrDescripcion == null || Datos_Zona_StrDescripcion.length > 50) {
-		        $('#txtZona_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionZonas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de el Zona.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de el Zona no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtZona_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionZonas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

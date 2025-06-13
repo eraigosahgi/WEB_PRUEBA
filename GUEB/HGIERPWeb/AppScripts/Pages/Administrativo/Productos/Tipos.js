@@ -285,42 +285,37 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
         accessKey: "StrIdTipo",
         onValueChanged: function (data) {
             Datos_Tipo_StrIdTipo = data.value;
-
-            // Validar campo vacío
-            if (Datos_Tipo_StrIdTipo == '' || Datos_Tipo_StrIdTipo == null || Datos_Tipo_StrIdTipo.length > 50) {
-                $('#txtIdTipo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTipos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código del Tipo'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del Tipo no puede ser mayor a 50 caracteres'
-                    }
-                    ]
-                });
-            }
+            $('#txtIdTipo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTipos,
+                validationRules: [{
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //	if (Proceso == "Nuevo") {
-        //		MaestroExiste(AlmacenTipos, "StrIdTipo", "StrDescripcion", data.component._changedValue);
-        //	}
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionTipos,
         validationRules: [{
             type: "required",
-            message: "Debe indicar el código del Tipo"
+            message: "Código requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código del Tipo no puede ser mayor a 50 caracteres"
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -331,37 +326,31 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Tipo_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Tipo_StrDescripcion == '' || Datos_Tipo_StrDescripcion == null || Datos_Tipo_StrDescripcion.length > 50) {
-                $('#txtTipo_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTipos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del Tipo'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del Tipo no puede ser mayor a 50 caracteres'
-                    }
-                    ]
-                });
-            }
+            $('#txtTipo_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTipos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionTipos,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar la descripción del Tipo"
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
-            min: 0,
-            message: "La descripción del Tipo no puede ser mayor a 50 caracteres"
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
 
@@ -377,12 +366,9 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
         },
         onValueChanged: function (data) {
             Datos_Tipo_StrConcepto = data.value;
-
-            if (Datos_Tipo_StrConcepto == '' || Datos_Tipo_StrConcepto == null) {
-                $('#txtMaestroTipo_Concepto').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionTipos
-                });
-            }
+            $('#txtMaestroTipo_Concepto').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionTipos
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101142);
@@ -413,46 +399,37 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
         type: "default",
         validationGroup: ValidarGestionTipos,
         onClick: function (e) {
+            $('#txtIdTipo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTipos,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Tipo_StrIdTipo == '' || Datos_Tipo_StrIdTipo == null || Datos_Tipo_StrIdTipo.length > 50) {
-                $('#txtIdTipo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTipos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código del Tipo'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del Tipo no puede ser mayor a 50 caracteres'
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Tipo_StrDescripcion == '' || Datos_Tipo_StrDescripcion == null || Datos_Tipo_StrDescripcion.length > 50) {
-                $('#txtTipo_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTipos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del Tipo'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del Tipo no puede ser mayor a 50 caracteres'
-                    }
-                    ]
-                });
-            }
+            $('#txtTipo_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTipos,
+                validationRules: [
+                {
+                    type: "required",
+                    message: 'Descripción requerida.'
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

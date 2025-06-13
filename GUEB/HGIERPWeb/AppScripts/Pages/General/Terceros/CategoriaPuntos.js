@@ -224,31 +224,41 @@ app.controller('GestionCategoriaPuntosController', function GestionCategoriaPunt
         tabIndex: codpermiso_CategoriaPuntos + '0',
         accessKey: 'CategoriaPuntos_StrIdCategoriaPuntos',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_CategoriaPuntos_StrIdCategoriaPuntos = data.value;
-
-            // Validar campo vacío
-            if (Datos_CategoriaPuntos_StrIdCategoriaPuntos == '' || Datos_CategoriaPuntos_StrIdCategoriaPuntos == null) {
-                $('#txtCategoriaPuntos_StrIdCategoriaPuntos').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriaPuntos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    ]
-                });
-            }
+            $('#txtCategoriaPuntos_StrIdCategoriaPuntos').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCategoriaPuntos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCategoriaPuntos,
         validationRules: [
         {
-            type: 'required',
-            message: 'Código requerido(a)'
-        },
-        ]
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtCategoriaPuntos_StrDescripcion').dxTextBox({
@@ -256,31 +266,33 @@ app.controller('GestionCategoriaPuntosController', function GestionCategoriaPunt
         tabIndex: codpermiso_CategoriaPuntos + '1',
         accessKey: 'CategoriaPuntos_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_CategoriaPuntos_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_CategoriaPuntos_StrDescripcion == '' || Datos_CategoriaPuntos_StrDescripcion == null) {
-                $('#txtCategoriaPuntos_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriaPuntos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    ]
-                });
-            }
+            $('#txtCategoriaPuntos_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCategoriaPuntos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCategoriaPuntos,
         validationRules: [
         {
             type: 'required',
-            message: 'Descripción requerido(a)'
-        },
-        ]
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     // Botón Guardar
@@ -292,25 +304,37 @@ app.controller('GestionCategoriaPuntosController', function GestionCategoriaPunt
         validationGroup: ValidarGestionCategoriaPuntos,
         onClick: function (e) {
 
-                $('#txtCategoriaPuntos_StrIdCategoriaPuntos').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriaPuntos,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    ]
-                });
+            $('#txtCategoriaPuntos_StrIdCategoriaPuntos').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCategoriaPuntos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-                $('#txtCategoriaPuntos_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriaPuntos,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    ]
-                });
+            $('#txtCategoriaPuntos_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCategoriaPuntos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

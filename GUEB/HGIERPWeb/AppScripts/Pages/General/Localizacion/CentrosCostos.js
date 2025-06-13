@@ -267,85 +267,76 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 		accessKey: "StrIdCCosto",
 		onValueChanged: function (data) {
 		    Datos_CentroCosto_StrIdCCosto = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_CentroCosto_StrIdCCosto == '' || Datos_CentroCosto_StrIdCCosto == null || Datos_CentroCosto_StrIdCCosto.length > 50) {
-		        $('#txtCentroCosto_Codigo').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionCentrosCostos,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del Centro de Costo.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del Centro de Costo no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtCentroCosto_Codigo').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionCentrosCostos,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenCentrosCostos, "StrIdCCosto", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
-
 	}).dxValidator({
 		validationGroup: ValidarGestionCentrosCostos,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el código del Centro de Costo."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código del Centro de Costo no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtCentroCosto_Codigo").focus();
+
 	$("#txtCentroCosto_Descripcion").dxTextBox({
 	    tabIndex: 23101381,
         label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_CentroCosto_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_CentroCosto_StrDescripcion == '' || Datos_CentroCosto_StrDescripcion == null || Datos_CentroCosto_StrDescripcion.length > 50) {
-		        $('#txtCentroCosto_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionCentrosCostos,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del Centro de Costo.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del Centro de Costo no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtCentroCosto_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionCentrosCostos,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCentrosCostos,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción del Centro de Costo."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "La descripción del Centro de Costo no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 
@@ -371,45 +362,37 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 		validationGroup: ValidarGestionCentrosCostos,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_CentroCosto_StrIdCCosto == '' || Datos_CentroCosto_StrIdCCosto == null || Datos_CentroCosto_StrIdCCosto.length > 50) {
-		        $('#txtCentroCosto_Codigo').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionCentrosCostos,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del Centro de Costo.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del Centro de Costo no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtCentroCosto_Codigo').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionCentrosCostos,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_CentroCosto_StrDescripcion == '' || Datos_CentroCosto_StrDescripcion == null || Datos_CentroCosto_StrDescripcion.length > 50) {
-		        $('#txtCentroCosto_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionCentrosCostos,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del Centro de Costo.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del Centro de Costo no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtCentroCosto_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionCentrosCostos,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

@@ -241,43 +241,40 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		accessKey: "IntIdBodega",
 		onValueChanged: function (data) {
 		    Datos_Bodega_IntIdBodega = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Bodega_IntIdBodega == '' || Datos_Bodega_IntIdBodega == null || Datos_Bodega_IntIdBodega.length > 50) {
-		        $('#txtIdBodega').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionBodegas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Ingrese el campo código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Bodega no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtIdBodega').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionBodegas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenBodegas, "IntIdBodega", "StrBodega", data.component._changedValue);
-		//	}
-		//},
 	}).dxValidator({
 	    validationGroup: ValidarGestionBodegas,
-	    validationRules: [{
-	        type: "required",
-	        message: "Ingrese el campo código."
-	    }, {
-	        type: "stringLength",
-	        max: 50,
-	        min: 1,
-	        message: "El código de la Bodega no puede ser mayor a 50 caracteres"
-	    }]
+	    validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtBodega_Descripcion").dxTextBox({
@@ -286,38 +283,32 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_Bodega_StrBodega = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Bodega_StrBodega == '' || Datos_Bodega_StrBodega == null || Datos_Bodega_StrBodega.length > 50) {
-		        $('#txtBodega_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionBodegas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 0,
-                        message: 'El código no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtBodega_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionBodegas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionBodegas,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "El código no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	$("#txtBodega_Direccion").dxTextBox({
@@ -333,7 +324,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "La dirección no puede ser mayor a 50 caracteres."
+			message: "Dirección no puede ser mayor a 50 caracteres."
 		}]
 	});
 
@@ -350,7 +341,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "El teléfono no puede ser mayor a 50 caracteres."
+			message: "Teléfono no puede ser mayor a 50 caracteres."
 		}]
 	});
 
@@ -367,7 +358,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "El responsable no puede ser mayor a 50 caracteres."
+			message: "Responsable no puede ser mayor a 50 caracteres."
 		}]
 	});
 
@@ -421,45 +412,37 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		validationGroup: ValidarGestionBodegas,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_Bodega_IntIdBodega == '' || Datos_Bodega_IntIdBodega == null || Datos_Bodega_IntIdBodega.length > 50) {
-		        $('#txtIdBodega').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionBodegas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Ingrese el campo código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Bodega no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtIdBodega').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionBodegas,
+		        validationRules: [
+                 {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_Bodega_StrBodega == '' || Datos_Bodega_StrBodega == null || Datos_Bodega_StrBodega.length > 50) {
-		        $('#txtBodega_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionBodegas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 0,
-                        message: 'El código no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtBodega_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionBodegas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

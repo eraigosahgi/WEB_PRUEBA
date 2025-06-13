@@ -232,47 +232,41 @@ app.controller('GestionProdParametro4Controller', function GestionProdParametro4
         label: "Código",
         accessKey: "StrIdPParametro4",
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_ProdParametro4_StrIdPParametro = data.value;
-
-            // Validar campo vacío
-            if (Datos_ProdParametro4_StrIdPParametro == '' || Datos_ProdParametro4_StrIdPParametro == null || Datos_ProdParametro4_StrIdPParametro.length > 50) {
                 $("#txtProdParametro4_Id").dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionProdParametro4,
                     validationRules: [
-                        {
-                            type: "required",
-                            message: "Código requerido(a)"
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Código permite máximo 50 caracteres."
-                        }
-                    ]
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    }, {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: "Código no puede ser mayor a 50 caracteres."
+                    }, {
+                        type: "pattern",
+                        pattern: "^[a-zA-Z0-9]+$",
+                        message: "Código no permite caracteres especiales."
+                    }]
                 });
-            }
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == "Nuevo") {
-        //        MaestroExiste(AlmacenProdParametro4, "StrIdPParametro", "StrDescripcion", data.component._changedValue);
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionProdParametro4,
         validationRules: [
-            {
-                type: "required",
-                message: "Código requerido(a)"
-            },
-            {
-                type: "stringLength",
-                max: 50,
-                min: 1,
-                message: "Código permite máximo 50 caracteres."
-            }
-        ]
+        {
+            type: 'required',
+            message: 'Código requerido.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     // Descripción
@@ -282,40 +276,32 @@ app.controller('GestionProdParametro4Controller', function GestionProdParametro4
         accessKey: "ProdParametro4_Descripcion",
         onValueChanged: function (data) {
             Datos_ProdParametro4_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_ProdParametro4_StrDescripcion == '' || Datos_ProdParametro4_StrDescripcion == null || Datos_ProdParametro4_StrDescripcion.length > 50) {
-                $("#txtProdParametro4_Descripcion").dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionProdParametro4,
-                    validationRules: [
-                        {
-                            type: "required",
-                            message: "Descripción requerido(a)"
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Descripción permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            $("#txtProdParametro4_Descripcion").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionProdParametro4,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionProdParametro4,
         validationRules: [
-            {
-                type: "required",
-                message: "Descripción requerido(a)"
-            },
-            {
-                type: "stringLength",
-                max: 50,
-                min: 1,
-                message: "Descripción permite máximo 50 caracteres."
-            }
-        ]
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     // Botón Guardar
@@ -326,43 +312,38 @@ app.controller('GestionProdParametro4Controller', function GestionProdParametro4
         type: "default",
         validationGroup: ValidarGestionProdParametro4,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_ProdParametro4_StrIdPParametro == '' || Datos_ProdParametro4_StrIdPParametro == null) {
-                $("#txtProdParametro4_Id").dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionProdParametro4,
-                    validationRules: [
-                        {
-                            type: "required",
-                            message: "Código requerido(a)"
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Código permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
 
-            // Validar campo vacío
-            if (!Datos_ProdParametro4_StrDescripcion) {
-                $("#txtProdParametro4_Descripcion").dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionProdParametro4,
-                    validationRules: [
-                        {
-                            type: "required",
-                            message: "Descripción requerido(a)"
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Descripción permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            $("#txtProdParametro4_Id").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionProdParametro4,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
+
+            $("#txtProdParametro4_Descripcion").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionProdParametro4,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

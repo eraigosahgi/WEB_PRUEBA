@@ -338,42 +338,39 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         accessKey: "StrIdBanco",
         onValueChanged: function (data) {
             Datos_Bancos_StrIdBanco = data.value;
-
-            // Validar campo vacío
-            if (Datos_Bancos_StrIdBanco == '' || Datos_Bancos_StrIdBanco == null || Datos_Bancos_StrIdBanco.length > 50) {
-                $('#txtBancos_Codigo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionBancos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del banco.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del banco no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtBancos_Codigo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionBancos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == "Nuevo") {
-        //        MaestroExiste(AlmacenBancos, "StrIdBanco", "StrDescripcion", data.component._changedValue);
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
-        validationRules: [{
+        validationRules: [
+        {
             type: "required",
-            message: "Debe Indicar el código del banco."
+            message: "Código requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código del banco no puede ser mayor a 50 caracteres."
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -384,40 +381,32 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Bancos_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Bancos_StrDescripcion == '' || Datos_Bancos_StrDescripcion == null || Datos_Bancos_StrDescripcion.length > 50) {
-                $('#txtBancos_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionBancos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar la descripción del banco.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del banco no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtBancos_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionBancos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
         validationRules: [
-            {
-                type: 'required',
-                message: 'Debe Indicar la descripción del banco.'
-            },
-            {
-                type: "stringLength",
-                max: 50,
-                min: 1,
-                message: "La descripción del banco no puede ser mayor a 50 caracteres."
-            }]
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     /////////////// Bancos //////////////////
@@ -435,7 +424,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El consecutivo del banco no puede ser mayor a 50 caracteres"
+            message: "Consecutivo no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -464,19 +453,15 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         },
         onValueChanged: function (data) {
             Datos_Bancos_StrCuentaPCGA = data.value;
-
-            //Validar campo vacio
-            if (Datos_Bancos_StrCuentaPCGA == '' || Datos_Bancos_StrCuentaPCGA == null || Datos_Bancos_StrCuentaPCGA.length > 50) {
-                $('#txtMaestroBancos_CuentaPCGA').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionBancos,
-                    validationRules: [{
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Cuenta PCGA permite máximo 50 caracteres."
-                    }]
-                });
-            }
+            $('#txtMaestroBancos_CuentaPCGA').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionBancos,
+                validationRules: [{
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Cuenta PCGA no puede ser mayor a 50 caracteres."
+                }]
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(1014904);
@@ -491,7 +476,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "Cuenta PCGA permite máximo 50 caracteres."
+            message: "Cuenta PCGA no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -516,7 +501,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
                         type: "stringLength",
                         max: 50,
                         min: 1,
-                        message: "Cuenta NIIF permite máximo 50 caracteres."
+                        message: "Cuenta NIIF no puede ser mayor a 50 caracteres."
                     }]
                 });
             }
@@ -530,12 +515,12 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             type: "required",
             message: "Cuenta NIIF requerida."
         },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Cuenta NIIF permite máximo 50 caracteres."
-                    }]
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Cuenta NIIF no puede ser mayor a 50 caracteres."
+        }]
     });
 
     CargarListaLookup("", "txtBancos_Tipo", "", "ID", "Descripcion");
@@ -551,14 +536,10 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         label: "Tipo de Cuenta",
         accessKey: 'txtBancos_Tipo',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Bancos_IntTipoCuenta = data.value;
-            // Validar campo vacío
-            if (Datos_Bancos_IntTipoCuenta == '' || Datos_Bancos_IntTipoCuenta == null) {
-                $('#txtBancos_Tipo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionBancos
-                });
-            }
+            $('#txtBancos_Tipo').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionBancos
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(1014906);
@@ -581,7 +562,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El número de cuenta no puede ser mayor a 50 caracteres"
+            message: "Número Cuenta no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -598,18 +579,15 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         onValueChanged: function (data) {
             Datos_Bancos_StrEntidad = data.value;
 
-            //Validar campo vacio
-            if (Datos_Bancos_StrEntidad == '' || Datos_Bancos_StrEntidad == null || Datos_Bancos_StrEntidad.length > 50) {
-                $('#txtMaestroBancos_EntidadFin').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionBancos,
-                    validationRules: [{
-                        type: "stringLength",
-                        max: 50,
-                        min: 0,
-                        message: "La entidad financiera no puede ser mayor a 50 caracteres"
-                    }]
-                });
-            }
+            $('#txtMaestroBancos_EntidadFin').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionBancos,
+                validationRules: [{
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: "Entidad Financiera no puede ser mayor a 50 caracteres."
+                }]
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(1014908);
@@ -620,7 +598,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "La entidad financiera no puede ser mayor a 50 caracteres"
+            message: "Entidad Financiera no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -636,19 +614,15 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         },
         onValueChanged: function (data) {
             Datos_Bancos_StrTercero = data.value;
-
-            //Validar campo vacio
-            if (Datos_Bancos_StrTercero == '' || Datos_Bancos_StrTercero == null || Datos_Bancos_StrTercero.length > 50) {
-                $('#txtMaestroBancos_Tercero').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionBancos,
-                    validationRules: [{
-                        type: "stringLength",
-                        max: 50,
-                        min: 0,
-                        message: "El tercero no puede ser mayor a 50 caracteres"
-                    }]
-                });
-            }
+            $('#txtMaestroBancos_Tercero').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionBancos,
+                validationRules: [{
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: "Tercero no puede ser mayor a 50 caracteres."
+                }]
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(1014909);
@@ -659,7 +633,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El tercero no puede ser mayor a 50 caracteres"
+            message: "Tercero no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -676,14 +650,10 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         label: "Formato",
         accessKey: 'txtBancos_Formato',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Bancos_IntConsElectronica = data.value;
-            // Validar campo vacío
-            if (Datos_Bancos_IntConsElectronica == '' || Datos_Bancos_IntConsElectronica == null) {
-                $('#txtBancos_Formato').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionBancos
-                });
-            }
+            $('#txtBancos_Formato').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionBancos
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(1014910);
@@ -695,7 +665,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     CargarListaLookup("api/CentrosCostos/ObtenerLista?cuenta_movimiento=true&valida_permiso=false", "txtMaestroBancos_CCosto", "", "StrIdCCosto", "StrDescripcion");
     $("#txtMaestroBancos_CCosto").dxLookup({
         tabIndex: 1014911,
-        label: "Centro de costo",
+        label: "Centro de Costo",
         accessKey: "txtMaestroBancos_CCosto",
         placeholder: '',
         dropDownOptions: {
@@ -713,7 +683,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
                         type: "stringLength",
                         max: 50,
                         min: 0,
-                        message: "El centro de costo no puede ser mayor a 50 caracteres"
+                        message: "Centro de Costo no puede ser mayor a 50 caracteres."
                     }]
                 });
             }
@@ -727,7 +697,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El centro de costo no puede ser mayor a 50 caracteres"
+            message: "Centro de Costo no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -759,45 +729,37 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         validationGroup: ValidarGestionBancos,
         onClick: function (e) {
 
-            // Validar campo vacío
-            if (Datos_Bancos_StrIdBanco == '' || Datos_Bancos_StrIdBanco == null || Datos_Bancos_StrIdBanco.length > 50) {
-                $('#txtBancos_Codigo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionBancos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del banco.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del banco no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtBancos_Codigo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionBancos,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Bancos_StrDescripcion == '' || Datos_Bancos_StrDescripcion == null || Datos_Bancos_StrDescripcion.length > 50) {
-                $('#txtBancos_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionBancos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar la descripción del banco.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del banco no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtBancos_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionBancos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

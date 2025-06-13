@@ -122,7 +122,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                         Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
                         Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
                               .append(
                                 $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
                                     elementAttr: { title: "Ver" },
@@ -214,11 +214,11 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
 
 //Controlador de gestión del Linea
 app.controller('GestionLineasController', function GestionLineasController($scope, $rootScope, $location, SrvLineas, SrvComboTabla) {
+
     var Datos_Lineas_UVT;
     var Datos_Lineas_StrIdLinea;
     var Datos_Lineas_StrDescripcion;
-
-    Proceso = "Nuevo";
+    var Proceso = "Nuevo";
 
     var ValidarGestionLineas = "ValidarGestionLineas";
     $("#summary_Lineas").dxValidationSummary(
@@ -232,43 +232,39 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         accessKey: "StrIdLinea",
         onValueChanged: function (data) {
             Datos_Lineas_StrIdLinea = data.value;
-
-            // Validar campo vacío
-            if (Datos_Lineas_StrIdLinea == '' || Datos_Lineas_StrIdLinea == null || Datos_Lineas_StrIdLinea.length > 50) {
-                $('#txtIdLinea').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionLineas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código de la Línea'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Línea no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtIdLinea').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionLineas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == "Nuevo") {
-        //        MaestroExiste_v2(AlmacenLineas, "StrIdLinea", data.component._changedValue, 'Lineas');
-        //    }
-        //}
-
     }).dxValidator({
         validationGroup: ValidarGestionLineas,
-        validationRules: [{
+        validationRules: [
+        {
             type: "required",
-            message: "Debe indicar el código de la Línea"
+            message: "Código requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código de la Línea no puede ser mayor a 50 caracteres"
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -278,37 +274,30 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Lineas_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Lineas_StrDescripcion == '' || Datos_Lineas_StrDescripcion == null || Datos_Lineas_StrDescripcion.length > 50) {
-                $('#txtLineas_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionLineas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de la Línea'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de la Línea no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtLineas_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionLineas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionLineas,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la descripción de la Línea"
+            message: 'Descripción requerida.'
         }, {
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "La descripción de la Línea no puede ser mayor a 50 caracteres"
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
 
@@ -317,32 +306,26 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         label: "UVT Máximo",
         onValueChanged: function (data) {
             Datos_Lineas_UVT = data.value;
-
-            // Validar campo vacío
-            if (Datos_Lineas_UVT == '' || Datos_Lineas_UVT == null) {
-                $('#txtLineas_UVT').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionLineas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el UVT Máximo.'
-                    }
-                    ]
-                });
-            }
+            $('#txtLineas_UVT').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionLineas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'UVT Máximo requerido.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionLineas,
         validationRules: [
         {
             type: 'required',
-            message: 'Debe indicar el UVT Máximo.'
+            message: 'UVT Máximo requerido.'
         },
         {
             type: "pattern",
             pattern: /^[^.,]+$/,
-            message: "No se permite números decimales"
+            message: "UVT Máximo no permite números decimales."
         }
         ]
     });
@@ -356,59 +339,51 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         validationGroup: ValidarGestionLineas,
         onClick: function (e) {
 
-            // Validar campo vacío
-            if (Datos_Lineas_StrIdLinea == '' || Datos_Lineas_StrIdLinea == null || Datos_Lineas_StrIdLinea.length > 50) {
-                $('#txtIdLinea').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionLineas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código de la Línea'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Línea no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $("#txtIdLinea").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionLineas,
+                validationRules: [{
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                },
+                {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Lineas_StrDescripcion == '' || Datos_Lineas_StrDescripcion == null || Datos_Lineas_StrDescripcion.length > 50) {
-                $('#txtLineas_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionLineas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de la Línea'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de la Línea no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $("#txtLineas_Descripcion").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionLineas,
+                validationRules: [{
+                    type: "required",
+                    message: 'Descripción requerida.'
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Lineas_UVT == '' || Datos_Lineas_UVT == null) {
-                $('#txtLineas_UVT').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionLineas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el UVT Máximo.'
-                    }
-                    ]
-                });
-            }
+            $("#txtLineas_UVT").dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionLineas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'UVT Máximo requerido.'
+                },
+                {
+                    type: "pattern",
+                    pattern: /^[^.,]+$/,
+                    message: "UVT Máximo no permite números decimales."
+                }
+                ]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -429,7 +404,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             });
 
             var existe_linea = MaestroExiste_v2(AlmacenLineas, "StrIdLinea", Datos_Lineas_StrIdLinea, 'Lineas');
-            
+
             if (!existe_linea) {
                 SrvLineas.Guardar(ObjLinea).then(function (data) {
 

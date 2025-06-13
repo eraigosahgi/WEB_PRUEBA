@@ -224,31 +224,42 @@ app.controller('GestionTerParametro5Controller', function GestionTerParametro5Co
         tabIndex: codpermiso_TerParametro5 + '0',
         accessKey: 'TerParametro5_StrIdParametro',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_TerParametro5_StrIdParametro = data.value;
 
-            // Validar campo vacío
-            if (Datos_TerParametro5_StrIdParametro == '' || Datos_TerParametro5_StrIdParametro == null) {
-                $('#txtTerParametro5_StrIdParametro').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTerParametro5,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    ]
-                });
-            }
+            $('#txtTerParametro5_StrIdParametro').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTerParametro5,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionTerParametro5,
         validationRules: [
         {
-            type: 'required',
-            message: 'Código requerido(a)'
-        },
-        ]
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtTerParametro5_StrDescripcion').dxTextBox({
@@ -256,31 +267,33 @@ app.controller('GestionTerParametro5Controller', function GestionTerParametro5Co
         tabIndex: codpermiso_TerParametro5 + '1',
         accessKey: 'TerParametro5_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_TerParametro5_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_TerParametro5_StrDescripcion == '' || Datos_TerParametro5_StrDescripcion == null) {
-                $('#txtTerParametro5_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTerParametro5,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    ]
-                });
-            }
+            $('#txtTerParametro5_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTerParametro5,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionTerParametro5,
         validationRules: [
         {
             type: 'required',
-            message: 'Descripción requerido(a)'
-        },
-        ]
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
 
@@ -293,33 +306,37 @@ app.controller('GestionTerParametro5Controller', function GestionTerParametro5Co
         type: "default",
         validationGroup: ValidarGestionTerParametro5,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_TerParametro5_StrIdParametro == '' || Datos_TerParametro5_StrIdParametro == null) {
                 $('#txtTerParametro5_StrIdParametro').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionTerParametro5,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    ]
+                        type: "required",
+                        message: "Código requerido."
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código no puede ser mayor a 50 caracteres."
+                    }, {
+                        type: "pattern",
+                        pattern: "^[a-zA-Z0-9]+$",
+                        message: "Código no permite caracteres especiales."
+                    }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_TerParametro5_StrDescripcion == '' || Datos_TerParametro5_StrDescripcion == null) {
                 $('#txtTerParametro5_StrDescripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionTerParametro5,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    ]
+                        message: 'Descripción requerida.'
+                    }, {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'Descripción no puede ser mayor a 50 caracteres.'
+                    }]
                 });
-            }
 
 
 

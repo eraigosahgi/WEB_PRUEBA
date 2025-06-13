@@ -271,43 +271,40 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		accessKey: "IntIdTarifaCree",
 		onValueChanged: function (data) {
 		    Datos_TarifaCree_IntIdTarifaCree = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_TarifaCree_IntIdTarifaCree == '' || Datos_TarifaCree_IntIdTarifaCree == null || Datos_TarifaCree_IntIdTarifaCree.length > 50) {
-		        $('#txtTarifaCree_Id').dxNumberBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasCree,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaCree_Id').dxNumberBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasCree,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenTarifasCree, "IntIdTarifaCree", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasCree,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar el código."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 
@@ -317,38 +314,32 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_TarifaCree_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_TarifaCree_StrDescripcion == '' || Datos_TarifaCree_StrDescripcion == null || Datos_TarifaCree_StrDescripcion.length > 50) {
-		        $('#txtTarifaCree_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasCree,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 0,
-                        message: 'La descripción no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaCree_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasCree,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasCree,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	$("#txtTarifaCree_PorTar").dxNumberBox({
@@ -363,30 +354,7 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		},
 		onValueChanged: function (data) {
 		    Datos_TarifaCree_IntPorTar = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_TarifaCree_IntPorTar == '' || Datos_TarifaCree_IntPorTar == null || Datos_TarifaCree_IntPorTar.length > 17.5) {
-		        $('#txtTarifaCree_PorTar').dxNumberBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasCree,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [{
-		                type: 'stringLength',
-		                max: 17.5,
-		                min: 0,
-		                message: 'El porcentaje no puede ser mayor a 17.5 caracteres.'
-		            }
-		            ]
-		        });
-		    }
 		}
-	}).dxValidator({
-	    validationGroup: ValidarGestionTarifasCree,
-	    validationRules: [{
-	        type: "stringLength",
-	        max: 17.5,
-	        min: 0,
-	        message: "El porcentaje no puede ser mayor a 17.5 caracteres."
-	    }]
 	});
 
 	//Botoón guardar
@@ -398,45 +366,37 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		validationGroup: ValidarGestionTarifasCree,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_TarifaCree_IntIdTarifaCree == '' || Datos_TarifaCree_IntIdTarifaCree == null || Datos_TarifaCree_IntIdTarifaCree.length > 50) {
-		        $('#txtTarifaCree_Id').dxNumberBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasCree,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaCree_Id').dxNumberBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasCree,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_TarifaCree_StrDescripcion == '' || Datos_TarifaCree_StrDescripcion == null || Datos_TarifaCree_StrDescripcion.length > 50) {
-		        $('#txtTarifaCree_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasCree,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 0,
-                        message: 'La descripción no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaCree_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasCree,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

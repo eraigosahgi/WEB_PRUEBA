@@ -538,30 +538,26 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
             } else {
                 $("#BtnTercero_ConsultaDatosDian").dxButton({ disabled: true })
-                // Validar campo vacío
                 $('#txtTercero_Id').dxTextBox({}).dxValidator({
                     validationGroup: GrupoValidarTerceroGestion,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
-                        type: 'required',
-                        message: "La Identificación es requerida."
-                    },
-                    {
+                        type: "required",
+                        message: "Identificación requerida."
+                    }, {
                         type: "stringLength",
                         max: 50,
-                        min: 0,
-                        message: "El número de identificación no puede ser mayor a 50 digitos."
+                        min: 1,
+                        message: "Identificación no puede ser mayor a 50 caracteres."
+                    }, {
+                        type: "pattern",
+                        pattern: "^[a-zA-Z0-9]+$",
+                        message: "Identificación no permite caracteres especiales."
                     }]
                 });
 
             }
         },
-        //onFocusOut: function (data) {
-        //	if (Proceso == "Nuevo") {
-        //		MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", data.component._changedValue);
-        //	}
-        //}
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
     });
@@ -598,15 +594,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_TipoIden = e.value;
 
-            if (Datos_Tercero_TipoIden == '' || Datos_Tercero_TipoIden == null) {
-                $('#txtTercero_Tipo_Id').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Tipo de identificación requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Tipo_Id').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Tipo de identificación requerido."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
@@ -630,15 +624,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
             TeclaEnterTerceroTipoPersona();
 
-            if (Datos_Tercero_TipoPersona == '' || Datos_Tercero_TipoPersona == null) {
-                $('#txtTercero_Tipo_Persona').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Tipo de persona requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Tipo_Persona').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Tipo de persona requerido."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
@@ -658,26 +650,20 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             Datos_Tercero_PApellido = data.value;
             Concatenar();
 
-            // Validar campo vacío
-            if (Datos_Tercero_PApellido == '' || Datos_Tercero_PApellido == null || Datos_Tercero_PApellido.length > 150) {
-                $('#txtTercero_PApellido').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: "required",
-                        message: "El primer Apellido es requerido."
-
-                    },
-                    {
-                        type: "stringLength",
-                        max: 150,
-                        min: 0,
-                        message: "El primer apellido no puede ser mayor a los 150 caracteres"
-
-                    }]
-                });
-            }
+            $('#txtTercero_PApellido').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Primer Apellido es requerido."
+                },
+                {
+                    type: "stringLength",
+                    max: 150,
+                    min: 0,
+                    message: "Primer Apellido no puede ser mayor a los 150 caracteres."
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
@@ -698,8 +684,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El segundo apellido no puede ser mayor a los 50 caracteres"
-
+            message: "Segundo Apellido no puede ser mayor a los 50 caracteres."
         }]
     });
 
@@ -719,7 +704,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         type: 'custom', validationCallback: function (options) {
                             var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
                             if ((Datos_Tercero_TipoPersona == '1') && (nombre == '')) {
-                                options.rule.message = "El primer Nombre es requerido.";
+                                options.rule.message = "Primer Nombre es requerido.";
                                 return false;
                             } else {
                                 return true;
@@ -748,7 +733,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El segundo nombre no puede ser mayor a los 50 caracteres"
+            message: "Segundo Nombre no puede ser mayor a los 50 caracteres."
         }]
     });
 
@@ -766,7 +751,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 150,
             min: 0,
-            message: "El nombre comercial no puede ser mayor a los 150 caracteres"
+            message: "Nombre Comercial no puede ser mayor a los 150 caracteres."
         }]
     });
 
@@ -831,7 +816,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         {
             type: "stringLength",
             max: 80,
-            message: "La dirección no puede ser mayor a los 80 caracteres."
+            message: "Dirección no puede ser mayor a los 80 caracteres."
         }]
     });
 
@@ -850,7 +835,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El celular no puede ser mayor a los 50 digitos"
+            message: "Celular no puede ser mayor a los 50 digitos."
         }]
     });
 
@@ -866,13 +851,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "email",
-            message: "El  Email no tiene el formato correcto"
+            message: "Email no tiene el formato correcto."
         },
         {
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El Email no puede ser mayor a los 50 caracteres"
+            message: "Email no puede ser mayor a los 50 caracteres."
         }]
     });
 
@@ -889,10 +874,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [
         {
-
             type: "stringLength",
             max: 80,
-            message: "El teléfono no puede ser mayor a los 80 caracteres."
+            message: "Teléfono no puede ser mayor a los 80 caracteres."
         }]
     });
 
@@ -911,7 +895,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El fax no puede ser mayor a los 50 caracteres."
+            message: "Fax no puede ser mayor a los 50 caracteres."
         }]
     });
 
@@ -929,12 +913,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         validationRules: [
 		{
 		    type: "email",
-		    message: "El Email de Factura Electrónica no tiene el formato correcto"
+		    message: "Email de Factura Electrónica no tiene el formato correcto"
 		}, {
 
 		    type: "stringLength",
 		    max: 200,
-		    message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+		    message: "Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
 
 		}]
     });
@@ -956,7 +940,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 200,
             min: 0,
-            message: "La dirección del sitio web no puede ser mayor a los 200 caracteres."
+            message: "Dirección del sitio web no puede ser mayor a los 200 caracteres."
         }]
     });
 
@@ -972,15 +956,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_TipoTercero = e.value;
 
-            if (Datos_Tercero_TipoTercero == '' || Datos_Tercero_TipoTercero == null) {
-                $('#txtTercero_TipoTercero').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Tipo de tercero requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_TipoTercero').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Tipo de tercero requerido."
+                }]
+            });          
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
@@ -1002,21 +984,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_Ciudad = e.value;
 
-            if (Datos_Tercero_Ciudad == '' || Datos_Tercero_Ciudad == null) {
-                $('#txtTercero_Ciudad').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Ciudad es requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Ciudad').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Ciudad requerido."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Ciudad es requerido."
+            message: "Ciudad requerido."
         }]
     });
 
@@ -1046,21 +1026,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_Sector = e.value;
 
-            if (Datos_Tercero_Sector == '' || Datos_Tercero_Sector == null) {
-                $('#txtTercero_Sector').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Sector es requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Sector').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Sector requerido."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Sector es requerido."
+            message: "Sector requerido."
         }]
     });
 
@@ -1076,21 +1054,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_Sucursal = e.value;
 
-            if (Datos_Tercero_Sucursal == '' || Datos_Tercero_Sucursal == null) {
-                $('#txtTercero_Sucursal').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Sucursal es requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Sucursal').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Sucursal requerido."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Sucursal es requerido."
+            message: "Sucursal requerido."
         }]
     });
 
@@ -1106,21 +1082,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_Barrio = e.value;
 
-            if (Datos_Tercero_Barrio == '' || Datos_Tercero_Barrio == null) {
-                $('#txtTercero_Barrio').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Barrio es requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Barrio').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Barrio requerido."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Barrio es requerido."
+            message: "Barrio requerido."
         }]
     });
 
@@ -1136,21 +1110,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_Vendedor = e.value;
 
-            if (Datos_Tercero_Vendedor == '' || Datos_Tercero_Vendedor == null) {
-                $('#txtTercero_Vendedor').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Vendedor es requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Vendedor').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Vendedor requerido."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Vendedor es requerido."
+            message: "Vendedor requerido."
         }]
     });
 
@@ -1168,7 +1140,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "La cuenta no puede ser mayor a los 50 caracteres."
+            message: "Cuenta no puede ser mayor a los 50 caracteres."
 
         }]
     });
@@ -1196,7 +1168,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     //Campo Entidad Edición Plus
     CargarListaLookup("api/EntidadesFinancieras/ConsultarNew?valida_permiso=false", "txtTercero_Entidad", "Entidad financiera", "StrIdEntidad", "StrDescripcion", codpermiso_Terceros + 100);
     $("#txtTercero_Entidad").dxLookup({
-        label: "Entidad financiera",
+        label: "Entidad Financiera",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1205,28 +1177,26 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_Entidad = e.value;
 
-            if (Datos_Tercero_Entidad == '' || Datos_Tercero_Entidad == null) {
-                $('#txtTercero_Entidad').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Entidad financiera es requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Entidad').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Entidad Financiera requerida."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Entidad financiera es requerido."
+            message: "Entidad Financiera requerida."
         }]
     });
 
     //Campo Ciudad Movimiento Edición Plus
     CargarListaLookup("/api/Ciudades/ConsultarNew?valida_permiso=false", "txtTercero_CiudadBanco", "Ciudad", "StrIdCiudad", "StrDescripcion", codpermiso_Terceros + 100);
     $("#txtTercero_CiudadBanco").dxLookup({
-        label: "Ciudad del banco",
+        label: "Ciudad del Banco",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1235,28 +1205,26 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_CiudadBanco = e.value;
 
-            if (Datos_Tercero_CiudadBanco == '' || Datos_Tercero_CiudadBanco == null) {
-                $('#txtTercero_CiudadBanco').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Ciudad del banco es requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_CiudadBanco').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Ciudad del banco requerida."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Ciudad del banco es requerido."
+            message: "Ciudad del banco requerida."
         }]
     });
 
 
     //Campo CodigoBanco Edición Plus
     $("#txtTercero_CodigoBanco").dxTextBox({
-        label: "Código del banco",
+        label: "Código del Banco",
         tabIndex: codpermiso_Terceros + 100,
         name: "controltxtTercero_CodigoBanco",
         onValueChanged: function (data) {
@@ -1268,7 +1236,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El código del Movimiento no puede ser mayor a los 50 caracteres."
+            message: "Código del Banco no puede ser mayor a los 50 caracteres."
 
         }]
     });
@@ -1289,7 +1257,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "La línea de negocio no puede ser mayor a los 50 caracteres."
+            message: "Línea de negocio no puede ser mayor a los 50 caracteres."
         }]
     });
 
@@ -1315,7 +1283,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 9,
             min: 0,
-            message: "El descuento no puede tener más de 9 digitos."
+            message: "Descuento no puede tener más de 9 digitos."
         }]
     });
 
@@ -1339,7 +1307,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 9,
             min: 0,
-            message: "El documento auxiliar no puede tener más de 9 digitos."
+            message: "Documento auxiliar no puede tener más de 9 digitos."
         }]
     });
 
@@ -1400,21 +1368,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_CausaRetiro = e.value;
 
-            if (Datos_Tercero_CausaRetiro == '' || Datos_Tercero_CausaRetiro == null) {
-                $('#txtTercero_CausaRetiro').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Causa de retiro es requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_CausaRetiro').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Causa de retiro requerida."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Causa de retiro es requerido."
+            message: "Causa de retiro requerida."
         }]
     });
 
@@ -1434,7 +1400,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             type: "stringLength",
             max: 80,
             min: 0,
-            message: "La dirección alternativa no puede ser mayor a los 80 caracteres."
+            message: "Dirección Alternativa no puede ser mayor a los 80 caracteres."
         }]
     });
 
@@ -1450,15 +1416,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             txt_hgi_Estado = e.value;
 
-            if (txt_hgi_Estado == '' || txt_hgi_Estado == null) {
-                $('#txtTercero_Estado').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Estado requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Estado').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Estado requerido."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_Estado").dxLookup("instance").option().tabIndex;
@@ -1596,7 +1560,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     // Régimen de Ventas
     CargarListaLookup("api/RegimenVentas/ConsultarNew?valida_permiso=false", "txtTercero_Regimen_Ventas", "Régimen de venta", "IntIdRegimen", "StrDescripcion", codpermiso_Terceros + 20);
     $("#txtTercero_Regimen_Ventas").dxLookup({
-        label: "Régimen de venta",
+        label: "Régimen de Venta",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1605,15 +1569,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_RegimenVentas = e.value;
 
-            if (Datos_Tercero_RegimenVentas == '' || Datos_Tercero_RegimenVentas == null) {
-                $('#txtTercero_Regimen_Ventas').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Régimen de venta es requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Regimen_Ventas').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Régimen de Venta requerido."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_Regimen_Ventas").dxLookup("instance").option().tabIndex;
@@ -1623,7 +1585,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Régimen de venta es requerido."
+            message: "Régimen de Venta requerido."
         }]
     });
 
@@ -1830,15 +1792,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_StrRepresentante = e.value;
 
-            if (Datos_Tercero_StrRepresentante == '' || Datos_Tercero_StrRepresentante == null) {
-                $('#txtTercero_StrRepresentante').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Rep. Legal requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_StrRepresentante').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Rep. Legal requerido."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_StrRepresentante").dxLookup("instance").option().tabIndex;
@@ -1859,15 +1819,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_StrProvTecnologico = e.value;
 
-            if (Datos_Tercero_StrProvTecnologico == '' || Datos_Tercero_StrProvTecnologico == null) {
-                $('#txtTercero_StrProvTecnologico').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "P. Tecnológico requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_StrProvTecnologico').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "P. Tecnológico requerido."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_StrProvTecnologico").dxLookup("instance").option().tabIndex;
@@ -1889,15 +1847,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_StrParametro1 = e.value;
 
-            if (Datos_Tercero_StrParametro1 == '' || Datos_Tercero_StrParametro1 == null) {
-                $('#txtTercero_StrParametro1').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: ((Valores_Defecto.StrTerceroParametro1 == "" || Valores_Defecto.StrTerceroParametro1 == null) ? "Parametro 1" : Valores_Defecto.StrTerceroParametro1) + " requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_StrParametro1').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: ((Valores_Defecto.StrTerceroParametro1 == "" || Valores_Defecto.StrTerceroParametro1 == null) ? "Parametro 1" : Valores_Defecto.StrTerceroParametro1) + " requerido."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_StrParametro1").dxLookup("instance").option().tabIndex;
@@ -1918,15 +1874,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_StrParametro2 = e.value;
 
-            if (Datos_Tercero_StrParametro2 == '' || Datos_Tercero_StrParametro2 == null) {
-                $('#txtTercero_StrParametro2').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: ((Valores_Defecto.StrTerceroParametro2 == "" || Valores_Defecto.StrTerceroParametro2 == null) ? "Parametro 2" : Valores_Defecto.StrTerceroParametro2) + " requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_StrParametro2').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: ((Valores_Defecto.StrTerceroParametro2 == "" || Valores_Defecto.StrTerceroParametro2 == null) ? "Parametro 2" : Valores_Defecto.StrTerceroParametro2) + " requerido."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_StrParametro2").dxLookup("instance").option().tabIndex;
@@ -1948,15 +1902,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_StrParametro3 = e.value;
 
-            if (Datos_Tercero_StrParametro3 == '' || Datos_Tercero_StrParametro3 == null) {
-                $('#txtTercero_StrParametro3').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: ((Valores_Defecto.StrTerceroParametro3 == "" || Valores_Defecto.StrTerceroParametro3 == null) ? "Parametro 3" : Valores_Defecto.StrTerceroParametro3) + " requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_StrParametro3').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: ((Valores_Defecto.StrTerceroParametro3 == "" || Valores_Defecto.StrTerceroParametro3 == null) ? "Parametro 3" : Valores_Defecto.StrTerceroParametro3) + " requerido."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_StrParametro3").dxLookup("instance").option().tabIndex;
@@ -1978,15 +1930,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_StrParametro4 = e.value;
 
-            if (Datos_Tercero_StrParametro4 == '' || Datos_Tercero_StrParametro4 == null) {
-                $('#txtTercero_StrParametro4').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: ((Valores_Defecto.StrTerceroParametro4 == "" || Valores_Defecto.StrTerceroParametro4 == null) ? "Parametro 4" : Valores_Defecto.StrTerceroParametro4) + " requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_StrParametro4').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: ((Valores_Defecto.StrTerceroParametro4 == "" || Valores_Defecto.StrTerceroParametro4 == null) ? "Parametro 4" : Valores_Defecto.StrTerceroParametro4) + " requerido."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_StrParametro4").dxLookup("instance").option().tabIndex;
@@ -2008,15 +1958,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_StrParametro5 = e.value;
 
-            if (Datos_Tercero_StrParametro5 == '' || Datos_Tercero_StrParametro5 == null) {
-                $('#txtTercero_StrParametro5').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: ((Valores_Defecto.StrTerceroParametro5 == "" || Valores_Defecto.StrTerceroParametro5 == null) ? "Parametro 3" : Valores_Defecto.StrTerceroParametro5) + " requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_StrParametro5').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: ((Valores_Defecto.StrTerceroParametro5 == "" || Valores_Defecto.StrTerceroParametro5 == null) ? "Parametro 3" : Valores_Defecto.StrTerceroParametro5) + " requerido."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_StrParametro5").dxLookup("instance").option().tabIndex;
@@ -2085,15 +2033,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (e) {
             Datos_Tercero_ActividadEconomicaTercero = e.value;
 
-            if (Datos_Tercero_ActividadEconomicaTercero == '' || Datos_Tercero_ActividadEconomicaTercero == null) {
-                $('#txtTercero_Actividad_Economica').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Actividad Economica requerido."
-                    }]
-                });
-            }
+            $('#txtTercero_Actividad_Economica').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Actividad Economica requerida."
+                }]
+            });
         },
         onClosed: function (e) {
             var index = $("#txtTercero_Actividad_Economica").dxLookup("instance").option().tabIndex;
@@ -2116,7 +2062,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Actividad Económica requerido."
+            message: "Actividad Económica requerida."
         }]
     });
 
@@ -2129,63 +2075,53 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         validationGroup: GrupoValidarTerceroGestion,
         onClick: function (e) {
 
-            if (Datos_Tercero_Codigo == "" || Datos_Tercero_Codigo == undefined || Datos_Tercero_Codigo.length > 50) {
-                // Validar campo vacío
-                $('#txtTercero_Id').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: "La Identificación es requerida."
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 0,
-                        message: "El número de identificación no puede ser mayor a 50 digitos."
-                    }]
-                });
-            }
+            $('#txtTercero_Id').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Identificación requerida."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Identificación no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Identificación no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Tercero_PApellido == '' || Datos_Tercero_PApellido == null || Datos_Tercero_PApellido.length > 150) {
-                $('#txtTercero_PApellido').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: "required",
-                        message: "El primer Apellido es requerido."
+            $('#txtTercero_PApellido').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Primer Apellido requerido."
+                },
+                {
+                    type: "stringLength",
+                    max: 150,
+                    min: 0,
+                    message: "Primer Apellido no puede ser mayor a los 150 caracteres"
+                }]
+            });
 
-                    },
-                    {
-                        type: "stringLength",
-                        max: 150,
-                        min: 0,
-                        message: "El primer apellido no puede ser mayor a los 150 caracteres"
-
-                    }]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Tercero_PNombre == '' || Datos_Tercero_PNombre == null) {
-                $('#txtTercero_PNombre').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroGestion,
-                    validationRules: [{
-                        type: 'custom', validationCallback: function (options) {
-                            var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
-                            if ((Datos_Tercero_TipoPersona == '1') && (nombre == '')) {
-                                options.rule.message = "El primer Nombre es requerido.";
-                                return false;
-                            } else {
-                                return true;
-                            }
+            $('#txtTercero_PNombre').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: 'custom', validationCallback: function (options) {
+                        var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
+                        if ((Datos_Tercero_TipoPersona == '1') && (nombre == '')) {
+                            options.rule.message = "Primer Nombre es requerido.";
+                            return false;
+                        } else {
+                            return true;
                         }
-                    }]
-                });
-            }
+                    }
+                }]
+            });
 
 
             var result = e.validationGroup.validate();

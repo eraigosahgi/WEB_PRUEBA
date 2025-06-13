@@ -267,43 +267,40 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		onValueChanged: function (data) {
 		    Datos_SubCentroCosto_StrIdSubCCosto = data.value;
 		    CodigoSubCentroCostoGlobal = Datos_SubCentroCosto_StrIdSubCCosto;
-
-		    // Validar campo vacío
-		    if (Datos_SubCentroCosto_StrIdSubCCosto == '' || Datos_SubCentroCosto_StrIdSubCCosto == null || Datos_SubCentroCosto_StrIdSubCCosto.length > 50) {
-		        $('#txtSubCentroCosto_Codigo').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSubCentrosCostos,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del SubCentro de Costo.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del SubCentro de Costo no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtSubCentroCosto_Codigo').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSubCentrosCostos,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenSubCentrosCostos, "StrIdSubCCosto", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionSubCentrosCostos,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el código del SubCentro de Costo."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código del SubCentro de Costo no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtSubCentroCosto_Codigo").focus();
@@ -313,38 +310,32 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_SubCentroCosto_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_SubCentroCosto_StrDescripcion == '' || Datos_SubCentroCosto_StrDescripcion == null || Datos_SubCentroCosto_StrDescripcion.length > 50) {
-		        $('#txtSubCentroCosto_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSubCentrosCostos,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del SubCentro de Costo.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del SubCentro de Costo no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtSubCentroCosto_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSubCentrosCostos,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionSubCentrosCostos,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción del SubCentro de Costo."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción del SubCentro de Costo no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 
@@ -370,45 +361,37 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		validationGroup: ValidarGestionSubCentrosCostos,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_SubCentroCosto_StrIdSubCCosto == '' || Datos_SubCentroCosto_StrIdSubCCosto == null || Datos_SubCentroCosto_StrIdSubCCosto.length > 50) {
-		        $('#txtSubCentroCosto_Codigo').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSubCentrosCostos,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del SubCentro de Costo.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del SubCentro de Costo no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtSubCentroCosto_Codigo').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSubCentrosCostos,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_SubCentroCosto_StrDescripcion == '' || Datos_SubCentroCosto_StrDescripcion == null || Datos_SubCentroCosto_StrDescripcion.length > 50) {
-		        $('#txtSubCentroCosto_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSubCentrosCostos,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del SubCentro de Costo.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción del SubCentro de Costo no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtSubCentroCosto_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSubCentrosCostos,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

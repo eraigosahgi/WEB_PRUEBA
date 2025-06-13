@@ -6,7 +6,6 @@ var Agregar = false;
 var Editar = false;
 var Eliminar = false;
 var CodigoCaracteristicasGlobal;
-//MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
 var codpermiso_Caracteristicas = "23101111";
 
 Caracteristicas_Storage = [];
@@ -273,49 +272,40 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         label: "Código",
         accessKey: 'Caracteristicas_StrIdCaracteristica',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Caracteristicas_StrIdCaracteristica = data.value;
-
-            // Validar campo vacío
-            if (Datos_Caracteristicas_StrIdCaracteristica == '' || Datos_Caracteristicas_StrIdCaracteristica == null || Datos_Caracteristicas_StrIdCaracteristica.length > 50) {
-                $('#txtCaracteristicas_StrIdCaracteristica').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCaracteristicas_StrIdCaracteristica').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [{
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        //onFocusOut: function (data) {
-        //    if (Proceso == 'Nuevo') {
-        //        MaestroExiste_v2(AlmacenCaracteristicas, 'StrIdCaracteristica', data.component._changedValue, 'Caracteristicas');
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionCaracteristicas,
         validationRules: [
         {
-            type: 'required',
-            message: 'Código requerido.'
-        },
-        {
+            type: "required",
+            message: "Código requerido."
+        }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "Código permite máximo 50 caracteres."
-        }
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtCaracteristicas_StrDescripcion').dxTextBox({
@@ -323,28 +313,22 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         label: "Descripción",
         accessKey: 'Caracteristicas_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Caracteristicas_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Caracteristicas_StrDescripcion == '' || Datos_Caracteristicas_StrDescripcion == null || Datos_Caracteristicas_StrDescripcion.length > 50) {
-                $('#txtCaracteristicas_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descipción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCaracteristicas_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Descipción permite máximo 50 caracteres."
+                }
+                ]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCaracteristicas,
@@ -374,22 +358,19 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         },
         onValueChanged: function (data) {
             Datos_Caracteristicas_StrLinea = data.value;
-
-            if (Datos_Caracteristicas_StrLinea == '' || Datos_Caracteristicas_StrLinea == null) {
-                $('#txtCaracteristicas_StrLinea').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    validationRules: [{
-                        type: "required",
-                        message: "Linea requerida."
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Linea permite máximo 50 caracteres."
-                    }]
-                });
-            }
+            $('#txtCaracteristicas_StrLinea').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [{
+                    type: "required",
+                    message: "Línea requerida."
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Línea permite máximo 50 caracteres."
+                }]
+            });
         },
         onClosed: function (data) {
             setTimeout(function () { $('input[accesskey="txtCaracteristicas_IntItem"]').focus(); }, 100);
@@ -398,13 +379,13 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         validationGroup: ValidarGestionCaracteristicas,
         validationRules: [{
             type: "required",
-            message: "Linea requerida."
+            message: "Línea requerida."
         },
         {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "Linea permite máximo 50 caracteres."
+            message: "Línea permite máximo 50 caracteres."
         }]
     });
 
@@ -413,22 +394,15 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         label: "Lista Chequeo",
         accessKey: 'txtCaracteristicas_IntItem',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Caracteristicas_IntItem = data.value;
-
-            // Validar campo vacío
-            if (Datos_Caracteristicas_IntItem == '' || Datos_Caracteristicas_IntItem == null) {
-                $('#txtCaracteristicas_IntItem').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Lista Chequeo requerida.'
-                    },
-                    ]
-                });
-            }
+            $('#txtCaracteristicas_IntItem').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Lista Chequeo requerida.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCaracteristicas,
@@ -436,8 +410,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         {
             type: 'required',
             message: 'Lista Chequeo requerida.'
-        },
-        ]
+        }]
     });
 
     CargarListaLookup("", "txtCaracteristicas_IntCaracteristica", "", "ID", "Descripcion");
@@ -453,21 +426,15 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         label: "Característica",
         accessKey: 'txtCaracteristicas_IntCaracteristica',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Caracteristicas_IntCaracteristica = data.value;
-            // Validar campo vacío
-            if (Datos_Caracteristicas_IntCaracteristica == '' || Datos_Caracteristicas_IntCaracteristica == null) {
-                $('#txtCaracteristicas_IntCaracteristica').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Característica requerida.'
-                    },
-                    ]
-                });
-            }
+            $('#txtCaracteristicas_IntCaracteristica').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Característica requerida.'
+                }]
+            });
         },
         onClosed: function (data) {
             setTimeout(function () { $('#BtnGuardarCaracteristicas').focus(); }, 100);
@@ -491,94 +458,71 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         validationGroup: ValidarGestionCaracteristicas,
         onClick: function (e) {
             
-            // Validar campo vacío
-            if (Datos_Caracteristicas_StrIdCaracteristica == '' || Datos_Caracteristicas_StrIdCaracteristica == null || Datos_Caracteristicas_StrIdCaracteristica.length > 50) {
-                $('#txtCaracteristicas_StrIdCaracteristica').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCaracteristicas_StrIdCaracteristica').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Caracteristicas_StrDescripcion == '' || Datos_Caracteristicas_StrDescripcion == null || Datos_Caracteristicas_StrDescripcion.length > 50) {
-                $('#txtCaracteristicas_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descipción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCaracteristicas_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Descipción permite máximo 50 caracteres."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Caracteristicas_StrLinea == '' || Datos_Caracteristicas_StrLinea == null) {
-                $('#txtCaracteristicas_StrLinea').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Linea requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Linea permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCaracteristicas_StrLinea').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Línea requerida.'
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Línea permite máximo 50 caracteres."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Caracteristicas_IntItem == '' || Datos_Caracteristicas_IntItem == null) {
-                $('#txtCaracteristicas_IntItem').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Lista Chequeo requerida.'
-                    },
-                    ]
-                });
-            }
+            $('#txtCaracteristicas_IntItem').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Lista Chequeo requerida.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Caracteristicas_IntCaracteristica == '' || Datos_Caracteristicas_IntCaracteristica == null) {
-                $('#txtCaracteristicas_IntCaracteristica').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCaracteristicas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Característica requerida.'
-                    },
-                    ]
-                });
-            }
-
+            $('#txtCaracteristicas_IntCaracteristica').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionCaracteristicas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Característica requerida.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

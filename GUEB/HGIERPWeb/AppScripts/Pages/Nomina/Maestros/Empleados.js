@@ -398,7 +398,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Número de identificación
     $("#txtEmpleado_Id").dxTextBox({
-        label: "Número de identificación",
+        label: "Número de Identificación",
         hint: "Número de cédula o identificación del empleado.",
         tabIndex: 0,
         name: "controltxtEmpleado_Id",
@@ -411,18 +411,18 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 validationGroup: GrupoValidarEmpleadoGestion,
                 validationRules: [{
                     type: "required",
-                    message: "El número de identificación es requerido."
+                    message: "Número de Identificación requerido."
                 },
                 {
                     type: "stringLength",
                     max: 50,
                     min: 6,
-                    message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6."
+                    message: "Número de Identificación no puede ser mayor a 50 caracteres o menor a 6."
                 },
                 {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
-                    message: "El número de identificación no debe contener caracteres especiales."
+                    message: "Número de Identificación no permite caracteres especiales."
                 }]
             });
         },
@@ -430,18 +430,18 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
             type: "required",
-            message: "El número de identificación es requerido."
+            message: "Número de Identificación requerido."
         },
-		{
-		    type: "stringLength",
-		    max: 50,
-		    min: 6,
-		    message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6."
-		},
+        {
+            type: "stringLength",
+            max: 50,
+            min: 6,
+            message: "Número de Identificación no puede ser mayor a 50 caracteres o menor a 6."
+        },
         {
             type: "pattern",
             pattern: "^[a-zA-Z0-9]+$",
-            message: "El número de identificación no debe contener caracteres especiales."
+            message: "Número de Identificación no permite caracteres especiales."
         }]
     });
 
@@ -457,20 +457,20 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
             type: "required",
-            message: "El nombre es requerido."
+            message: "Nombre requerido."
         },
 		{
 		    type: "stringLength",
 		    max: 50,
 		    min: 6,
-		    message: "El nombre no puede tener más de 50 caracteres."
+		    message: "Nombre no puede ser mayor a 50 caracteres."
 		}]
     });
 
     // Tipo de identificación
     CargarListaLookup("api/DatosFijos/TipoIdentificacionNew/", "txtEmpleado_TipoId", "Tipo de identificación", "Codigo", "Descripcion", 1);
     $("#txtEmpleado_TipoId").dxLookup({
-        label: "Tipo de identificación",
+        label: "Tipo de Identificación",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -484,7 +484,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Tipo de identificación requerido."
+                        message: "Tipo de Identificación requerido."
                     }]
                 });
             }
@@ -499,7 +499,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Primer nombre
     $("#txtEmpleado_PNombre").dxTextBox({
-        label: "Primer nombre",
+        label: "Primer Nombre",
         tabIndex: 2,
         name: "controltxtEmpleado_Empleado_PNombre",
         onValueChanged: function (data) {
@@ -510,17 +510,17 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 validationGroup: GrupoValidarEmpleadoGestion,
                 validationRules: [{
                     type: "required",
-                    message: "El primer nombre es requerido."
+                    message: "Primer Nombre requerido."
                 }, {
                     type: "stringLength",
                     max: 12,
                     min: 1,
-                    message: "El primer nombre no puede tener más de 12 caracteres."
+                    message: "Primer Nombre no puede ser mayor a 50 caracteres."
                 },
                 {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
-                    message: "El primer nombre no debe contener caracteres especiales."
+                    message: "Primer Nombre no permite caracteres especiales."
                 }]
             });
         }
@@ -528,24 +528,23 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
             type: "required",
-            message: "El primer nombre es requerido."
-        },
-        {
+            message: "Primer Nombre requerido."
+        }, {
             type: "stringLength",
             max: 12,
             min: 1,
-            message: "El primer nombre no puede tener más de 12 caracteres."
+            message: "Primer Nombre no puede ser mayor a 12 caracteres."
         },
         {
             type: "pattern",
             pattern: "^[a-zA-Z0-9]+$",
-            message: "El primer nombre no debe contener caracteres especiales."
+            message: "Primer Nombre no permite caracteres especiales."
         }]
     });
 
     // Segundo nombre
     $("#txtEmpleado_SNombre").dxTextBox({
-        label: "Segundo nombre",
+        label: "Segundo Nombre",
         tabIndex: 3,
         name: "controltxtEmpleado_Empleado_SNombre",
         onValueChanged: function (data) {
@@ -559,12 +558,12 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     type: "stringLength",
                     max: 12,
                     min: 0,
-                    message: "El segundo nombre no puede tener más de 12 caracteres."
+                    message: "Segundo Nombre no puede ser mayor a 12 caracteres."
                 },
                 {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
-                    message: "El segundo nombre no debe contener caracteres especiales."
+                    message: "Segundo Nombre no permite caracteres especiales."
                 }]
             });
 
@@ -576,18 +575,18 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             type: "stringLength",
             max: 12,
             min: 0,
-            message: "El segundo nombre no puede tener más de 12 caracteres."
+            message: "Segundo Nombre no puede ser mayor a 12 caracteres."
         },
         {
             type: "pattern",
             pattern: "^[a-zA-Z0-9]+$",
-            message: "El segundo nombre no debe contener caracteres especiales."
+            message: "Segundo Nombre no permite caracteres especiales."
         }]
     });
 
     // Primer apellido
     $("#txtEmpleado_PApellido").dxTextBox({
-        label: "Primer apellido",
+        label: "Primer Apellido",
         tabIndex: 4,
         name: "controltxtEmpleado_Empleado_PApellido",
         onValueChanged: function (data) {
@@ -598,17 +597,17 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 validationGroup: GrupoValidarEmpleadoGestion,
                 validationRules: [{
                     type: "required",
-                    message: "El primer apellido es requerido."
+                    message: "Primer Apellido requerido."
                 }, {
                     type: "stringLength",
                     max: 12,
                     min: 1,
-                    message: "El primer apellido no puede tener más de 12 caracteres."
+                    message: "Primer Apellido no puede ser mayor a 12 caracteres."
                 },
                 {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
-                    message: "El primer apellido no debe contener caracteres especiales."
+                    message: "Primer Apellido no permite caracteres especiales."
                 }]
             });
         }
@@ -616,24 +615,23 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
             type: "required",
-            message: "El primer apellido es requerido."
-        },
-        {
+            message: "Primer Apellido requerido."
+        }, {
             type: "stringLength",
             max: 12,
             min: 1,
-            message: "El primer apellido no puede tener más de 12 caracteres."
+            message: "Primer Apellido no puede ser mayor a 12 caracteres."
         },
         {
             type: "pattern",
             pattern: "^[a-zA-Z0-9]+$",
-            message: "El primer apellido no debe contener caracteres especiales."
+            message: "Primer Apellido no permite caracteres especiales."
         }]
     });
 
     // Segundo apellido
     $("#txtEmpleado_SApellido").dxTextBox({
-        label: "Segundo apellido",
+        label: "Segundo Apellido",
         tabIndex: 5,
         name: "controltxtEmpleado_Empleado_SApellido",
         onValueChanged: function (data) {
@@ -647,12 +645,12 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     type: "stringLength",
                     max: 12,
                     min: 0,
-                    message: "El segundo apellido no puede tener más de 12 caracteres."
+                    message: "Segundo Apellido no puede ser mayor a 12 caracteres."
                 },
                 {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
-                    message: "El segundo apellido no debe contener caracteres especiales."
+                    message: "Segundo Apellido no permite caracteres especiales."
                 }]
             });
         }
@@ -663,12 +661,12 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             type: "stringLength",
             max: 12,
             min: 0,
-            message: "El segundo apellido no puede tener más de 12 caracteres."
+            message: "Segundo Apellido no puede ser mayor a 12 caracteres."
         },
         {
             type: "pattern",
             pattern: "^[a-zA-Z0-9]+$",
-            message: "El segundo apellido no debe contener caracteres especiales."
+            message: "Segundo Apellido no permite caracteres especiales."
         }]
     });
 
@@ -685,18 +683,18 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
             type: "required",
-            message: "La dirección es requerida."
+            message: "Dirección requerida."
         }, {
             type: "stringLength",
             max: 50,
             min: 9,
-            message: "La dirección no puede ser menor a 9 caracteres."
+            message: "Dirección no puede ser mayor a 50 caracteres o menor a 9."
         }]
     });
 
     // Correo electrónico
     $("#txtEmpleados_Mail").dxTextBox({
-        label: "Correo electrónico",
+        label: "Correo Electrónico",
         tabIndex: 7,
         name: "controltxtEmpleado_Mail",
         onValueChanged: function (data) {
@@ -707,13 +705,13 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 validationRules: [
                     {
                         type: "email",
-                        message: "Correo electrónico inválido."
+                        message: "Correo Electrónico inválido."
                     },
                     {
                         type: "stringLength",
                         max: 200,
                         min: 0,
-                        message: "El correo electrónico no puede ser mayor a 200 caracteres."
+                        message: "Correo Electrónico no puede ser mayor a 200 caracteres."
                     }]
             });
         }
@@ -722,13 +720,13 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationRules: [
             {
                 type: "email",
-                message: "Correo electrónico inválido."
+                message: "Correo Electrónico inválido."
             },
             {
                 type: "stringLength",
                 max: 200,
                 min: 0,
-                message: "El correo electrónico no puede ser mayor a 200 caracteres."
+                message: "Correo Electrónico no puede ser mayor a 200 caracteres."
             }]
     });
 
@@ -761,7 +759,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Ciudad del documento es requerido."
+                        message: "Ciudad Documento requerido."
                     }]
                 });
             }
@@ -776,7 +774,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     //Correo corporativo
     $("#txtEmpleados_MailCorp").dxTextBox({
-        label: "Correo corporativo",
+        label: "Correo Corporativo",
         tabIndex: 10,
         onValueChanged: function (data) {
             Datos_Empleado_MailCorp = data.value;
@@ -786,12 +784,12 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 validationRules: [
                 {
                     type: "email",
-                    message: "Correo corporativo inválido."
+                    message: "Correo Corporativo inválido."
                 }, {
                     type: "stringLength",
                     max: 200,
                     min: 0,
-                    message: "El correo corporativo no puede ser mayor a 200 caracteres."
+                    message: "Correo Corporativo no puede ser mayor a 200 caracteres."
                 }]
             });
         }
@@ -800,12 +798,12 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationRules: [
         {
             type: "email",
-            message: "Correo corporativo inválido."
+            message: "Correo Corporativo inválido."
         }, {
             type: "stringLength",
             max: 200,
             min: 0,
-            message: "El correo corporativo no puede ser mayor a 200 caracteres."
+            message: "Correo Corporativo no puede ser mayor a 200 caracteres."
         }]
     });
 
@@ -897,7 +895,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Ciudad requerido."
+                        message: "Ciudad requerida."
                     }]
                 });
             }
@@ -906,14 +904,14 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
             type: "required",
-            message: "Ciudad requerido."
+            message: "Ciudad requerida."
         }]
     });
 
     // Horas diarias
     $("#txtEmpleado_Horas_Diaras").dxNumberBox({
         min: 0,
-        label: "Horas diarias",
+        label: "Horas Diarias",
         hint: "Número de horas a laborar por dia. Ejemplo: 8 horas.",
         tabIndex: 12,
         name: "Horas diarias",
@@ -924,7 +922,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
             type: "required",
-            message: "La horas diarias es requerida."
+            message: "Horas Diarias requerida."
         }, {
             type: "stringLength",
             min: 1
@@ -950,7 +948,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     $("#txtEmpleado_ContratoActual").dxNumberBox({
         min: 0,
         hint: "Número del contrato activo.",
-        label: "Contrato actual",
+        label: "Contrato Actual",
         tabIndex: 14,
         name: "Contrato actual",
         onValueChanged: function (data) {
@@ -961,7 +959,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Subtipo de cotizante
     CargarListaLookup("api/DatosFijos/ConsultarTipoEmpleado", "txtEmpleado_SubTipoCotizante", "", "Codigo", "Descripcion", 15);
     $("#txtEmpleado_SubTipoCotizante").dxLookup({
-        label: "Subtipo de cotizante",
+        label: "Subtipo de Cotizante",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -976,7 +974,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     $("#txtEmpleado_SalarioIntegral").dxCheckBox({
         tabIndex: 16,
         value: false,
-        text: 'Salario integral',
+        text: 'Salario Integral',
         onValueChanged: function (data) {
             Datos_Empleado_IntSalarioIntegral = (data.value) ? 1 : 0;
         }
@@ -986,7 +984,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     $("#txtEmpleado_SubsidioTransporte").dxCheckBox({
         tabIndex: 17,
         value: false,
-        text: 'Subsidio de transporte',
+        text: 'Subsidio de Transporte',
         onValueChanged: function (data) {
             Datos_Empleado_IntPagaTransporte = (data.value) ? 1 : 0;
         }
@@ -1016,7 +1014,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Forma de pago
     CargarListaLookup("/api/FormasPago/ConsultarNew?valida_permiso=false", "txtEmpleado_FormaPago", "", "IntIdFormaPago", "StrDescripcion", 19);
     $("#txtEmpleado_FormaPago").dxLookup({
-        label: "Forma de pago",
+        label: "Forma de Pago",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1030,7 +1028,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Forma de pago requerido."
+                        message: "Forma de Pago requerida."
                     }]
                 });
             }
@@ -1039,7 +1037,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
             type: "required",
-            message: "Forma de pago requerido."
+            message: "Forma de Pago requerida."
         }]
     });
 
@@ -1057,7 +1055,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             type: "stringLength",
             max: 20,
             min: 0,
-            message: "La cuenta no permite más de 20 caracteres"
+            message: "Cuenta no puede ser mayor a 20 caracteres."
         }]
     });
 
@@ -1093,7 +1091,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Entidad financiera requerido."
+                        message: "Entidad financiera requerida."
                     }]
                 });
             }
@@ -1102,7 +1100,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
             type: "required",
-            message: "Entidad financiera requerido."
+            message: "Entidad financiera requerida."
         }]
     });
 
@@ -1121,18 +1119,18 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "El número de identificación es requerido."
+                        message: "Número de Identificación requerido."
                     },
                     {
                         type: "stringLength",
                         max: 50,
                         min: 6,
-                        message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6."
+                        message: "Número de Identificación no puede ser mayor a 50 caracteres o menor a 6."
                     },
                     {
                         type: "pattern",
                         pattern: "^[a-zA-Z0-9]+$",
-                        message: "El número de identificación no debe contener caracteres especiales."
+                        message: "Número de Identificación no permite caracteres especiales."
                     }]
                 });
             }
@@ -1143,7 +1141,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Tipo de identificación es requerido."
+                        message: "Tipo de Identificación requerido."
                     }]
                 });
             }
@@ -1153,16 +1151,16 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 validationGroup: GrupoValidarEmpleadoGestion,
                 validationRules: [{
                     type: "required",
-                    message: "El primer nombre es requerido."
+                    message: "Primer Nombre requerido."
                 }, {
                     type: "stringLength",
                     max: 12,
                     min: 1,
-                    message: "El primer nombre no puede tener más de 12 caracteres."
+                    message: "Primer Nombre no puede ser mayor a 12 caracteres."
                 }, {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
-                    message: "El primer nombre no debe contener caracteres especiales."
+                    message: "Primer Nombre no permite caracteres especiales."
                 }]
             });
 
@@ -1174,11 +1172,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     type: "stringLength",
                     max: 12,
                     min: 0,
-                    message: "El segundo nombre no puede tener más de 12 caracteres."
+                    message: "Segundo Nombre no puede ser mayor a 12 caracteres."
                 }, {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
-                    message: "El segundo nombre no debe contener caracteres especiales."
+                    message: "Segundo Nombre no permite caracteres especiales."
                 }]
             });
 
@@ -1187,16 +1185,16 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 validationGroup: GrupoValidarEmpleadoGestion,
                 validationRules: [{
                     type: "required",
-                    message: "El primer apellido es requerido."
+                    message: "Primer Apellido requerido."
                 }, {
                     type: "stringLength",
                     max: 12,
                     min: 1,
-                    message: "El primer apellido no puede tener más de 12 caracteres."
+                    message: "Primer Apellido no puede ser mayor a 12 caracteres."
                 }, {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
-                    message: "El primer apellido no debe contener caracteres especiales."
+                    message: "Primer Apellido no permite caracteres especiales."
                 }]
             });
 
@@ -1208,11 +1206,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     type: "stringLength",
                     max: 12,
                     min: 0,
-                    message: "El segundo apellido no puede tener más de 12 caracteres."
+                    message: "Segundo Apellido no puede ser mayor a 12 caracteres."
                 }, {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
-                    message: "El segundo apellido no debe contener caracteres especiales."
+                    message: "Segundo Apellido no permite caracteres especiales."
                 }]
             });
 
@@ -1222,12 +1220,12 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 validationGroup: GrupoValidarEmpleadoGestion,
                 validationRules: [{
                     type: "required",
-                    message: "La dirección es requerida."
+                    message: "Dirección requerida."
                 }, {
                     type: "stringLength",
                     max: 50,
                     min: 9,
-                    message: "La dirección no puede ser menor a 9 caracteres."
+                    message: "Dirección no puede ser mayor 50 caracteres o menor a 9."
                 }]
             });
 
@@ -1237,15 +1235,15 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 validationGroup: GrupoValidarEmpleadoGestion,
                 validationRules: [{
                     type: "required",
-                    message: "El correo electrónico es requerido."
+                    message: "Correo Electrónico requerido."
                 },{
                     type: "email",
-                    message: "Correo electrónico inválido."
+                    message: "Correo Electrónico inválido."
                 },{
                     type: "stringLength",
                     max: 200,
                     min: 0,
-                    message: "El correo electrónico no puede ser menor a 200 caracteres."
+                    message: "Correo Electrónico no puede ser mayor a 200 caracteres."
                 }]
             });
 
@@ -1254,7 +1252,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Fecha expedición es requerido."
+                        message: "Fecha Expedición requerido."
                     }]
                 });
 
@@ -1263,7 +1261,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Ciudad Documento es requerido."
+                        message: "Ciudad Documento requerido."
                     }]
                 });
             }
@@ -1274,7 +1272,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Turno es requerido."
+                        message: "Turno requerido."
                     }]
                 });
             }
@@ -1285,7 +1283,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Ciudad es requerido."
+                        message: "Ciudad requerido."
                     }]
                 });
             }
@@ -1296,7 +1294,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Las horas diarias son requeridas."
+                        message: "Horas Diarias requerida."
                     }]
                 });
             }
@@ -1307,7 +1305,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Forma de pago es requerido."
+                        message: "Forma de Pago requerido."
                     }]
                 });
             }
@@ -1318,7 +1316,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     validationGroup: GrupoValidarEmpleadoGestion,
                     validationRules: [{
                         type: "required",
-                        message: "Entidad financiera es requerido."
+                        message: "Entidad Financiera requerido."
                     }]
                 });
             }

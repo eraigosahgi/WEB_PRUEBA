@@ -261,43 +261,40 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		accessKey: "IntIdRetencion",
 		onValueChanged: function (data) {
 			Datos_TarifaRetencion_IntIdRetencion = data.value;
-
-            // Validar campo vacío
-			if (Datos_TarifaRetencion_IntIdRetencion == '' || Datos_TarifaRetencion_IntIdRetencion == null || Datos_TarifaRetencion_IntIdRetencion.length > 6) {
-			    $('#txtTarifasRetencion_Id').dxTextBox({}).dxValidator({
-			        validationGroup: ValidarGestionTarifasRetenciones,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 6,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 6 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+			$('#txtTarifasRetencion_Id').dxTextBox({}).dxValidator({
+			    validationGroup: ValidarGestionTarifasRetenciones,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenTarifasRetenciones, "IntIdRetencion", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasRetenciones,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el código."
-		}, {
-			type: "stringLength",
-			max: 6,
-			min: 1,
-			message: "El código no puede ser mayor a 6 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtTarifasRetencion_Descripcion").dxTextBox({
@@ -306,38 +303,32 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
         label: "Descripción",
 		onValueChanged: function (data) {
 		    Datos_TarifaRetencion_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_TarifaRetencion_StrDescripcion == '' || Datos_TarifaRetencion_StrDescripcion == null || Datos_TarifaRetencion_StrDescripcion.length > 50) {
-		        $('#txtTarifasRetencion_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasRetenciones,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifasRetencion_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasRetenciones,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasRetenciones,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "La descripción no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	$("#txtTarifasRetencion_BaseRteFte").dxNumberBox({
@@ -420,46 +411,37 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		type: "default",
 		validationGroup: ValidarGestionTarifasRetenciones,
 		onClick: function (e) {
+		    $('#txtTarifasRetencion_Id').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasRetenciones,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_TarifaRetencion_IntIdRetencion == '' || Datos_TarifaRetencion_IntIdRetencion == null || Datos_TarifaRetencion_IntIdRetencion.length > 6) {
-		        $('#txtTarifasRetencion_Id').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasRetenciones,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 6,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 6 caracteres.'
-                    }
-		            ]
-		        });
-		    }
-
-		    // Validar campo vacío
-		    if (Datos_TarifaRetencion_StrDescripcion == '' || Datos_TarifaRetencion_StrDescripcion == null || Datos_TarifaRetencion_StrDescripcion.length > 50) {
-		        $('#txtTarifasRetencion_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasRetenciones,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifasRetencion_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasRetenciones,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

@@ -224,43 +224,40 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		accessKey: "IntIdCodigo",
 		onValueChanged: function (data) {
 		    Datos_TarifaImpuesto_IntIdCodigo = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_IntIdCodigo == '' || Datos_TarifaImpuesto_IntIdCodigo == null || Datos_TarifaImpuesto_IntIdCodigo.length > 50) {
-		        $('#txtTarifaImpto1_Id').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasImpto1,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaImpto1_Id').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasImpto1,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenTarifasImpto1, "IntIdCodigo", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasImpto1,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar el código."
-		}, {
-			type: "stringLength",
-			max: 6,
-			min: 1,
-			message: "El código no puede ser mayor a 6 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtTarifaImpto1_Descripcion").dxTextBox({
@@ -269,38 +266,32 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		name: "Descripcion",
 		onValueChanged: function (data) {
 		    Datos_TarifaImpuesto_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_StrDescripcion == '' || Datos_TarifaImpuesto_StrDescripcion == null || Datos_TarifaImpuesto_StrDescripcion.length > 50) {
-		        $('#txtTarifaImpto1_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasImpto1,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 0,
-                        message: 'La descripción no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaImpto1_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasImpto1,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasImpto1,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	$("#txtTarifaImpto1_Porcentaje").dxNumberBox({
@@ -315,30 +306,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		},
 		onValueChanged: function (data) {
 		    Datos_TarifaImpuesto_intValor = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_intValor == '' || Datos_TarifaImpuesto_intValor == null || Datos_TarifaImpuesto_intValor.length > 17.5) {
-		        $('#txtTarifaImpto1_Porcentaje').dxNumberBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasImpto1,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [{
-                        type: 'stringLength',
-                        max: 17.5,
-                        min: 0,
-                        message: 'El porcentaje no puede ser mayor a 17.5 caracteres.'
-                    }
-		            ]
-		        });
-		    }
 		}
-	}).dxValidator({
-	    validationGroup: ValidarGestionTarifasImpto1,
-	    validationRules: [{
-	        type: "stringLength",
-	        max: 17.5,
-	        min: 0,
-	        message: "El porcentaje no puede ser mayor a 17.5 caracteres."
-	    }]
 	});
 
 	//Botoón guardar
@@ -350,45 +318,37 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		validationGroup: ValidarGestionTarifasImpto1,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_IntIdCodigo == '' || Datos_TarifaImpuesto_IntIdCodigo == null || Datos_TarifaImpuesto_IntIdCodigo.length > 50) {
-		        $('#txtTarifaImpto1_Id').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasImpto1,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 6,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaImpto1_Id').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasImpto1,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_StrDescripcion == '' || Datos_TarifaImpuesto_StrDescripcion == null || Datos_TarifaImpuesto_StrDescripcion.length > 50) {
-		        $('#txtTarifaImpto1_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionTarifasImpto1,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 0,
-                        message: 'La descripción no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtTarifaImpto1_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionTarifasImpto1,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

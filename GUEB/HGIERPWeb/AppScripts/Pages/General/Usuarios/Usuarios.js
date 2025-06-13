@@ -276,37 +276,41 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     type: "pattern",
                     pattern: /^[^\u00F1\u00D1]*$/,  // Expresión regular para evitar "ñ" y "Ñ"
                     message: "El código no puede contener la letra 'ñ'."
+                }, {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
                 }]
             });
-
-            // Validar campo
-            if (txt_hgi_usuario_id == '' || txt_hgi_usuario_id == null || txt_hgi_usuario_id.length > 50) {
-                $('#txtUsuarios_StrIdUsuario').dxTextBox().dxValidator({
-                    validationGroup: ValidarGestionUsuarios,
-                    validationRules: [{
-                        type: "required",
-                        message: "Debe indicar el código del Usuario."
-                    }, {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "El código del Usuario no puede ser mayor a 50 caracteres"
-                    }]
-                });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios,
-        validationRules: [{
+        validationRules: [
+        {
+            type: "pattern",
+            pattern: /^[^\u00F1\u00D1]*$/,  // Expresión regular para evitar "ñ" y "Ñ"
+            message: "Código no puede contener la letra 'ñ'."
+        }, {
             type: "required",
-            message: "Debe indicar el código del Usuario."
+            message: "Código requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código del Usuario no puede ser mayor a 50 caracteres"
-        }      
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     // Nombre
@@ -319,17 +323,30 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         },
         onValueChanged: function (data) {
             txt_hgi_usuario_nombre = data.value;
+
+            $("#txtUsuarios_StrNombre").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionUsuarios,
+                validationRules: [{
+                    type: "required",
+                    message: "Nombre requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Nombre no puede ser mayor a 50 caracteres."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios,
         validationRules: [{
             type: "required",
-            message: "Debe indicar nombre del Usuario."
+            message: "Nombre requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El nombre del usuario no puede ser mayor a 50 caracteres"
+            message: "Nombre no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -339,23 +356,43 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         tabIndex: 10511002,
         onValueChanged: function (data) {
             txt_hgi_usuario_mail = data.value;
+
+            $("#txtUsuarios_StrMail").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionUsuarios,
+                validationRules: [
+		            {
+		                type: "required",
+		                message: "Correo requerido."
+		            },
+		            {
+		                type: "email",
+		                message: "Correo no es válido."
+		            },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 0,
+                        message: "Correo no puede ser mayor a 50 caracteres."
+                    }
+                ]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios,
         validationRules: [
 		    {
 		        type: "required",
-		        message: "El correo es obligatorio"
+		        message: "Correo requerido."
 		    },
 		    {
 		        type: "email",
-		        message: "Dirección de correo inválida"
+		        message: "Correo no es válido."
 		    },
             {
                 type: "stringLength",
                 max: 50,
                 min: 0,
-                message: "El correo no puede ser mayor a 50 caracteres"
+                message: "Correo no puede ser mayor a 50 caracteres."
             }
         ]
     });
@@ -423,7 +460,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 		    type: "stringLength",
 		    max: 50,
 		    min: 0,
-		    message: "La clave no puede ser mayor a 50 caracteres"
+		    message: "Clave no puede ser mayor a 50 caracteres"
 		}]
     });
 
@@ -504,29 +541,39 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         validationGroup: ValidarGestionUsuarios,
         onClick: function (e) {
 
-            // Validar campo vacío
-            if (txt_hgi_usuario_id == '' || txt_hgi_usuario_id == null) {
                 $('#txtUsuarios_StrIdUsuario').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionUsuarios,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
+                    validationRules: [{
+                        type: "pattern",
+                        pattern: /^[^\u00F1\u00D1]*$/,  // Expresión regular para evitar "ñ" y "Ñ"
+                        message: "El código no puede contener la letra 'ñ'."
+                    }, {
+                        type: "required",
+                        message: "Código requerido."
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código no puede ser mayor a 50 caracteres."
+                    }, {
+                        type: "pattern",
+                        pattern: "^[a-zA-Z0-9]+$",
+                        message: "Código no permite caracteres especiales."
                     }]
                 });
-            }
 
-            // Validar campo vacío
-            if (txt_hgi_usuario_nombre == '' || txt_hgi_usuario_nombre == null) {
                 $('#txtUsuarios_StrNombre').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionUsuarios,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
+                    validationRules: [{
+                        type: "required",
+                        message: "Nombre requerido."
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Nombre no puede ser mayor a 50 caracteres."
                     }]
                 });
-            }
 
             // Validar campo vacío
             $('#txtUsuarios_StrMail').dxTextBox({}).dxValidator({
@@ -534,17 +581,17 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 validationRules: [
 		            {
 		                type: "required",
-		                message: "El correo es obligatorio"
+		                message: "Correo requerido."
 		            },
 		            {
 		                type: "email",
-		                message: "Dirección de correo inválida"
+		                message: "Correo no válido."
 		            },
                     {
                         type: "stringLength",
                         max: 50,
                         min: 0,
-                        message: "El correo no puede ser mayor a 50 caracteres"
+                        message: "Correo no puede ser mayor a 50 caracteres"
                     }
                 ]
             });

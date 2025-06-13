@@ -34,10 +34,6 @@ var Datos_Empresa_IntIdEmpresa,
 	Datos_Empresa_StrWeb,
 	Proceso = "Nuevo";
 
-
-
-
-
 app.controller('ConsultaEmpresasController', function ConsultaEmpresasController($scope, $rootScope, $location, SrvEmpresas, SrvTerceros) {
 
 	Maestro_Empresas_Obtener();
@@ -335,37 +331,40 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		name: "controlTxtEmpresa_Codigo",
 		onValueChanged: function (data) {
 		    Datos_Empresa_Codigo = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Empresa_Codigo == '' || Datos_Empresa_Codigo == null || Datos_Empresa_Codigo > 50) {
-		        $('#txtEmpresa_Id').dxTextBox({}).dxValidator({
-		            validationGroup: GrupoValidarEmpresaGestion,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'El código es requerido.'
-                    },
-                    {
-                        type: "pattern",
-                        pattern: "^[0-9]+$",
-                        message: "El código no debe contener letras ni caracteres especiales."
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtEmpresa_Id').dxTextBox({}).dxValidator({
+		        validationGroup: GrupoValidarEmpresaGestion,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: GrupoValidarEmpresaGestion,
-		validationRules: [{
-			type: "required",
-			message: "El código es requerido."
-		}, {
-			//Valida que el campo solo contenga números
-			type: "pattern",
-			pattern: "^[0-9]+$",
-			message: "El código no debe contener letras ni caracteres especiales."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
     // Descripción
@@ -375,7 +374,32 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 			Datos_Empresa_Descripcion = data.value;
+	        $("#txtEmpresa_Descripcion").dxTextBox({}).dxValidator({
+		        validationGroup: GrupoValidarEmpresaGestion,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+	        });
 		}
+	}).dxValidator({
+		validationGroup: GrupoValidarEmpresaGestion,
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
     $("#txtEmpresa_Tipo_Id").dxLookup({
@@ -511,37 +535,12 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         },
         onValueChanged: function (data) {
             Datos_Empresa_Ciudad = data.value;
-
-            ////Validar campo vacio
-            //if (Datos_Empresa_Ciudad == '' || Datos_Empresa_Ciudad == null || Datos_Empresa_Ciudad > 50) {
-            //    $('#txtEmpresa_Ciudad').dxLookup({}).dxValidator({
-            //        validationGroup: GrupoValidarEmpresaGestion,
-            //        validationRules: [{
-            //            type: "required",
-            //            message: "Ciudad requerida."
-            //        }, {
-            //            type: "stringLength",
-            //            max: 50,
-            //            min: 1,
-            //            message: "Ciudad permite máximo 50 caracteres."
-            //        }]
-            //    });
-            //}
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101520);
         },
     }).dxValidator({
         validationGroup: GrupoValidarEmpresaGestion,
-        //validationRules: [{
-        //    type: "required",
-        //    message: "Ciudad requerida."
-        //}, {
-        //    type: "stringLength",
-        //    max: 50,
-        //    min: 1,
-        //    message: "Ciudad permite máximo 50 caracteres."
-        //}]
     });
 
     // Correo electrónico
@@ -551,33 +550,29 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		name: "controltxtEmpresa_Email",
 		onValueChanged: function (data) {
 		    Datos_Empresa_Email = data.value;
-
-		    //Validar campo vacio
-		    if (Datos_Empresa_Email == '' || Datos_Empresa_Email == null || Datos_Empresa_Email > 50) {
-		        $('#txtEmpresa_Email').dxTextBox({}).dxValidator({
-		            validationGroup: GrupoValidarEmpresaGestion,
-		            validationRules: [{
-		                type: "required",
-		                message: "El correo electrónico es requerido."
-		            }, {
-		                type: "stringLength",
-		                max: 50,
-		                min: 1,
-		                message: "El correo electrónico permite máximo 50 caracteres."
-		            }]
-		        });
-		    }
+		    $('#txtEmpresa_Email').dxTextBox({}).dxValidator({
+		        validationGroup: GrupoValidarEmpresaGestion,
+		        validationRules: [{
+		            type: "required",
+		            message: "Correo Electrónico requerido."
+		        }, {
+		            type: "stringLength",
+		            max: 50,
+		            min: 1,
+		            message: "Correo Electrónico no puede ser mayor a 50 caracteres."
+		        }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: GrupoValidarEmpresaGestion,
 		validationRules: [{
 			type: "required",
-			message: "El correo electrónico es requerido."
+			message: "Correo Electrónico requerido."
 		}, {
 		    type: "stringLength",
 		    max: 50,
 		    min: 1,
-		    message: "El correo electrónico permite máximo 50 caracteres."
+		    message: "Correo Electrónico no puede ser mayor a 50 caracteres."
 		}]
 	});
 
@@ -603,22 +598,18 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         },
         onValueChanged: function (data) {
             Datos_Empresa_StrActividad = data.value;
-
-            //Validar campo vacio
-            if (Datos_Empresa_StrActividad == '' || Datos_Empresa_StrActividad == null || Datos_Empresa_StrActividad > 50) {
-                $('#txtEmpresa_Actividad_Economica').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarEmpresaGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Actividad económica es requerida."
-                    }, {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Actividad económica permite máximo 50 caracteres."
-                    }]
-                });
-            }
+            $('#txtEmpresa_Actividad_Economica').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarEmpresaGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Actividad Económica requerida."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Actividad Económica no puede ser mayor a 50 caracteres."
+                }]
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101523);
@@ -627,12 +618,12 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         validationGroup: GrupoValidarEmpresaGestion,
         validationRules: [{
             type: "required",
-            message: "Actividad económica es requerida."
+            message: "Actividad Económica requerida."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "Actividad económica permite máximo 50 caracteres."
+            message: "Actividad Económica no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -669,12 +660,9 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         onValueChanged: function (data) {
             Datos_Empresa_IntRegimen = data.value;
 
-            //Validar campo vacio
-            if (Datos_Empresa_IntRegimen == '' || Datos_Empresa_IntRegimen == null || Datos_Empresa_IntRegimen > 50) {
-                $('#txtEmpresa_Regimen_Ventas').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarEmpresaGestion
-                });
-            }
+            $('#txtEmpresa_Regimen_Ventas').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarEmpresaGestion
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101526);
@@ -746,72 +734,62 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		validationGroup: GrupoValidarEmpresaGestion,
 		onClick: function (e) {
 
-            // Validar campo vacío
-		    if (Datos_Empresa_Codigo == '' || Datos_Empresa_Codigo == null || Datos_Empresa_Codigo > 50) {
-		        $('#txtEmpresa_Id').dxTextBox({}).dxValidator({
-		            validationGroup: GrupoValidarEmpresaGestion,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'El código es requerido.'
-                    },
-                    {
-                        type: "pattern",
-                        pattern: "^[0-9]+$",
-                        message: "El código no debe contener letras ni caracteres especiales."
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtEmpresa_Id').dxTextBox({}).dxValidator({
+		        validationGroup: GrupoValidarEmpresaGestion,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    //Validar campo vacio
-		    if (Datos_Empresa_Ciudad == '' || Datos_Empresa_Ciudad == null || Datos_Empresa_Ciudad > 50) {
-		        $('#txtEmpresa_Ciudad').dxLookup({}).dxValidator({
-		            validationGroup: GrupoValidarEmpresaGestion,
-		            validationRules: [{
-		                type: "required",
-		                message: "Ciudad requerida."
-		            }, {
-		                type: "stringLength",
-		                max: 50,
-		                min: 1,
-		                message: "Ciudad permite máximo 50 caracteres."
-		            }]
-		        });
-		    }
+		    $('#txtEmpresa_Ciudad').dxLookup({}).dxValidator({
+		        validationGroup: GrupoValidarEmpresaGestion,
+		        validationRules: [{
+		            type: "required",
+		            message: "Ciudad requerida."
+		        }, {
+		            type: "stringLength",
+		            max: 50,
+		            min: 1,
+		            message: "Ciudad no puede ser mayor a 50 caracteres."
+		        }]
+		    });
 
-		    //Validar campo vacio
-		    if (Datos_Empresa_Email == '' || Datos_Empresa_Email == null || Datos_Empresa_Email > 50) {
-		        $('#txtEmpresa_Email').dxTextBox({}).dxValidator({
-		            validationGroup: GrupoValidarEmpresaGestion,
-		            validationRules: [{
-		                type: "required",
-		                message: "El correo electrónico es requerido."
-		            }, {
-		                type: "stringLength",
-		                max: 50,
-		                min: 1,
-		                message: "El correo electrónico permite máximo 50 caracteres."
-		            }]
-		        });
-		    }
+		    $('#txtEmpresa_Email').dxTextBox({}).dxValidator({
+		        validationGroup: GrupoValidarEmpresaGestion,
+		        validationRules: [{
+		            type: "required",
+		            message: "Correo Electrónico requerido."
+		        }, {
+		            type: "stringLength",
+		            max: 50,
+		            min: 1,
+		            message: "Correo Electrónico no puede ser mayor a 50 caracteres."
+		        }]
+		    });
 
-		    //Validar campo vacio
-		    if (Datos_Empresa_StrActividad == '' || Datos_Empresa_StrActividad == null || Datos_Empresa_StrActividad > 50) {
-		        $('#txtEmpresa_Actividad_Economica').dxLookup({}).dxValidator({
-		            validationGroup: GrupoValidarEmpresaGestion,
-		            validationRules: [{
-		                type: "required",
-		                message: "Actividad económica es requerida."
-		            }, {
-		                type: "stringLength",
-		                max: 50,
-		                min: 1,
-		                message: "Actividad económica permite máximo 50 caracteres."
-		            }]
-		        });
-		    }
+		    $('#txtEmpresa_Actividad_Economica').dxLookup({}).dxValidator({
+		        validationGroup: GrupoValidarEmpresaGestion,
+		        validationRules: [{
+		            type: "required",
+		            message: "Actividad Económica requerida."
+		        }, {
+		            type: "stringLength",
+		            max: 50,
+		            min: 1,
+		            message: "Actividad Económica no puede ser mayor a 50 caracteres."
+		        }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

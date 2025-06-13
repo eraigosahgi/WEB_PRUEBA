@@ -261,85 +261,76 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 		accessKey: "StrIdBarrio",
 		onValueChanged: function (data) {
 		    Datos_Barrio_StrIdBarrio = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Barrio_StrIdBarrio == '' || Datos_Barrio_StrIdBarrio == null || Datos_Barrio_StrIdBarrio.length > 50) {
-		        $('#txtBarrio_Codigo').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionBarrios,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de el Barrio.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de el Barrio no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtBarrio_Codigo').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionBarrios,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenBarrios, "StrIdBarrio", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
-
 	}).dxValidator({
 		validationGroup: ValidarGestionBarrios,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el código de el Barrio."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código de el Barrio no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtBarrio_Codigo").focus();
+
 	$("#txtBarrio_Descripcion").dxTextBox({
 	    tabIndex: 23101341,
         label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_Barrio_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Barrio_StrDescripcion == '' || Datos_Barrio_StrDescripcion == null || Datos_Barrio_StrDescripcion.length > 50) {
-		        $('#txtBarrio_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionBarrios,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de el Barrio.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de el Barrio no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtBarrio_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionBarrios,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionBarrios,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción de el Barrio."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción de el Barrio no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 	//Botón guardar
@@ -350,46 +341,37 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 		type: "default",
 		validationGroup: ValidarGestionBarrios,
 		onClick: function (e) {
+		    $('#txtBarrio_Codigo').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionBarrios,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_Barrio_StrIdBarrio == '' || Datos_Barrio_StrIdBarrio == null || Datos_Barrio_StrIdBarrio.length > 50) {
-		        $('#txtBarrio_Codigo').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionBarrios,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de el Barrio.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de el Barrio no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
-
-		    // Validar campo vacío
-		    if (Datos_Barrio_StrDescripcion == '' || Datos_Barrio_StrDescripcion == null || Datos_Barrio_StrDescripcion.length > 50) {
-		        $('#txtBarrio_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionBarrios,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de el Barrio.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de el Barrio no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtBarrio_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionBarrios,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

@@ -243,28 +243,24 @@ app.controller('GestionActividadesController', function GestionActividadesContro
         tabIndex: codpermiso_Actividades + '0',
         accessKey: 'Actividades_StrIdActividad',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Actividades_StrIdActividad = data.value;
-
-            // Validar campo vacío
-            if (Datos_Actividades_StrIdActividad == '' || Datos_Actividades_StrIdActividad == null) {
-                $('#txtActividades_StrIdActividad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionActividades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtActividades_StrIdActividad').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionActividades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
         //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
         onFocusOut: function (data) {
@@ -278,14 +274,16 @@ app.controller('GestionActividadesController', function GestionActividadesContro
         {
             type: 'required',
             message: 'Código requerido.'
-        },
-        {
-            type: "stringLength",
+        }, {
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "Código permite máximo 50 caracteres."
-        }
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtActividades_StrDescripcion').dxTextBox({
@@ -295,15 +293,32 @@ app.controller('GestionActividadesController', function GestionActividadesContro
             // Obtener valor campo
             Datos_Actividades_StrDescripcion = data.value;
 
-            // Validar campo vacío
-            if (Datos_Actividades_StrDescripcion == '' || Datos_Actividades_StrDescripcion == null) {
-                $('#txtActividades_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionActividades
-                });
-            }
+            $('#txtActividades_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionActividades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
-        validationGroup: ValidarGestionActividades
+        validationGroup: ValidarGestionActividades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     $('#txtActividades_IntTipo').dxLookup({
@@ -380,25 +395,37 @@ app.controller('GestionActividadesController', function GestionActividadesContro
         type: "default",
         validationGroup: ValidarGestionActividades,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_Actividades_StrIdActividad == '' || Datos_Actividades_StrIdActividad == null) {
-                $('#txtActividades_StrIdActividad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionActividades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtActividades_StrIdActividad').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionActividades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
+
+            $('#txtActividades_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionActividades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

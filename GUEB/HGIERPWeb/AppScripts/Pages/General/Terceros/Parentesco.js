@@ -217,8 +217,6 @@ app.controller('GestionParentescoController', function GestionParentescoControll
 
     var Datos_Parentesco_StrIdParentesco,
         Datos_Parentesco_StrDescripcion,
-
-
 		Proceso = "Nuevo";
 
     var ValidarGestionParentesco = "ValidarGestionParentesco";
@@ -233,48 +231,41 @@ app.controller('GestionParentescoController', function GestionParentescoControll
         label: "Código",
         accessKey: 'Parentesco_StrIdParentesco',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Parentesco_StrIdParentesco = data.value;
-
-            // Validar campo vacío
-            if (Datos_Parentesco_StrIdParentesco == '' || Datos_Parentesco_StrIdParentesco == null || Datos_Parentesco_StrIdParentesco.length > 50) {
-                $('#txtParentesco_StrIdParentesco').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionParentesco,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtParentesco_StrIdParentesco').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionParentesco,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == 'Nuevo') {
-        //        MaestroExiste_v2(AlmacenParentesco, 'StrIdParentesco', data.component._changedValue, 'Parentesco');
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionParentesco,
         validationRules: [
         {
-            type: 'required',
-            message: 'Código requerido.'
-        },
-        {
+            type: "required",
+            message: "Código requerido."
+        }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "Código permite máximo 50 caracteres."
-        }
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtParentesco_StrDescripcion').dxTextBox({
@@ -282,22 +273,35 @@ app.controller('GestionParentescoController', function GestionParentescoControll
         label: "Descripción",
         accessKey: 'Parentesco_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Parentesco_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Parentesco_StrDescripcion == '' || Datos_Parentesco_StrDescripcion == null) {
-                $('#txtParentesco_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionParentesco
-                });
-            }
+            $('#txtParentesco_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionParentesco,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
-        validationGroup: ValidarGestionParentesco
+        validationGroup: ValidarGestionParentesco,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
-
-    
     // Botón Guardar
     $("#BtnGuardarParentesco").dxButton({
         tabIndex: codpermiso_Parentesco + '2',
@@ -307,25 +311,37 @@ app.controller('GestionParentescoController', function GestionParentescoControll
         validationGroup: ValidarGestionParentesco,
         onClick: function (e) {
 
-            // Validar campo vacío
-            if (Datos_Parentesco_StrIdParentesco == '' || Datos_Parentesco_StrIdParentesco == null) {
-                $('#txtParentesco_StrIdParentesco').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionParentesco,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtParentesco_StrIdParentesco').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionParentesco,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
+
+            $('#txtParentesco_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionParentesco,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

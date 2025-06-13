@@ -256,25 +256,20 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         accessKey: "IdCalendario",
         onValueChanged: function (data) {
             Datos_Calendario_IntPeriodo = data.value;
-
-            // Validar campo vacío
-            if (Datos_Calendario_IntPeriodo == '' || Datos_Calendario_IntPeriodo == null) {
-                $('#txtCalendario_Periodo').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendario,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el periodo.'
-                    }]
-                });
-            }
+            $('#txtCalendario_Periodo').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendario,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Periodo requerido.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionCalendario,
         validationRules: [{
             type: "required",
-            message: "Debe indicar el periodo."
+            message: "Periodo requerido."
         }]
     });
 
@@ -290,7 +285,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         validationGroup: ValidarGestionCalendario,
         validationRules: [{
             type: "required",
-            message: "Debe indicar el año."
+            message: "Año requerido."
         }]
     });
 
@@ -304,22 +299,17 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         onValueChanged: function (data) {
             if (data.value) {
                 Datos_Calendario_DatFechaInicial = new Date(data.value).toDateString();
-
                 $("#txtCalendario_FechaFinal").dxDateBox({ min: Datos_Calendario_DatFechaInicial });
             }
 
-            // Validar campo vacío
-            if (Datos_Calendario_DatFechaInicial == '' || Datos_Calendario_DatFechaInicial == null) {
-                $('#txtCalendario_FechaInicial').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendario,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la fecha inicial.'
-                    }]
-                });
-            }
+            $('#txtCalendario_FechaInicial').dxDateBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendario,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Fecha Inicial requerida.'
+                }]
+            });
         },
         onKeyDown: function (e) {
             if (e.event.key === "Enter") {
@@ -338,7 +328,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         validationGroup: ValidarGestionCalendario,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la fecha inicial."
+            message: 'Fecha Inicial requerida.'
         }]
     });
 
@@ -352,22 +342,17 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         onValueChanged: function (data) {
             if (data.value) {
                 Datos_Calendario_DatFechaFinal = new Date(data.value).toDateString();
-
                 $("#txtCalendario_FechaInicial").dxDateBox({ max: Datos_Calendario_DatFechaFinal });
             }
 
-            // Validar campo vacío
-            if (Datos_Calendario_DatFechaFinal == '' || Datos_Calendario_DatFechaFinal == null) {
-                $('#txtCalendario_FechaFinal').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendario,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la fecha final.'
-                    }]
-                });
-            }
+            $('#txtCalendario_FechaFinal').dxDateBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendario,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Fecha Final requerida.'
+                }]
+            });
         },
         onKeyDown: function (e) {
             if (e.event.key === "Enter") {
@@ -386,7 +371,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         validationGroup: ValidarGestionCalendario,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la fecha final."
+            message: 'Fecha Final requerida.'
         }]
     });
 
@@ -425,44 +410,32 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         validationGroup: ValidarGestionCalendario,
         onClick: function (e) {
 
-            // Validar campo vacío
-            if (Datos_Calendario_IntPeriodo == '' || Datos_Calendario_IntPeriodo == null) {
-                $('#txtCalendario_Periodo').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendario,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el periodo.'
-                    }]
-                });
-            }
+            $('#txtCalendario_Periodo').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendario,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Periodo requerido.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Calendario_DatFechaInicial == '' || Datos_Calendario_DatFechaInicial == null) {
-                $('#txtCalendario_FechaInicial').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendario,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la fecha inicial.'
-                    }]
-                });
-            }
+            $('#txtCalendario_FechaInicial').dxDateBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendario,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Fecha Inicial requerida.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Calendario_DatFechaFinal == '' || Datos_Calendario_DatFechaFinal == null) {
-                $('#txtCalendario_FechaFinal').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionCalendario,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la fecha final.'
-                    }]
-                });
-            }
+            $('#txtCalendario_FechaFinal').dxDateBox({}).dxValidator({
+                validationGroup: ValidarGestionCalendario,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Fecha Final requerida.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

@@ -296,27 +296,33 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
             $("#txtConceptosNom_StrIdConcepto").dxTextBox({}).dxValidator({
                 validationGroup: GrupoValidarConceptoNomGestion,
-                validationRules: [{
-                    type: "required",
-                    message: "El código es requerido."
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 50,
-                    min: 0,
-                    message: "El código del Concepto no puede ser mayor a 50 caracteres."
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
                 }]
             });
 
             $("#txtConceptosNom_StrDescripcion").dxTextBox({}).dxValidator({
                 validationGroup: GrupoValidarConceptoNomGestion,
-                validationRules: [{
-                    type: "required",
-                    message: "Debe indicar la descripción del Concepto."
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 50,
-                    min: 0,
-                    message: "La descripción del Concepto no puede ser mayor a 50 caracteres."
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
                 }]
             });
 
@@ -357,6 +363,24 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         tabIndex: 3013501,
         onValueChanged: function (data) {
             Datos_StrIdConcepto = data.value;
+
+            $("#txtConceptosNom_StrIdConcepto").dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarConceptoNomGestion,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         }, 
         onKeyDown: function (data) {
             if (data.event.key == "Enter") {
@@ -365,14 +389,19 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }
     }).dxValidator({
         validationGroup: GrupoValidarConceptoNomGestion,
-        validationRules: [{
-            type: "required",
-            message: "El código es requerido."
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
-            min: 0,
-            message: "El código del Concepto no puede ser mayor a 50 caracteres."
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -384,23 +413,37 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         tabIndex: 3013502,
         onValueChanged: function (data) {
             Datos_StrDescripcion = data.value;
+
+            $("#txtConceptosNom_StrDescripcion").dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarConceptoNomGestion,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
         onKeyDown: function (data) {
             if (data.event.key == "Enter") {
-                //TeclaEnterConceptoNom("txtConceptosNom_StrDescripcion");
                 envia_foco_al_siguiente_campo(3013502);
             }
         }
     }).dxValidator({
         validationGroup: GrupoValidarConceptoNomGestion,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar la descripción del Concepto."
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
-            min: 0,
-            message: "La descripción del Concepto no puede ser mayor a 50 caracteres."
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
 

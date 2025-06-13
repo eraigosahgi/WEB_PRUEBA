@@ -267,43 +267,39 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
         accessKey: "IdPerfil",
         onValueChanged: function (data) {
             Datos_Perfiles_IdPerfil = data.value;
-
-            // Validar campo vacío
-            if (Datos_Perfiles_IdPerfil == '' || Datos_Perfiles_IdPerfil == null || Datos_Perfiles_IdPerfil.length > 50) {
-                $('#txtIdPerfiles').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionPerfiles,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del perfil'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "El código del perfil no puede ser mayor a 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtIdPerfiles').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionPerfiles,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    console.log(Proceso);
-        //    if (Proceso == "Nuevo") {
-        //        MaestroExiste(AlmacenPerfiles, "IdPerfil", "Descripcion", data.component._changedValue);
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionPerfiles,
-        validationRules: [{
+        validationRules: [
+        {
             type: "required",
-            message: "Debe Indicar el código del perfil"
+            message: "Código requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código del perfil no puede ser mayor a 50 caracteres."
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -314,20 +310,32 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Perfiles_Descripcion = data.value;
+            $("#txtDescripcion").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionPerfiles,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionPerfiles,
         validationRules: [
-            {
-                type: "required",
-                message: "Descripción requerido(a)"
-            },
-            {
-                type: "stringLength",
-                max: 50,
-                min: 0,
-                message: "La descripción no puede ser mayor a 50 caracteres"
-            }]
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
 
@@ -340,37 +348,37 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
         type: "default",
         validationGroup: ValidarGestionPerfiles,
         onClick: function (e) {
-            // Validar campo vacío
+
             $('#txtIdPerfiles').dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionPerfiles,
-                //VERIFICAR LAS VALIDACIONES DEL CAMPO
                 validationRules: [
                 {
                     type: 'required',
-                    message: 'Debe Indicar el código del perfil'
-                },
-                {
-                    type: "stringLength",
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
                     max: 50,
                     min: 1,
-                    message: "El código del perfil no puede ser mayor a 50 caracteres."
-                }
-                ]
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
             });
 
             $("#txtDescripcion").dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionPerfiles,
                 validationRules: [
-                    {
-                        type: "required",
-                        message: "Descripción requerido(a)"
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 0,
-                        message: "La descripción no puede ser mayor a 50 caracteres"
-                    }]
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
             });
 
             var result = e.validationGroup.validate();

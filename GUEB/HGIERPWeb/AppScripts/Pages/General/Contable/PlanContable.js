@@ -368,26 +368,23 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
         },
         onValueChanged: function (data) {
             Datos_IdCuenta = data.value;
-
-            // Validar campo vacío
-            if (Datos_IdCuenta == '' || Datos_IdCuenta == null || Datos_IdCuenta.length > 50) {
-                $('#TxtPlanContable_Codigo').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarPlanContableGestion,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#TxtPlanContable_Codigo').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarPlanContableGestion,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
         onFocusOut: function (data) {
             if (Proceso == "Nuevo" && Datos_IdCuenta != undefined) {
@@ -406,23 +403,24 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
                         LoadSwalBasic('error', 'Notificación', "Cuenta nivel superior no existe.", 'btn btn-danger', 'Aceptar');
                     }
                 }
-
-                //MaestroExiste(AlmacenPlanContable, "IdCuenta", "Descripcion", data.component._changedValue);
             }
         }
     }).dxValidator({
         validationGroup: GrupoValidarPlanContableGestion,
         validationRules: [
-			{
-			    type: "required",
-			    message: "Código requerido."
-			}, {
-			    type: "stringLength",
-			    max: 50,
-			    min: 1,
-			    message: "Código permite máximo 50 caracteres."
-			}
-        ]
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     // Descripción
@@ -432,26 +430,19 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
         name: "controlTxtPlanContable_Descripcion",
         onValueChanged: function (data) {
             Datos_Descripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Descripcion == '' || Datos_Descripcion == null || Datos_Descripcion.length > 100) {
-                $('#TxtPlanContable_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarPlanContableGestion,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 100,
-                        min: 1,
-                        message: "La descripción permite máximo 100 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#TxtPlanContable_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarPlanContableGestion,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
         onKeyDown: function (data) {
             if (data.event.keyCode == "13") {
@@ -461,16 +452,15 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
     }).dxValidator({
         validationGroup: GrupoValidarPlanContableGestion,
         validationRules: [
-			{
-			    type: "required",
-			    message: "Descripción requerida."
-			}, {
-			    type: "stringLength",
-			    max: 100,
-			    min: 1,
-			    message: "La descripción permite máximo 100 caracteres."
-			}
-        ]
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     /*PESTAÑA GENERAL*/
@@ -574,45 +564,38 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
         type: "default",
         validationGroup: GrupoValidarPlanContableGestion,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_IdCuenta == '' || Datos_IdCuenta == null) {
-                $('#TxtPlanContable_Codigo').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarPlanContableGestion,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
 
-            // Validar campo vacío
-            if (Datos_Descripcion == '' || Datos_Descripcion == null) {
-                $('#TxtPlanContable_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarPlanContableGestion,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 100,
-                        min: 1,
-                        message: "La descripción permite máximo 100 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#TxtPlanContable_Codigo').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarPlanContableGestion,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
+
+            $('#TxtPlanContable_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarPlanContableGestion,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

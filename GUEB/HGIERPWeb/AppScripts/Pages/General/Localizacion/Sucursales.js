@@ -258,84 +258,76 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		accessKey: "StrIdSucursal",
 		onValueChanged: function (data) {
 		    Datos_Sucursal_StrIdSucursal = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Sucursal_StrIdSucursal == '' || Datos_Sucursal_StrIdSucursal == null || Datos_Sucursal_StrIdSucursal.length > 50) {
-		        $('#txtStrIdSucursal').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSucursales,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de la Sucursal.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Sucursal no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtStrIdSucursal').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSucursales,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenSucursales, "StrIdSucursal", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionSucursales,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el código de la Sucursal."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código de la Sucursal no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtStrIdSucursal").focus();
+
 	$("#txtSucursales_Descripcion").dxTextBox({
 	    tabIndex: 23101361,
         label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 		    Datos_Sucursal_StrDescripcion = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_Sucursal_StrDescripcion == '' || Datos_Sucursal_StrDescripcion == null || Datos_Sucursal_StrDescripcion.length > 50) {
-		        $('#txtSucursales_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSucursales,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de la Sucursal.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de la Sucursal no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtSucursales_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSucursales,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionSucursales,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción de la Sucursal."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "La descripción de la Sucursal no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
 
@@ -361,45 +353,37 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		validationGroup: ValidarGestionSucursales,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_Sucursal_StrIdSucursal == '' || Datos_Sucursal_StrIdSucursal == null || Datos_Sucursal_StrIdSucursal.length > 50) {
-		        $('#txtStrIdSucursal').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSucursales,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código de la Sucursal.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código de la Sucursal no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtStrIdSucursal').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSucursales,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 
-		    // Validar campo vacío
-		    if (Datos_Sucursal_StrDescripcion == '' || Datos_Sucursal_StrDescripcion == null || Datos_Sucursal_StrDescripcion.length > 50) {
-		        $('#txtSucursales_Descripcion').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionSucursales,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción de la Sucursal.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'La descripción de la Sucursal no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtSucursales_Descripcion').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionSucursales,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+		    });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

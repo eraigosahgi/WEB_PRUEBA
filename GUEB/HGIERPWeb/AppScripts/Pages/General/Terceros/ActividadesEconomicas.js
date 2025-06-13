@@ -245,43 +245,40 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		accessKey: "StrIdActividadEco",
 		onValueChanged: function (data) {
 		    Datos_ActividadEconomica_StrIdActividadEco = data.value;
-
-		    // Validar campo vacío
-		    if (Datos_ActividadEconomica_StrIdActividadEco == '' || Datos_ActividadEconomica_StrIdActividadEco == null || Datos_ActividadEconomica_StrIdActividadEco.length > 50) {
-		        $('#txtActividadEconomica_Id').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionActividadesEconomicas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtActividadEconomica_Id').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionActividadesEconomicas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
 		},
-		//onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenActividadesEconomicas, "StrIdActividadEco", "StrDescripcion", data.component._changedValue);
-		//	}
-		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionActividadesEconomicas,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar el código."
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código no puede ser mayor a 50 caracteres."
-		}]
+		validationRules: [
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
 	});
 
 	$("#txtActividadEconomica_Descripcion").dxTextBox({
@@ -290,7 +287,33 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		name: "controltxtActividadEconomica_Descripcion",
 		onValueChanged: function (data) {
 			Datos_ActividadEconomica_StrDescripcion = data.value;
+
+            $("#txtActividadEconomica_Descripcion").dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionActividadesEconomicas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+	        });
 		}
+	}).dxValidator({
+		validationGroup: ValidarGestionActividadesEconomicas,
+		validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
 	});
 
     CargarListaLookup("/api/TarifasCree/ConsultarNew?valida_permiso=false", "txtActividadEconomica_TarifaCree", "", "IntIdTarifaCree", "StrDescripcion", 23101272);
@@ -326,25 +349,37 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		validationGroup: ValidarGestionActividadesEconomicas,
 		onClick: function (e) {
 
-		    // Validar campo vacío
-		    if (Datos_ActividadEconomica_StrIdActividadEco == '' || Datos_ActividadEconomica_StrIdActividadEco == null || Datos_ActividadEconomica_StrIdActividadEco.length > 50) {
-		        $('#txtActividadEconomica_Id').dxTextBox({}).dxValidator({
-		            validationGroup: ValidarGestionActividadesEconomicas,
-		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
-		            validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el código.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código no puede ser mayor a 50 caracteres.'
-                    }
-		            ]
-		        });
-		    }
+		    $('#txtActividadEconomica_Id').dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionActividadesEconomicas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+		    });
+
+            $("#txtActividadEconomica_Descripcion").dxTextBox({}).dxValidator({
+		        validationGroup: ValidarGestionActividadesEconomicas,
+		        validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+	        });
 
 			var result = e.validationGroup.validate();
 			if (result.isValid) {

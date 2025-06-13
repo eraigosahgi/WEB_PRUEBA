@@ -232,32 +232,39 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         accessKey: "StrIdCiudad",
         onValueChanged: function (data) {
             Datos_Ciudad_StrIdCiudad = data.value;
-
-            // Validar campo vacío
             $('#txtCiudad_Id').dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionCiudades,
                 validationRules: [
                 {
                     type: 'required',
-                    message: 'Ingrese el campo código'
+                    message: 'Código requerido.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 50,
                     min: 1,
-                    message: "El código de la Ciudad no puede ser mayor a 50 caracteres"
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
                 }]
             });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCiudades,
-        validationRules: [{
+        validationRules: [
+        {
             type: "required",
-            message: "Ingrese el campo código"
+            message: "Código requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código de la Ciudad no puede ser mayor a 50 caracteres"
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -271,29 +278,29 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
             $('#txtCiudad_Descripcion').dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionCiudades,
-                //VERIFICAR LAS VALIDACIONES DEL CAMPO
                 validationRules: [
                 {
                     type: 'required',
-                    message: 'Debe indicar la descripción.'
+                    message: 'Descripción requerida.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 50,
-                    min: 0,
-                    message: "La descripción no puede ser mayor a 50 caracteres."
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
                 }]
             });
         }
     }).dxValidator({
         validationGroup: ValidarGestionCiudades,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar la descripción."
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
-            min: 0,
-            message: "La descripción no puede ser mayor a 50 caracteres."
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
 
@@ -312,11 +319,10 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
             $('#txtCiudad_Zonas').dxLookup({}).dxValidator({
                 validationGroup: ValidarGestionCiudades,
-                //VERIFICAR LAS VALIDACIONES DEL CAMPO
                 validationRules: [
                 {
                     type: 'required',
-                    message: 'Debe indicar la zona.'
+                    message: 'Zona requerida.'
                 }]
             });
         },
@@ -328,11 +334,9 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         validationGroup: ValidarGestionCiudades,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la zona."
+            message: "Zona requerida."
         }]
     });
-
-
 
     // Ciudad
     CargarListaLookup("/api/Ciudades/ConsultarDivisionesPoliticasNew/", "txtCiudad_Dane_Ciudad", "", "StrIdCodigo", "StrDescripcion");
@@ -349,11 +353,10 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
             $('#txtCiudad_Dane_Ciudad').dxLookup({}).dxValidator({
                 validationGroup: ValidarGestionCiudades,
-                //VERIFICAR LAS VALIDACIONES DEL CAMPO
                 validationRules: [
                 {
                     type: 'required',
-                    message: 'Debe indicar la ciudad Dane.'
+                    message: 'Ciudad Dane requerida.'
                 }]
             });
 
@@ -367,7 +370,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         validationGroup: ValidarGestionCiudades,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la ciudad Dane."
+            message: "Ciudad Dane requerida."
         }]
     });
 
@@ -436,55 +439,53 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         validationGroup: ValidarGestionCiudades,
         onClick: function (e) {
 
-            // Validar campo vacío
             $('#txtCiudad_Id').dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionCiudades,
-                //VERIFICAR LAS VALIDACIONES DEL CAMPO
                 validationRules: [
                 {
                     type: 'required',
-                    message: 'Ingrese el campo código'
+                    message: 'Código requerido.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 50,
-                    min: 0,
-                    message: "El código no puede ser mayor a 50 caracteres."
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
                 }]
             });
 
-            // Validar campo vacío
             $('#txtCiudad_Descripcion').dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionCiudades,
-                //VERIFICAR LAS VALIDACIONES DEL CAMPO
                 validationRules: [
                 {
                     type: 'required',
-                    message: 'Debe indicar la descripción.'
+                    message: 'Descripción requerida.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 50,
-                    min: 0,
-                    message: "La descripción no puede ser mayor a 50 caracteres."
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
                 }]
             });
 
             $('#txtCiudad_Zonas').dxLookup({}).dxValidator({
                 validationGroup: ValidarGestionCiudades,
-                //VERIFICAR LAS VALIDACIONES DEL CAMPO
                 validationRules: [
                 {
                     type: 'required',
-                    message: 'Debe indicar la zona.'
+                    message: 'Zona requerida.'
                 }]
             });
 
             $('#txtCiudad_Dane_Ciudad').dxLookup({}).dxValidator({
                 validationGroup: ValidarGestionCiudades,
-                //VERIFICAR LAS VALIDACIONES DEL CAMPO
                 validationRules: [
                 {
                     type: 'required',
-                    message: 'Debe indicar la ciudad Dane.'
+                    message: 'Ciudad Dane requerida.'
                 }]
             });
 

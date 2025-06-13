@@ -277,48 +277,41 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
         label: "Código",
         accessKey: 'CategoriasProd_StrIdCategoria',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_CategoriasProd_StrIdCategoria = data.value;
-
-            // Validar campo vacío
-            if (Datos_CategoriasProd_StrIdCategoria == '' || Datos_CategoriasProd_StrIdCategoria == null || Datos_CategoriasProd_StrIdCategoria.length > 50) {
-                $('#txtCategoriasProd_StrIdCategoria').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriasProd,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCategoriasProd_StrIdCategoria').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCategoriasProd,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == 'Nuevo') {
-        //        MaestroExiste_v2(AlmacenCategoriasProd, 'StrIdCategoria', data.component._changedValue, 'CategoriasProd');
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionCategoriasProd,
         validationRules: [
         {
             type: 'required',
             message: 'Código requerido.'
-        },
-        {
-            type: "stringLength",
+        }, {
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "Código permite máximo 50 caracteres."
-        }
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtCategoriasProd_StrDescripcion').dxTextBox({
@@ -326,28 +319,20 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
         label: "Descripción",
         accessKey: 'CategoriasProd_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_CategoriasProd_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_CategoriasProd_StrDescripcion == '' || Datos_CategoriasProd_StrDescripcion == null || Datos_CategoriasProd_StrIdCategoria.length > 256) {
-                $('#txtCategoriasProd_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriasProd,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 256,
-                        min: 1,
-                        message: "Descripción permite máximo 256 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCategoriasProd_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCategoriasProd,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCategoriasProd,
@@ -355,14 +340,12 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
         {
             type: 'required',
             message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 256,
+        }, {
+            type: 'stringLength',
+            max: 50,
             min: 1,
-            message: "Descripción permite máximo 256 caracteres."
-        }
-        ]
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     CargarListaLookup("/api/CategoriasProd/ConsultarNew?valida_permiso=false", "txtMaestroCategorias_CodigoPadre", "", "StrIdCategoria", "StrDescripcion");
@@ -376,22 +359,13 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
         },
         onValueChanged: function (data) {
             Datos_CategoriasProd_StrIdCategoriaPadre = data.value;
-
-            if (Datos_CategoriasProd_StrIdCategoriaPadre == '' || Datos_CategoriasProd_StrIdCategoriaPadre == null) {
-                $('#txtMaestroCategorias_CodigoPadre').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriasProd,
-                    validationRules: [{
-                        type: "required",
-                        message: "Código Padre requerido."
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código Padre permite máximo 50 caracteres."
-                    }]
-                });
-            }
+            $('#txtMaestroCategorias_CodigoPadre').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionCategoriasProd,
+                validationRules: [{
+                    type: "required",
+                    message: "Código Padre requerido."
+                }]
+            });
         },
         onClosed: function (data) {
             setTimeout(function () { $('#txtCategoriasProd_IntEstado').focus(); }, 100);
@@ -401,12 +375,6 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
         validationRules: [{
             type: "required",
             message: "Código Padre requerido."
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Código Padre permite máximo 50 caracteres."
         }]
     });
 
@@ -415,31 +383,8 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
         text: "Estado",
         accessKey: 'CategoriasProd_IntEstado',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_CategoriasProd_IntEstado = data.value;
-
-            // Validar campo vacío
-            if (Datos_CategoriasProd_IntEstado == '' || Datos_CategoriasProd_IntEstado == null) {
-                $('#txtCategoriasProd_IntEstado').dxCheckBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriasProd,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    //validationRules: [
-                    //{
-                    //    type: 'required',
-                    //    message: 'Estado requerido.'
-                    //},
-                    //]
-                });
-            }
         },
-    }).dxValidator({
-        validationGroup: ValidarGestionCategoriasProd,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Estado requerido.'
-        },
-        ]
     });
 
     $('#txtCategoriasProd_IntMenu').dxCheckBox({
@@ -447,34 +392,9 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
         text: "En menu",
         accessKey: 'CategoriasProd_IntMenu',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_CategoriasProd_IntMenu = data.value;
-
-            // Validar campo vacío
-            if (Datos_CategoriasProd_IntMenu == '' || Datos_CategoriasProd_IntMenu == null) {
-                $('#txtCategoriasProd_IntMenu').dxCheckBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriasProd,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    //validationRules: [
-                    //{
-                    //    type: 'required',
-                    //    message: 'En Menu requerido.'
-                    //},
-                    //]
-                });
-            }
         },
-    }).dxValidator({
-        validationGroup: ValidarGestionCategoriasProd,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'En Menu requerido.'
-        },
-        ]
     });
-
-
 
     // Botón Guardar
     $("#BtnGuardarCategoriasProd").dxButton({
@@ -484,45 +404,37 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
         type: "default",
         validationGroup: ValidarGestionCategoriasProd,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_CategoriasProd_StrIdCategoria == '' || Datos_CategoriasProd_StrIdCategoria == null) {
-                $('#txtCategoriasProd_StrIdCategoria').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriasProd,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCategoriasProd_StrIdCategoria').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCategoriasProd,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_CategoriasProd_StrDescripcion == '' || Datos_CategoriasProd_StrDescripcion == null) {
-                $('#txtCategoriasProd_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCategoriasProd,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 256,
-                        min: 1,
-                        message: "Descripción permite máximo 256 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtCategoriasProd_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCategoriasProd,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

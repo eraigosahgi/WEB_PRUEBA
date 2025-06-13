@@ -257,46 +257,41 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         tabIndex: codpermiso_EstacionesPos + '0',
         accessKey: 'EstacionesPos_StrIdEstacion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_EstacionesPos_StrIdEstacion = data.value;
-
-            // Validar campo vacío
-            if (Datos_EstacionesPos_StrIdEstacion == '' || Datos_EstacionesPos_StrIdEstacion == null || Datos_EstacionesPos_StrIdEstacion.length > 50) {
-                $('#txtEstacionesPos_StrIdEstacion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstacionesPos,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }]
-                });
-            }
+            $('#txtEstacionesPos_StrIdEstacion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionEstacionesPos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == 'Nuevo') {
-        //        MaestroExiste_v2(AlmacenEstacionesPos, 'StrIdEstacion', data.component._changedValue, 'EstacionesPos');
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionEstacionesPos,
         validationRules: [
         {
             type: 'required',
-            message: 'Código requerido(a)'
-        },
-        {
-            type: "stringLength",
+            message: 'Código requerido.'
+        }, {
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "Código permite máximo 50 caracteres."
-        }
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtEstacionesPos_StrDescripcion').dxTextBox({
@@ -304,42 +299,33 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         tabIndex: codpermiso_EstacionesPos + '1',
         accessKey: 'EstacionesPos_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_EstacionesPos_StrDescripcion = data.value;
-
-            // Validar campo
-            if (Datos_EstacionesPos_StrDescripcion == '' || Datos_EstacionesPos_StrDescripcion == null || Datos_EstacionesPos_StrDescripcion.length > 50) {
-                $('#txtEstacionesPos_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstacionesPos,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtEstacionesPos_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionEstacionesPos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionEstacionesPos,
         validationRules: [
         {
             type: 'required',
-            message: 'Descripción requerido(a)'
-        },
-        {
-            type: "stringLength",
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     $('#txtEstacionesPos_StrSerial').dxTextBox({
@@ -347,22 +333,16 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         tabIndex: codpermiso_EstacionesPos + '2',
         accessKey: 'EstacionesPos_StrSerial',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_EstacionesPos_StrSerial = data.value;
-
-            // Validar campo
-            if (Datos_EstacionesPos_StrSerial != null && Datos_EstacionesPos_StrSerial.length > 50) {
-                $('#txtEstacionesPos_StrSerial').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstacionesPos,
-                    validationRules: [
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        message: "Serial permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtEstacionesPos_StrSerial').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionEstacionesPos,
+                validationRules: [
+                {
+                    type: "stringLength",
+                    max: 50,
+                    message: "Serial no puede ser mayor a 50 caracteres."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionEstacionesPos,
@@ -370,7 +350,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         {
             type: "stringLength",
             max: 50,
-            message: "Serial permite máximo 50 caracteres."
+            message: "Serial no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -379,21 +359,16 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         tabIndex: codpermiso_EstacionesPos + '3',
         accessKey: 'EstacionesPos_StrUbicacion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_EstacionesPos_StrUbicacion = data.value;
-
-            // Validar campo
-            if (Datos_EstacionesPos_StrUbicacion != null && Datos_EstacionesPos_StrUbicacion.length > 50) {
-                $('#txtEstacionesPos_StrUbicacion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstacionesPos,
-                    validationRules: [
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        message: "Ubicación permite máximo 50 caracteres."
-                    }]
-                });
-            }
+            $('#txtEstacionesPos_StrUbicacion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionEstacionesPos,
+                validationRules: [
+                {
+                    type: "stringLength",
+                    max: 50,
+                    message: "Ubicación no puede ser mayor a 50 caracteres."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionEstacionesPos,
@@ -401,7 +376,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         {
             type: "stringLength",
             max: 50,
-            message: "Ubicación permite máximo 50 caracteres."
+            message: "Ubicación no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -416,21 +391,15 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         },
         accessKey: 'EstacionesPos_StrEstablecimiento',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_EstacionesPos_StrEstablecimiento = data.value;
-
-            // Validar campo vacío
-            if (Datos_EstacionesPos_StrEstablecimiento == '' || Datos_EstacionesPos_StrEstablecimiento == null) {
-                $('#txtEstacionesPos_StrEstablecimiento').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionEstacionesPos,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Establecimiento requerido(a)'
-                    }]
-                });
-            }
-
+            $('#txtEstacionesPos_StrEstablecimiento').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionEstacionesPos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Establecimiento requerido.'
+                }]
+            });
         },
         onClosed: function (data) {
             //Se obtiene el index actual
@@ -442,7 +411,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         validationRules: [
         {
             type: 'required',
-            message: 'Establecimiento requerido(a)'
+            message: 'Establecimiento requerido.'
         }]
     });
 
@@ -456,43 +425,34 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         type: "default",
         validationGroup: ValidarGestionEstacionesPos,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_EstacionesPos_StrIdEstacion == '' || Datos_EstacionesPos_StrIdEstacion == null) {
-                $('#txtEstacionesPos_StrIdEstacion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstacionesPos,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    }]
-                });
-            }
+            $('#txtEstacionesPos_StrIdEstacion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionEstacionesPos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_EstacionesPos_StrDescripcion == '' || Datos_EstacionesPos_StrDescripcion == null) {
-                $('#txtEstacionesPos_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstacionesPos,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
-                    }]
-                });
-            }
+            $('#txtEstacionesPos_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionEstacionesPos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }]
+            });
 
 
-            // Validar campo vacío
-            if (Datos_EstacionesPos_StrEstablecimiento == '' || Datos_EstacionesPos_StrEstablecimiento == null) {
-                $('#txtEstacionesPos_StrEstablecimiento').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionEstacionesPos,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Establecimiento requerido(a)'
-                    },
-                    ]
-                });
-            }
+            $('#txtEstacionesPos_StrEstablecimiento').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionEstacionesPos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Establecimiento requerido.'
+                },
+                ]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

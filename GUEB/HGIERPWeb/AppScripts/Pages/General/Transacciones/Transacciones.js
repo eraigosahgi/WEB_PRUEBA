@@ -2030,36 +2030,39 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         onValueChanged: function (data) {
             Datos_Codigo = data.value;
 
-            if (Datos_Codigo == '' || Datos_Codigo == null || Datos_Codigo.length > 50) {
                 $('#TxtTransaccion_Codigo').dxTextBox({}).dxValidator({
                     validationGroup: GrupoValidarTransaccionGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "El código es requerido."
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
                     }, {
-                        type: "stringLength",
+                        type: 'stringLength',
                         max: 50,
                         min: 1,
-                        message: "El valor en letras no puede ser mayor a 50 caracteres."
+                        message: "Código no puede ser mayor a 50 caracteres."
+                    }, {
+                        type: "pattern",
+                        pattern: "^[a-zA-Z0-9]+$",
+                        message: "Código no permite caracteres especiales."
                     }]
                 });
-            }
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == "Nuevo") {
-        //        MaestroExiste(AlmacenTransacciones, "IntIdTransaccion", "StrDescripcion", data.component._changedValue);
-        //    }
-        //}
     }).dxValidator({
         validationGroup: GrupoValidarTransaccionGestion,
-        validationRules: [{
-            type: "required",
-            message: "El código es requerido."
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "El valor en letras no puede ser mayor a 50 caracteres."
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -2071,20 +2074,18 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         onValueChanged: function (data) {
             Datos_Descripcion = data.value;
 
-            if (Datos_Descripcion == '' || Datos_Descripcion == null || Datos_Descripcion.length > 50) {
                 $('#TxtTransaccion_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: GrupoValidarTransaccionGestion,
                     validationRules: [{
                         type: "required",
-                        message: "La descripción es requerida."
+                        message: "Descripción requerida."
                     }, {
                         type: "stringLength",
                         max: 50,
                         min: 1,
-                        message: "El valor en letras no puede ser mayor a 50 caracteres"
+                        message: "Descripción no puede ser mayor a 50 caracteres."
                     }]
                 });
-            }
         },
         onKeyDown: function (data) {
             if (data.event.keyCode == "13") {
@@ -2096,12 +2097,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         validationGroup: GrupoValidarTransaccionGestion,
         validationRules: [{
             type: "required",
-            message: "La descripción es requerida."
+            message: "Descripción requerida."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El valor en letras no puede ser mayor a 50 caracteres"
+            message: "Descripción no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -5950,27 +5951,35 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         type: "default",
         validationGroup: GrupoValidarTransaccionGestion,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_Codigo == '' || Datos_Codigo == null) {
-                $('#TxtTransaccion_Codigo').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTransaccionGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "El código es requerido."
-                    }]
-                });
-            }
+            $('#TxtTransaccion_Codigo').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTransaccionGestion,
+                validationRules: [{
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Descripcion == '' || Datos_Descripcion == null) {
-                $('#TxtTransaccion_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTransaccionGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "La descripción es requerida."
-                    }]
-                });
-            }
+            $('#TxtTransaccion_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTransaccionGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Descripción requerida."
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

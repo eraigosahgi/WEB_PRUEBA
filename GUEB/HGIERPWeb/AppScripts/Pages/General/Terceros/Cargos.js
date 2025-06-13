@@ -235,43 +235,41 @@ app.controller('GestionCargosController', function GestionCargosController($scop
         tabIndex: codpermiso_Cargos + '0',
         accessKey: 'Cargos_StrIdCargo',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Cargos_StrIdCargo = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cargos_StrIdCargo == '' || Datos_Cargos_StrIdCargo == null || Datos_Cargos_StrIdCargo.length > 50) {
-                $('#txtCargos_StrIdCargo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCargos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Código requerido(a)'
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Código permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            $('#txtCargos_StrIdCargo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCargos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCargos,
         validationRules: [
-            {
-                type: 'required',
-                message: 'Código requerido(a)'
-            },
-            {
-                type: "stringLength",
-                max: 50,
-                min: 1,
-                message: "Código permite máximo 50 caracteres."
-            }
-        ]
+        {
+            type: "required",
+            message: "Código requerido."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtCargos_StrNombre').dxTextBox({
@@ -279,43 +277,33 @@ app.controller('GestionCargosController', function GestionCargosController($scop
         tabIndex: codpermiso_Cargos + '1',
         accessKey: 'Cargos_StrNombre',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Cargos_StrNombre = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cargos_StrNombre == '' || Datos_Cargos_StrNombre == null || Datos_Cargos_StrNombre.length > 50) {
-                $('#txtCargos_StrNombre').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCargos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Descripción requerido(a)'
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Descripción permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            $('#txtCargos_StrNombre').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCargos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionCargos,
         validationRules: [
-            {
-                type: 'required',
-                message: 'Descripción requerido(a)'
-            },
-            {
-                type: "stringLength",
-                max: 50,
-                min: 1,
-                message: "Descripción permite máximo 50 caracteres."
-            }
-        ]
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     $('#txtCargos_TxtFunciones').dxTextArea({
@@ -346,45 +334,38 @@ app.controller('GestionCargosController', function GestionCargosController($scop
         type: "default",
         validationGroup: ValidarGestionCargos,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_Cargos_StrIdCargo == '' || Datos_Cargos_StrIdCargo == null) {
-                $('#txtCargos_StrIdCargo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCargos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Código requerido(a)'
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Código permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
 
-            // Validar campo vacío
-            if (Datos_Cargos_StrNombre == '' || Datos_Cargos_StrNombre == null) {
-                $('#txtCargos_StrNombre').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCargos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Descripción requerido(a)'
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Descripción permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            $('#txtCargos_StrIdCargo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCargos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
+
+            $('#txtCargos_StrNombre').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCargos,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

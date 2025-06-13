@@ -297,43 +297,39 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         accessKey: "StrIdVendedor",
         onValueChanged: function (data) {
             Datos_Vendedor_StrIdVendedor = data.value;
-
-            // Validar campo vacío
-            if (Datos_Vendedor_StrIdVendedor == '' || Datos_Vendedor_StrIdVendedor == null || Datos_Vendedor_StrIdVendedor.length > 50) {
-                $('#txtVendedor_Codigo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVendedores,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del Vendedor.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del Vendedor no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtVendedor_Codigo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionVendedores,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //	if (Proceso == "Nuevo") {
-        //		MaestroExiste(AlmacenVendedores, "StrIdVendedor", "StrNombre", data.component._changedValue);
-        //	}
-        //}
-
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
-        validationRules: [{
-            type: "required",
-            message: "Debe Indicar el código del Vendedor."
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "El código del Vendedor no puede ser mayor a 50 caracteres."
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -344,37 +340,31 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         name: "controlNombre",
         onValueChanged: function (data) {
             Datos_Vendedor_StrNombre = data.value;
-
-            // Validar campo vacío
-            if (Datos_Vendedor_StrNombre == '' || Datos_Vendedor_StrNombre == null || Datos_Vendedor_StrNombre.length > 50) {
-                $('#txtVendedores_Nombre').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVendedores,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el nombre del Vendedor.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El nombre del Vendedor no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtVendedores_Nombre').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionVendedores,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Nombre requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Nombre no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionVendedores,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar el nombre del Vendedor."
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Nombre requerido.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "El nombre del Vendedor no puede ser mayor a 50 caracteres."
+            message: 'Nombre no puede ser mayor a 50 caracteres.'
         }]
     });
 
@@ -435,7 +425,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
             type: "stringLength",
             max: 6,
             min: 0,
-            message: "La Lista de Precios no permite más de 6 dígitos."
+            message: "Lista de Precios no permite más de 6 dígitos."
         }]
     });
 
@@ -484,18 +474,14 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         },
         onValueChanged: function (data) {
             Datos_Vendedor_StrSucursal = data.value;
-
-            //Validar campo vacio
-            if (Datos_Vendedor_StrSucursal == '' || Datos_Vendedor_StrSucursal == null) {
-                $('#txtVendedores_Sucursal').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionVendedores,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar la sucursal del Vendedor.'
-                    }]
-                });
-            }
+            $('#txtVendedores_Sucursal').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionVendedores,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Sucursal requerida.'
+                }]
+            });
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101233);
@@ -541,57 +527,46 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
         validationGroup: ValidarGestionVendedores,
         onClick: function (e) {
 
-            // Validar campo vacío
-            if (Datos_Vendedor_StrIdVendedor == '' || Datos_Vendedor_StrIdVendedor == null || Datos_Vendedor_StrIdVendedor.length > 50) {
-                $('#txtVendedor_Codigo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVendedores,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del Vendedor.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El código del Vendedor no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtVendedor_Codigo').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionVendedores,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Vendedor_StrNombre == '' || Datos_Vendedor_StrNombre == null || Datos_Vendedor_StrNombre.length > 50) {
-                $('#txtVendedores_Nombre').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVendedores,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar el nombre del Vendedor.'
-                    },
-                    {
-                        type: 'stringLength',
-                        max: 50,
-                        min: 1,
-                        message: 'El nombre del Vendedor no puede ser mayor a 50 caracteres.'
-                    }
-                    ]
-                });
-            }
+            $('#txtVendedores_Nombre').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionVendedores,
+                validationRules: [
+               {
+                    type: 'required',
+                    message: 'Nombre requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Nmobre no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
-            //Validar campo vacio
-            if (Datos_Vendedor_StrSucursal == '' || Datos_Vendedor_StrSucursal == null) {
-                $('#txtVendedores_Sucursal').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionVendedores,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar la sucursal del Vendedor.'
-                    }]
-                });
-            }
+            $('#txtVendedores_Sucursal').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionVendedores,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Sucursal requerida.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -609,8 +584,6 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
             VendedoresIrAConsulta();
         }
     });
-
-
 
     //Guardar Vendedores
     function GuardarVendedores() {

@@ -244,48 +244,41 @@ app.controller('GestionTallasController', function GestionTallasController($scop
         label: "Código",
         accessKey: 'Tallas_StrIdTalla',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Tallas_StrIdTalla = data.value;
-
-            // Validar campo vacío
-            if (Datos_Tallas_StrIdTalla == '' || Datos_Tallas_StrIdTalla == null || Datos_Tallas_StrIdTalla.length > 50) {
-                $('#txtTallas_StrIdTalla').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTallas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtTallas_StrIdTalla').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTallas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == 'Nuevo') {
-        //        MaestroExiste_v2(AlmacenTallas, 'StrIdTalla', data.component._changedValue, 'Tallas');
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionTallas,
         validationRules: [
         {
             type: 'required',
-            message: 'Código requerido(a)'
-        },
-        {
-            type: "stringLength",
+            message: 'Código requerido.'
+        }, {
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "Código permite máximo 50 caracteres."
-        }
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtTallas_StrDescripcion').dxTextBox({
@@ -293,43 +286,33 @@ app.controller('GestionTallasController', function GestionTallasController($scop
         label: "Descripción",
         accessKey: 'Tallas_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Tallas_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Tallas_StrDescripcion == '' || Datos_Tallas_StrDescripcion == null || Datos_Tallas_StrDescripcion.length > 50) {
-                $('#txtTallas_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTallas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-        },
+            $('#txtTallas_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTallas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
+    },
     }).dxValidator({
         validationGroup: ValidarGestionTallas,
         validationRules: [
         {
             type: 'required',
-            message: 'Descripción requerido(a)'
-        },
-        {
-            type: "stringLength",
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     $('#txtTallas_IntOrden').dxTextBox({
@@ -337,40 +320,30 @@ app.controller('GestionTallasController', function GestionTallasController($scop
         label: "Orden",
         accessKey: 'Tallas_IntOrden',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Tallas_IntOrden = data.value;
-
-            // Validar campo vacío
-            if (Datos_Tallas_IntOrden == '' || Datos_Tallas_IntOrden == null) {
-                $('#txtTallas_IntOrden').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTallas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Orden requerido(a)'
-                    },
-                    {
-                        type: 'numeric'
-                    }
-                    ]
-                });
-            }
+            $('#txtTallas_IntOrden').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTallas,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Orden requerido.'
+                },
+                {
+                    type: 'numeric'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionTallas,
         validationRules: [
         {
             type: 'required',
-            message: 'Orden requerido(a)'
+            message: 'Orden requerido.'
         },
         {
             type: 'numeric'
-        }
-        ]
+        }]
     });
-
-
 
     // Botón Guardar
     $("#BtnGuardarTallas").dxButton({
@@ -380,63 +353,49 @@ app.controller('GestionTallasController', function GestionTallasController($scop
         type: "default",
         validationGroup: ValidarGestionTallas,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_Tallas_StrIdTalla == '' || Datos_Tallas_StrIdTalla == null) {
                 $('#txtTallas_StrIdTalla').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionTallas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
+                        message: 'Código requerido.'
+                    }, {
+                        type: 'stringLength',
                         max: 50,
                         min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
+                        message: "Código no puede ser mayor a 50 caracteres."
+                    }, {
+                        type: "pattern",
+                        pattern: "^[a-zA-Z0-9]+$",
+                        message: "Código no permite caracteres especiales."
+                    }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Tallas_StrDescripcion == '' || Datos_Tallas_StrDescripcion == null) {
                 $('#txtTallas_StrDescripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionTallas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
+                        message: 'Descripción requerida.'
+                    }, {
+                        type: 'stringLength',
                         max: 50,
                         min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
+                        message: 'Descripción no puede ser mayor a 50 caracteres.'
+                    }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Tallas_IntOrden == '' || Datos_Tallas_IntOrden == null) {
                 $('#txtTallas_IntOrden').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionTallas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'Orden requerido(a)'
+                        message: 'Orden requerido.'
                     },
                     {
                         type: "numeric"
-                    }
-                    ]
+                    }]
                 });
-            }
-
 
 
             var result = e.validationGroup.validate();

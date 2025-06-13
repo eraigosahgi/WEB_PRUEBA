@@ -721,52 +721,39 @@ app.controller('GestionProductosController', function GestionProductosController
             }
         },
         onValueChanged: function (data) {
-            Datos_Producto_StrIdProducto = data.value;// .replace(/ /g, "");
-            //$("#txtIdProducto").dxTextBox({ value: Datos_Producto_StrIdProducto });
-
-            // Validar campo vacío
-            if (Datos_Producto_StrIdProducto == '' || Datos_Producto_StrIdProducto == null) {
-                $('#txtIdProducto').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionProductos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: "required",
-                        message: "Debe Indicar el Código del Producto."
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "El código del Producto no puede ser mayor a 50 caracteres."
-                    }
-                    ]
-                });
-            }
-        },
-        onFocusOut: function (data) {
-
-            //if (Proceso == "Nuevo") {
-            //    MaestroExiste(AlmacenProductos, "StrIdProducto", "StrDescripcion", data.component._changedValue);
-            //}
-
-            if (EsCaracterEspecial(data.component._changedValue)) {
-                $("#txtIdProducto").dxTextBox({ value: '' });
-
-                $("#txtStrIdProducto").focus();
-                LoadSwalBasic('error', 'Notificación', "El codigo del producto no puede contener caracteres especiales, solo debe incluir numero y letras", 'btn btn-danger', 'Aceptar');
-            }
+            Datos_Producto_StrIdProducto = data.value;
+            $('#txtIdProducto').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionProductos,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar el Código del Producto."
+            message: "Código requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código del Producto no puede ser mayor a 50 caracteres."
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -777,57 +764,31 @@ app.controller('GestionProductosController', function GestionProductosController
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Producto_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Producto_StrDescripcion == '' || Datos_Producto_StrDescripcion == null) {
-                $('#txtProducto_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionProductos,
-                    validationRules: [
-                    {
-                        type: "required",
-                        message: "Debe Indicar la descripción del Producto."
-                    },
-                    {
-                        type: "stringLength",
-                        max: 255,
-                        min: 1,
-                        message: "La descripción del Producto no puede ser mayor a 255 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtProducto_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionProductos,
+                validationRules: [{
+                    type: "required",
+                    message: 'Descripción requerida.'
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar la descripción del Producto."
+            message: 'Descripción requerida.'
         }, {
             type: "stringLength",
-            max: 255,
-            min: 1,
-            message: "La descripción del Producto no puede ser mayor a 255 caracteres."
+            max: 50,
+            min: 0,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
-
-    ////Lineas
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Titulo: 'Línea',
-    //    Nombre: 'Linea',
-    //    urlapi: '/api/Lineas/ConsultarNew?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    //index: 100,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    Campo_Codigo: "StrIdLinea",
-    //    Campo_Descripcion: "StrDescripcion",
-    //    //Grupo_Validacion: "ValidarGestionProductos"
-    //}).then(function (Datos) {
-    //    $scope.txtMaestroProductos_Linea = Datos;
-    //    setTimeout(function () {
-    //        Bloquear_Linea();
-    //    }, 1400);
-    //});
 
     CargarListaLookup("/api/Lineas/ConsultarNew?valida_permiso=false", "txtProductos_StrLinea", "", "StrIdLinea", "StrDescripcion", 23101152);
     $("#txtProductos_StrLinea").dxLookup({
@@ -840,21 +801,19 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (data) {
             Datos_Producto_StrLinea = data.value;
 
-            if (Datos_Producto_StrLinea == '' || Datos_Producto_StrLinea == null) {
                 $('#txtProductos_StrLinea').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Linea requerido."
+                        message: "Linea requerida."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Linea requerido."
+            message: "Linea requerida."
         }]
     });
 
@@ -869,21 +828,19 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (data) {
             Datos_Producto_StrGrupo = data.value;
 
-            if (Datos_Producto_StrGrupo == '' || Datos_Producto_StrGrupo == null) {
                 $('#txtProductos_StrGrupo').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Grupo requerido."
+                        message: "Grupo requerido."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Grupo requerido."
+            message: "Grupo requerido."
         }]
     });
 
@@ -900,21 +857,19 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_StrClase = e.value;
 
-            if (Datos_Producto_StrClase == '' || Datos_Producto_StrClase == null) {
                 $('#txtMaestroProductos_Clase').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Clase requerido."
+                        message: "Clase requerido."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Clase requerido."
+            message: "Clase requerido."
         }]
     });
 
@@ -929,21 +884,19 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_StrTipo = e.value;
 
-            if (Datos_Producto_StrTipo == '' || Datos_Producto_StrTipo == null) {
                 $('#txtMaestroProductos_Tipo').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Tipo requerido."
+                        message: "Tipo requerido."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Tipo requerido."
+            message: "Tipo requerido."
         }]
     });
 
@@ -958,21 +911,19 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_StrUnidad = e.value;
 
-            if (Datos_Producto_StrUnidad == '' || Datos_Producto_StrUnidad == null) {
                 $('#txtMaestroProductos_Unidad').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Unidad requerido."
+                        message: "Unidad requerida."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Unidad requerido."
+            message: "Unidad requerida."
         }]
     });
 
@@ -987,38 +938,21 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_StrUndCompra = e.value;
 
-            if (Datos_Producto_StrUndCompra == '' || Datos_Producto_StrUndCompra == null) {
                 $('#txtMaestroProductos_UnidadCompra').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Unidad Compra requerido."
+                        message: "Unidad Compra requerida."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Unidad Compra requerido."
+            message: "Unidad Compra requerida."
         }]
     });
-
-    //Tarifas Iva
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Titulo: 'Tarifa IVA',
-    //    Nombre: 'TarifaIva',
-    //    urlapi: '/api/TarifasIva/ObtenerLista?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    index: 23101153,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    Campo_Codigo: "IntIdIva",
-    //    Campo_Descripcion: "StrDescripcion",
-    //}).then(function (Datos) {
-    //    $scope.txtMaestroProductos_TarifaIva = Datos;
-    //});
 
     CargarListaLookup("/api/TarifasIva/ObtenerLista?valida_permiso=false", "txtMaestroProductos_TarifaIva", "", "IntIdIva", "StrDescripcion", 23101158);
     $("#txtMaestroProductos_TarifaIva").dxLookup({
@@ -1031,40 +965,21 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_IntIva = e.value;
 
-            if (Datos_Producto_IntIva == '' || Datos_Producto_IntIva == null) {
                 $('#txtMaestroProductos_TarifaIva').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Tarifa IVA requerido."
+                        message: "Tarifa IVA requerida."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Tarifa IVA requerido."
+            message: "Tarifa IVA requerida."
         }]
     });
-
-
-    //TarifasRteFte
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Titulo: 'Tarifa de retención en la fuente',
-    //    Nombre: 'TarifasRteFte',
-    //    urlapi: '/api/TarifasRetencion/ObtenerLista?valida_permiso=false',
-    //    Nombre_Function: "TeclaEnterProductos_TarifasRteFte();",
-    //    ValidarVacio: true,
-    //    index: 23101154,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    Campo_Codigo: "IntIdRetencion",
-    //    Campo_Descripcion: "StrDescripcion",
-    //}).then(function (Datos) {
-    //    $scope.txtMaestroProductos_TarifasRteFte = Datos;
-    //});
 
     CargarListaLookup("/api/TarifasRetencion/ObtenerLista?valida_permiso=false", "txtMaestroProductos_TarifasRteFte", "", "IntIdRetencion", "StrDescripcion", 23101159);
     $("#txtMaestroProductos_TarifasRteFte").dxLookup({
@@ -1077,38 +992,23 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_IntRetencion = e.value;
 
-            if (Datos_Producto_IntRetencion == '' || Datos_Producto_IntRetencion == null) {
                 $('#txtMaestroProductos_TarifasRteFte').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Tarifa de retención en la fuente requerido."
+                        message: "Tarifa de retención en la fuente requerida."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Tarifa de retención en la fuente requerido."
+            message: "Tarifa de retención en la fuente requerida."
         }]
     });
 
     //Moneda
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Nombre: 'Moneda',
-    //    urlapi: '/api/Monedas/ObtenerLista?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    index: 100,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    Campo_Codigo: "StrIdMoneda",
-    //    Campo_Descripcion: "StrDescripcion",
-    //}).then(function (Datos) {
-    //    $scope.txtMaestroProductos_Moneda = Datos;
-    //});
-
     CargarListaLookup("/api/Monedas/ObtenerLista?valida_permiso=false", "txtMaestroProductos_Moneda", "", "StrIdMoneda", "StrDescripcion", 23101160);
     $("#txtMaestroProductos_Moneda").dxLookup({
         label: "Moneda",
@@ -1120,38 +1020,23 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_StrMoneda = e.value;
 
-            if (Datos_Producto_StrMoneda == '' || Datos_Producto_StrMoneda == null) {
                 $('#txtMaestroProductos_Moneda').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Moneda requerido."
+                        message: "Moneda requerida."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Moneda requerido."
+            message: "Moneda requerida."
         }]
     });
 
     //Proveedor
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Nombre: 'Proveedor',
-    //    urlapi: '/api/Terceros/Obtener?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    index: 100,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    Campo_Codigo: "StrIdTercero",
-    //    Campo_Descripcion: "StrNombre",
-    //}).then(function (Datos) {
-    //    $scope.txtMaestroProductos_Proveedor = Datos;
-    //});
-
     CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "txtMaestroProductos_Proveedor", "", "StrIdTercero", "StrNombre", 23101161);
     $("#txtMaestroProductos_Proveedor").dxLookup({
         label: "Proveedor",
@@ -1163,39 +1048,23 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_StrProveedor = e.value;
 
-            if (Datos_Producto_StrProveedor == '' || Datos_Producto_StrProveedor == null) {
                 $('#txtMaestroProductos_Proveedor').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Proveedor requerido."
+                        message: "Proveedor requerido."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Proveedor requerido."
+            message: "Proveedor requerido."
         }]
     });
 
     //Tarifas Impuesto1
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Titulo: 'Tarifa impuesto1',
-    //    Nombre: 'TarifaImpto1',
-    //    urlapi: '/api/TarifasImpto1/ObtenerLista?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    index: 23101155,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    Campo_Codigo: "IntIdCodigo",
-    //    Campo_Descripcion: "StrDescripcion",
-    //}).then(function (Datos) {
-    //    $scope.txtMaestroProductos_TarifasImpuesto1 = Datos;
-    //});
-
     CargarListaLookup("/api/TarifasImpto1/ObtenerLista?valida_permiso=false", "txtMaestroProductos_TarifasImpuesto1", "", "IntIdCodigo", "StrDescripcion", 23101162);
     $("#txtMaestroProductos_TarifasImpuesto1").dxLookup({
         label: "Tarifa Impuesto 1",
@@ -1207,39 +1076,23 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_IntImpuesto1 = e.value;
 
-            if (Datos_Producto_IntImpuesto1 == '' || Datos_Producto_IntImpuesto1 == null) {
                 $('#txtMaestroProductos_TarifasImpuesto1').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Tarifa impuesto1 requerido."
+                        message: "Tarifa impuesto1 requerida."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Tarifa impuesto1 requerido."
+            message: "Tarifa impuesto1 requerida."
         }]
     });
 
     //Tarifas Impuesto2
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Titulo: 'Tarifa impuesto2',
-    //    Nombre: 'TarifaImpto2',
-    //    urlapi: '/api/TarifasImpto1/ObtenerLista?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    index: 23101155,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    Campo_Codigo: "IntIdCodigo",
-    //    Campo_Descripcion: "StrDescripcion",
-    //}).then(function (Datos) {
-    //    $scope.txtMaestroProductos_TarifasImpuesto2 = Datos;
-    //});
-
     CargarListaLookup("/api/TarifasImpto1/ObtenerLista?valida_permiso=false", "txtMaestroProductos_TarifasImpuesto2", "", "IntIdCodigo", "StrDescripcion", 23101163);
     $("#txtMaestroProductos_TarifasImpuesto2").dxLookup({
         label: "Tarifa Impuesto 2",
@@ -1251,21 +1104,19 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (e) {
             Datos_Producto_IntImpuesto2 = e.value;
 
-            if (Datos_Producto_IntImpuesto2 == '' || Datos_Producto_IntImpuesto2 == null) {
                 $('#txtMaestroProductos_TarifasImpuesto2').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Tarifa impuesto2 requerido."
+                        message: "Tarifa impuesto2 requerida."
                     }]
                 });
-            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Tarifa impuesto2 requerido."
+            message: "Tarifa impuesto2 requerida."
         }]
     });
 
@@ -1287,21 +1138,6 @@ app.controller('GestionProductosController', function GestionProductosController
         label: "Orden"
         //tabIndex: 23101166,
     });
-
-    //Prducto Principal
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Titulo: 'Producto principal',
-    //    Nombre: 'Producto_Principal',
-    //	urlapi: '/api/Productos/Obtener?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 100,
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9,
-    //	Campo_Codigo: "StrIdProducto",
-    //	Campo_Descripcion: "StrDescripcion",
-    //}).then(function (Datos) {
-    //	$scope.txtMaestroProductos_ProductoPrincipal = Datos;
-    //});
 
     $("#txtMaestroProductos_PrecioVenta").dxNumberBox({
         label: "Precio 1",
@@ -1484,7 +1320,6 @@ app.controller('GestionProductosController', function GestionProductosController
 
             Datos_Producto_IntCapturaCantidad = e.value;
 
-            if (Datos_Producto_IntCapturaCantidad == '' || Datos_Producto_IntCapturaCantidad == null) {
                 $('#txtMaestroProductos_Captura').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [
@@ -1494,7 +1329,6 @@ app.controller('GestionProductosController', function GestionProductosController
                     },
                     ]
                 });
-            }
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101185);
@@ -1525,7 +1359,6 @@ app.controller('GestionProductosController', function GestionProductosController
 
             Datos_Producto_IntAIU = e.value;
 
-            if (Datos_Producto_IntAIU == '' || Datos_Producto_IntAIU == null) {
                 $('#txtMaestroProductos_AIU').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [
@@ -1535,7 +1368,6 @@ app.controller('GestionProductosController', function GestionProductosController
                     },
                     ]
                 });
-            }
         },
         onClosed: function (data) {
             var index = $("#txtMaestroProductos_AIU").dxLookup("instance").option("tabIndex");
@@ -1550,21 +1382,6 @@ app.controller('GestionProductosController', function GestionProductosController
         },
         ]
     });
-
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Nombre: 'AIU',
-    //    urlapi: 'api/DatosFijos/AIUNew/',
-    //    ValidarVacio: true,
-    //    //index: 23101178,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //}).then(function (Datos) {
-    //    $scope.txtMaestroProductos_AIU = Datos;
-    //    txt_hgi_AIU = "0";
-    //    setTimeout(function () {
-    //        Bloquear_AIU();
-    //    }, 1400);
-    //});
 
     $("#txtMaestroProductos_Descuento2").dxNumberBox({
         label: "Desc. 2",
@@ -1771,91 +1588,79 @@ app.controller('GestionProductosController', function GestionProductosController
         type: "default",
         validationGroup: ValidarGestionProductos,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_Producto_StrIdProducto == '' || Datos_Producto_StrIdProducto == null) {
+
                 $('#txtIdProducto').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: "required",
-                        message: "Debe Indicar el Código del Producto."
-                    }
-                    ]
+                        message: "Código requerido."
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código no puede ser mayor a 50 caracteres."
+                    }, {
+                        type: "pattern",
+                        pattern: "^[a-zA-Z0-9]+$",
+                        message: "Código no permite caracteres especiales."
+                    }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Producto_StrDescripcion == '' || Datos_Producto_StrDescripcion == null) {
                 $('#txtProducto_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: "required",
-                        message: "Debe Indicar la descripción del Producto."
-                    }
-                    ]
+                        message: 'Descripción requerida.'
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 0,
+                        message: 'Descripción no puede ser mayor a 50 caracteres.'
+                    }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Producto_StrUnidad == '' || Datos_Producto_StrUnidad == null) {
                 $('#txtMaestroProductos_Unidad').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Unidad requerido."
+                        message: "Unidad requerida."
                     }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Producto_IntIva == '' || Datos_Producto_IntIva == null) {
                 $('#txtMaestroProductos_TarifaIva').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Tarifa IVA requerido."
+                        message: "Tarifa IVA requerida."
                     }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Producto_IntRetencion == '' || Datos_Producto_IntRetencion == null) {
                 $('#txtMaestroProductos_TarifasRteFte').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Tarifa de retención en la fuente requerido."
+                        message: "Tarifa de retención en la fuente requerida."
                     }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Producto_IntImpuesto1 == '' || Datos_Producto_IntImpuesto1 == null) {
                 $('#txtMaestroProductos_TarifasImpuesto1').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Tarifa impuesto1 requerido."
+                        message: "Tarifa impuesto1 requerida."
                     }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Producto_IntImpuesto2 == '' || Datos_Producto_IntImpuesto2 == null) {
                 $('#txtMaestroProductos_TarifasImpuesto2').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Tarifa impuesto2 requerido."
+                        message: "Tarifa impuesto2 requerida."
                     }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Producto_IntPrecioVenta == '' || Datos_Producto_IntPrecioVenta == null) {
                 $('#txtMaestroProductos_PrecioVenta').dxNumberBox({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
@@ -1863,10 +1668,7 @@ app.controller('GestionProductosController', function GestionProductosController
                         message: "Debe Indicar el precio o ingresar el valor cero(0)"
                     }]
                 });
-            }
 
-            // Validar campo vacío
-            if (Datos_Producto_IntAIU == '' || Datos_Producto_IntAIU == null) {
                 $('#txtMaestroProductos_AIU').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionProductos,
                     validationRules: [
@@ -1876,7 +1678,6 @@ app.controller('GestionProductosController', function GestionProductosController
                     },
                     ]
                 });
-            }
 
             // Validar campo vacio
             //if (txt_hgi_TarifaIva == '' || txt_hgi_TarifaIva == null) {
@@ -1900,82 +1701,61 @@ app.controller('GestionProductosController', function GestionProductosController
 
             if ($rootScope.Edicion >= 1) {
 
-                // Validar campo vacío
-                if (Datos_Producto_StrGrupo == '' || Datos_Producto_StrGrupo == null) {
                     $('#txtProductos_StrGrupo').dxLookup({}).dxValidator({
                         validationGroup: ValidarGestionProductos,
                         validationRules: [{
                             type: "required",
-                            message: "Campo Grupo requerido."
+                            message: "Grupo requerido."
                         }]
                     });
-                }
 
-                // Validar campo vacío
-                if (Datos_Producto_StrLinea == '' || Datos_Producto_StrLinea == null) {
                     $('#txtProductos_StrLinea').dxLookup({}).dxValidator({
                         validationGroup: ValidarGestionProductos,
                         validationRules: [{
                             type: "required",
-                            message: "Campo Linea requerido."
+                            message: "Linea requerida."
                         }]
                     });
-                }
 
-                // Validar campo vacío
-                if (Datos_Producto_StrClase == '' || Datos_Producto_StrClase == null) {
                     $('#txtMaestroProductos_Clase').dxLookup({}).dxValidator({
                         validationGroup: ValidarGestionProductos,
                         validationRules: [{
                             type: "required",
-                            message: "Campo Clase requerido."
+                            message: "Clase requerida."
                         }]
                     });
-                }
 
-                // Validar campo vacío
-                if (Datos_Producto_StrTipo == '' || Datos_Producto_StrTipo == null) {
                     $('#txtMaestroProductos_Tipo').dxLookup({}).dxValidator({
                         validationGroup: ValidarGestionProductos,
                         validationRules: [{
                             type: "required",
-                            message: "Campo Tipo requerido."
+                            message: "Tipo requerido."
                         }]
                     });
-                }
 
-                // Validar campo vacío
-                if (Datos_Producto_StrUndCompra == '' || Datos_Producto_StrUndCompra == null) {
                     $('#txtMaestroProductos_UnidadCompra').dxLookup({}).dxValidator({
                         validationGroup: ValidarGestionProductos,
                         validationRules: [{
                             type: "required",
-                            message: "Campo Unidad requerido."
+                            message: "Unidad requerida."
                         }]
                     });
-                }
 
-                // Validar campo vacío
-                if (Datos_Producto_StrMoneda == '' || Datos_Producto_StrMoneda == null) {
                     $('#txtMaestroProductos_Moneda').dxLookup({}).dxValidator({
                         validationGroup: ValidarGestionProductos,
                         validationRules: [{
                             type: "required",
-                            message: "Campo Moneda requerido."
+                            message: "Moneda requerida."
                         }]
                     });
-                }
 
-                // Validar campo vacío
-                if (Datos_Producto_StrProveedor == '' || Datos_Producto_StrProveedor == null) {
                     $('#txtMaestroProductos_Proveedor').dxLookup({}).dxValidator({
                         validationGroup: ValidarGestionProductos,
                         validationRules: [{
                             type: "required",
-                            message: "Campo Proveedor requerido."
+                            message: "Proveedor requerido."
                         }]
                     });
-                }
 
                 // Validar campo vacio
                 //if (txt_hgi_Clase == '' || txt_hgi_Clase == null) {
@@ -1999,8 +1779,6 @@ app.controller('GestionProductosController', function GestionProductosController
             }
 
             if ($rootScope.Edicion > 1) {
-                // Validar campo vacío
-                if (Datos_Producto_IntPorcentajeDscto1 == '' || Datos_Producto_IntPorcentajeDscto1 == null) {
                     $('#txtMaestroProductos_Descuento1').dxNumberBox({}).dxValidator({
                         validationGroup: ValidarGestionProductos,
                         validationRules: [{
@@ -2008,10 +1786,7 @@ app.controller('GestionProductosController', function GestionProductosController
                             message: "Debe Indicar el valor del descuento o ingresar el valor cero(0)"
                         }]
                     });
-                }
 
-                // Validar campo vacío
-                if (Datos_Producto_IntCapturaCantidad == '' || Datos_Producto_IntCapturaCantidad == null) {
                     $('#txtMaestroProductos_Captura').dxLookup({}).dxValidator({
                         validationGroup: ValidarGestionProductos,
                         validationRules: [
@@ -2021,8 +1796,6 @@ app.controller('GestionProductosController', function GestionProductosController
                         },
                         ]
                     });
-                }
-
             }
             var result = e.validationGroup.validate();
             if (result.isValid) {

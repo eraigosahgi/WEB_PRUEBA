@@ -284,32 +284,43 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         label: "Código",
         tabIndex: 25301170,
         accessKey: "IntIdTurno",
+        min: 0,
         onValueChanged: function (data) {
             Datos_Turnos_IntIdTurno = data.value;
 
             $("#txtTurno_Id").dxNumberBox({}).dxValidator({
                 validationGroup: ValidarGestionTurnos,
-                validationRules: [{
-                    type: "required",
-                    message: "Debe indicar el código"
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 3,
                     min: 1,
-                    message: "El código no puede ser mayor a 3 digitos"
+                    message: "Código no puede ser mayor a 3 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
                 }]
             });
         }
     }).dxValidator({
         validationGroup: ValidarGestionTurnos,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar el código"
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 3,
             min: 1,
-            message: "El código no puede ser mayor a 3 digitos"
+            message: "Código no puede ser mayor a 3 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -323,27 +334,29 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
 
             $("#txtTurno_Descripcion").dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionTurnos,
-                validationRules: [{
-                    type: "required",
-                    message: "Debe indicar la descripción"
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 50,
-                    min: 0,
-                    message: "La descripción no puede ser mayor a 50 caracteres"
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
                 }]
             });
         }
     }).dxValidator({
         validationGroup: ValidarGestionTurnos,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar la descripción"
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
-            min: 0,
-            message: "La descripción no puede ser mayor a 50 caracteres"
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
 
@@ -369,7 +382,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         validationGroup: ValidarGestionTurnos,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la hora inicial"
+            message: "Hora Inicial requerida."
         }]
     });
 
@@ -397,7 +410,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         validationGroup: ValidarGestionTurnos,
         validationRules: [{
             type: "required",
-            message: "Debe indicar la hora final"
+            message: "Hora Final requerida."
         }]
     });
 
@@ -451,28 +464,34 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
 
             $("#txtTurno_Id").dxNumberBox({}).dxValidator({
                 validationGroup: ValidarGestionTurnos,
-                validationRules: [{
-                    type: "required",
-                    message: "Debe indicar el código"
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 3,
                     min: 1,
-                    message: "El código no puede ser mayor a 3 digitos"
+                    message: "Código no puede ser mayor a 3 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
                 }]
             });
 
 
             $("#txtTurno_Descripcion").dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionTurnos,
-                validationRules: [{
-                    type: "required",
-                    message: "Debe indicar la descripción"
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
                 }, {
-                    type: "stringLength",
+                    type: 'stringLength',
                     max: 50,
-                    min: 0,
-                    message: "La descripción no puede ser mayor a 50 caracteres"
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
                 }]
             });
 
@@ -481,7 +500,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
                 validationGroup: ValidarGestionTurnos,
                 validationRules: [{
                     type: "required",
-                    message: "Debe indicar la hora inicial"
+                    message: "Hora Inicial requerida."
                 }]
             });
 
@@ -490,7 +509,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
                 validationGroup: ValidarGestionTurnos,
                 validationRules: [{
                     type: "required",
-                    message: "Debe indicar la hora final"
+                    message: "Hora Final requerida."
                 }]
             });
 

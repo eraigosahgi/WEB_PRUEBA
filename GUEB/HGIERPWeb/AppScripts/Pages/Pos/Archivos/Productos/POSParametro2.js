@@ -228,47 +228,41 @@ Datos_POSParametro2_StrDescripcion,
         tabIndex: codpermiso_POSParametro2 + '0',
         accessKey: 'POSParametro2_StrIdParametro',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_POSParametro2_StrIdParametro = data.value;
-
-            // Validar campo vacío
-            if (Datos_POSParametro2_StrIdParametro == '' || Datos_POSParametro2_StrIdParametro == null || Datos_POSParametro2_StrIdParametro.length > 50) {
-                $('#txtPOSParametro2_StrIdParametro').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionPOSParametro2,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtPOSParametro2_StrIdParametro').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionPOSParametro2,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == 'Nuevo') {
-        //        MaestroExiste_v2(AlmacenPOSParametro2, 'StrIdParametro', data.component._changedValue, 'POSParametro2');
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionPOSParametro2,
         validationRules: [
         {
-            type: 'required',
-            message: 'Código requerido(a)'
-        },
-        {
+            type: "required",
+            message: "Código requerido."
+        }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "Código permite máximo 50 caracteres."
-        }
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtPOSParametro2_StrDescripcion').dxTextBox({
@@ -276,45 +270,34 @@ Datos_POSParametro2_StrDescripcion,
         tabIndex: codpermiso_POSParametro2 + '1',
         accessKey: 'POSParametro2_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_POSParametro2_StrDescripcion = data.value;
-
-            // Validar campos
-            if (Datos_POSParametro2_StrDescripcion == '' || Datos_POSParametro2_StrDescripcion == null || Datos_POSParametro2_StrDescripcion.length > 50) {
-                $('#txtPOSParametro2_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionPOSParametro2,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtPOSParametro2_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionPOSParametro2,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionPOSParametro2,
         validationRules: [
         {
             type: 'required',
-            message: 'Descripción requerido(a)'
-        },
-        {
-            type: "stringLength",
+            message: 'Descripción requerida.'
+        }, {
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
-
-
 
     // Botón Guardar
     $("#BtnGuardarPOSParametro2").dxButton({
@@ -324,33 +307,37 @@ Datos_POSParametro2_StrDescripcion,
         type: "default",
         validationGroup: ValidarGestionPOSParametro2,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_POSParametro2_StrIdParametro == '' || Datos_POSParametro2_StrIdParametro == null) {
-                $('#txtPOSParametro2_StrIdParametro').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionPOSParametro2,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
-                    ]
-                });
-            }
+            $('#txtPOSParametro2_StrIdParametro').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionPOSParametro2,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_POSParametro2_StrDescripcion == '' || Datos_POSParametro2_StrDescripcion == null) {
-                $('#txtPOSParametro2_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionPOSParametro2,
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-
+            $('#txtPOSParametro2_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionPOSParametro2,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {

@@ -306,46 +306,42 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
     $("#txtIntIdTipoTercero").dxTextBox({
         label: "Código",
         tabIndex: 23101210,
-        //index: 101431000,
         accessKey: "IntIdTipoTercero",
         onValueChanged: function (data) {
             Datos_TipoTercero_IntIdTipoTercero = data.value;
-
-            // Validar campo vacío
-            if (Datos_TipoTercero_IntIdTipoTercero == '' || Datos_TipoTercero_IntIdTipoTercero == null || Datos_TipoTercero_IntIdTipoTercero.length > 50) {
-                $('#txtIntIdTipoTercero').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTiposTerceros,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del Tipo de Terceros.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtIntIdTipoTercero').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTiposTerceros,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         }, 
-        //onFocusOut: function (data) {
-        //    if (Proceso == "Nuevo") {
-        //        MaestroExiste(AlmacenTiposTerceros, "IntIdTipoTercero", "StrDescripcion", data.component._changedValue);
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionTiposTerceros,
-        validationRules: [{
+        validationRules: [
+        {
             type: "required",
-            message: "Debe Indicar el código del Tipo de Terceros."
+            message: "Código requerido."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
         }]
     });
 
@@ -357,37 +353,31 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
         name: "Descripcion",
         onValueChanged: function (data) {
             Datos_TipoTercero_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_TipoTercero_StrDescripcion == '' || Datos_TipoTercero_StrDescripcion == null || Datos_TipoTercero_StrDescripcion.length > 50) {
                 $('#txtTipoTerceros_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionTiposTerceros,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'Debe indicar la descripción del Tipo de Terceros.'
-                    },
-                    {
-                        type: "stringLength",
+                        message: 'Descripción requerida.'
+                    }, {
+                        type: 'stringLength',
                         max: 50,
                         min: 1,
-                        message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
-                    }
-                    ]
+                        message: 'Descripción no puede ser mayor a 50 caracteres.'
+                    }]
                 });
-            }
         }
     }).dxValidator({
         validationGroup: ValidarGestionTiposTerceros,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar la descripción del Tipo de Terceros."
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
         }, {
-            type: "stringLength",
+            type: 'stringLength',
             max: 50,
-            min: 0,
-            message: "La descripción del Tipo de Terceros no puede ser mayor a 50 caracteres."
+            min: 1,
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
 
@@ -423,21 +413,15 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
         label: "Lista Precios",
         accessKey: 'txtTiposTerceros_IntPrecio',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_TiposTerceros_IntPrecio = data.value;
-            // Validar campo vacío
-            if (Datos_TiposTerceros_IntPrecio == '' || Datos_TiposTerceros_IntPrecio == null) {
-                $('#txtTiposTerceros_IntPrecio').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionTiposTerceros,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Lista de precios requerida.'
-                    },
-                    ]
-                });
-            }
+            $('#txtTiposTerceros_IntPrecio').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionTiposTerceros,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Lista Precios requerida.'
+                }]
+            });
         },
         onClosed: function (data) {
             if ($scope.Edicion == 1) {
@@ -451,9 +435,8 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
         validationRules: [
         {
             type: 'required',
-            message: 'Lista de precios requerida.'
-        },
-        ]
+            message: 'Lista Precios requerida.'
+        }]
     });
 
     $("#txtTipoTerceros_Dias").dxNumberBox({
@@ -484,45 +467,46 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
         validationGroup: ValidarGestionTiposTerceros,
         onClick: function (e) {
 
-            // Validar campo vacío
-            if (Datos_TipoTercero_IntIdTipoTercero == '' || Datos_TipoTercero_IntIdTipoTercero == null) {
-                $('#txtIntIdTipoTercero').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTiposTerceros,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe Indicar el código del Tipo de Terceros.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtIntIdTipoTercero').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTiposTerceros,
+                validationRules: [
+                {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_TipoTercero_StrDescripcion == '' || Datos_TipoTercero_StrDescripcion == null) {
-                $('#txtTipoTerceros_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTiposTerceros,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción del Tipo de Terceros.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtTipoTerceros_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTiposTerceros,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
+
+            $('#txtTiposTerceros_IntPrecio').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionTiposTerceros,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Lista Precios requerida.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -677,7 +661,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
     LimpiarTiposTerceros = function () {
         Set_TiposTerceros_IntIdTipoTercero('', false);
         Set_TiposTerceros_StrDescripcion('', false);
-        Set_TiposTerceros_IntPrecio('', false);
+        Set_TiposTerceros_IntPrecio(0, false);
         Set_TiposTerceros_IntDias('', false);
 
         Proceso = "Nuevo";

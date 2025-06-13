@@ -245,48 +245,41 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
         tabIndex: codpermiso_Denominaciones + '0',
         accessKey: 'Denominaciones_StrIdDenominacion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Denominaciones_StrIdDenominacion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Denominaciones_StrIdDenominacion == '' || Datos_Denominaciones_StrIdDenominacion == null) {
-                $('#txtDenominaciones_StrIdDenominacion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDenominaciones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "El código no permite más de 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtDenominaciones_StrIdDenominacion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionDenominaciones,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == 'Nuevo') {
-        //        MaestroExiste_v2(AlmacenDenominaciones, 'StrIdDenominacion', data.component._changedValue, 'Denominaciones');
-        //    }
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionDenominaciones,
         validationRules: [
         {
-            type: 'required',
-            message: 'Código requerido.'
-        },
-        {
+            type: "required",
+            message: "Código requerido."
+        }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código no permite más de 50 caracteres."
-        }
-        ]
+            message: "Código no puede ser mayor a 50 caracteres."
+        }, {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "Código no permite caracteres especiales."
+        }]
     });
 
     $('#txtDenominaciones_StrDescripcion').dxTextBox({
@@ -294,28 +287,20 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
         tabIndex: codpermiso_Denominaciones + '1',
         accessKey: 'Denominaciones_StrDescripcion',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Denominaciones_StrDescripcion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Denominaciones_StrDescripcion == '' || Datos_Denominaciones_StrDescripcion == null) {
-                $('#txtDenominaciones_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDenominaciones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "La descripción no permite más de 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtDenominaciones_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionDenominaciones,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionDenominaciones,
@@ -323,17 +308,16 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
         {
             type: 'required',
             message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
+        }, {
+            type: 'stringLength',
             max: 50,
             min: 1,
-            message: "La descripción no permite más de 50 caracteres."
-        }
-        ]
+            message: 'Descripción no puede ser mayor a 50 caracteres.'
+        }]
     });
 
     $('#txtDenominaciones_IntValor').dxNumberBox({
+        min: 0,
         label: "Valor",
         tabIndex: codpermiso_Denominaciones + '2',
         accessKey: 'Denominaciones_IntValor',
@@ -342,22 +326,15 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
             precision: ptro_gen_porcentaje_decimales,
         },
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Denominaciones_IntValor = data.value;
-
-            // Validar campo vacío
-            if (Datos_Denominaciones_IntValor == '' || Datos_Denominaciones_IntValor == null) {
-                $('#txtDenominaciones_IntValor').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionDenominaciones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Valor requerido.'
-                    },
-                    ]
-                });
-            }
+            $('#txtDenominaciones_IntValor').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionDenominaciones,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Valor requerido.'
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: ValidarGestionDenominaciones,
@@ -369,8 +346,6 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
         ]
     });
 
-
-
     // Botón Guardar
     $("#BtnGuardarDenominaciones").dxButton({
         tabIndex: codpermiso_Denominaciones + '3',
@@ -379,58 +354,46 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
         type: "default",
         validationGroup: ValidarGestionDenominaciones,
         onClick: function (e) {
-            // Validar campo vacío
-            if (Datos_Denominaciones_StrIdDenominacion == '' || Datos_Denominaciones_StrIdDenominacion == null) {
-                $('#txtDenominaciones_StrIdDenominacion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDenominaciones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "El código no permite más de 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtDenominaciones_StrIdDenominacion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionDenominaciones,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-            if (Datos_Denominaciones_StrDescripcion == '' || Datos_Denominaciones_StrDescripcion == null) {
-                $('#txtDenominaciones_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDenominaciones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "La descripción no permite más de 50 caracteres."
-                    }
-                    ]
-                });
-            }
+            $('#txtDenominaciones_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionDenominaciones,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                }, {
+                    type: 'stringLength',
+                    max: 50,
+                    min: 1,
+                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                }]
+            });
 
-            // Validar campo vacío
-            if (Datos_Denominaciones_IntValor == '' || Datos_Denominaciones_IntValor == null) {
-                $('#txtDenominaciones_IntValor').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionDenominaciones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Valor requerido.'
-                    },
-                    ]
-                });
-            }
+            $('#txtDenominaciones_IntValor').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionDenominaciones,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Valor requerido.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
