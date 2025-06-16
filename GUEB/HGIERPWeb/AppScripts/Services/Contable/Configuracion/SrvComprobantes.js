@@ -114,8 +114,8 @@
 		});
 	}
 	//Eliminar 
-	this.EliminarParametrosContabilidadAdm = function (IdSeguridad) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ParametrosContabilidadAdm/Eliminar?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
+	this.EliminarParametrosContabilidadAdm = function (codigo) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ParametrosContabilidadAdm/Eliminar?Codigo=' + codigo, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

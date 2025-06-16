@@ -16,6 +16,7 @@ var ModoContableEmpresa;
 var ModoContableUsuario;
 var Proceso = "";
 var Datos_Cabeza;
+var Datos_IntId;
 
 //Controlador de consulta de Comprobantes
 app.controller('ComprobantesConsultaController', function ComprobantesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes) {
@@ -548,7 +549,8 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
                         .append(
 							    $("<a style='scale: 1.2; display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        onClick: function () {
-                                        Datos_Cabeza = 1;
+							            Datos_Cabeza = 1;
+							            Datos_IntId = options.data.IntId;
 							            $rootScope.LLenarDetalleComprobantes(options.data);
 							            ComprobantesMaestroIrAGestionFormulario();
 							        }
@@ -558,7 +560,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 							        onClick: function () {
 
 							            //LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
-							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
+							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IntId);
 							        }
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    ).append(
@@ -737,8 +739,8 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
         });
 
         //Eliminar 
-        $rootScope.EliminarParametroContable = function (IdSeguridad) {
-            SrvComprobantes.EliminarParametrosContabilidadAdm(IdSeguridad).then(function (data) {
+        $rootScope.EliminarParametroContable = function (IntId) {
+            SrvComprobantes.EliminarParametrosContabilidadAdm(IntId).then(function (data) {
 
                 TeclaEnterComprobanteTransacciones();
 
@@ -859,7 +861,8 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
                         .append(
 							    $("<a style='scale: 1.2; display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        onClick: function () {
-                                        Datos_Cabeza = 0;
+							            Datos_Cabeza = 0;
+							            Datos_IntId = options.data.IntId;
 							            $rootScope.LLenarDetalleComprobantes(options.data);
 							            ComprobantesMaestroIrAGestionFormulario();
 							        }
@@ -870,7 +873,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 							        onClick: function () {
 
 							            //LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
-							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
+							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IntId);
 							        }
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    ).append()
@@ -893,6 +896,15 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 						    .appendTo(container);
 			        },
 			    },
+                //IntId
+                {
+                    caption: "",
+                    dataField: "IntId",
+                    width: "0%",
+                    visible: false,
+                    allowColumnResizing: false,
+                    showInColumnChooser: false,
+                },
 			    //Valor			
 			    {
 			        caption: "Valor",
@@ -1067,8 +1079,8 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
         });
 
         //Eliminar parametro
-        $rootScope.EliminarParametroContable = function (IdSeguridad) {
-            SrvComprobantes.EliminarParametrosContabilidadAdm(IdSeguridad).then(function (data) {
+        $rootScope.EliminarParametroContable = function (IntId) {
+            SrvComprobantes.EliminarParametrosContabilidadAdm(IntId).then(function (data) {
                 TeclaEnterComprobanteTransacciones();
                 if (data.IntCabeza == 1) {
                     AlmacenComprobantesGestionEncabezado.push([{
@@ -1232,7 +1244,6 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
     var Datos_Formulario_Base;
     var Datos_Formulario_Agrupar;
     var opcion_permiso = 2420133;
-    var Datos_IntId;
 
     $scope.MostrarCamposAdicionales = false;
 
@@ -2180,30 +2191,29 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 
             SrvComprobantes.GuardarParametrosContabilidadAdm(ObjParametrosContabilidadAdm).then(function (data) {
 
-                var ParametrosContabilidadAdmActualizado =
-								{
-								    IdSeguridad: data.IdSeguridad,
-								    IntId: data.IntId,
-								    IntBase: data.IntBase,
-								    IntPorcentaje: data.IntPorcentaje,
-								    IntRegimenTercero: data.IntRegimenTercero,
-								    StrIva: data.StrIva,
-								    StrImpuesto1: data.StrImpuesto1,
-								    StrImpuesto2: data.StrImpuesto2,
-								    StrIRetFte: data.StrIRetFte,
-								    IntResp05: data.IntResp05,
-								    IntValor: data.IntValor,
-								    StrAgrupar: data.StrAgrupar,
-								    StrCuentaNIIF: data.StrCuentaNIIF,
-								    StrCuentaPCGA: data.StrCuentaPCGA,
-								    StrDetalle: data.StrDetalle,
-								    StrDocRef: data.StrDocRef,
-								    StrDocumento: data.StrDocumento,
-								    StrNaturaleza: data.StrNaturaleza,
-								    StrNit: data.StrNit,
-								    StrLinea: data.StrLinea,
-								    IntCabeza: data.IntCabeza
-								}
+                var ParametrosContabilidadAdmActualizado = {
+					IdSeguridad: data.IdSeguridad,
+					IntId: data.IntId,
+					IntBase: data.IntBase,
+					IntPorcentaje: data.IntPorcentaje,
+					IntRegimenTercero: data.IntRegimenTercero,
+					StrIva: data.StrIva,
+					StrImpuesto1: data.StrImpuesto1,
+					StrImpuesto2: data.StrImpuesto2,
+					StrIRetFte: data.StrIRetFte,
+					IntResp05: data.IntResp05,
+					IntValor: data.IntValor,
+					StrAgrupar: data.StrAgrupar,
+					StrCuentaNIIF: data.StrCuentaNIIF,
+					StrCuentaPCGA: data.StrCuentaPCGA,
+					StrDetalle: data.StrDetalle,
+					StrDocRef: data.StrDocRef,
+					StrDocumento: data.StrDocumento,
+					StrNaturaleza: data.StrNaturaleza,
+					StrNit: data.StrNit,
+					StrLinea: data.StrLinea,
+					IntCabeza: data.IntCabeza
+				}
 
                 if (data.IntCabeza == 1) {
                     AlmacenComprobantesGestionEncabezado.push([{
@@ -2266,33 +2276,29 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 
             SrvComprobantes.EditarParametrosContabilidadAdm(ObjParametrosContabilidadAdm).then(function (data) {
 
-                var ParametrosContabilidadAdmActualizado =
-								{
-								    IdSeguridad: data.IdSeguridad,
-								    IntId: data.IntId,
-								    IntBase: data.IntBase,
-								    IntPorcentaje: data.IntPorcentaje,
-								    IntRegimenTercero: data.IntRegimenTercero,
-								    StrIva: data.StrIva,
-								    StrImpuesto1: data.StrImpuesto1,
-								    StrImpuesto2: data.StrImpuesto2,
-								    StrIRetFte: data.StrIRetFte,
-								    IntResp05: data.IntResp05,
-								    IntValor: data.IntValor,
-								    StrAgrupar: data.StrAgrupar,
-								    StrCuentaNIIF: data.StrCuentaNIIF,
-								    StrCuentaPCGA: data.StrCuentaPCGA,
-								    StrDetalle: data.StrDetalle,
-								    StrDocRef: data.StrDocRef,
-								    StrDocumento: data.StrDocumento,
-								    StrNaturaleza: data.StrNaturaleza,
-								    StrNit: data.StrNit,
-								    IntCabeza: data.IntCabeza,
-								    StrLinea: data.StrLinea
-								}
-
-
-
+                var ParametrosContabilidadAdmActualizado = {
+					IdSeguridad: data.IdSeguridad,
+					IntId: data.IntId,
+					IntBase: data.IntBase,
+					IntPorcentaje: data.IntPorcentaje,
+					IntRegimenTercero: data.IntRegimenTercero,
+					StrIva: data.StrIva,
+					StrImpuesto1: data.StrImpuesto1,
+					StrImpuesto2: data.StrImpuesto2,
+					StrIRetFte: data.StrIRetFte,
+					IntResp05: data.IntResp05,
+					IntValor: data.IntValor,
+					StrAgrupar: data.StrAgrupar,
+					StrCuentaNIIF: data.StrCuentaNIIF,
+					StrCuentaPCGA: data.StrCuentaPCGA,
+					StrDetalle: data.StrDetalle,
+					StrDocRef: data.StrDocRef,
+					StrDocumento: data.StrDocumento,
+					StrNaturaleza: data.StrNaturaleza,
+					StrNit: data.StrNit,
+					IntCabeza: data.IntCabeza,
+					StrLinea: data.StrLinea
+				}
 
                 if (data.IntCabeza == 1) {
                     AlmacenComprobantesGestionEncabezado.push([{
@@ -2305,6 +2311,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
                     $("#gridParametrosComprobantesEncabezado").dxDataGrid("instance").focus();
                     FocoRegistro(data.IdSeguridad);
                 }
+
                 if (data.IntCabeza == 0) {
                     AlmacenComprobantesGestionDetalle.push([{
                         type: "update",

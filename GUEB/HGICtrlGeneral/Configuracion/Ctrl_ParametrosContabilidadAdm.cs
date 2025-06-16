@@ -94,16 +94,49 @@ namespace HGICtrlGeneral.Configuracion
 			}
 
 			return objeto_retorno;
-		} 
-		#endregion
+		}
 
-		#region Consultar
+        /// <summary>
+        /// Eliminar por IntId
+        /// </summary>
+        /// <param name="Codigo"></param>
+        /// <returns></returns>
+        public TblParametrosContabilidadAdm Eliminar(int Codigo)
+        {
+            TblParametrosContabilidadAdm objeto_retorno = null;
 
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblParametrosContabilidadAdm> Consultar(string codigo_transaccion, int tipo)
+            try
+            {
+
+                objeto_retorno = Consultar(Codigo);
+
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto_retorno != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto_retorno.IntId);
+
+                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Consultar
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblParametrosContabilidadAdm> Consultar(string codigo_transaccion, int tipo)
 		{
 			var datos = (from item in context.TblParametrosContabilidadAdm
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
@@ -173,7 +206,7 @@ namespace HGICtrlGeneral.Configuracion
 					throw new ApplicationException("No se encontraron datos.");
 
 
-				objeto_bd = ConsultarPorCodigo(objeto.IdSeguridad);
+				objeto_bd = Consultar(objeto.IntId);
 
 				if (objeto_bd == null)
 					throw new ApplicationException("No se encontraron datos.");

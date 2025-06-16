@@ -51,6 +51,7 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 					{
 						e.IntTipo,
 						e.IdSeguridad,
+                        e.IntId,
 						e.IntValor,
 						e.IntResp05,
 						e.IntRegimenTercero,
@@ -187,7 +188,6 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 		#endregion
 
 		#region Eliminar
-
 		[JwtAuthentication]
 		[HttpDelete]
 		[Route("api/ParametrosContabilidadAdm/Eliminar")]
@@ -236,10 +236,59 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
 		}
 
-		#endregion
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/ParametrosContabilidadAdm/Eliminar")]
+        public HttpResponseMessage Eliminar(int Codigo)
+        {
+            try
+            {
 
-	}
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_ParametrosContabilidadAdm ctrl_comprobantes = new Ctrl_ParametrosContabilidadAdm(auth);
+                TblParametrosContabilidadAdm datos = ctrl_comprobantes.Eliminar(Codigo);
+
+
+                var resultado = new
+                {
+
+                    datos.IdSeguridad,
+                    datos.IntValor,
+                    datos.IntResp05,
+                    datos.StrIva,
+                    datos.StrImpuesto1,
+                    datos.StrImpuesto2,
+                    datos.StrIRetFte,
+                    datos.IntRegimenTercero,
+                    datos.StrNaturaleza,
+                    datos.IntPorcentaje,
+                    datos.StrCuentaPCGA,
+                    datos.StrCuentaNIIF,
+                    datos.StrDocumento,
+                    datos.StrDocRef,
+                    datos.StrNit,
+                    datos.IntBase,
+                    datos.StrDetalle,
+                    datos.StrAgrupar,
+                    datos.IntCabeza,
+                    datos.StrLinea
+                    //e.grupo
+                };
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        #endregion
+
+    }
 }
