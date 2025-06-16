@@ -1,6 +1,8 @@
 ﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -19,8 +21,8 @@ namespace HGIWebApi.ApiControllers.General.Terceros
     {
 
         private string CodigoOpcion = CodigosPermisos.Parametro1Tercero;
-
-
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Parametros };
+                
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
         /// </summary>
@@ -334,6 +336,52 @@ namespace HGIWebApi.ApiControllers.General.Terceros
             return resultado;
         }
 
+        #endregion
+
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/ParametrosTercero/ObtenerParametros1")]
+        public HttpResponseMessage ObtenerParametros1(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El código es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                List<TblTerParametro1> terceros_parametro1;
+                Ctrl_Parametro1Terceros ctrl_Parametro1Terceros = new Ctrl_Parametro1Terceros(auth);
+                Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(auth);
+
+                TblEmpresas empresa = ctrl_Empresas.Consultar(Convert.ToInt16(auth.App_Parametros.UsuarioCodigoEmpresa));
+
+                string titulo = "";
+
+                if (empresa != null)
+                    titulo = empresa.StrTerceroParametro1;
+
+                if (codigo.Equals("*"))
+                {
+                    terceros_parametro1 = ctrl_Parametro1Terceros.Consultar();
+                }
+                else
+                {
+                    terceros_parametro1 = ctrl_Parametro1Terceros.Obtener(codigo);
+                }
+
+                TerceroParametro1 new_tercero_parametro1 = new TerceroParametro1();
+                List<TerceroParametro1> lista_prm1 = (from tercero_parametro1 in terceros_parametro1 select new_tercero_parametro1.Convertir(tercero_parametro1, titulo)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_prm1);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
         #endregion
     }
 }

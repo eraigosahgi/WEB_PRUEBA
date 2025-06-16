@@ -169,5 +169,30 @@ namespace HGICtrlCrm.Gestion_Documental
         }
 
         #endregion
+
+        #region Servicios Web 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los tipos de documento
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de los tipos de documento</returns>
+        public List<TblTiposDoc> ConsultarLista(string codigo)
+        {
+            try
+            {
+                var tipos_doc = (from tipos in context.TblTiposDoc
+                                where (tipos.StrIdTipoDoc.Equals(codigo) || codigo.Equals("*"))
+                                select tipos).ToList();
+
+                return tipos_doc;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion 
+
     }
 }

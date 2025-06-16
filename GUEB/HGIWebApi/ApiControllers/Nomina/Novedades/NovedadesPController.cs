@@ -1,5 +1,6 @@
 ﻿using HGICtrlNomina.Novedades;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -19,9 +20,10 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 		//
 		private string CodigoOpcion = CodigosPermisos.NovedadesPorEmpleado;
 		private string CodigoOpcion2 = CodigosPermisos.NovedadesPorConcepto;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Nomina_Novedades };
 
-		#region Consultar
-		[JwtAuthentication]
+        #region Consultar
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/NovedadesP/ConsultarPorEmpleado")]
 		public HttpResponseMessage ConsultarPorEmpleado(string empleado, int tipo, bool valida_permiso = true)
@@ -425,7 +427,46 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 			}
 
 		}
-		#endregion
+        #endregion
 
-	}
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Novedades/ObtenerNovedadesPeriodo")]
+        public HttpResponseMessage ObtenerNovedadesPeriodo(string ano, string periodo, string concepto, string empleado, string sucursal, string centro_costo, string subcentro_costo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(ano))
+                    throw new Exception("El Año es obligatorio.");
+                if (string.IsNullOrWhiteSpace(periodo))
+                    throw new Exception("El Periodo es obligatorio.");
+                if (string.IsNullOrWhiteSpace(concepto))
+                    throw new Exception("El Concepto es obligatorio.");
+                if (string.IsNullOrWhiteSpace(empleado))
+                    throw new Exception("El Empleado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(sucursal))
+                    throw new Exception("La Sucursal es obligatoria.");
+                if (string.IsNullOrWhiteSpace(centro_costo))
+                    throw new Exception("El Centro de Costo es obligatorio.");
+                if (string.IsNullOrWhiteSpace(subcentro_costo))
+                    throw new Exception("El Subcentro de Costo es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_NovedadesP ctrl_NovedadesP = new Ctrl_NovedadesP(auth);
+                List<TblNovedadesP> novedades_periodo = ctrl_NovedadesP.ConsultarLista(ano, periodo, concepto, empleado, sucursal, centro_costo, subcentro_costo);
+
+                List<Novedad> lista_novedades = (from novedad in novedades_periodo select ctrl_NovedadesP.Convertir(novedad, true)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_novedades);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
+    }
 }

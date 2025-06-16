@@ -165,5 +165,22 @@ namespace HGICtrlAdministrativo.Productos
             return objeto_retorno;
         }
         #endregion
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Obtiene los datos del Maestro de Parametro 2 de los Productos.
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Datos del Maestro de Parametro 2 de los Productos.</returns>
+        public List<TblProdParametro2> ObtenerTodo(string codigo)
+        {
+            var _retorno = (from item in context.TblProdParametro2
+                           where (item.StrIdPParametro.Equals(codigo) || codigo.Equals("*"))
+                           select item).ToList();
+
+            return _retorno;
+        }
+        #endregion
     }
 }

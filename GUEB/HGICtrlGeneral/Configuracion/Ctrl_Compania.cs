@@ -80,13 +80,35 @@ namespace HGICtrlGeneral
 
         #endregion
 
+        #region Servicios Web 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los datos de la compañía por código
+        /// </summary>
+        /// <returns>Lista de los datos de la compañía por código</returns>
+        public List<TblParametrosCia> ConsultarLista()
+        {
+            try
+            {
+                var datos_empresas = (from item in context.TblParametrosCia
+                                      select item).ToList();
+
+                return datos_empresas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion 
+
         #region Convertir HGI Servicios web 
         /// <summary>
         /// Convierte un objeto de base de datos a objeto de servicios
         /// </summary>
         /// <param name="objeto_bd">objeto_bd</param>
         /// <returns>Objeto de servicios</returns>
-        public ParametrosCia Convertir(TblParametrosCia objeto_bd)
+        public ParametrosCia Convertir(TblParametrosCia objeto_bd, bool objeto_completo= false)
         {
             try
             {
@@ -107,7 +129,9 @@ namespace HGICtrlGeneral
                 retorno.TPDocumentos = objeto_bd.IntTPDocumentos;
                 retorno.ListaPreciosDefecto = objeto_bd.IntListaPreciosDef;
                 retorno.UsuarioHgi = objeto_bd.StrUsuarioHgi;
-                retorno.Transaccion = _transaccion.Convertir(ctrl_Transacciones.ConsultarTransaccion(retorno.Compania, retorno.TransaccionDocumento));
+
+                if (objeto_completo)
+                    retorno.Transaccion = _transaccion.Convertir(ctrl_Transacciones.ConsultarTransaccion(retorno.Compania, retorno.TransaccionDocumento));
 
                 return retorno;
             }

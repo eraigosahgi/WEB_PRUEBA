@@ -76,7 +76,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
 
             var datos = (from item in context.TblConceptosPago
-                         where item.StrIdConceptoPago.Equals(codigo)
+                         where (item.StrIdConceptoPago.Equals(codigo) || codigo.Equals("*"))
                          select item).FirstOrDefault();
 
             return datos;

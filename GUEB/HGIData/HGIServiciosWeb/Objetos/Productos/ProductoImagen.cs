@@ -2,6 +2,7 @@
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,7 +17,7 @@ namespace HGIData.HGIServiciosWeb
         public string Descripcion { get; set; }
         public int Orden { get; set; }
         //public System.Data.Linq.Binary Imagen { get; set; } 
-        // Posible solución public byte[] Imagen { get; set; }
+        public byte[] Imagen { get; set; }
         public string Archivo { get; set; }
         public string NombreArchivo { get; set; }
         public short CodigoEmpresa { get; set; }
@@ -39,9 +40,9 @@ namespace HGIData.HGIServiciosWeb
                 retorno.CodigoProducto = objeto_bd.StrIdCodigo;
                 retorno.Descripcion = objeto_bd.StrDescripcion;
                 retorno.Orden = objeto_bd.IntOrden;
-                //retorno.Imagen = objeto_bd.Imagen;
+                retorno.Imagen = objeto_bd.Imagen;
                 retorno.Archivo = objeto_bd.StrArchivo;
-                //retorno.NombreArchivo = Path.GetFileName(retorno.Archivo);
+                retorno.NombreArchivo = Path.GetFileName(retorno.Archivo);
                 retorno.CodigoEmpresa = objeto_bd.IntEmpresa;
 
                 return retorno;
@@ -70,7 +71,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.StrIdCodigo = objeto_ws.CodigoProducto;
                 retorno.StrDescripcion = objeto_ws.Descripcion;
                 retorno.IntOrden = objeto_ws.Orden;
-                //retorno.Imagen = objeto_ws.Imagen;
+                retorno.Imagen = objeto_ws.Imagen;
                 retorno.StrArchivo = objeto_ws.Archivo;
                 retorno.IntEmpresa = objeto_ws.CodigoEmpresa;
 

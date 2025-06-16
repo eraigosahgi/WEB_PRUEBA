@@ -20,7 +20,8 @@ namespace HGIData.HGIServiciosWeb
         public string Color { get; set; }
         public int VisibilidadImagenes { get; set; }
         // public System.Data.Linq.Binary Logo { get; set; }
-        // public byte[] LogoSmart { get; set; } posible solución
+        //public byte[] LogoSmart { get; set; }
+        public byte[] Logo { get; set; } 
         public string Plantilla { get; set; }
         public List<string> Imagenes { get; set; }
         public int TiempoDesplazamiento { get; set; }
@@ -51,7 +52,7 @@ namespace HGIData.HGIServiciosWeb
 
                 retorno.CodigoEmpresa = objeto_bd.IntIdEmpresa;
                 retorno.Color = cl_Colores.ConvertirColor(objeto_bd.IntColorSmart);
-                //retorno.Logo = objeto_bd.LogoSmart;
+                retorno.Logo = objeto_bd.LogoSmart;
                 retorno.Plantilla = objeto_bd.StrPlantilla;
                 retorno.TextoBoton = objeto_bd.StrBoton;
                 retorno.TituloFormulario = objeto_bd.StrTitulo1;
@@ -90,7 +91,7 @@ namespace HGIData.HGIServiciosWeb
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_ws", "ParametrosSmart"));
 
                 retorno.IntIdEmpresa = objeto_ws.CodigoEmpresa;
-                //retorno.LogoSmart = objeto_ws.Logo;
+                retorno.LogoSmart = objeto_ws.Logo;
                 retorno.StrPlantilla = objeto_ws.Plantilla;
                 retorno.StrBoton = objeto_ws.TextoBoton;
                 retorno.StrTitulo1 = objeto_ws.TituloFormulario;

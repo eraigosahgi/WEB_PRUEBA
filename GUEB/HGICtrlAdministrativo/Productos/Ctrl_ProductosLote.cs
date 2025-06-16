@@ -583,6 +583,46 @@ namespace HGICtrlAdministrativo.Productos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// </summary>
+        /// <param name="lista_Datos"></param>
+        /// <returns></returns>
+        //public List<Lote> Agregar(List<Lote> lista_Datos)
+        //{
+        //    try
+        //    {
+        //        foreach (Lote item in lista_Datos)
+        //        {
+        //            try
+        //            {
+        //                //Valida los datos del registro
+        //                Lote item_nuevo = Validar(item, Crud.Insertar);
+
+        //                //Convierte el objeto a objeto de base de datos
+        //                TblLotes datos = Convertir(item_nuevo);
+
+        //                //Inserta el registro en base de datos
+        //                Model_db.TblLotes.InsertOnSubmit(datos);
+        //                Model_db.SubmitChanges();
+        //            }
+        //            catch (Exception excepcion)
+        //            {
+        //                Error error = new Error(CodigoError.ERROR_AGREGAR, excepcion);
+        //                item.Error = error;
+        //            }
+        //        }
+
+        //        return lista_Datos;
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+        //    }
+        //}
+
+
+
         #endregion
     }
 }

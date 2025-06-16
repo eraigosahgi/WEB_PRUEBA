@@ -29,5 +29,7 @@ namespace HGIData.HGIServiciosWeb
         public Empleado Empleado { get; set; }
         public Concepto Concepto { get; set; }
 
+        //Los convertir están en el controlador Ctrl_NovedadesG
+
     }
 }

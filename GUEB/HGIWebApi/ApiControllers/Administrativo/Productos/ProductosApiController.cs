@@ -1514,6 +1514,33 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         #endregion
 
         #region Servicios Web
+        //[JwtAuthentication]
+        //[HttpPost]
+        //[Route("Api/Productos/Crear")]
+        //public HttpResponseMessage Crear(List<HGIData.HGIServiciosWeb.Producto> lista_datos)
+        //{
+        //    try
+        //    {
+        //        if (lista_datos == null)
+        //            throw new ArgumentException("La Petición se encuentra vacía.");
+
+        //        if (!lista_datos.Any())
+        //            throw new ArgumentException("La Petición se encuentra vacía.");
+
+        //        ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+        //        Ctrl_Productos ctrl_Productos = new Ctrl_Productos(auth);
+        //        List<HGIData.HGIServiciosWeb.Producto> lista_registros = ctrl_Productos.Agregar(lista_datos);
+
+        //        return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+        //    }
+        //}
+        
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Productos/Obtener")]
@@ -1896,7 +1923,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-
+        
         #endregion
 
     }

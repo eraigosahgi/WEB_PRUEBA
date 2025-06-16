@@ -112,10 +112,12 @@
     <Compile Include="Servicio\Ctrl_Casos.cs" />
     <Compile Include="Servicio\Ctrl_Citas.cs" />
     <Compile Include="Servicio\Ctrl_ContactosReferencia.cs" />
+    <Compile Include="Servicio\Ctrl_ContratoTercero.cs" />
     <Compile Include="Servicio\Ctrl_DetalleEventos.cs" />
     <Compile Include="Servicio\Ctrl_DocumentosGestion.cs" />
     <Compile Include="Servicio\Ctrl_EventosRelacionados.cs" />
     <Compile Include="Servicio\Ctrl_GestionDocumentos.cs" />
+    <Compile Include="Servicio\Ctrl_Llamadas.cs" />
     <Compile Include="Servicio\Ctrl_PrioridadesEventos.cs" />
     <Compile Include="Servicio\Ctrl_ProcesosAsterisk.cs" />
     <Compile Include="Servicio\Ctrl_ProcesosCrm.cs" />

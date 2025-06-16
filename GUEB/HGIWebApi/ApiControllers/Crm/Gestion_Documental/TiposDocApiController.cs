@@ -20,6 +20,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
 using HGICtrlCrm.Gestion_Documental;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers.Crm.Gestion_Documental
 {
@@ -27,6 +28,8 @@ namespace HGIWebApi.ApiControllers.Crm.Gestion_Documental
     public class TiposDocApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.CrmTiposDocumentos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_TiposGestionDocumental, CodigosPermisosWS.Nomina_TiposGestionDocumental };
+
 
         #region Insertar
         [JwtAuthentication]
@@ -244,5 +247,38 @@ namespace HGIWebApi.ApiControllers.Crm.Gestion_Documental
         }
 
         #endregion
+
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/TiposDocumento/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El código del tipo es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_TiposDoc ctrl_TiposDoc = new Ctrl_TiposDoc(auth);
+                List<TblTiposDoc> _tipo = ctrl_TiposDoc.ConsultarLista(codigo);
+
+                TiposDocumento tipos_documento = new TiposDocumento();
+                List<TiposDocumento> lista_tipos = (from tipo in _tipo select tipos_documento.Convertir(tipo)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_tipos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+
+
+        #endregion
+
     }
 }

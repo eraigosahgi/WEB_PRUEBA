@@ -140,7 +140,7 @@ namespace HGICtrlGeneral.Terceros
         }
         #endregion
 
-        #region
+        #region Eliminar
         /// <summary>
 		/// Elimina registros en TblProdParametro6
 		/// </summary>
@@ -165,7 +165,27 @@ namespace HGICtrlGeneral.Terceros
 
             return objeto_retorno;
         }
+
         #endregion
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los datos del Maestro de Parametro 6 de los Productos.   
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Datos del Maestro de Parametro 6 de los Productos.</returns>
+        public List<TblProdParametro6> ObtenerTodo(string codigo)
+        {
+            var _retorno = (from item in context.TblProdParametro6
+                           where (item.StrIdPParametro.Equals(codigo) || codigo.Equals("*"))
+                           select item).ToList();
+
+            return _retorno;
+        }
+
+        #endregion 
+
     }
 }
 

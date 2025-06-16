@@ -374,10 +374,17 @@
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LineasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LotesController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\ProductosMovilApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosTerceroApiController.cs" />
+    <Compile Include="ApiControllers\Configuracion\ParametrosCiaApiController.cs" />
+    <Compile Include="ApiControllers\Configuracion\ParametrosMovilApiController.cs" />
+    <Compile Include="ApiControllers\Configuracion\ParametrosSmartApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Comercial\OportunidadesEntradasApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Gestion_Documental\GestionDocumentalApiController.cs" />
     <Compile Include="ApiControllers\Crm\Indicadores\IndicadoresApiController.cs" />
     <Compile Include="ApiControllers\Crm\Indicadores\VariablesApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Servicio\ContratosTercerosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Servicio\LlamadasApiController.cs" />
     <Compile Include="ApiControllers\Ecommerce\PagosEApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\CategoriaPuntosApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\PuntosTerceroApiController.cs" />

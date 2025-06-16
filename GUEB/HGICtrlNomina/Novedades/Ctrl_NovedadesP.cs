@@ -1,5 +1,9 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlNomina.Configuracion;
+using HGICtrlNomina.Maestros;
+using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -193,8 +197,152 @@ namespace HGICtrlNomina.Novedades
             return objeto_retorno;
 		}
 
-		#endregion Eliminar
+        #endregion Eliminar
 
-	}
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las lista de las novedades del período de los empleados
+        /// </summary>
+        /// <param name="ano"></param>
+        /// <param name="periodo"></param>
+        /// <param name="concepto"></param>
+        /// <param name="empleado"></param>
+        /// <param name="sucursal"></param>
+        /// <param name="centro_costo"></param>
+        /// <param name="subcentro_costo"></param>
+        /// <returns>Lista de las novedades del período de los empleados</returns>
+        public List<TblNovedadesP> ConsultarLista(string ano, string periodo, string concepto, string empleado, string sucursal, string centro_costo, string subcentro_costo)
+        {
+            try
+            {
+                short id_ano = -1;
+                short.TryParse(ano, out id_ano);
+
+                short id_periodo = -1;
+                short.TryParse(periodo, out id_periodo);
+
+                var novedades = (from novedad in context.TblNovedadesP
+                                where (novedad.IntAno == id_ano || ano.Equals("*"))
+                                && (novedad.IntPeriodo == id_periodo || periodo.Equals("*"))
+                                && (novedad.StrConcepto.Equals(concepto) || concepto.Equals("*"))
+                                && (novedad.StrEmpleado.Equals(empleado) || empleado.Equals("*"))
+                                && (novedad.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                && (novedad.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
+                                && (novedad.StrSubCCosto.Equals(subcentro_costo) || subcentro_costo.Equals("*"))
+                                orderby novedad.StrEmpleado
+                                select novedad).ToList();
+
+                return novedades;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #region Convertir
+        /// <summary>
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="_objeto" type="TblNovedadesP">objeto de base de datos</param>
+        /// <returns type="Novedad">objeto de servicios</returns>
+        public Novedad Convertir(TblNovedadesP _objeto, bool objeto_completo = false)
+        {
+            try
+            {
+                if (_objeto == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "_objeto", "TblNovedadesP"));
+
+                Novedad novedad = new Novedad();
+                Empleado new_empleados = new Empleado();
+                Concepto conceptos = new Concepto();
+                Ctrl_Empleados ctrl_Empleados = new Ctrl_Empleados(autenticacion);
+                Ctrl_Conceptos ctrl_Conceptos = new Ctrl_Conceptos(autenticacion);
+
+                novedad.Ano = _objeto.IntAno;
+                novedad.Periodo = _objeto.IntPeriodo;
+                novedad.CodigoEmpleado = _objeto.StrEmpleado;
+                novedad.Contrato = _objeto.IntContrato;
+                novedad.CodigoConcepto = _objeto.StrConcepto;
+                novedad.Documento = _objeto.IntDocumento;
+                novedad.Fecha = _objeto.DatFecha;
+                novedad.Sucursal = _objeto.StrSucursal;
+                novedad.CentroCosto = _objeto.StrCCosto;
+                novedad.SubcentroCosto = _objeto.StrSubCCosto;
+                novedad.HorasW = _objeto.IntHorasW;
+                novedad.Horas = _objeto.IntHoras;
+                novedad.Valor = _objeto.IntValor;
+                novedad.Acumula = _objeto.IntAcu;
+                novedad.Origen = _objeto.IntOrigen;
+                novedad.Observaciones = _objeto.StrObservaciones;
+                novedad.Tipo = "Período";
+
+                if (!string.IsNullOrWhiteSpace(_objeto.StrEmpleado) && objeto_completo)
+                    novedad.Empleado = new_empleados.Convertir(ctrl_Empleados.Consultar(_objeto.StrEmpleado));
+
+                if (!string.IsNullOrWhiteSpace(_objeto.StrConcepto) && objeto_completo)
+                    novedad.Concepto = conceptos.Convertir(ctrl_Conceptos.Consultar(_objeto.StrConcepto));
+
+                return novedad;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de servicios a objeto de base de datos
+        /// </summary>
+        /// <param name="_objeto_serv" type="Novedad">objeto de servicios</param>
+        /// <returns type="TblNovedadesP">objeto de base de datos</returns>
+        public TblNovedadesP Convertir(Novedad _objeto_serv, bool objeto_completo = false)
+        {
+            try
+            {
+                if (_objeto_serv == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "_objeto_serv", "Novedad"));
+
+                TblNovedadesP novedad_periodo = new TblNovedadesP();
+                Ctrl_Empleados ctrl_Empleados = new Ctrl_Empleados(autenticacion);
+                Ctrl_Conceptos ctrl_Conceptos = new Ctrl_Conceptos(autenticacion);
+
+                novedad_periodo.IntAno = _objeto_serv.Ano;
+                novedad_periodo.IntPeriodo = _objeto_serv.Periodo;
+                novedad_periodo.StrEmpleado = _objeto_serv.CodigoEmpleado;
+                novedad_periodo.IntContrato = _objeto_serv.Contrato;
+                novedad_periodo.StrConcepto = _objeto_serv.CodigoConcepto;
+                novedad_periodo.IntDocumento = _objeto_serv.Documento;
+                novedad_periodo.DatFecha = _objeto_serv.Fecha;
+                novedad_periodo.StrSucursal = _objeto_serv.Sucursal;
+                novedad_periodo.StrCCosto = _objeto_serv.CentroCosto;
+                novedad_periodo.StrSubCCosto = _objeto_serv.SubcentroCosto;
+                novedad_periodo.IntHorasW = _objeto_serv.HorasW;
+                novedad_periodo.IntHoras = _objeto_serv.Horas;
+                novedad_periodo.IntValor = _objeto_serv.Valor;
+                novedad_periodo.IntAcu = _objeto_serv.Acumula;
+                novedad_periodo.IntOrigen = _objeto_serv.Origen;
+                novedad_periodo.StrObservaciones = _objeto_serv.Observaciones;
+
+                if (_objeto_serv.Empleado != null && objeto_completo)
+                    novedad_periodo.TblEmpleados = ctrl_Empleados.Consultar(_objeto_serv.Empleado.Codigo);
+
+                if (_objeto_serv.Concepto != null && objeto_completo)
+                    novedad_periodo.TblConceptosNom = ctrl_Conceptos.Consultar(_objeto_serv.Concepto.IdConcepto);
+
+                return novedad_periodo;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+        #endregion
+
+    }
 }
 

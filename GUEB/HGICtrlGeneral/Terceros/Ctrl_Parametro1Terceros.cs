@@ -16,12 +16,12 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Terceros
 {
-	public class Ctrl_Parametro1Terceros : BaseObject<TblTerParametro1>
-	{
+    public class Ctrl_Parametro1Terceros : BaseObject<TblTerParametro1>
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_Parametro1Terceros(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_Parametro1Terceros(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
         #endregion
 
@@ -32,23 +32,23 @@ namespace HGICtrlGeneral.Terceros
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
         public TblTerParametro1 Insertar(TblTerParametro1 objeto)
-		{
-			TblTerParametro1 objeto_retorno = null;
+        {
+            TblTerParametro1 objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
         #endregion
 
         #region Actualizar
@@ -59,13 +59,13 @@ namespace HGICtrlGeneral.Terceros
         /// <param name="codigo">código actual</param>
         /// <returns>objeto</returns>
         public TblTerParametro1 Actualizar(TblTerParametro1 objeto)
-		{
-			TblTerParametro1 objeto_retorno = null;
+        {
+            TblTerParametro1 objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
                 objeto_retorno = Consultar(objeto.StrIdParametro);
 
@@ -80,13 +80,13 @@ namespace HGICtrlGeneral.Terceros
 
 
             }
-			catch (Exception e)
-			{
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
         #endregion
 
         #region Eliminar
@@ -96,24 +96,24 @@ namespace HGICtrlGeneral.Terceros
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
         public TblTerParametro1 Eliminar(TblTerParametro1 objeto)
-		{
-			TblTerParametro1 objeto_retorno = null;
+        {
+            TblTerParametro1 objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
         #endregion
 
         #region Consultar
@@ -122,12 +122,12 @@ namespace HGICtrlGeneral.Terceros
         /// </summary>
         /// <returns>objetos</returns>
         public List<TblTerParametro1> Consultar()
-		{
-			var datos = (from item in context.TblTerParametro1
-						 select item).ToList();
+        {
+            var datos = (from item in context.TblTerParametro1
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
         /// <summary>
         /// Obtiene la lista de parametro 1 del tercero.
@@ -162,16 +162,16 @@ namespace HGICtrlGeneral.Terceros
         /// <param name="codigo">código</param>
         /// <returns>objeto</returns>
         public TblTerParametro1 Consultar(string codigo)
-		{
-			if (string.IsNullOrEmpty(codigo))
-				throw new ApplicationException("No se encontró el código.");
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
 
-			var datos = (from item in context.TblTerParametro1
-						 where item.StrIdParametro.Equals(codigo)
-						 select item).FirstOrDefault();
+            var datos = (from item in context.TblTerParametro1
+                         where item.StrIdParametro.Equals(codigo)
+                         select item).FirstOrDefault();
 
-			return datos;
-		}
+            return datos;
+        }
 
         /// <summary>
         /// Obtiene datos por codigo
@@ -191,7 +191,7 @@ namespace HGICtrlGeneral.Terceros
         }
         #endregion
 
-
+        #region Servicios Web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene el Parametro1  por codigo
@@ -202,7 +202,6 @@ namespace HGICtrlGeneral.Terceros
         {
             try
             {
-
                 TerceroParametro1 _parame1 = new TerceroParametro1();
 
                 if (!string.IsNullOrWhiteSpace(codigo))
@@ -227,8 +226,8 @@ namespace HGICtrlGeneral.Terceros
             try
             {
                 var parametro1 = (from _param1 in context.TblTerParametro1
-                                 where (_param1.StrIdParametro.Equals(codigo) || codigo.Equals("*"))
-                                 select _param1).ToList();
+                                  where (_param1.StrIdParametro.Equals(codigo) || codigo.Equals("*"))
+                                  select _param1).ToList();
                 return parametro1;
             }
             catch (Exception excepcion)
@@ -238,6 +237,6 @@ namespace HGICtrlGeneral.Terceros
 
         }
 
-
+        #endregion
     }
 }
