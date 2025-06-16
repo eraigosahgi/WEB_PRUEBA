@@ -1820,7 +1820,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                            } else {
 			                                if (configuracion_transaccion_puntoventa.det_producto_cubierto) {
 			                                    setTimeout(function () { $('input[name="txtPuntoDeVenta_Detalle_Producto_Cubierto_cursor_' + indice + '"]').parent().focus() }, 200);
-			                                } else if (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote && Datos_F4_Producto_PuntoVenta[i].ManejaLote == 1) {
+			                                } else if (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote && prod_maneja_lote_pv == true) {
 			                                    setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Lote_cursor_' + indice).focus(); }, 200);
 			                                } else if (configuracion_transaccion_puntoventa.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
 			                                    setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Talla_cursor_' + indice).focus(); }, 200);
@@ -1895,7 +1895,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                    var indice = options.row.rowIndex + 1;
 			                    setTimeout(function () {
 			                        $("input[name='txtPuntoDeVenta_Detalle_Producto_Cubierto_cursor_" + indice + "']").parent().keydown(function () {
-			                            if (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote && Datos_F4_Producto_PuntoVenta[i].ManejaLote == 1) {
+			                            if (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote && prod_maneja_lote_pv == true) {
 			                                setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Lote_cursor_' + indice).focus(); }, 200);
 			                            } else if (configuracion_transaccion_puntoventa.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
 			                                setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Talla_cursor_' + indice).focus(); }, 200);
@@ -10892,11 +10892,17 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
         for (i = 0; i < fLen; i++) {
             if (Datos_F4_Producto_PuntoVenta[i].Codigo == Codigo.codigo_producto || Datos_F4_Producto_PuntoVenta[i].EAN == Codigo.codigo_producto) {
 
+                if (Datos_F4_Producto_PuntoVenta[i].ManejaLote == 1) {
+                    prod_maneja_lote_pv = true;
+                } else {
+                    prod_maneja_lote_pv = false;
+                }
+
                 if (configuracion_transaccion_puntoventa.det_mostrar_producto_gratis) {
                     setTimeout(function () { $('input[name="txtPuntoDeVenta_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto_PuntoVenta + '"]').parent().focus() }, 200);
                 } else if (configuracion_transaccion_puntoventa.det_producto_cubierto) {
                     setTimeout(function () { $('input[name="txtPuntoDeVenta_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto_PuntoVenta + '"]').parent().focus() }, 200);
-                } else if (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote && Datos_F4_Producto_PuntoVenta[i].ManejaLote == 1) {
+                } else if (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote && prod_maneja_lote_pv == true) {
                     setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Lote_cursor_' + documento_idControlProducto_PuntoVenta).focus(); }, 200);
                 } else if (configuracion_transaccion_puntoventa.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
                     setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Talla_cursor_' + documento_idControlProducto_PuntoVenta).focus(); }, 200);
@@ -10930,12 +10936,6 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     setTimeout(function () { $('#txtPuntoDeVenta_Detalle_VrCosto_cursor_' + documento_idControlProducto_PuntoVenta).focus(); }, 200);
                 } else {
                     setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Boton_' + documento_idControlProducto_PuntoVenta).focus(); }, 200);
-                }
-
-                if (Datos_F4_Producto_PuntoVenta[i].ManejaLote == 1) {
-                    prod_maneja_lote_pv = true;
-                } else {
-                    prod_maneja_lote_pv = false;
                 }
 
                 $("#txtPuntoDeVenta_Detalle_Producto_" + documento_idControlProducto_PuntoVenta).dxTextBox({ value: Datos_F4_Producto_PuntoVenta[i].Codigo });

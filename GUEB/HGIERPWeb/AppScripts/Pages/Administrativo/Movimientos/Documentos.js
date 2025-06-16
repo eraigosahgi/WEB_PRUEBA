@@ -8875,7 +8875,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
             //validación para que no guarde dos veces el mismo detalle
             if (guardando_detalle_en_proceso) {
-                DevExpress.ui.notify("El proceso anterior, aun no ha terminado", 'error', 3000);
+                //DevExpress.ui.notify("El proceso anterior, aun no ha terminado", 'error', 3000);
                 return false;
             } else {
                 guardando_detalle_en_proceso = true;
@@ -12185,6 +12185,13 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
         var ProductoExiste = false;
         for (i = 0; i < fLen; i++) {
             if (Datos_F4_Producto[i].Codigo == Codigo.codigo_producto) {
+
+                if (Datos_F4_Producto[i].ManejaLote == 1) {
+                    prod_maneja_lote = true;
+                } else {
+                    prod_maneja_lote = false;
+                }
+
                 if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
                     setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
                 } else if (configuracion_transaccion_documento.det_producto_cubierto) {
@@ -12229,12 +12236,6 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                     setTimeout(function () { $('#txtDocumento_Detalle_VrCosto_cursor_' + documento_idControlProducto).focus(); }, 200);
                 } else {
                     setTimeout(function () { $('#txtDocumento_Detalle_Boton_' + documento_idControlProducto).focus(); }, 200);
-                }
-
-                if (Datos_F4_Producto[i].ManejaLote == 1) {
-                    prod_maneja_lote = true;
-                } else {
-                    prod_maneja_lote = false;
                 }
 
                 $("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
