@@ -178,10 +178,11 @@ namespace HGICtrlGeneral.Terceros
                          join aplicativo in context.TblAplicativos
                          on referencia.StrIdReferencia equals aplicativo.StrReferencia
                          where aplicativo.StrTercero.Equals(tercero)
+                         group referencia by new { referencia.StrIdReferencia, referencia.StrDescripcion } into g
                          select new ResultadoReferencia
                          {
-                             StrIdReferencia = referencia.StrIdReferencia,
-                             StrDescripcion = referencia.StrDescripcion,
+                             StrIdReferencia = g.Key.StrIdReferencia,
+                             StrDescripcion = g.Key.StrDescripcion
                          }).ToList();
 
             return datos;
