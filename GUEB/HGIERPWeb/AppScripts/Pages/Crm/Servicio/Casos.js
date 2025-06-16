@@ -1659,6 +1659,11 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         //    //}, 10);
 
                         //},
+                        onOptionChanged: function (e) {
+                            if (e.fullName.startsWith("columns") && (e.fullName.endsWith("sortOrder") || e.fullName.endsWith("sortIndex"))) {
+                                e.component.pageIndex(0)
+                            }
+                        },
                         columns: [
                             {
                                 caption: "Gestión",
