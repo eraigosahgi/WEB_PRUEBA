@@ -179,8 +179,10 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
                 else
                 {
-                    if (string.IsNullOrWhiteSpace(detalle.StrSerie))
-                    {
+                    // Se comenta validación para prueba del pos 16/06/2025 se debe revertir
+
+                    //if (string.IsNullOrWhiteSpace(detalle.StrSerie))
+                    //{
                         //throw new ApplicationException("La serie no valida");
 
                         //Se agrega logica para validar que la serie no se repita en algún producto
@@ -213,11 +215,11 @@ namespace HGICtrlAdministrativo.Movimientos
                         {
                             objeto.StrSerie = Convert.ToString(numero_mas_alto + 1);
                         }
-                    }
-                    else
-                    {
-                        objeto.StrSerie = detalle.StrSerie;
-                    }
+                    //}
+                    //else
+                    //{
+                    //    objeto.StrSerie = detalle.StrSerie;
+                    //}
 
 
                 }
