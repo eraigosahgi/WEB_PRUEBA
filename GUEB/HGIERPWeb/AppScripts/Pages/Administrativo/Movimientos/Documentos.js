@@ -6087,9 +6087,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         var producto_gratis = (configuracion_transaccion_documento.det_mostrar_producto_gratis) ? false : true;
         //var bien_cubierto = (configuracion_transaccion_documento.det_producto_cubierto) ? false : true;
-        var muestra_lote = (configuracion_transaccion_documento.det_mostrar_lote || Valores_Defecto.IntInventarioLote) ? false : true;
-        var muestra_talla = (configuracion_transaccion_documento.det_mostrar_talla || Valores_Defecto.IntInvTalla) ? false : true;
-        var muestra_color = (configuracion_transaccion_documento.det_mostrar_color || Valores_Defecto.IntInvColor) ? false : true;
+        var muestra_lote = (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) ? false : true;
+        var muestra_talla = (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) ? false : true;
+        var muestra_color = (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) ? false : true;
         var muestra_serie = (configuracion_transaccion_documento.det_mostrar_serie) ? false : true;
         var muestra_serie1 = (configuracion_transaccion_documento.det_mostrar_serie1) ? false : true;
         var muestra_serie2 = (configuracion_transaccion_documento.det_mostrar_serie2) ? false : true;
@@ -6108,7 +6108,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         var muestra_costo = (configuracion_transaccion_documento.det_mostrar_costo && configuracion_transaccion_documento.det_capturar_costo) ? false : true;
 
 
-        if (producto_gratis && muestra_lote && muestra_talla && muestra_color && muestra_serie && muestra_serie1 && muestra_serie2 && muestra_serie3 && muestra_docRefD && cantidad && muestra_factor && valor_unitario && descuento && valor_descuento && muestra_fecha1 && muestra_fecha2 && muestra_sucursal && muestra_ccosto && muestra_subccosto) {
+        if (producto_gratis && muestra_lote && muestra_talla && muestra_color && muestra_serie && muestra_serie1 && muestra_serie2 && muestra_serie3 && muestra_docRefD && cantidad && muestra_factor && valor_unitario && descuento && valor_descuento && muestra_fecha1 && muestra_fecha2 && muestra_sucursal && muestra_ccosto && muestra_subccosto && muestra_costo) {
             if (ValidarCodigo(index)) {
                 document.getElementById("txtDocumento_Detalle_Boton_" + index).click();
             }
