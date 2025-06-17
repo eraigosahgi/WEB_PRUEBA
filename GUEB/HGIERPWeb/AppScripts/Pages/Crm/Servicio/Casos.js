@@ -4607,19 +4607,20 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             columns: [
                 {
                     caption: 'Descripción',
-                    dataField: 'StrDocumento',
+                    dataField: 'StrDocumento', 
+                    width: '20%'
                 },
                 {
                     caption: 'Fecha',
                     dataField: 'DatFecha',
                     dataType: 'date',
                     format: "yyyy-MM-dd",
-                    width: 150
+                    width: '10%'
                 },
                 {
                     caption: 'Tipo',
                     dataField: 'StrTipoDoc',
-                    width: 250,
+                    width: '10%',
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdTipoDoc',
@@ -4637,7 +4638,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 {
                     caption: 'Clase',
                     dataField: 'StrClaseDoc',
-                    width: 250,
+                    width: '10%',
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdClaseDoc',
@@ -4655,7 +4656,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 {
                     caption: 'Archivo',
                     dataField: 'StrArchivo',
-                    width: 'auto',
+                    width: '50%',
                     cellTemplate(container, options) {
 
                         $('<div><a href="' + options.value + '" target="_blank" title="Haz clic para ver el archivo">' + options.data.StrArchivo + '</a>')
