@@ -1119,9 +1119,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
     var NitEmpresa = JSON.parse(sessionStorage.getItem("NitEmpresa"));
 
     var Casos_PermisosUsuario,
-        txt_hgi_Casos_FiltroTipo = Valores_Defecto.TblTiposEventoDef,
-        txt_hgi_Casos_FiltroEstado = Valores_Defecto.TblEstadosDef,
-        txt_hgi_Casos_FiltroNivel = Number(Valores_Defecto.TblNivelEventoDef),
+        txt_hgi_Casos_FiltroTipo = [].concat(Valores_Defecto.TblTiposEventoDef || []),
+        txt_hgi_Casos_FiltroEstado = [].concat(Valores_Defecto.TblEstadosDef || []),
+        txt_hgi_Casos_FiltroNivel = [].concat(Number(Valores_Defecto.TblNivelEventoDef) || []),
         txt_hgi_Casos_FiltroTercero = null,
         txt_hgi_Casos_FiltroReferencia = null,
         txt_hgi_Casos_FiltroUsuario = null,
@@ -1141,193 +1141,718 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         }
 
         // Filtro Tipo
-        CargarListaLookupC("api/TiposEvento/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroTipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
-        const CasosConsulta_FiltroTipo = $("#CasosConsulta_FiltroTipo").dxLookup({
-            value: txt_hgi_Casos_FiltroTipo,
+        const CasosConsulta_FiltroTipo = $("#CasosConsulta_FiltroTipo").dxDropDownBox({
+            dataSource: {
+                store: DevExpress.data.AspNet.createStore({
+                    key: "StrIdTipo",
+                    loadUrl: sessionStorage.getItem("RutaServicios") + "api/TiposEvento/ObtenerLista?valida_permiso=false",
+                    loadParams: { select: "[ 'StrIdTipo','StrDescripcion']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.data.sort = '[{"selector":"StrIdTipo","desc":false}]';
+                        ajaxOptions.headers = {
+                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                        };
+                    },
+                }),
+                paginate: true,
+                pageSize: 20
+            },
             label: "Tipo",
-            tabIndex: codpermiso_Casos + 1,
-            dropDownOptions: {
-                hideOnOutsideClick: true,
-                showTitle: true,
-            },
-            clearButtonText: 'Todos',
-            placeholder: "Todos",
-            onValueChanged: function (e) {
-                // Obtener valor campo
-                txt_hgi_Casos_FiltroTipo = e.value;
+            valueExpr: "StrIdTipo",
+            displayExpr: "StrDescripcion",
+            value: txt_hgi_Casos_FiltroTipo,
+            showClearButton: false,
+            deferRendering: false,
+            fieldTemplate: function (selectedItems, fieldElement) {
+                const value = this.option("value");
+                let texto = "";
 
-                // Enfocar filtro Estado
-                envia_foco_al_siguiente_campo(codpermiso_Casos);
+                if (!value || value.length === 0) {
+                    texto = "Todos";
+                } else if (value.length === 1) {
+                    const store = this.getDataSource().store();
+                    const id = value[0];
+                    store.byKey(id).done(function (item) {
+                        texto = item.StrDescripcion;
+                        fieldElement.empty();
+                        return $("<div>")
+                            .addClass("dx-texteditor-input")
+                            .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                            .text(texto)
+                            .appendTo(fieldElement);
+                    });
+                } else {
+                    texto = "Algunos";
+                }
+
+                return $("<div>")
+                    .addClass("dx-texteditor-input")
+                    .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                    .text(texto);
             },
-            fieldTemplate: function (datos) {
-                try {
-                    // Mostrar texto Todos si la lista está vacía
-                    if (datos == null) {
-                        $('#CasosConsulta_FiltroTipo > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('Todos');
-                    } else {
-                        return datos.StrDescripcion;
+            contentTemplate: function (e) {
+                const $content = $("<div>").css({
+                    display: "flex",
+                    flexDirection: "column",
+                    height: "100%"
+                });
+
+                const $list = $("<div>").dxList({
+                    dataSource: e.component.getDataSource(),
+                    searchEnabled: true,
+                    searchExpr: ["StrIdTipo", "StrDescripcion"],
+                    searchMode: "contains",
+                    selectionMode: "multiple",
+                    showSelectionControls: true,
+                    selectedItemKeys: e.component.option("value"),
+                    pageLoadMode: "scrollBottom",
+                    applyValueMode: 'useButtons',
+                    height: "100%",
+                    onSelectionChanged: function (args) {
+                        e._selectedKeys = args.component.option("selectedItemKeys");
+                    },
+                    itemTemplate: function (datos) {
+                        return `${datos.StrIdTipo} - ${datos.StrDescripcion}`;
                     }
-                } catch (e) { }
+                });
+
+                const $botones = $("<div>").css({
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "10px",
+                    padding: "10px",
+                    borderTop: "1px solid #ddd"
+                });
+
+                const $btnAceptar = $("<div>").dxButton({
+                    text: "Aceptar",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", e._selectedKeys || []);
+                        e.component.close();
+                    }
+                });
+
+                const $btnTodos = $("<div>").dxButton({
+                    text: "Todos",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", []); 
+                        const list = $list.dxList("instance");
+                        list.unselectAll();
+                        e._selectedKeys = [];
+                        e.component.close();
+                    }
+                });
+
+                $botones.append($btnAceptar).append($btnTodos);
+
+                $content.append($list).append($botones);
+                return $content;
             },
-        }).dxLookup('instance');
+            onValueChanged: function (e) {
+                txt_hgi_Casos_FiltroTipo = e.value;             
+            }
+        });
 
         // Filtro Estado
-        CargarListaLookupC("api/Estados/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroEstado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Casos);
-        const CasosConsulta_FiltroEstado = $("#CasosConsulta_FiltroEstado").dxLookup({
-            value: txt_hgi_Casos_FiltroEstado,
+        const CasosConsulta_FiltroEstado = $("#CasosConsulta_FiltroEstado").dxDropDownBox({
+            dataSource: {
+                store: DevExpress.data.AspNet.createStore({
+                    key: "IntIdEstado",
+                    loadUrl: sessionStorage.getItem("RutaServicios") + "api/Estados/ObtenerLista?valida_permiso=false",
+                    loadParams: { select: "[ 'IntIdEstado','StrDescripcion']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.data.sort = '[{"selector":"IntIdEstado","desc":false}]';
+                        ajaxOptions.headers = {
+                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                        };
+                    },
+                }),
+                paginate: true,
+                pageSize: 20
+            },
             label: "Estado",
-            tabIndex: codpermiso_Casos + 2,
-            dropDownOptions: {
-                hideOnOutsideClick: true,
-                showTitle: true,
-            },
-            clearButtonText: 'Todos',
-            placeholder: "Todos",
-            onValueChanged: function (e) {
-                // Obtener valor campo
-                txt_hgi_Casos_FiltroEstado = e.value;
+            valueExpr: "IntIdEstado",
+            displayExpr: "StrDescripcion",
+            value: txt_hgi_Casos_FiltroEstado,
+            showClearButton: false,
+            deferRendering: false,
+            fieldTemplate: function (selectedItems, fieldElement) {
+                const value = this.option("value");
+                let texto = "";
 
-                // Enfocar filtro Nivel
-                //CasosConsulta_FiltroNivel.focus();
-                envia_foco_al_siguiente_campo(codpermiso_Casos + 1);
+                if (!value || value.length === 0) {
+                    texto = "Todos";
+                } else if (value.length === 1) {
+                    const store = this.getDataSource().store();
+                    const id = value[0];
+                    store.byKey(id).done(function (item) {
+                        texto = item.StrDescripcion;
+                        fieldElement.empty();
+                        return $("<div>")
+                            .addClass("dx-texteditor-input")
+                            .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                            .text(texto)
+                            .appendTo(fieldElement);
+                    });
+                } else {
+                    texto = "Algunos";
+                }
+
+                return $("<div>")
+                    .addClass("dx-texteditor-input")
+                    .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                    .text(texto);
             },
-            fieldTemplate: function (datos) {
-                try {
-                    // Mostrar texto Todos si la lista está vacía
-                    if (datos == null) {
-                        $('#CasosConsulta_FiltroEstado > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('Todos');
-                    } else {
-                        return datos.StrDescripcion;
+            contentTemplate: function (e) {
+                const $content = $("<div>").css({
+                    display: "flex",
+                    flexDirection: "column",
+                    height: "100%"
+                });
+
+                const $list = $("<div>").dxList({
+                    dataSource: e.component.getDataSource(),
+                    searchEnabled: true,
+                    searchExpr: ["IntIdEstado", "StrDescripcion"],
+                    searchMode: "contains",
+                    selectionMode: "multiple",
+                    showSelectionControls: true,
+                    selectedItemKeys: e.component.option("value"),
+                    pageLoadMode: "scrollBottom",
+                    applyValueMode: 'useButtons',
+                    height: "100%",
+                    onSelectionChanged: function (args) {
+                        e._selectedKeys = args.component.option("selectedItemKeys");
+                    },
+                    itemTemplate: function (datos) {
+                        return `${datos.IntIdEstado} - ${datos.StrDescripcion}`;
                     }
-                } catch (e) { }
+                });
+
+                const $botones = $("<div>").css({
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "10px",
+                    padding: "10px",
+                    borderTop: "1px solid #ddd"
+                });
+
+                const $btnAceptar = $("<div>").dxButton({
+                    text: "Aceptar",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", e._selectedKeys || []);
+                        e.component.close();
+                    }
+                });
+
+                const $btnTodos = $("<div>").dxButton({
+                    text: "Todos",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", []); 
+                        const list = $list.dxList("instance");
+                        list.unselectAll();
+                        e._selectedKeys = [];
+                        e.component.close();
+                    }
+                });
+
+                $botones.append($btnAceptar).append($btnTodos);
+
+                $content.append($list).append($botones);
+                return $content;
             },
-        }).dxLookup('instance');
+            onValueChanged: function (e) {
+                txt_hgi_Casos_FiltroEstado = e.value;
+            }
+        });
 
         // Filtro Nivel
-        CargarListaLookupC("api/NivelEvento/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroNivel", "Niveles", "IntIdNivel", "StrDescripcion", codpermiso_Casos);
-        const CasosConsulta_FiltroNivel = $("#CasosConsulta_FiltroNivel").dxLookup({
-            value: txt_hgi_Casos_FiltroNivel,
+        const CasosConsulta_FiltroNivel = $("#CasosConsulta_FiltroNivel").dxDropDownBox({
+            dataSource: {
+                store: DevExpress.data.AspNet.createStore({
+                    key: "IntIdNivel",
+                    loadUrl: sessionStorage.getItem("RutaServicios") + "api/NivelEvento/ObtenerLista?valida_permiso=false",
+                    loadParams: { select: "[ 'IntIdNivel','StrDescripcion']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.data.sort = '[{"selector":"IntIdNivel","desc":false}]';
+                        ajaxOptions.headers = {
+                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                        };
+                    },
+                }),
+                paginate: true,
+                pageSize: 20
+            },
             label: "Nivel",
-            tabIndex: codpermiso_Casos + 3,
-            dropDownOptions: {
-                hideOnOutsideClick: true,
-                showTitle: true,
-            },
-            clearButtonText: 'Todos',
-            placeholder: "Todos",
-            onValueChanged: function (e) {
-                // Obtener valor campo
-                txt_hgi_Casos_FiltroNivel = e.value;
+            valueExpr: "IntIdNivel",
+            displayExpr: "StrDescripcion",
+            value: txt_hgi_Casos_FiltroNivel,
+            showClearButton: false,
+            deferRendering: false,
+            fieldTemplate: function (selectedItems, fieldElement) {
+                const value = this.option("value");
+                let texto = "";
 
-                // Enfocar filtro Tercero
-                //CasosConsulta_FiltroNivel.focus();
-                envia_foco_al_siguiente_campo(codpermiso_Casos + 1);
+                if (!value || value.length === 0) {
+                    texto = "Todos";
+                } else if (value.length === 1) {
+                    const store = this.getDataSource().store();
+                    const id = value[0];
+                    store.byKey(id).done(function (item) {
+                        texto = item.StrDescripcion;
+                        fieldElement.empty();
+                        return $("<div>")
+                            .addClass("dx-texteditor-input")
+                            .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                            .text(texto)
+                            .appendTo(fieldElement);
+                    });
+                } else {
+                    texto = "Algunos";
+                }
+
+                return $("<div>")
+                    .addClass("dx-texteditor-input")
+                    .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                    .text(texto);
             },
-            fieldTemplate: function (datos) {
-                try {
-                    // Mostrar texto Todos si la lista está vacía
-                    if (datos == null) {
-                        $('#CasosConsulta_FiltroNivel > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('Todos');
-                    } else {
-                        return datos.StrDescripcion;
+            contentTemplate: function (e) {
+                const $content = $("<div>").css({
+                    display: "flex",
+                    flexDirection: "column",
+                    height: "100%"
+                });
+
+                const $list = $("<div>").dxList({
+                    dataSource: e.component.getDataSource(),
+                    searchEnabled: true,
+                    searchExpr: ["IntIdNivel", "StrDescripcion"],
+                    searchMode: "contains",
+                    selectionMode: "multiple",
+                    showSelectionControls: true,
+                    selectedItemKeys: e.component.option("value"),
+                    pageLoadMode: "scrollBottom",
+                    applyValueMode: 'useButtons',
+                    height: "100%",
+                    onSelectionChanged: function (args) {
+                        e._selectedKeys = args.component.option("selectedItemKeys");
+                    },
+                    itemTemplate: function (datos) {
+                        return `${datos.IntIdNivel} - ${datos.StrDescripcion}`;
                     }
-                } catch (e) { }
+                });
+
+                const $botones = $("<div>").css({
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "10px",
+                    padding: "10px",
+                    borderTop: "1px solid #ddd"
+                });
+
+                const $btnAceptar = $("<div>").dxButton({
+                    text: "Aceptar",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", e._selectedKeys || []);
+                        e.component.close();
+                    }
+                });
+
+                const $btnTodos = $("<div>").dxButton({
+                    text: "Todos",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", []); 
+                        const list = $list.dxList("instance");
+                        list.unselectAll();
+                        e._selectedKeys = [];
+                        e.component.close();
+                    }
+                });
+
+                $botones.append($btnAceptar).append($btnTodos);
+
+                $content.append($list).append($botones);
+                return $content;
             },
-        }).dxLookup('instance');
+            onValueChanged: function (e) {
+                txt_hgi_Casos_FiltroNivel = e.value;
+            },
+        });
 
         // Filtro Tercero
-        CargarListaLookupC("api/Terceros/Obtener?valida_permiso=false", "CasosConsulta_FiltroTercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
-        const CasosConsulta_FiltroTercero = $("#CasosConsulta_FiltroTercero").dxLookup({
-            tabIndex: codpermiso_Casos + 4,
+        const CasosConsulta_FiltroTercero = $("#CasosConsulta_FiltroTercero").dxDropDownBox({
+            dataSource: {
+                store: DevExpress.data.AspNet.createStore({
+                    key: "StrIdTercero",
+                    loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Terceros/Obtener?valida_permiso=false",
+                    loadParams: { select: "[ 'StrIdTercero','StrNombre']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.data.sort = '[{"selector":"StrIdTercero","desc":false}]';
+                        ajaxOptions.headers = {
+                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                        };
+                    },
+                }),
+                paginate: true,
+                pageSize: 20
+            },
             label: "Tercero",
-            dropDownOptions: {
-                hideOnOutsideClick: true,
-                showTitle: true,
-            },
-            clearButtonText: 'Todos',
-            placeholder: "Todos",
-            onValueChanged: function (e) {
-                // Obtener valor campo
-                txt_hgi_Casos_FiltroTercero = e.value;
+            valueExpr: "StrIdTercero",
+            displayExpr: "StrNombre",
+            value: txt_hgi_Casos_FiltroTercero,
+            showClearButton: false,
+            deferRendering: false,
+            fieldTemplate: function (selectedItems, fieldElement) {
+                const value = this.option("value");
+                let texto = "";
 
-                // Enfocar filtro Referencia
-                //CasosConsulta_FiltroTercero.focus();
-                envia_foco_al_siguiente_campo(codpermiso_Casos + 1);
+                if (!value || value.length === 0) {
+                    texto = "Todos";
+                } else if (value.length === 1) {
+                    const store = this.getDataSource().store();
+                    const id = value[0];
+                    store.byKey(id).done(function (item) {
+                        texto = item.StrNombre;
+                        fieldElement.empty();
+                        return $("<div>")
+                            .addClass("dx-texteditor-input")
+                            .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                            .text(texto)
+                            .appendTo(fieldElement);
+                    });
+                } else {
+                    texto = "Algunos";
+                }
+
+                return $("<div>")
+                    .addClass("dx-texteditor-input")
+                    .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                    .text(texto);
             },
-            fieldTemplate: function (datos) {
-                try {
-                    // Mostrar texto Todos si la lista está vacía
-                    if (datos == null) {
-                        $('#CasosConsulta_FiltroTercero > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('Todos');
-                    } else {
-                        return datos.StrNombre;
+            contentTemplate: function (e) {
+                const $content = $("<div>").css({
+                    display: "flex",
+                    flexDirection: "column",
+                    height: "100%"
+                });
+
+                const $list = $("<div>").dxList({
+                    dataSource: e.component.getDataSource(),
+                    searchEnabled: true,
+                    searchExpr: ["StrIdTercero", "StrNombre"],
+                    searchMode: "contains",
+                    selectionMode: "multiple",
+                    showSelectionControls: true,
+                    selectedItemKeys: e.component.option("value"),
+                    pageLoadMode: "scrollBottom",
+                    applyValueMode: 'useButtons',
+                    height: "100%",
+                    onSelectionChanged: function (args) {
+                        e._selectedKeys = args.component.option("selectedItemKeys");
+                    },
+                    itemTemplate: function (datos) {
+                        return `${datos.StrIdTercero} - ${datos.StrNombre}`;
                     }
-                } catch (e) { }
+                });
+
+                const $botones = $("<div>").css({
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "10px",
+                    padding: "10px",
+                    borderTop: "1px solid #ddd"
+                });
+
+                const $btnAceptar = $("<div>").dxButton({
+                    text: "Aceptar",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", e._selectedKeys || []);
+                        e.component.close();
+                    }
+                });
+
+                const $btnTodos = $("<div>").dxButton({
+                    text: "Todos",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", []); 
+                        const list = $list.dxList("instance");
+                        list.unselectAll();
+                        e._selectedKeys = [];
+                        e.component.close();
+                    }
+                });
+
+                $botones.append($btnAceptar).append($btnTodos);
+
+                $content.append($list).append($botones);
+                return $content;
             },
-        }).dxLookup('instance');
+            onValueChanged: function (e) {
+                txt_hgi_Casos_FiltroTercero = e.value;
+            },
+        });
 
         // Filtro Referencia
-        CargarListaLookupC("api/Referencias/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroReferencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
-        const CasosConsulta_FiltroReferencia = $("#CasosConsulta_FiltroReferencia").dxLookup({
-            tabIndex: codpermiso_Casos + 5,
+        const CasosConsulta_FiltroReferencia = $("#CasosConsulta_FiltroReferencia").dxDropDownBox({
+            dataSource: {
+                store: DevExpress.data.AspNet.createStore({
+                    key: "StrIdReferencia",
+                    loadUrl: sessionStorage.getItem("RutaServicios") + "api/Referencias/ObtenerLista?valida_permiso=false",
+                    loadParams: { select: "[ 'StrIdReferencia','StrDescripcion']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.data.sort = '[{"selector":"StrIdReferencia","desc":false}]';
+                        ajaxOptions.headers = {
+                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                        };
+                    },
+                }),
+                paginate: true,
+                pageSize: 20
+            },
             label: "Referencia",
-            dropDownOptions: {
-                hideOnOutsideClick: true,
-                showTitle: true,
-            },
-            clearButtonText: 'Todos',
-            placeholder: "Todos",
-            onValueChanged: function (e) {
-                // Obtener valor campo
-                txt_hgi_Casos_FiltroReferencia = e.value;
+            valueExpr: "StrIdReferencia",
+            displayExpr: "StrDescripcion",
+            value: txt_hgi_Casos_FiltroReferencia,
+            showClearButton: false,
+            deferRendering: false,
+            fieldTemplate: function (selectedItems, fieldElement) {
+                const value = this.option("value");
+                let texto = "";
 
-                // Enfocar filtro Asignado
-                //CasosConsulta_FiltroTercero.focus();
-                envia_foco_al_siguiente_campo(codpermiso_Casos + 1);
+                if (!value || value.length === 0) {
+                    texto = "Todos";
+                } else if (value.length === 1) {
+                    const store = this.getDataSource().store();
+                    const id = value[0];
+                    store.byKey(id).done(function (item) {
+                        texto = item.StrDescripcion;
+                        fieldElement.empty();
+                        return $("<div>")
+                            .addClass("dx-texteditor-input")
+                            .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                            .text(texto)
+                            .appendTo(fieldElement);
+                    });
+                } else {
+                    texto = "Algunos";
+                }
+
+                return $("<div>")
+                    .addClass("dx-texteditor-input")
+                    .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                    .text(texto);
             },
-            fieldTemplate: function (datos) {
-                try {
-                    // Mostrar texto Todos si la lista está vacía
-                    if (datos == null) {
-                        $('#CasosConsulta_FiltroReferencia > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('Todos');
-                    } else {
-                        return datos.StrDescripcion;
+            contentTemplate: function (e) {
+                const $content = $("<div>").css({
+                    display: "flex",
+                    flexDirection: "column",
+                    height: "100%"
+                });
+
+                const $list = $("<div>").dxList({
+                    dataSource: e.component.getDataSource(),
+                    searchEnabled: true,
+                    searchExpr: ["StrIdReferencia", "StrDescripcion"],
+                    searchMode: "contains",
+                    selectionMode: "multiple",
+                    showSelectionControls: true,
+                    selectedItemKeys: e.component.option("value"),
+                    pageLoadMode: "scrollBottom",
+                    applyValueMode: 'useButtons',
+                    height: "100%",
+                    onSelectionChanged: function (args) {
+                        e._selectedKeys = args.component.option("selectedItemKeys");
+                    },
+                    itemTemplate: function (datos) {
+                        return `${datos.StrIdReferencia} - ${datos.StrDescripcion}`;
                     }
-                } catch (e) { }
-            },
-        }).dxLookup('instance');
+                });
 
+                const $botones = $("<div>").css({
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "10px",
+                    padding: "10px",
+                    borderTop: "1px solid #ddd"
+                });
+
+                const $btnAceptar = $("<div>").dxButton({
+                    text: "Aceptar",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", e._selectedKeys || []);
+                        e.component.close();
+                    }
+                });
+
+                const $btnTodos = $("<div>").dxButton({
+                    text: "Todos",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", []); 
+                        const list = $list.dxList("instance");
+                        list.unselectAll();
+                        e._selectedKeys = [];
+                        e.component.close();
+                    }
+                });
+
+                $botones.append($btnAceptar).append($btnTodos);
+
+                $content.append($list).append($botones);
+                return $content;
+            },
+            onValueChanged: function (e) {
+                txt_hgi_Casos_FiltroReferencia = e.value;
+            },
+        });
 
         // Filtro Usuario Asignado
-        CargarListaLookupC("api/Usuarios/ConsultarActivos?valida_permiso=false", "CasosConsulta_FiltroUsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
-        const CasosConsulta_FiltroUsuarioAsignado = $("#CasosConsulta_FiltroUsuarioAsignado").dxLookup({
-            tabIndex: codpermiso_Casos + 6,
+        const CasosConsulta_FiltroUsuarioAsignado = $("#CasosConsulta_FiltroUsuarioAsignado").dxDropDownBox({
+            dataSource: {
+                store: DevExpress.data.AspNet.createStore({
+                    key: "StrIdUsuario",
+                    loadUrl: sessionStorage.getItem("RutaServicios") + "api/Usuarios/ConsultarActivos?valida_permiso=false",
+                    loadParams: { select: "[ 'StrIdUsuario','StrNombre']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.data.sort = '[{"selector":"StrIdUsuario","desc":false}]';
+                        ajaxOptions.headers = {
+                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                        };
+                    },
+                }),
+                paginate: true,
+                pageSize: 20
+            },
             label: "Asignado",
-            dropDownOptions: {
-                hideOnOutsideClick: true,
-                showTitle: true,
-            },
-            clearButtonText: 'Todos',
-            placeholder: "Todos",
-            onValueChanged: function (e) {
-                // Obtener valor campo
-                txt_hgi_Casos_FiltroUsuario = e.value;
+            valueExpr: "StrIdUsuario",
+            displayExpr: "StrNombre",
+            value: txt_hgi_Casos_FiltroUsuario,
+            showClearButton: false,
+            deferRendering: false,
+            fieldTemplate: function (selectedItems, fieldElement) {
+                const value = this.option("value");
+                let texto = "";
 
-                // Enfocar botón Filtrar
-                //envia_foco_al_siguiente_campo(codpermiso_Casos + 7);
-                CasosConsulta_BtnFiltrar.focus();
+                if (!value || value.length === 0) {
+                    texto = "Todos";
+                } else if (value.length === 1) {
+                    const store = this.getDataSource().store();
+                    const id = value[0];
+                    store.byKey(id).done(function (item) {
+                        texto = item.StrNombre;
+                        fieldElement.empty();
+                        return $("<div>")
+                            .addClass("dx-texteditor-input")
+                            .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                            .text(texto)
+                            .appendTo(fieldElement);
+                    });
+                } else {
+                    texto = "Algunos";
+                }
+
+                return $("<div>")
+                    .addClass("dx-texteditor-input")
+                    .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
+                    .text(texto);
             },
-            fieldTemplate: function (datos) {
-                try {
-                    // Mostrar texto Todos si la lista está vacía
-                    if (datos == null) {
-                        $('#CasosConsulta_FiltroUsuarioAsignado > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('Todos');
-                    } else {
-                        return datos.StrNombre;
+            contentTemplate: function (e) {
+                const $content = $("<div>").css({
+                    display: "flex",
+                    flexDirection: "column",
+                    height: "100%"
+                });
+
+                const $list = $("<div>").dxList({
+                    dataSource: e.component.getDataSource(),
+                    searchEnabled: true,
+                    searchExpr: ["StrIdUsuario", "StrNombre"],
+                    searchMode: "contains",
+                    selectionMode: "multiple",
+                    showSelectionControls: true,
+                    selectedItemKeys: e.component.option("value"),
+                    pageLoadMode: "scrollBottom",
+                    applyValueMode: 'useButtons',
+                    height: "100%",
+                    onSelectionChanged: function (args) {
+                        e._selectedKeys = args.component.option("selectedItemKeys");
+                    },
+                    itemTemplate: function (datos) {
+                        return `${datos.StrIdUsuario} - ${datos.StrNombre}`;
                     }
-                } catch (e) { }
+                });
+
+                const $botones = $("<div>").css({
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "10px",
+                    padding: "10px",
+                    borderTop: "1px solid #ddd"
+                });
+
+                const $btnAceptar = $("<div>").dxButton({
+                    text: "Aceptar",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", e._selectedKeys || []);
+                        e.component.close();
+                    }
+                });
+
+                const $btnTodos = $("<div>").dxButton({
+                    text: "Todos",
+                    type: "normal",
+                    stylingMode: "contained",
+                    width: 100,
+                    onClick: function () {
+                        e.component.option("value", []); 
+                        const list = $list.dxList("instance");
+                        list.unselectAll();
+                        e._selectedKeys = [];
+                        e.component.close();
+                    }
+                });
+
+                $botones.append($btnAceptar).append($btnTodos);
+
+                $content.append($list).append($botones);
+                return $content;
             },
-        }).dxLookup('instance');
+            onValueChanged: function (e) {
+                txt_hgi_Casos_FiltroUsuario = e.value;
+            },
+        });
 
         // Filtro Caso
         const CasosConsulta_FiltroCaso = $("#CasosConsulta_FiltroCaso").dxNumberBox({
@@ -1414,12 +1939,12 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
         // Resetea los filtros tanto de los campos como de la grid
         function CasosConsulta_LimpiarFiltros() {
-            $("#CasosConsulta_FiltroTipo").dxLookup({ value: null });
-            $("#CasosConsulta_FiltroEstado").dxLookup({ value: null });
-            $("#CasosConsulta_FiltroNivel").dxLookup({ value: null });
-            $("#CasosConsulta_FiltroTercero").dxLookup({ value: null });
-            $("#CasosConsulta_FiltroReferencia").dxLookup({ value: null });
-            $("#CasosConsulta_FiltroUsuarioAsignado").dxLookup({ value: null });
+            $("#CasosConsulta_FiltroTipo").dxDropDownBox({ value: null });
+            $("#CasosConsulta_FiltroEstado").dxDropDownBox({ value: null });
+            $("#CasosConsulta_FiltroNivel").dxDropDownBox({ value: null });
+            $("#CasosConsulta_FiltroTercero").dxDropDownBox({ value: null });
+            $("#CasosConsulta_FiltroReferencia").dxDropDownBox({ value: null });
+            $("#CasosConsulta_FiltroUsuarioAsignado").dxDropDownBox({ value: null });
         }
 
         // Consultar casos
@@ -1461,6 +1986,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         dataSource: (limpia) ? [] : DevExpress.data.AspNet.createStore({
                             key: 'IdSeguridad',
                             loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/Obtener',
+                            loadMethod: "POST",
                             onBeforeSend: function (method, ajaxOptions) {
                                 if (ajaxOptions.data.sort == '[{"selector":"IdSeguridad","desc":false}]') {
                                     ajaxOptions.data.sort = "[{ 'selector': 'IntIdEvento', 'desc': false }]";
@@ -1474,61 +2000,128 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                                 if (!solo_caso) {
                                     // Agregar filtro por Tipo
-                                    if (txt_hgi_Casos_FiltroTipo) {
-                                        filtros.push(["StrTipoEvento", "=", txt_hgi_Casos_FiltroTipo]);
+                                    if (txt_hgi_Casos_FiltroTipo && txt_hgi_Casos_FiltroTipo.length > 0) {
+
+                                        if (txt_hgi_Casos_FiltroTipo.length === 1) {
+                                            filtros.push(["StrTipoEvento", "=", txt_hgi_Casos_FiltroTipo[0]]);
+                                        } else {
+                                            const orGroup = [];
+
+                                            txt_hgi_Casos_FiltroTipo.forEach((valor, i) => {
+                                                if (i > 0) orGroup.push("or");
+                                                orGroup.push(["StrTipoEvento", "=", valor]);
+                                            });
+
+                                            filtros.push(orGroup);
+                                        }
                                     }
 
                                     //// Agregar filtro por Estado
-                                    if (txt_hgi_Casos_FiltroEstado) {
+                                    if (txt_hgi_Casos_FiltroEstado && txt_hgi_Casos_FiltroEstado.length > 0) {
                                         if (filtros.length > 0) {
                                             filtros.push("and");
                                         }
 
-                                        filtros.push(["IntEstado", "=", txt_hgi_Casos_FiltroEstado]);
+                                        if (txt_hgi_Casos_FiltroEstado.length === 1) {
+                                            filtros.push(["IntEstado", "=", txt_hgi_Casos_FiltroEstado[0]]);
+                                        } else {
+                                            const orGroup = [];
+
+                                            txt_hgi_Casos_FiltroEstado.forEach((valor, i) => {
+                                                if (i > 0) orGroup.push("or");
+                                                orGroup.push(["IntEstado", "=", valor]);
+                                            });
+
+                                            filtros.push(orGroup);
+                                        }
                                     }
 
                                     // Agregar filtro por Nivel
-                                    if (txt_hgi_Casos_FiltroNivel) {
+                                    if (txt_hgi_Casos_FiltroNivel && txt_hgi_Casos_FiltroNivel.length > 0) {
                                         // Agregar condicional
                                         if (filtros.length > 0) {
                                             filtros.push("and");
                                         }
 
                                         // Condiciones del campo
-                                        filtros.push(["IntNivel", "=", txt_hgi_Casos_FiltroNivel]);
+                                        if (txt_hgi_Casos_FiltroNivel.length === 1) {
+                                            filtros.push(["IntNivel", "=", txt_hgi_Casos_FiltroNivel[0]]);
+                                        } else {
+                                            const orGroup = [];
+
+                                            txt_hgi_Casos_FiltroNivel.forEach((valor, i) => {
+                                                if (i > 0) orGroup.push("or");
+                                                orGroup.push(["IntNivel", "=", valor]);
+                                            });
+
+                                            filtros.push(orGroup);
+                                        }
                                     }
 
                                     // Agregar filtro por Tercero
-                                    if (txt_hgi_Casos_FiltroTercero) {
+                                    if (txt_hgi_Casos_FiltroTercero && txt_hgi_Casos_FiltroTercero.length > 0) {
                                         // Agregar condicional
                                         if (filtros.length > 0) {
                                             filtros.push("and");
                                         }
 
                                         // Condiciones del campo
-                                        filtros.push(["StrTercero", "=", txt_hgi_Casos_FiltroTercero]);
+                                        if (txt_hgi_Casos_FiltroTercero.length === 1) {
+                                            filtros.push(["StrTercero", "=", txt_hgi_Casos_FiltroTercero[0]]);
+                                        } else {
+                                            const orGroup = [];
+
+                                            txt_hgi_Casos_FiltroTercero.forEach((valor, i) => {
+                                                if (i > 0) orGroup.push("or");
+                                                orGroup.push(["StrTercero", "=", valor]);
+                                            });
+
+                                            filtros.push(orGroup);
+                                        }
                                     }
 
                                     // Agregar filtro por Referencia
-                                    if (txt_hgi_Casos_FiltroReferencia) {
+                                    if (txt_hgi_Casos_FiltroReferencia && txt_hgi_Casos_FiltroReferencia.length > 0) {
                                         // Agregar condicional
                                         if (filtros.length > 0) {
                                             filtros.push("and");
                                         }
 
                                         // Condiciones del campo
-                                        filtros.push(["StrReferencia", "=", txt_hgi_Casos_FiltroReferencia]);
+                                        if (txt_hgi_Casos_FiltroReferencia.length === 1) {
+                                            filtros.push(["StrReferencia", "=", txt_hgi_Casos_FiltroReferencia[0]]);
+                                        } else {
+                                            const orGroup = [];
+
+                                            txt_hgi_Casos_FiltroReferencia.forEach((valor, i) => {
+                                                if (i > 0) orGroup.push("or");
+                                                orGroup.push(["StrReferencia", "=", valor]);
+                                            });
+
+                                            filtros.push(orGroup);
+                                        }
                                     }
 
                                     // Agregar filtro por Asignado a
-                                    if (txt_hgi_Casos_FiltroUsuario) {
+                                    if (txt_hgi_Casos_FiltroUsuario && txt_hgi_Casos_FiltroUsuario.length > 0) {
                                         // Agregar condicional
                                         if (filtros.length > 0) {
                                             filtros.push("and");
                                         }
 
                                         // Condiciones del campo
-                                        filtros.push(["StrUsuarioAsignado", "=", txt_hgi_Casos_FiltroUsuario]);
+                                        if (txt_hgi_Casos_FiltroUsuario.length === 1) {
+                                            filtros.push(["StrUsuarioAsignado", "=", txt_hgi_Casos_FiltroUsuario[0]]);
+                                        } else {
+                                            const orGroup = [];
+
+                                            txt_hgi_Casos_FiltroUsuario.forEach((valor, i) => {
+                                                if (i > 0) orGroup.push("or");
+                                                orGroup.push(["StrUsuarioAsignado", "=", valor]);
+                                            });
+
+                                            filtros.push(orGroup);
+                                        }
                                     }
                                 } else {
                                     filtros.push(["IntIdEvento", "=", txt_hgi_Casos_FiltroCaso]);
@@ -1758,6 +2351,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                     dataSource: DevExpress.data.AspNet.createStore({
                                         key: 'StrIdTipo',
                                         loadUrl: `${sessionStorage.getItem("RutaServicios")}api/TiposEvento/ObtenerLista?valida_permiso=false`,
+                                        loadParams: { select: "[ 'StrIdTipo','StrDescripcion']" },
                                         onBeforeSend(method, ajaxOptions) {
                                             ajaxOptions.headers = {
                                                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -1812,6 +2406,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                     dataSource: DevExpress.data.AspNet.createStore({
                                         key: 'IntIdNivel',
                                         loadUrl: `${sessionStorage.getItem("RutaServicios")}api/NivelEvento/ObtenerLista?valida_permiso=false`,
+                                        loadParams: { select: "[ 'IntIdNivel','StrDescripcion']" },
                                         onBeforeSend(method, ajaxOptions) {
                                             ajaxOptions.headers = {
                                                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -1884,7 +2479,21 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 caption: 'Referencia',
                                 dataField: 'StrReferencia',
                                 alignment: 'center',
-                                visible: false
+                                visible: false,
+                                lookup: {
+                                    dataSource: DevExpress.data.AspNet.createStore({
+                                        key: 'StrIdReferencia',
+                                        loadUrl: sessionStorage.getItem("RutaServicios") + "api/Referencias/ObtenerLista?valida_permiso=false",
+                                        loadParams: { select: "[ 'StrIdReferencia','StrDescripcion']" },
+                                        onBeforeSend(method, ajaxOptions) {
+                                            ajaxOptions.headers = {
+                                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                            };
+                                        },
+                                    }),
+                                    valueExpr: 'StrIdReferencia',
+                                    displayExpr: 'StrDescripcion',
+                                }
                             },
                             {
                                 caption: 'Recibió',
@@ -4607,7 +5216,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             columns: [
                 {
                     caption: 'Descripción',
-                    dataField: 'StrDocumento', 
+                    dataField: 'StrDocumento',
                     width: '20%'
                 },
                 {

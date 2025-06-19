@@ -133,8 +133,8 @@ namespace HGIWebApi.ApiControllers
         /// <param name="valida_permiso"></param>
         /// <returns>Lista de casos</returns>
         [JwtAuthentication]
-        [HttpGet]
-        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        [HttpPost]
+        public HttpResponseMessage Obtener([FromBody] DataSourceLoadOptions loadOptions, [FromUri] int skip, [FromUri] int take, [FromUri] bool valida_permiso = true)
         {
             try
             {
@@ -178,8 +178,8 @@ namespace HGIWebApi.ApiControllers
         /// <param name="valida_permiso"></param>
         /// <returns>Lista de casos</returns>
         [JwtAuthentication]
-        [HttpGet]
-        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        [HttpPost]
+        public HttpResponseMessage Obtener([FromBody] DataSourceLoadOptions loadOptions, [FromUri] bool valida_permiso = true)
         {
             try
             {
