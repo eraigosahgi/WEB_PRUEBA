@@ -1,5 +1,6 @@
 ﻿using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -20,6 +21,88 @@ namespace HGICtrlCrm.Gestion_Comercial
         #endregion
 
         #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la entrada de oportunidad a la base de datos
+        /// </summary>
+        /// <param name="entradas">entradas</param>
+        /// <returns>Oportunidad de base de datos</returns>
+        public List<OportunidadesEntradas> Agregar(List<OportunidadesEntradas> entradas)
+        {
+            try
+            {
+                foreach (var item in entradas)
+                {
+                    try
+                    {
+                        TblOportunidadesEntradas tmp_entradas = Agregar(item);
+
+                        item.Codigo = tmp_entradas.IdEntrada;
+
+                        item.ArticuloParaDescripcion = ObtenerDescripcionArticuloPara((item.ArticuloPara.HasValue) ? item.ArticuloPara.Value : 0);
+                        item.DescripcionEdad = (tmp_entradas.TblOportunidadesEdades != null) ? tmp_entradas.TblOportunidadesEdades.StrDescripcion : "";
+                        item.DescripcionLinea = (tmp_entradas.TblReferenciaLinea != null) ? tmp_entradas.TblReferenciaLinea.StrDescripcion : "";
+                        item.DescripcionMarca = (tmp_entradas.TblReferenciaMarca != null) ? tmp_entradas.TblReferenciaMarca.StrDescripcion : "";
+                        item.DescripcionFuente = (tmp_entradas.TblFuentes != null) ? tmp_entradas.TblFuentes.Descripcion : "";
+                        item.DescripcionPesupuesto = (tmp_entradas.TblOportunidadesPresupuesto != null) ? tmp_entradas.TblOportunidadesPresupuesto.StrDescripcion : "";
+                        item.DescripcionVendedor = (tmp_entradas.TblVendedores != null) ? tmp_entradas.TblVendedores.StrNombre : "";
+                        item.SexoDescripcion = ObtenerDescripcionArticuloPara((item.Sexo == null) ? item.Sexo : 0);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
+                    }
+                }
+
+                return entradas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la entrada de oportunidad a la base de datos
+        /// </summary>
+        /// <param name="entrada">entrada</param>
+        /// <returns>Oportunidad a la base de datos</returns>
+        public TblOportunidadesEntradas Agregar(OportunidadesEntradas entrada)
+        {
+            try
+            {
+                OportunidadesEntradas oportunidades_entradas = new OportunidadesEntradas();
+
+                if (entrada.Fecha == DateTime.MinValue)
+                {
+                    entrada.Fecha = Cl_Fecha.GetFecha();
+                }
+
+                // valida que el objeto no contenga error
+                if (entrada.Error != null)
+                    return oportunidades_entradas.Convertir(entrada);
+
+                // valida los datos de la entrada
+                entrada = Validar(entrada);
+
+
+                // convertir el objeto a base de datos
+                TblOportunidadesEntradas ent = oportunidades_entradas.Convertir(entrada);
+
+                // inserta el seguimiento en la base de datos
+                var flag_datos = ent;
+                this.Add(ent); 
+
+                return ent;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene las entradas de oportunidad detallada
@@ -402,6 +485,68 @@ namespace HGICtrlCrm.Gestion_Comercial
             }
         }
 
+        #endregion
+
+        #region Validar
+
+        public OportunidadesEntradas Validar(OportunidadesEntradas entrada)
+        {
+            // Validar existencia del código de la Edad
+            bool existeEdad = (from item in context.TblOportunidadesEdades
+                               where item.StrIdOportunidadesEdades == entrada.Edad
+                               select item).Any();
+            if (!existeEdad)
+                throw new ApplicationException($"El código de la Edad {entrada.Edad} no Existe.");
+
+            // Validar existencia del código del Presupuesto
+            bool existePresupuesto = (from item in context.TblOportunidadesPresupuesto
+                                      where item.StrIdOportunidadesPresupuesto == entrada.Presupuesto
+                                      select item).Any();
+            if (!existePresupuesto)
+                throw new ApplicationException($"El código del Presupuesto {entrada.Presupuesto} no Existe.");
+
+            // Validar existencia del código de la Línea de Referencia
+            bool existeLinea = (from item in context.TblReferenciaLinea
+                                where item.StrIdReferenciaLinea == entrada.Interes
+                                select item).Any();
+            if (!existeLinea)
+                throw new ApplicationException($"El código de la Línea de Referencia {entrada.Interes} no Existe.");
+
+            // Validar existencia del código de la Marca de Referencia
+            bool existeMarca = (from item in context.TblReferenciaMarca
+                                where item.StrIdReferenciaMarca == entrada.Marca
+                                select item).Any();
+            if (!existeMarca)
+                throw new ApplicationException($"El código de la Marca de Referencia {entrada.Marca} no Existe.");
+
+            // Validar existencia del código del Vendedor
+            bool existeVendedor = (from item in context.TblVendedores
+                                   where item.StrIdVendedor == entrada.Vendedor
+                                   select item).Any();
+            if (!existeVendedor)
+                throw new ApplicationException($"El código del Vendedor {entrada.Vendedor} no Existe.");
+
+            // Validar existencia del código de la Fuente
+            bool existeFuente = (from item in context.TblFuentes
+                                 where item.IdFuente == entrada.Fuentes
+                                 select item).Any();
+            if (!existeFuente)
+                throw new ApplicationException($"El código de la Fuente {entrada.Fuentes} no Existe.");
+
+            // Validar existencia del código de la Oportunidad
+            bool existeOportunidad = (from item in context.TblOportunidades
+                                      where item.IdOportunidad == entrada.Oportunidad
+                                      select item).Any();
+            if (!existeOportunidad)
+                throw new ApplicationException($"El código de la Oportunidad {entrada.Oportunidad} no Existe.");
+
+            // Validar que la fecha no sea nula (DateTime nunca es null, pero puedes validar por defecto mínimo)
+            if (entrada.Fecha == null)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Fecha", "DateTime"));
+
+            return entrada;
+        }
+        
         #endregion
 
         #endregion

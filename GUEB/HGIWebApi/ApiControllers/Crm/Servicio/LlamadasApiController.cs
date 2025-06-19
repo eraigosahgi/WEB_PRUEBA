@@ -19,6 +19,34 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
         private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Llamadas };
 
         [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Llamadas/Crear")]
+        public HttpResponseMessage Crear(List<Llamada> _llamadas)
+        {
+            try
+            {
+                if (_llamadas == null)
+                    throw new ArgumentException("La Petición es obligatoria.");
+
+                if (!_llamadas.Any())
+                    throw new ArgumentException("La Petición es obligatoria.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_Llamadas ctrl_Llamadas = new Ctrl_Llamadas(auth);
+                List<Llamada> lista_llamadas = ctrl_Llamadas.Agregar(_llamadas);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_llamadas);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
         [HttpGet]
         [Route("Api/Llamadas/Obtener")]
         public HttpResponseMessage Obtener(string origen, string destino, string contexto, string identificador)

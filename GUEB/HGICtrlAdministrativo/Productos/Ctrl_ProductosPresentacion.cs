@@ -10,6 +10,10 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data;
 using System.Data.SqlClient;
+using HGIData.HGIServiciosWeb;
+using HGICtrlAdministrativo.Productos;
+using HGICtrlUtilidades.Recursos;
+using HGICtrlGeneral.ImpuestosUnidades;
 
 namespace HGICtrlAdministrativo
 {
@@ -278,6 +282,122 @@ namespace HGICtrlAdministrativo
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB*******
+        /// Obtiene la presentación de los productos
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="codigo_unidad">codigo_unidad</param>
+        /// <returns>Presentación de los productos</returns>
+        public TblPresentacion Consultar(string codigo_producto, string codigo_unidad)
+        {
+            try
+            {
+
+                var _presentaciones = (from presentacion in context.TblPresentacion
+                                       where presentacion.StrProducto.Equals(codigo_producto)
+                                       && presentacion.StrUnidad.Equals(codigo_unidad)
+                                       select presentacion).FirstOrDefault();
+
+                return _presentaciones;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista a la base de datos.
+        /// </summary>
+        /// <param name="lista_Datos">lista_Datos</param>
+        /// <returns>Lista de Datos</returns>
+        public List<Presentacion> Agregar(List<Presentacion> lista_Datos)
+        {
+            try
+            {
+                foreach (Presentacion item in lista_Datos)
+                {
+                    try
+                    {
+                        //Valida los datos del registro
+                        Presentacion item_nuevo = Validar(item, Crud.Insertar);
+
+                        Presentacion retorno = new Presentacion();
+                        //Convierte el objeto a objeto de base de datos
+                        TblPresentacion datos = retorno.Convertir(item_nuevo);
+
+                        //Inserta el registro en base de datos
+                        var flab_datos = datos;
+                        this.Add(datos);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return lista_Datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida los datos
+        /// </summary>
+        /// <param name="datos">datos</param>
+        /// <param name="operacion_crud">operacion_crud</param>
+        /// <returns>Datos validados</returns>
+        public Presentacion Validar(Presentacion datos, Crud operacion_crud)
+        {
+            try
+            {
+                if (datos != null)
+                {
+                    TblPresentacion datos_presentacion = Consultar(datos.Producto, datos.Unidad);
+
+                    if (operacion_crud.GetHashCode() == Crud.Insertar.GetHashCode())
+                    {
+                        if (datos_presentacion != null)
+                            throw new ApplicationException(string.Format("Ya se encuentra registrada la unidad {0} para el producto {1}", datos.Unidad, datos.Producto));
+                    }
+
+                    if (operacion_crud.GetHashCode() == Crud.Actualizar.GetHashCode())
+                    {
+                        if (datos_presentacion == null)
+                            throw new ApplicationException(string.Format("No se encuentra registrada la unidad {0} para el producto {1}", datos.Unidad, datos.Producto));
+                    }
+
+                    //Producto
+                    Ctrl_Productos producto_bd = new Ctrl_Productos(autenticacion);                   
+                    TblProductos tbl_linea = producto_bd.Consultar(datos.Producto);
+                    if (tbl_linea == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Producto", datos.Producto));
+                    
+                    //Unidad
+                    Ctrl_Unidades unidad_bd = new Ctrl_Unidades(autenticacion);                   
+                    TblUnidades tbl_unidad = unidad_bd.Consultar(datos.Unidad);
+                    if (tbl_unidad == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Unidad", datos.Unidad));
+                }
+
+                return datos;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+        #endregion
 
         #endregion
 

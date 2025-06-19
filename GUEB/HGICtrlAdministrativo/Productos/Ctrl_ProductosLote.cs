@@ -13,6 +13,9 @@ using System.Data.SqlClient;
 using HGICtrlUtilidades.ManejoDatos;
 using HGICtrlUtilidades.Funciones;
 using HGIData.HGIServiciosWeb;
+using HGICtrlGeneral;
+using HGICtrlUtilidades.Recursos;
+using HGICtrlGeneral.Usuarios;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -588,40 +591,153 @@ namespace HGICtrlAdministrativo.Productos
         /// </summary>
         /// <param name="lista_Datos"></param>
         /// <returns></returns>
-        //public List<Lote> Agregar(List<Lote> lista_Datos)
-        //{
-        //    try
-        //    {
-        //        foreach (Lote item in lista_Datos)
-        //        {
-        //            try
-        //            {
-        //                //Valida los datos del registro
-        //                Lote item_nuevo = Validar(item, Crud.Insertar);
+        public List<Lote> Agregar(List<Lote> lista_Datos)
+        {
+            try
+            {
+                foreach (Lote item in lista_Datos)
+                {
+                    try
+                    {
+                        //Valida los datos del registro
+                        Lote item_nuevo = Validar(item, Crud.Insertar);
 
-        //                //Convierte el objeto a objeto de base de datos
-        //                TblLotes datos = Convertir(item_nuevo);
+                        //Convierte el objeto a objeto de base de datos
+                        Lote new_lote = new Lote();
+                        TblLotes datos = new_lote.Convertir(item_nuevo);
 
-        //                //Inserta el registro en base de datos
-        //                Model_db.TblLotes.InsertOnSubmit(datos);
-        //                Model_db.SubmitChanges();
-        //            }
-        //            catch (Exception excepcion)
-        //            {
-        //                Error error = new Error(CodigoError.ERROR_AGREGAR, excepcion);
-        //                item.Error = error;
-        //            }
-        //        }
+                        //Inserta el registro en base de datos
+                        var flag_datos = datos;
+                        this.Add(datos);         
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
 
-        //        return lista_Datos;
-        //    }
-        //    catch (Exception excepcion)
-        //    {
-        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-        //    }
-        //}
+                return lista_Datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida el objeto 
+        /// </summary>
+        /// <param name="datos">datos</param>
+        /// <param name="operacion_crud">operacion_crud</param>
+        /// <returns>Objeto Validado</returns>
+        public Lote Validar(Lote datos, Crud operacion_crud)
+        {
+            try
+            {
+                if (datos != null)
+                {
+                    TblLotes datos_lote = ConsultarLote(datos.CodigoProducto, datos.NumeroLote, datos.TallaCodigo, datos.ColorCodigo);
 
+                    if (operacion_crud.GetHashCode() == Crud.Insertar.GetHashCode())
+                    {
+                        if (datos_lote != null)
+                            throw new ApplicationException(string.Format("Ya se encuentra registrado el lote {0}, Talla {1}, Color {2} para el producto {3}", datos.NumeroLote, datos.TallaCodigo, datos.ColorCodigo, datos.CodigoProducto));
+                    }
+
+                    if (operacion_crud.GetHashCode() == Crud.Actualizar.GetHashCode())
+                    {
+                        if (datos_lote == null)
+                            throw new ApplicationException(string.Format("No se encuentra registrado el lote {0}, Talla {1}, Color {2} para el producto {3}", datos.NumeroLote, datos.TallaCodigo, datos.ColorCodigo, datos.CodigoProducto));
+                    }
+
+                    //Producto
+                    Ctrl_Productos producto_bd = new Ctrl_Productos(autenticacion);                   
+                    TblProductos tbl_linea = producto_bd.Consultar(datos.CodigoProducto);
+                    if (tbl_linea == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoProducto", datos.CodigoProducto));
+                    
+                    //Obtiene los datos de la empresa para validar la ubicación
+                    Ctrl_Empresas empresa_bd = new Ctrl_Empresas(autenticacion);                   
+                    Ctrl_Ubicaciones ubicacion_bd = new Ctrl_Ubicaciones(autenticacion);              
+                    TblEmpresas tbl_empresas = empresa_bd.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+                    //Valida ubicación del lote
+                    if (tbl_empresas.IntUbicacionLote == 1)
+                    {
+                        TblUbicaciones tbl_ubicacion = ubicacion_bd.ConsultarCodigo(datos.Ubicacion).FirstOrDefault();
+                        if (tbl_ubicacion == null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Ubicacion", datos.Ubicacion));
+                    }
+                    else
+                    {
+                        datos.Ubicacion = "0";
+                    }
+
+                    //Valida ultima ubicación del lote
+                    if (tbl_empresas.IntUltUbicacionLote == 1)
+                    {
+                        TblUbicaciones tbl_ubicacion = ubicacion_bd.ConsultarCodigo(datos.UltimaUbicacion).FirstOrDefault();
+                        if (tbl_ubicacion == null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la UltimaUbicacion", datos.UltimaUbicacion));
+                    }
+                    else
+                    {
+                        datos.UltimaUbicacion = "0";
+                    }
+
+                    //Valida usuario ubicación del lote.
+                    if (tbl_empresas.IntUsuarioLote == 1)
+                    {
+                        Ctrl_Usuarios usuario_bd = new Ctrl_Usuarios(autenticacion);                       
+                        TblUsuarios tbl_usuario = usuario_bd.ObtenerUsuario(datos.UsuarioUbico);
+                        if (tbl_usuario == null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la UsuarioUbico", datos.UsuarioUbico));
+                    }
+                    else
+                    {
+                        datos.UsuarioUbico = "0";
+                    }
+                }
+
+                return datos;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+        #endregion
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los lotes por codigo producto, lote, talla y color
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="codigo_lote">codigo_lote</param>
+        /// <param name="codigo_talla">codigo_talla</param>
+        /// <param name="codigo_color">codigo_color</param>
+        /// <returns>Lotes por codigo producto, lote, talla y color</returns>
+        public TblLotes ConsultarLote(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+        {
+            try
+            {
+                var datos = from item in context.TblLotes
+                            where item.StrProducto.Equals(codigo_producto)
+                            && item.StrLote.Equals(codigo_lote)
+                             && item.StrTalla.Equals(codigo_talla)
+                              && item.StrColor.Equals(codigo_color)
+                            select item;
+
+                return datos.FirstOrDefault();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         #endregion
     }

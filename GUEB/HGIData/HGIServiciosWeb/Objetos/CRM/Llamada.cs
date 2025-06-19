@@ -75,6 +75,8 @@ namespace HGIData.HGIServiciosWeb
                 llamadas.clid = _objeto_serv.Identificador;
                 llamadas.channel = _objeto_serv.Canal;
                 llamadas.calldate = _objeto_serv.FechaLlamada;
+                llamadas.accountcode = string.Empty;
+                llamadas.userfield = string.Empty;
 
                 return llamadas;
             }

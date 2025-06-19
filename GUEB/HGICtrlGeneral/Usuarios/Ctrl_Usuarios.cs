@@ -1398,6 +1398,31 @@ namespace HGICtrlGeneral.Usuarios
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene un usuario en especifico
+        /// </summary>
+        /// <param name="nombre_usuario">nombre_usuario</param>
+        /// <returns>Usuario en especifico</returns>
+        public TblUsuarios ObtenerUsuario(string nombre_usuario)
+        {
+            try
+            {
+                var usuarios = (from usuario in context.TblUsuarios
+                                where (usuario.StrIdUsuario.Equals(nombre_usuario))
+                                && usuario.IntEstadoUsuario == 1
+                                select usuario).FirstOrDefault();
+                return usuarios;
+
+            }
+            catch (Exception excepcion)
+            {
+
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Actualiza el Campo StrTerceroSmart
         /// </summary>
         /// <param name="usuario">usuario</param>

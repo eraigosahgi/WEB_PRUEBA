@@ -1,4 +1,6 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlUtilidades;
+using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -17,6 +19,43 @@ namespace HGICtrlCrm.Servicio
         #endregion
 
         #region Servicios Web 
+
+        #region Crear
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Insertar las citas de agenda en la base de datos
+        /// </summary>
+        /// <param name="_llamadas">_llamadas</param>
+        /// <returns>Datos de las citas creadas</returns>
+        public List<Llamada> Agregar(List<Llamada> _llamadas)
+        {
+            try
+            {
+                List<Llamada> llamadas = new List<Llamada>();
+                foreach (Llamada item in _llamadas)
+                {
+                    Llamada llamada = new Llamada();
+
+                    // convertir el objeto a base de datos
+                    cdr cdr = llamada.Convertir(item);
+
+                    // inserta el documento de pago en la base de datos
+                    var flag_datos = cdr;
+                    context.cdr.Add(cdr);                 
+                    context.SaveChanges();
+                    //this.Add(cdr);
+
+                    llamadas.Add(llamada.Convertir(cdr));
+                }
+                return llamadas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista por origen, Destino, Contexto y código de llamada.

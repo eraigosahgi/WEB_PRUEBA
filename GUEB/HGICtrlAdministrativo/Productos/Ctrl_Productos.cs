@@ -2804,282 +2804,251 @@ namespace HGICtrlAdministrativo.Productos
 
         #endregion
 
-        #region Servicios web
-
-        public Producto Validar(Producto datos, Crud operacion_crud)
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB*******
+        /// Agrega los datos a la base de datos
+        /// </summary>
+        /// <param name="lista_datos">lista_datos</param>
+        /// <returns>Datos agregados</returns>
+        public List<Producto> Agregar(List<Producto> lista_datos)
         {
             try
             {
-                if (datos != null)
+                List<Producto> lista_retorno = new List<Producto>();
+
+                foreach (Producto item in lista_datos)
                 {
-                    TblProductos datos_producto = Consultar(datos.Codigo);
-
-                    if (operacion_crud.GetHashCode() == Crud.Insertar.GetHashCode())
+                    try
                     {
-                        if (datos_producto != null)
-                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectExistError, "el Producto", datos.Codigo));
-                    }
+                        //Valida los datos del registro
+                        Producto item_nuevo = Validar(item, Crud.Insertar);
 
-                    if (operacion_crud.GetHashCode() == Crud.Actualizar.GetHashCode())
+                        //Convierte el objeto a objeto de base de datos
+                        TblProductos datos = Convertir(item_nuevo);
+
+                        //Inserta el registro en base de datos
+                        var flag_datos = datos;
+                        this.Add(datos);
+
+                        //Gestiona los grid relacionados en el maestro de productos
+                        //Gestiona Lote Defecto
+                        Lote lote_Defecto = new Lote();
+                        lote_Defecto.CodigoProducto = item.Codigo;
+                        lote_Defecto.NumeroLote = "0";
+                        lote_Defecto.TallaCodigo = "0";
+                        lote_Defecto.ColorCodigo = "0";
+                        lote_Defecto.Ubicacion = "0";
+                        lote_Defecto.UltimaUbicacion = "0";
+                        lote_Defecto.UsuarioUbico = "0";
+                        lote_Defecto.Precio = 0;
+                        lote_Defecto.FechaProducccion = Cl_Fecha.GetFecha();
+                        lote_Defecto.FechaVencimiento = Cl_Fecha.GetFecha();
+
+                        if (item.Lotes == null)
+                            item.Lotes = new List<Lote>();
+
+                        item.Lotes.Add(lote_Defecto);
+
+                        //Inserta los lotes
+                        Ctrl_ProductosLote lote_bd = new Ctrl_ProductosLote(autenticacion);
+                        lote_bd.Agregar(item.Lotes);
+
+                        //Gestiona Presentación Defecto
+                        Presentacion presentacion_producto = new Presentacion();
+                        presentacion_producto.Producto = item.Codigo;
+                        presentacion_producto.Unidad = item.CodigoUnidad;
+                        presentacion_producto.Cantidad = 1;
+
+                        if (item.Presentacion == null)
+                            item.Presentacion = new List<Presentacion>();
+
+                        item.Presentacion.Add(presentacion_producto);
+
+                        //Inserta las presentaciones
+                        Ctrl_ProductosPresentacion presentacion_bd = new Ctrl_ProductosPresentacion(autenticacion);
+                        presentacion_bd.Agregar(item.Presentacion);
+
+                        //Procesa las categorias asociadas al producto.
+                        Ctrl_ProductosCategoria producto_categoria_bd = new Ctrl_ProductosCategoria(autenticacion);
+                        Ctrl_Categorias categoria_bd = new Ctrl_Categorias(autenticacion);
+
+                        List<TblCategoriasProd> lista_categorias = categoria_bd.ConsultarPorEstadoMenu("1", "*");
+                        List<ProductoCategoria> lista_categorias_producto = new List<ProductoCategoria>();
+
+                        foreach (TblCategoriasProd item_categoria in lista_categorias)
+                        {
+                            ProductoCategoria nueva_categoria = new ProductoCategoria();
+                            nueva_categoria.CodigoProducto = item.Codigo;
+                            nueva_categoria.CodigoCategoria = item_categoria.StrIdCategoria;
+                            nueva_categoria.Estado = false;
+                            lista_categorias_producto.Add(nueva_categoria);
+                        }
+
+                        producto_categoria_bd.Agregar(lista_categorias_producto);
+
+                        if (item.ProductoCategoria != null && item.ProductoCategoria.Count > 0)
+                        {
+                            foreach (ProductoCategoria item_cat in item.ProductoCategoria)
+                            {
+                                item_cat.CodigoProducto = item.Codigo;
+                                item_cat.Estado = true;
+                            }
+
+                            producto_categoria_bd.Actualizar(item.ProductoCategoria);
+                        }
+
+                        Ctrl_ProductoEquivalente producto_equivalente_bd = new Ctrl_ProductoEquivalente(autenticacion);
+
+                        //Inserta los productos equivalentes
+                        if (item.ProductosEquivalentes != null && item.ProductosEquivalentes.Count > 0)
+                            producto_equivalente_bd.Agregar(item.ProductosEquivalentes, item.Codigo, 0);
+
+                        //Inserta los productos relacionados
+                        if (item.ProductosRelacionados != null && item.ProductosRelacionados.Count > 0)
+                            producto_equivalente_bd.Agregar(item.ProductosRelacionados, item.Codigo, 1);
+
+                        //Inserta los productos rentables
+                        if (item.ProductosRentables != null && item.ProductosRentables.Count > 0)
+                            producto_equivalente_bd.Agregar(item.ProductosRentables, item.Codigo, 2);
+
+                        //Inserta los productos cruzados
+                        if (item.ProductosCruzados != null && item.ProductosCruzados.Count > 0)
+                            producto_equivalente_bd.Agregar(item.ProductosCruzados, item.Codigo, 3);
+
+                    }
+                    catch (Exception excepcion)
                     {
-                        if (datos_producto == null)
-                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Producto", datos.Codigo));
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
                     }
-
-                    //Línea
-                    Ctrl_ProductosLinea linea_bd = new Ctrl_ProductosLinea(autenticacion);
-
-                    TblLineas tbl_linea = linea_bd.ObtenerTodo(datos.CodigoLinea).FirstOrDefault();
-                    if (tbl_linea == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoLinea", datos.CodigoLinea));
-
-                    //Grupo
-                    Ctrl_ProductosGrupos grupo_bd = new Ctrl_ProductosGrupos(autenticacion);                    
-                    TblGrupos tbl_grupo = grupo_bd.Consultar(datos.CodigoGrupo);
-                    if (tbl_grupo == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoGrupo", datos.CodigoGrupo));
-
-                    //Clase
-                    Ctrl_ProductosClase clase_bd = new Ctrl_ProductosClase(autenticacion);                  
-                    TblClases tbl_clase = clase_bd.ConsultarCodigo(datos.CodigoClase).FirstOrDefault();
-                    if (tbl_clase == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoClase", datos.CodigoClase));
-
-                    //Tipo
-                    Ctrl_ProductosTipos tipo_bd = new Ctrl_ProductosTipos(autenticacion);
-                   
-                    TblTipos tbl_tipos = tipo_bd.ConsultarLista(datos.CodigoTipo).FirstOrDefault();
-                    if (tbl_tipos == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTipo", datos.CodigoTipo));
-
-                    //Unidad Inventario
-                    Ctrl_Unidades unidad_bd = new Ctrl_Unidades(autenticacion);
-                    TblUnidades tbl_unidad = unidad_bd.Consultar(datos.CodigoUnidad);
-                    if (tbl_unidad == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoUnidad", datos.CodigoUnidad));
-
-                    //Unidad Compra
-                    TblUnidades tbl_unidad_compra = unidad_bd.Consultar(datos.CodigoUnidadCompra);
-                    if (tbl_unidad_compra == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoUnidadCompra", datos.CodigoUnidadCompra));
-
-                    //Tarifa Iva                   
-                    Ctrl_TarifasIva iva_bd = new Ctrl_TarifasIva(autenticacion);
-                    TblIvas tbl_iva = iva_bd.ConsultarCodigo(datos.CodigoTarifaIVA).FirstOrDefault();
-                    if (tbl_iva == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaIVA", datos.CodigoTarifaIVA));
-
-                    //Impuesto 1
-                    Ctrl_TarifasImpto1 tarifa_impuestos_bd = new Ctrl_TarifasImpto1(autenticacion);                   
-                    TblImpuesto1 tbl_impuesto1 = tarifa_impuestos_bd.ConsultarCodigo(datos.CodigoTarifaImpuesto1).FirstOrDefault();
-                    if (tbl_impuesto1 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaImpuesto1", datos.CodigoTarifaImpuesto1));
-
-                    //Impuesto2
-                    TblImpuesto1 tbl_impuesto2 = tarifa_impuestos_bd.ConsultarCodigo(datos.CodigoTarifaImpuesto2).FirstOrDefault();
-                    if (tbl_impuesto2 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaImpuesto2", datos.CodigoTarifaImpuesto2));
-
-                    //Tarifa ReteFuente
-                    Ctrl_TarifasRetenciones retefte_bd = new Ctrl_TarifasRetenciones(autenticacion);                   
-                    TblRetencionFte tbl_retencion_fte = retefte_bd.ConsultarLista(datos.CodigoTarifaRteFte).FirstOrDefault();
-                    if (tbl_retencion_fte == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaRteFte", datos.CodigoTarifaRteFte));
-
-                    //Moneda
-                    Ctrl_Monedas moneda_bd = new Ctrl_Monedas(autenticacion);                    
-                    TblMonedas tbl_moneda = moneda_bd.Consultar(datos.CodigoMoneda);
-                    if (tbl_moneda == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoMoneda", datos.CodigoMoneda));
-
-                    //Proveedor
-                    Ctrl_Terceros tercero_bd = new Ctrl_Terceros(autenticacion);                  
-                    TblTerceros tbl_terceros = tercero_bd.ConsultarPorCodigo(datos.CodigoProveedor);
-                    if (tbl_moneda == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoProveedor", datos.CodigoProveedor));
-
-                    //Producto Principal / Pestaña Parametros
-                    TblProductos datos_producto_ppal = Consultar(datos.CodigoProductoPrincipal);
-                    if (datos_producto_ppal == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoProductoPrincipal", datos.CodigoProductoPrincipal));
-
-                    //Concepto / Pestaña Parametros
-                    Ctrl_ConceptosPago concepto_pago_bd = new Ctrl_ConceptosPago(autenticacion);    
-                    TblConceptosPago tbl_conceptos_pago = concepto_pago_bd.Consultar(datos.CodigoConceptoPago);
-                    if (tbl_conceptos_pago == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoConceptoPago", datos.CodigoConceptoPago));
-
-                    Ctrl_ProdParametro1 prm1_bd = new Ctrl_ProdParametro1(autenticacion);
-                    Ctrl_ProdParametro2 prm2_bd = new Ctrl_ProdParametro2(autenticacion);
-                    Ctrl_ProdParametro3 prm3_bd = new Ctrl_ProdParametro3(autenticacion);
-                    Ctrl_ProdParametro4 prm4_bd = new Ctrl_ProdParametro4(autenticacion);
-                    Ctrl_ProdParametro5 prm5_bd = new Ctrl_ProdParametro5(autenticacion);
-                    Ctrl_ProdParametro6 prm6_bd = new Ctrl_ProdParametro6(autenticacion);
-
-                    //Parametro 1 / Pestaña Parametros
-                    TblProdParametro1 tbl_prm1 = prm1_bd.ObtenerTodo(datos.CodigoParametro1).FirstOrDefault();
-                    if (tbl_prm1 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro1", datos.CodigoParametro1));
-
-                    //Parametro 2 / Pestaña Parametros
-                    TblProdParametro2 tbl_prm2 = prm2_bd.ObtenerTodo(datos.CodigoParametro2).FirstOrDefault();
-                    if (tbl_prm2 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro2", datos.CodigoParametro2));
-
-                    //Parametro 3 / Pestaña Parametros
-                    TblProdParametro3 tbl_prm3 = prm3_bd.ObtenerTodo(datos.CodigoParametro3).FirstOrDefault();
-                    if (tbl_prm3 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro3", datos.CodigoParametro3));
-
-                    //Parametro 4 / Pestaña Parametros
-                    TblProdParametro4 tbl_prm4 = prm4_bd.ObtenerTodo(datos.CodigoParametro4).FirstOrDefault();
-                    if (tbl_prm4 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro4", datos.CodigoParametro4));
-
-                    //Parametro 5 / Pestaña Parametros
-                    TblProdParametro5 tbl_prm5 = prm5_bd.ObtenerTodo(datos.CodigoParametro5).FirstOrDefault();
-                    if (tbl_prm5 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro5", datos.CodigoParametro5));
-
-                    //Parametro 6 / Pestaña Parametros
-                    TblProdParametro6 tbl_prm6 = prm6_bd.ObtenerTodo(datos.CodigoParametro6).FirstOrDefault();
-                    if (tbl_prm6 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro6", datos.CodigoParametro6));
                 }
 
-                return datos;
+                return lista_datos;
             }
-            catch (Exception exception)
+            catch (Exception excepcion)
             {
-                throw new ApplicationException(exception.Message, exception.InnerException);
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
 
-        //public List<Producto> Agregar(List<Producto> lista_datos)
-        //{
-        //    try
-        //    {
-        //        List<Producto> lista_retorno = new List<Producto>();
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB*******
+        /// Actualiza los productos
+        /// </summary>
+        /// <param name="lista_datos">lista_datos</param>
+        /// <returns>Productos</returns>
+        public List<Producto> ActualizarWs(List<Producto> lista_datos)
+        {
+            try
+            {
+                foreach (Producto item in lista_datos)
+                {
+                    try
+                    {
+                        Producto item_editar = new Producto();
 
-        //        foreach (Producto item in lista_datos)
-        //        {
-        //            try
-        //            {
-        //                Valida los datos del registro
-        //                Producto item_nuevo = Validar(item, Crud.Insertar);
+                        //Valida los datos del registro
+                        item_editar = Validar(item, Crud.Actualizar);
 
-        //                Convierte el objeto a objeto de base de datos
-        //                TblProductos datos = Convertir(item_nuevo);
+                        //Convierte el objeto a objeto de base de datos
+                        TblProductos datos = Convertir(item_editar);
 
-        //                Inserta el registro en base de datos
-        //                this.Add(datos);
-        //                context.TblProductos.InsertOnSubmit(datos);
-        //                Model_db.SubmitChanges();
+                        //Inserta el registro en base de datos
+                        this.Edit(datos);
 
-        //                Gestiona los grid relacionados en el maestro de productos
-        //                Gestiona Lote Defecto
-        //                Lote lote_Defecto = new Lote();
-        //                lote_Defecto.CodigoProducto = item.Codigo;
-        //                lote_Defecto.NumeroLote = "0";
-        //                lote_Defecto.TallaCodigo = "0";
-        //                lote_Defecto.ColorCodigo = "0";
-        //                lote_Defecto.Ubicacion = "0";
-        //                lote_Defecto.UltimaUbicacion = "0";
-        //                lote_Defecto.UsuarioUbico = "0";
-        //                lote_Defecto.Precio = 0;
-        //                lote_Defecto.FechaProducccion = Cl_Fecha.GetFecha();
-        //                lote_Defecto.FechaVencimiento = Cl_Fecha.GetFecha();
+                        //Gestiona los grid relacionados en el maestro de productos
+                        //Inserta los lotes
+                        if (item.Lotes != null && item.Lotes.Count > 0)
+                        {
+                            Ctrl_ProductosLote lote_bd = new Ctrl_ProductosLote(autenticacion);                        
+                            lote_bd.Agregar(item.Lotes);
+                        }
 
-        //                if (item.Lotes == null)
-        //                    item.Lotes = new List<Lote>();
+                        //Inserta las presentaciones
+                        if (item.Presentacion != null && item.Presentacion.Count > 0)
+                        {
+                            Ctrl_ProductosPresentacion presentacion_bd = new Ctrl_ProductosPresentacion(autenticacion);                            
+                            presentacion_bd.Agregar(item.Presentacion);
+                        }
 
-        //                item.Lotes.Add(lote_Defecto);
+                        //Inserta los maximos y minimos
+                        if (item.MaximoMinimo != null && item.MaximoMinimo.Count > 0)
+                        {
+                            Ctrl_MaximoMinimo max_min_bd = new Ctrl_MaximoMinimo(autenticacion);
+                            max_min_bd.Agregar(item.MaximoMinimo);
+                        }
 
-        //                Inserta los lotes
+                        //Procesa las categorias asociadas al producto.
+                        if (item.ProductoCategoria != null && item.ProductoCategoria.Count > 0)
+                        {
+                            Ctrl_ProductosCategoria producto_categoria_bd = new Ctrl_ProductosCategoria(autenticacion);                         
 
+                            foreach (ProductoCategoria item_cat in item.ProductoCategoria)
+                            {
+                                item_cat.CodigoProducto = item.Codigo;
+                                item_cat.Estado = true;
+                            }
 
-        //                Ctrl_ProductosLote lote_bd = new Ctrl_ProductosLote(autenticacion);
-        //                lote_bd.Agregar(item.Lotes);
+                            producto_categoria_bd.Actualizar(item.ProductoCategoria);
+                        }
 
-        //                Gestiona Presentación Defecto
-        //                Presentacion presentacion_producto = new Presentacion();
-        //                presentacion_producto.Producto = item.Codigo;
-        //                presentacion_producto.Unidad = item.CodigoUnidad;
-        //                presentacion_producto.Cantidad = 1;
+                        Ctrl_ProductoEquivalente producto_equivalente_bd = new Ctrl_ProductoEquivalente(autenticacion);
+                       
+                        //Inserta los productos equivalentes
+                        if (item.ProductosEquivalentes != null && item.ProductosEquivalentes.Count > 0)
+                            producto_equivalente_bd.Agregar(item.ProductosEquivalentes, item.Codigo, 0);
 
-        //                if (item.Presentacion == null)
-        //                    item.Presentacion = new List<Presentacion>();
+                        //Inserta los productos relacionados
+                        if (item.ProductosRelacionados != null && item.ProductosRelacionados.Count > 0)
+                            producto_equivalente_bd.Agregar(item.ProductosRelacionados, item.Codigo, 1);
 
-        //                item.Presentacion.Add(presentacion_producto);
+                        //Inserta los productos rentables
+                        if (item.ProductosRentables != null && item.ProductosRentables.Count > 0)
+                            producto_equivalente_bd.Agregar(item.ProductosRentables, item.Codigo, 2);
 
-        //                Inserta las presentaciones
-        //                Ctrl_ProductosPresentacion presentacion_bd = new Ctrl_ProductosPresentacion(autenticacion);
-        //                presentacion_bd.Agregar(item.Presentacion);
+                        //Inserta los productos cruzados
+                        if (item.ProductosCruzados != null && item.ProductosCruzados.Count > 0)
+                            producto_equivalente_bd.Agregar(item.ProductosCruzados, item.Codigo, 3);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
 
-        //                Procesa las categorias asociadas al producto.
-        //                Ctrl_Categorias producto_categoria_bd = new Ctrl_Categorias(autenticacion);
+                return lista_datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
-        //                Ctrl_Categorias categoria_bd = new Ctrl_Categorias(autenticacion);
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza la fecha de consulta(DatFechaSmart)
+        /// </summary>
+        /// <returns></returns>
+        public bool ActualizarFechas(TblProductos producto)
+        {
+            try
+            {
+                if (producto.DatFechaAct == null)
+                    producto.DatFechaAct = Cl_Fecha.GetFecha();
+                producto.DatFechaSmart = Cl_Fecha.GetFecha();
 
-        //                List<TblCategoriasProd> lista_categorias = categoria_bd.ObtenerPorEstadoMenu("1", "*");
+                // actualiza el caso en la base de datos
+                this.Edit(producto);
 
-        //                List<ProductoCategoria> lista_categorias_producto = new List<ProductoCategoria>();
-
-        //                foreach (TblCategoriasProd item_categoria in lista_categorias)
-        //                {
-        //                    ProductoCategoria nueva_categoria = new ProductoCategoria();
-        //                    nueva_categoria.CodigoProducto = item.Codigo;
-        //                    nueva_categoria.CodigoCategoria = item_categoria.StrIdCategoria;
-        //                    nueva_categoria.Estado = false;
-        //                    lista_categorias_producto.Add(nueva_categoria);
-        //                }
-
-        //                producto_categoria_bd.Agregar(lista_categorias_producto);
-
-        //                if (item.ProductoCategoria != null && item.ProductoCategoria.Count > 0)
-        //                {
-        //                    foreach (ProductoCategoria item_cat in item.ProductoCategoria)
-        //                    {
-        //                        item_cat.CodigoProducto = item.Codigo;
-        //                        item_cat.Estado = true;
-        //                    }
-
-        //                    producto_categoria_bd.Actualizar(item.ProductoCategoria);
-        //                }
-
-        //                ProductoEquivalenteBD producto_equivalente_bd = new ProductoEquivalenteBD();
-
-        //                Inserta los productos equivalentes
-        //                if (item.ProductosEquivalentes != null && item.ProductosEquivalentes.Count > 0)
-        //                    producto_equivalente_bd.Agregar(item.ProductosEquivalentes, item.Codigo, 0);
-
-        //                Inserta los productos relacionados
-        //                if (item.ProductosRelacionados != null && item.ProductosRelacionados.Count > 0)
-        //                    producto_equivalente_bd.Agregar(item.ProductosRelacionados, item.Codigo, 1);
-
-        //                Inserta los productos rentables
-        //                if (item.ProductosRentables != null && item.ProductosRentables.Count > 0)
-        //                    producto_equivalente_bd.Agregar(item.ProductosRentables, item.Codigo, 2);
-
-        //                Inserta los productos cruzados
-        //                if (item.ProductosCruzados != null && item.ProductosCruzados.Count > 0)
-        //                    producto_equivalente_bd.Agregar(item.ProductosCruzados, item.Codigo, 3);
-
-        //            }
-        //            catch (Exception excepcion)
-        //            {
-        //                Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
-        //                item.Error = error;
-        //            }
-        //        }
-
-        //        return lista_datos;
-        //    }
-        //    catch (Exception excepcion)
-        //    {
-        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-        //    }
-        //}
+                return true;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -3385,29 +3354,160 @@ namespace HGICtrlAdministrativo.Productos
         }
 
         /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Actualiza la fecha de consulta(DatFechaSmart)
+        /// ******* MÉTODO SERVICIOS WEB*******
+        /// Valida los datos del objeto
         /// </summary>
-        /// <returns></returns>
-        public bool ActualizarFechas(TblProductos producto)
+        /// <param name="datos">datos</param>
+        /// <param name="operacion_crud">operacion_crud</param>
+        /// <returns>Objeto validado</returns>
+        public Producto Validar(Producto datos, Crud operacion_crud)
         {
             try
             {
-                if (producto.DatFechaAct == null)
-                    producto.DatFechaAct = Cl_Fecha.GetFecha();
-                producto.DatFechaSmart = Cl_Fecha.GetFecha();
+                if (datos != null)
+                {
+                    TblProductos datos_producto = Consultar(datos.Codigo);
 
-                // actualiza el caso en la base de datos
-                this.Edit(producto);
+                    if (operacion_crud.GetHashCode() == Crud.Insertar.GetHashCode())
+                    {
+                        if (datos_producto != null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectExistError, "el Producto", datos.Codigo));
+                    }
 
-                return true;
+                    if (operacion_crud.GetHashCode() == Crud.Actualizar.GetHashCode())
+                    {
+                        if (datos_producto == null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Producto", datos.Codigo));
+                    }
+
+                    //Línea
+                    Ctrl_ProductosLinea linea_bd = new Ctrl_ProductosLinea(autenticacion);
+                    TblLineas tbl_linea = linea_bd.ObtenerTodo(datos.CodigoLinea).FirstOrDefault();
+                    if (tbl_linea == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoLinea", datos.CodigoLinea));
+
+                    //Grupo
+                    Ctrl_ProductosGrupos grupo_bd = new Ctrl_ProductosGrupos(autenticacion);
+                    TblGrupos tbl_grupo = grupo_bd.Consultar(datos.CodigoGrupo);
+                    if (tbl_grupo == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoGrupo", datos.CodigoGrupo));
+
+                    //Clase
+                    Ctrl_ProductosClase clase_bd = new Ctrl_ProductosClase(autenticacion);
+                    TblClases tbl_clase = clase_bd.ConsultarCodigo(datos.CodigoClase).FirstOrDefault();
+                    if (tbl_clase == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoClase", datos.CodigoClase));
+
+                    //Tipo
+                    Ctrl_ProductosTipos tipo_bd = new Ctrl_ProductosTipos(autenticacion);
+
+                    TblTipos tbl_tipos = tipo_bd.ConsultarLista(datos.CodigoTipo).FirstOrDefault();
+                    if (tbl_tipos == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTipo", datos.CodigoTipo));
+
+                    //Unidad Inventario
+                    Ctrl_Unidades unidad_bd = new Ctrl_Unidades(autenticacion);
+                    TblUnidades tbl_unidad = unidad_bd.Consultar(datos.CodigoUnidad);
+                    if (tbl_unidad == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoUnidad", datos.CodigoUnidad));
+
+                    //Unidad Compra
+                    TblUnidades tbl_unidad_compra = unidad_bd.Consultar(datos.CodigoUnidadCompra);
+                    if (tbl_unidad_compra == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoUnidadCompra", datos.CodigoUnidadCompra));
+
+                    //Tarifa Iva                   
+                    Ctrl_TarifasIva iva_bd = new Ctrl_TarifasIva(autenticacion);
+                    TblIvas tbl_iva = iva_bd.ConsultarCodigo(datos.CodigoTarifaIVA).FirstOrDefault();
+                    if (tbl_iva == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaIVA", datos.CodigoTarifaIVA));
+
+                    //Impuesto 1
+                    Ctrl_TarifasImpto1 tarifa_impuestos_bd = new Ctrl_TarifasImpto1(autenticacion);
+                    TblImpuesto1 tbl_impuesto1 = tarifa_impuestos_bd.ConsultarCodigo(datos.CodigoTarifaImpuesto1).FirstOrDefault();
+                    if (tbl_impuesto1 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaImpuesto1", datos.CodigoTarifaImpuesto1));
+
+                    //Impuesto2
+                    TblImpuesto1 tbl_impuesto2 = tarifa_impuestos_bd.ConsultarCodigo(datos.CodigoTarifaImpuesto2).FirstOrDefault();
+                    if (tbl_impuesto2 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaImpuesto2", datos.CodigoTarifaImpuesto2));
+
+                    //Tarifa ReteFuente
+                    Ctrl_TarifasRetenciones retefte_bd = new Ctrl_TarifasRetenciones(autenticacion);
+                    TblRetencionFte tbl_retencion_fte = retefte_bd.ConsultarLista(datos.CodigoTarifaRteFte).FirstOrDefault();
+                    if (tbl_retencion_fte == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaRteFte", datos.CodigoTarifaRteFte));
+
+                    //Moneda
+                    Ctrl_Monedas moneda_bd = new Ctrl_Monedas(autenticacion);
+                    TblMonedas tbl_moneda = moneda_bd.Consultar(datos.CodigoMoneda);
+                    if (tbl_moneda == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoMoneda", datos.CodigoMoneda));
+
+                    //Proveedor
+                    Ctrl_Terceros tercero_bd = new Ctrl_Terceros(autenticacion);
+                    TblTerceros tbl_terceros = tercero_bd.ConsultarPorCodigo(datos.CodigoProveedor);
+                    if (tbl_moneda == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoProveedor", datos.CodigoProveedor));
+
+                    //Producto Principal / Pestaña Parametros
+                    TblProductos datos_producto_ppal = Consultar(datos.CodigoProductoPrincipal);
+                    if (datos_producto_ppal == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoProductoPrincipal", datos.CodigoProductoPrincipal));
+
+                    //Concepto / Pestaña Parametros
+                    Ctrl_ConceptosPago concepto_pago_bd = new Ctrl_ConceptosPago(autenticacion);
+                    TblConceptosPago tbl_conceptos_pago = concepto_pago_bd.Consultar(datos.CodigoConceptoPago);
+                    if (tbl_conceptos_pago == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoConceptoPago", datos.CodigoConceptoPago));
+
+                    Ctrl_ProdParametro1 prm1_bd = new Ctrl_ProdParametro1(autenticacion);
+                    Ctrl_ProdParametro2 prm2_bd = new Ctrl_ProdParametro2(autenticacion);
+                    Ctrl_ProdParametro3 prm3_bd = new Ctrl_ProdParametro3(autenticacion);
+                    Ctrl_ProdParametro4 prm4_bd = new Ctrl_ProdParametro4(autenticacion);
+                    Ctrl_ProdParametro5 prm5_bd = new Ctrl_ProdParametro5(autenticacion);
+                    Ctrl_ProdParametro6 prm6_bd = new Ctrl_ProdParametro6(autenticacion);
+
+                    //Parametro 1 / Pestaña Parametros
+                    TblProdParametro1 tbl_prm1 = prm1_bd.ObtenerTodo(datos.CodigoParametro1).FirstOrDefault();
+                    if (tbl_prm1 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro1", datos.CodigoParametro1));
+
+                    //Parametro 2 / Pestaña Parametros
+                    TblProdParametro2 tbl_prm2 = prm2_bd.ObtenerTodo(datos.CodigoParametro2).FirstOrDefault();
+                    if (tbl_prm2 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro2", datos.CodigoParametro2));
+
+                    //Parametro 3 / Pestaña Parametros
+                    TblProdParametro3 tbl_prm3 = prm3_bd.ObtenerTodo(datos.CodigoParametro3).FirstOrDefault();
+                    if (tbl_prm3 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro3", datos.CodigoParametro3));
+
+                    //Parametro 4 / Pestaña Parametros
+                    TblProdParametro4 tbl_prm4 = prm4_bd.ObtenerTodo(datos.CodigoParametro4).FirstOrDefault();
+                    if (tbl_prm4 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro4", datos.CodigoParametro4));
+
+                    //Parametro 5 / Pestaña Parametros
+                    TblProdParametro5 tbl_prm5 = prm5_bd.ObtenerTodo(datos.CodigoParametro5).FirstOrDefault();
+                    if (tbl_prm5 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro5", datos.CodigoParametro5));
+
+                    //Parametro 6 / Pestaña Parametros
+                    TblProdParametro6 tbl_prm6 = prm6_bd.ObtenerTodo(datos.CodigoParametro6).FirstOrDefault();
+                    if (tbl_prm6 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro6", datos.CodigoParametro6));
+                }
+
+                return datos;
             }
-            catch (Exception excepcion)
+            catch (Exception exception)
             {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
-
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Valida la actualización de los archivos
@@ -4459,9 +4559,12 @@ namespace HGICtrlAdministrativo.Productos
 
                 MaximoMinimo maximo_Minimo = new MaximoMinimo();
                 if (objeto_ws.MaximoMinimo != null && objeto_ws.MaximoMinimo.Count > 0)
-                    (
-                        (List<TblMaximoMinimo>)retorno.TblMaximoMinimo).AddRange(from item in objeto_ws.MaximoMinimo select maximo_Minimo.Convertir(item)
-                    );
+                {
+                    foreach (var item in objeto_ws.MaximoMinimo)
+                    {
+                        retorno.TblMaximoMinimo.Add(maximo_Minimo.Convertir(item));
+                    }
+                }
 
                 return retorno;
             }

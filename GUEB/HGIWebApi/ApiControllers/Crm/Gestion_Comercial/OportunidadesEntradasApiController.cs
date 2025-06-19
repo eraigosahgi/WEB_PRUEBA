@@ -20,6 +20,33 @@ namespace HGIWebApi.ApiControllers.Crm.Gestion_Comercial
 
         #region Servicios Web
         [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/OportunidadesEntradas/Crear")]
+        public HttpResponseMessage Crear(List<OportunidadesEntradas> datos_registros)
+        {
+            try
+            {
+                if (datos_registros == null)
+                    throw new ArgumentException("La petición se encuentra vacía.");
+                if (!datos_registros.Any())
+                    throw new ArgumentException("La Petición se encuentra vacía.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_OportunidadesEntradas ctrl_OportunidadesEntradas = new Ctrl_OportunidadesEntradas(auth);
+                List<OportunidadesEntradas> lista_registros = ctrl_OportunidadesEntradas.Agregar(datos_registros);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
         [HttpGet]
         [Route("Api/OportunidadesEntradas/ObtenerDetalles")]
         public HttpResponseMessage ObtenerDetalles(string codigo_entrada, string codigo_oportunidad, string codigo_vendedor,
