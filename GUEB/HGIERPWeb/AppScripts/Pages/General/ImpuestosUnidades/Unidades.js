@@ -228,9 +228,9 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
                     message: 'Código requerido.'
                 }, {
                     type: 'stringLength',
-                    max: 50,
+                    max: 6,
                     min: 1,
-                    message: "Código no puede ser mayor a 50 caracteres."
+                    message: "Código no puede ser mayor a 6 caracteres."
                 }, {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",
@@ -246,9 +246,9 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
             message: "Código requerido."
         }, {
             type: "stringLength",
-            max: 50,
+            max: 6,
             min: 1,
-            message: "Código no puede ser mayor a 50 caracteres."
+            message: "Código no puede ser mayor a 6 caracteres."
         }, {
             type: "pattern",
             pattern: "^[a-zA-Z0-9]+$",
@@ -343,7 +343,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
                     message: 'Código requerido.'
                 }, {
                     type: 'stringLength',
-                    max: 50,
+                    max: 6,
                     min: 1,
                     message: "Código no puede ser mayor a 50 caracteres."
                 }, {
