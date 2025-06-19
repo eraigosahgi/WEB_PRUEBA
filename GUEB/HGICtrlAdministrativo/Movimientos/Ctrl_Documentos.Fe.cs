@@ -1790,7 +1790,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 			catch (Exception ex)
 			{
-				throw new ApplicationException(ex.Message, ex.InnerException);
+                return false;
 			}
 		}
 
