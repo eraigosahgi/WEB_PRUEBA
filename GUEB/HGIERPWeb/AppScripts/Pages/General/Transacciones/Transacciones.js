@@ -3702,7 +3702,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    CargarListaLookupC("/api/Transacciones/ConsultarNew?valida_permiso=false", "TxtTransaccion_Cartera_Transaccion", "", "IntIdTransaccion", "StrDescripcion");
+    CargarListaLookupC("/api/Transacciones/ObtenerLista?valida_permiso=false", "TxtTransaccion_Cartera_Transaccion", "", "IntIdTransaccion", "StrDescripcion");
     $("#TxtTransaccion_Cartera_Transaccion").dxLookup({
         label: "**Transacción**",
         disabled: !Datos_Cartera_PermitePago,

@@ -68,10 +68,14 @@ namespace HGICtrlGeneral.Configuracion
         /// <param name="loadOptions"></param>
         /// <param name="transaccion_tipo_pos"></param>
         /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions, int tipo, bool valida_pv = false)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, string tipo, bool valida_pv = false, bool extras = true)
         {
             try
             {
+
+                int tipo_trx = 0;
+                int.TryParse(tipo, out tipo_trx);
+
                 // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
                 var internalFilter = new JArray(loadOptions.Filter);
                 JArray combinedFilter = new JArray();
@@ -98,13 +102,20 @@ namespace HGICtrlGeneral.Configuracion
                 try
                 {
 
-                    // Consultar permisos extras
-                    Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
-                    var transaccionesPermisos = _objeto.ConsultarPermisosExtra(autenticacion.App_Usuario, "1", "*");
+                    if (extras)
+                    {
+                        // Consultar permisos extras
+                        Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+                        var transaccionesPermisos = _objeto.ConsultarPermisosExtra(autenticacion.App_Usuario, "1", "*");
 
-                    var transaccionesPermitidas = transaccionesPermisos.Select(e => e.Opcion).ToList();
+                        var transaccionesPermitidas = transaccionesPermisos.Select(e => e.Opcion).ToList();
 
-                    resultado = DataSourceLoader.Load((context.TblTransacciones).Where(x => x.IntCausacion == tipo && transaccionesPermitidas.Contains(x.IntIdTransaccion)), loadOptions);
+                        resultado = DataSourceLoader.Load((context.TblTransacciones).Where(x => (x.IntCausacion == tipo_trx || tipo.Equals("*")) && transaccionesPermitidas.Contains(x.IntIdTransaccion)), loadOptions);
+                    }
+                    else
+                    {
+                        resultado = DataSourceLoader.Load(context.TblTransacciones, loadOptions);
+                    }
 
                     return resultado;
                 }

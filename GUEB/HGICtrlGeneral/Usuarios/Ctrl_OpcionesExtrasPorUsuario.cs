@@ -294,9 +294,11 @@ namespace HGICtrlGeneral.Usuarios
                 {
                     foreach (var permisoPerfil in listado_permiso_por_perfil_unificado)
                     {
-                        if (permisoPerfil.Activado || permisoPerfil.Anular || permisoPerfil.Editar || permisoPerfil.Eliminar ||
-                            permisoPerfil.Gestion || permisoPerfil.Imprimir || permisoPerfil.Ingresar)
-                        {
+                        //SE COMENTA YA QUE LAS LISTAS DE TRANSACCIONES DEBEN TRAER LAS QUE TENGA EN PERMISOS EXTRAR TENGAN O NO PERMISOS ACTIVOS
+
+                        //if (permisoPerfil.Activado || permisoPerfil.Anular || permisoPerfil.Editar || permisoPerfil.Eliminar ||
+                        //    permisoPerfil.Gestion || permisoPerfil.Imprimir || permisoPerfil.Ingresar)
+                        //{
                             // agrega la opción en la lista de permisos del usuario
                             lista_permisos.Add(new PermisoUsuario
                             {
@@ -312,7 +314,7 @@ namespace HGICtrlGeneral.Usuarios
                                 Opcion = permisoPerfil.Opcion
 
                             });
-                        }
+                        //}
                     }
                 }
 
