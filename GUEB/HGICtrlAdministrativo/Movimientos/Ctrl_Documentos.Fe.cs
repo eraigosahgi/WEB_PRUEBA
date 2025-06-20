@@ -1572,7 +1572,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					case 2:
 						{
 							// Nota Débito
-							List<NotaDebitoConsulta> ListaNDConsulta = Ctl_NotaDebito.ObtenerNotaDebitoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF);
+							List<NotaDebitoConsulta> ListaNDConsulta = Ctl_NotaDebito.ObtenerNotaDebitoPorAdquiriente(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF);
 							foreach (HGInetFeAPI.ServicioNotaDebito.NotaDebitoConsulta item in ListaNDConsulta)
 							{
 								if (item.Error == null & item.Aceptacion != 2)
@@ -1627,7 +1627,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					case 3:
 						{
 							// Nota Crédito
-							List<NotaCreditoConsulta> ListaNCConsulta = Ctl_NotaCredito.ObtenerNotaCreditoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF);
+							List<NotaCreditoConsulta> ListaNCConsulta = Ctl_NotaCredito.ObtenerNotaCreditoPorAdquiriente(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF);
 							foreach (HGInetFeAPI.ServicioNotaCredito.NotaCreditoConsulta item in ListaNCConsulta)
 							{
 								if (item.Error == null & item.Aceptacion != 2)
