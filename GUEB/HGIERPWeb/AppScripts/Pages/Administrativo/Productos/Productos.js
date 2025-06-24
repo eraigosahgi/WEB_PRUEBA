@@ -771,8 +771,8 @@ app.controller('GestionProductosController', function GestionProductosController
                     message: 'Descripción requerida.'
                 }, {
                     type: "stringLength",
-                    max: 50,
-                    min: 0,
+                    max: 255,
+                    min: 1,
                     message: 'Descripción no puede ser mayor a 50 caracteres.'
                 }]
             });
@@ -784,8 +784,8 @@ app.controller('GestionProductosController', function GestionProductosController
             message: 'Descripción requerida.'
         }, {
             type: "stringLength",
-            max: 50,
-            min: 0,
+            max: 255,
+            min: 1,
             message: 'Descripción no puede ser mayor a 50 caracteres.'
         }]
     });
@@ -1615,8 +1615,8 @@ app.controller('GestionProductosController', function GestionProductosController
                         message: 'Descripción requerida.'
                     }, {
                         type: "stringLength",
-                        max: 50,
-                        min: 0,
+                        max: 255,
+                        min: 1,
                         message: 'Descripción no puede ser mayor a 50 caracteres.'
                     }]
                 });
