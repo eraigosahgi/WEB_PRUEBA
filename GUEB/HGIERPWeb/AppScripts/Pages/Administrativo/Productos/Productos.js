@@ -773,7 +773,7 @@ app.controller('GestionProductosController', function GestionProductosController
                     type: "stringLength",
                     max: 255,
                     min: 1,
-                    message: 'Descripción no puede ser mayor a 50 caracteres.'
+                    message: 'Descripción no puede ser mayor a 255 caracteres.'
                 }]
             });
         }
@@ -786,7 +786,7 @@ app.controller('GestionProductosController', function GestionProductosController
             type: "stringLength",
             max: 255,
             min: 1,
-            message: 'Descripción no puede ser mayor a 50 caracteres.'
+            message: 'Descripción no puede ser mayor a 255 caracteres.'
         }]
     });
 
@@ -1617,7 +1617,7 @@ app.controller('GestionProductosController', function GestionProductosController
                         type: "stringLength",
                         max: 255,
                         min: 1,
-                        message: 'Descripción no puede ser mayor a 50 caracteres.'
+                        message: 'Descripción no puede ser mayor a 255 caracteres.'
                     }]
                 });
 
