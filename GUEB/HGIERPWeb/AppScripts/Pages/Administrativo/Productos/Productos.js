@@ -735,8 +735,8 @@ app.controller('GestionProductosController', function GestionProductosController
                     message: "Código no puede ser mayor a 50 caracteres."
                 }, {
                     type: "pattern",
-                    pattern: "^[a-zA-Z0-9]+$",
-                    message: "Código no permite caracteres especiales."
+                    pattern: "^[^'\"]+$",
+                    message: "Código no permite comillas simples ni dobles."
                 }]
             });
         },
@@ -752,8 +752,8 @@ app.controller('GestionProductosController', function GestionProductosController
             message: "Código no puede ser mayor a 50 caracteres."
         }, {
             type: "pattern",
-            pattern: "^[a-zA-Z0-9]+$",
-            message: "Código no permite caracteres especiales."
+            pattern: "^[^'\"]+$",
+            message: "Código no permite comillas simples ni dobles."
         }]
     });
 
@@ -1602,8 +1602,8 @@ app.controller('GestionProductosController', function GestionProductosController
                         message: "Código no puede ser mayor a 50 caracteres."
                     }, {
                         type: "pattern",
-                        pattern: "^[a-zA-Z0-9]+$",
-                        message: "Código no permite caracteres especiales."
+                        pattern: "^[^'\"]+$",
+                        message: "Código no permite comillas simples ni dobles."
                     }]
                 });
 
