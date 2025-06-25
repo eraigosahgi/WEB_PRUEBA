@@ -1,6 +1,8 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo;
+using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.Recursos;
@@ -293,6 +295,49 @@ namespace HGICtrlGeneral.Terceros
         #region Servicios Web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de vendedores
+        /// </summary>
+        /// <param name="lista_vendedores">lista_vendedores</param>
+        /// <returns>Lista de vendedores</returns>
+        public List<Vendedor> Agregar(List<Vendedor> lista_vendedores)
+        {
+            try
+            {
+                foreach (Vendedor item in lista_vendedores)
+                {
+                    try
+                    {
+                        // valida los datos del vendedor
+                        Vendedor item_nuevo = Validar(item, Crud.Insertar);
+
+                        // convertir el objeto a base de datos
+                        Vendedor new_vendedor = new Vendedor();
+                        TblVendedores tbl_vendedor = new_vendedor.Convertir(item_nuevo);
+
+                        // inserta el vendedor en la base de datos
+                        this.Add(tbl_vendedor);
+
+                        //Agregar Comisión General -> TblParametrosComisiones -> tipo producto
+                        //Comisión Forma Pago -> TblParametrosComisionFPago -> Tipo 1: Factura 2: Pago -> Forma pago
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return lista_vendedores;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene el Vendedor por Código
         /// </summary>
         /// <param name="codigo">codigo</param>
@@ -326,8 +371,8 @@ namespace HGICtrlGeneral.Terceros
             {
 
                 var vendedores = (from vendedor in context.TblVendedores
-                                 where (vendedor.StrIdVendedor.Equals(codigo) || codigo.Equals("*"))
-                                 select vendedor).ToList();
+                                  where (vendedor.StrIdVendedor.Equals(codigo) || codigo.Equals("*"))
+                                  select vendedor).ToList();
                 return vendedores;
 
             }
@@ -338,6 +383,99 @@ namespace HGICtrlGeneral.Terceros
             }
 
         }
+
+        #region Validaciones
+        /// <summary>
+        /// Valida los datos del vendedor
+        /// </summary>
+        /// <param name="datos_vendedor">datos_vendedor</param>
+        /// <param name="operacion_crud">operacion_crud</param>
+        /// <returns>datos del vendedor validados</returns>
+
+        public Vendedor Validar(Vendedor datos_vendedor, Crud operacion_crud)
+        {
+            try
+            {
+                if (datos_vendedor != null)
+                {
+                    TblVendedores vendedor_bd = ObtenerCodigo(datos_vendedor.Codigo).FirstOrDefault();
+
+                    if (operacion_crud.GetHashCode() == Crud.Insertar.GetHashCode())
+                    {
+                        if (vendedor_bd != null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectExistError, "el Vendedor", datos_vendedor.Codigo));
+                    }
+
+
+                    if (operacion_crud.GetHashCode() == Crud.Actualizar.GetHashCode())
+                    {
+                        if (vendedor_bd == null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Vendedor", datos_vendedor.Codigo));
+                    }
+
+                    //Validar existencia del cargo
+                    Ctrl_Cargos clase_cargo = new Ctrl_Cargos(autenticacion);      
+
+                    if (string.IsNullOrWhiteSpace(datos_vendedor.CodigoCargo))
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Cargo", datos_vendedor.CodigoCargo));
+
+                    TblCargos datos_cargo = clase_cargo.Consultar(datos_vendedor.CodigoCargo);
+
+                    if (datos_cargo == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Cargo", datos_vendedor.CodigoCargo));
+
+                    //Validar existencia reportar a (vendedores)
+                    if (string.IsNullOrWhiteSpace(datos_vendedor.CodigoSupervisor))
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Supervisor", datos_vendedor.CodigoSupervisor));
+
+                    TblVendedores datos_supervisor = ObtenerCodigo(datos_vendedor.CodigoSupervisor).FirstOrDefault();
+
+                    if (datos_supervisor == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Supervisor", datos_vendedor.CodigoSupervisor));
+
+                    if (datos_supervisor.IntEstado == 0)
+                        throw new ArgumentException("el Supervisor se encuentra inactivo.");
+
+                    //Validar lista de precio entre 0 y 8
+                    if (datos_vendedor.ListaPrecio > 8 || datos_vendedor.ListaPrecio < 0)
+                        throw new ArgumentException("La lista de precio se encuentra fuera del rango.");
+
+                    //Validar existencia de Referencia
+                    Ctrl_Referencias clase_referencia = new Ctrl_Referencias(autenticacion);                   
+
+                    if (string.IsNullOrWhiteSpace(datos_vendedor.CodigoReferencia))
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Referencia", datos_vendedor.CodigoReferencia));
+
+                    TblReferencias datos_referencia = clase_referencia.Consultar(datos_vendedor.CodigoReferencia);
+
+                    if (datos_referencia == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Referencia", datos_vendedor.CodigoReferencia));
+                    
+                    //Validar existencia de sucursal
+                    Ctrl_Sucursales clase_sucursal = new Ctrl_Sucursales(autenticacion);
+                   
+                    if (string.IsNullOrWhiteSpace(datos_vendedor.CodigoSucursal))
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Sucursal", datos_vendedor.CodigoSucursal));
+
+                    TblSucursales datos_sucursal = clase_sucursal.Consultar(datos_vendedor.CodigoSucursal);
+
+                    if (datos_sucursal == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Sucursal", datos_vendedor.CodigoSucursal));
+
+                    //Valida el estado de la sucursal
+                    if (datos_sucursal.IntEstado == 0)
+                        throw new ArgumentException("La sucursal se encuentra inactiva.");
+                }
+
+                return datos_vendedor;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        #endregion
 
         #endregion
     }

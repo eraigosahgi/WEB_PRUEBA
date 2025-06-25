@@ -494,6 +494,32 @@ namespace HGIWebApi.ApiControllers
         #endregion
 
         #region Servicios web
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Vendedores/Crear")]
+        public HttpResponseMessage Crear(List<Vendedor> lista_vendedores)
+        {
+            try
+            {
+                if (lista_vendedores == null)
+                    throw new ArgumentException("La petición se encuentra vacía.");
+                if (lista_vendedores.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
+                List<Vendedor> vendedores_nuevos = ctrl_Vendedores.Agregar(lista_vendedores);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_vendedores);
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
 
         [JwtAuthentication]
         [HttpGet]

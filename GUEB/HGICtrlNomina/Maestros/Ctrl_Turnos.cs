@@ -257,7 +257,8 @@ namespace HGICtrlNomina.Maestros
 
                 // inserta el tercero en la base de datos
                 var flag_datos = tbl_cambio_turno;
-                //context.TblCambioTurno.Add(tbl_cambio_turno);
+                context.TblCambioTurno.Add(tbl_cambio_turno);
+                context.SaveChanges();
 
                 return tbl_cambio_turno;
             }
@@ -266,7 +267,7 @@ namespace HGICtrlNomina.Maestros
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de turnos por código 
@@ -341,15 +342,17 @@ namespace HGICtrlNomina.Maestros
         public TblCambioTurno ObtenerTurno(DateTime fecha, int codigo_turno, string codigo_caja, string dispensador, string codigo_producto)
         {
 
-            fecha = new DateTime(fecha.Year, fecha.Month, fecha.Day, 0, 0, 0);
+            DateTime fechaInicio = fecha.Date;
+            DateTime fechaFin = fechaInicio.AddDays(1);
 
             TblCambioTurno cambio_turno = (from item in context.TblCambioTurno
                                            where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                           && item.DatFecha.Date == fecha.Date
+                                           && item.DatFecha >= fechaInicio
+                                           && item.DatFecha < fechaFin
                                            && item.IntTurno == codigo_turno
                                            && item.StrCaja.Equals(codigo_caja)
-                                            && item.StrDispensador.Equals(dispensador)
-                                             && item.StrProducto.Equals(codigo_producto)
+                                           && item.StrDispensador.Equals(dispensador)
+                                           && item.StrProducto.Equals(codigo_producto)
                                            select item).FirstOrDefault();
 
             return cambio_turno;
@@ -412,8 +415,8 @@ namespace HGICtrlNomina.Maestros
                 }
 
                 TblProductos datos_producto = (from producto in context.TblProductos
-                                 where producto.StrIdProducto.Equals(datos.CodigoProducto)
-                                 select producto).FirstOrDefault();
+                                               where producto.StrIdProducto.Equals(datos.CodigoProducto)
+                                               select producto).FirstOrDefault();
 
                 if (datos_producto == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Producto", datos.CodigoProducto));
@@ -445,7 +448,7 @@ namespace HGICtrlNomina.Maestros
         }
 
         #endregion
-        
+
         #endregion
 
     }

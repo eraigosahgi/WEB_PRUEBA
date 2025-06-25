@@ -5,6 +5,7 @@ using HGICtrlGeneral.Terceros;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -474,6 +475,116 @@ namespace HGICtrlCrm
         #endregion
 
         #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de agenda
+        /// </summary>
+        /// <param name="agendas">agendas</param>
+        /// <returns>Lista de agenda</returns>
+        public List<Agenda> Agregar(List<Agenda> agendas)
+        {
+            try
+            {
+                List<Agenda> citas = new List<Agenda>();
+                foreach (Agenda item in agendas)
+                {
+                    try
+                    {
+                        // valida los datos de la cita
+                        Agenda agenda = new Agenda();
+                        agenda = Validar(item, Crud.Insertar);
+
+                        // convertir el objeto a base de datos
+                        TblCitas cita = agenda.Convertir(agenda);
+
+                        // inserta la cita de la agenda en la base de datos
+                        this.Add(cita);
+
+                        citas.Add(agenda.Convertir(cita));
+                    }
+                    catch (Exception excepcion)
+                    {
+                        citas.Add(item);
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+                }
+
+                return citas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de la agenda
+        /// </summary>
+        /// <param name="codigo_oportunidad">codigo_oportunidad</param>
+        /// <param name="agendas">agendas</param>
+        /// <returns>Lista de la agenda</returns>
+        public List<Agenda> Agregar(string codigo_oportunidad, List<Agenda> agendas)
+        {
+            try
+            {
+                foreach (var item in agendas)
+                {
+                    try
+                    {
+                        item.CodigoOportunidad = codigo_oportunidad.ToString();
+                        TblCitas cita_agendas = Agregar(item);
+
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return agendas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega el objeto a la base de datos Agenda
+        /// </summary>
+        /// <param name="agendas">agendas</param>
+        /// <returns>TblCitas</returns>
+        public TblCitas Agregar(Agenda agendas)
+        {
+            try
+            {   // valida que el objeto no contenga error
+                Agenda new_agenda = new Agenda();
+
+                if (agendas.Error != null)
+                    return new_agenda.Convertir(agendas);
+
+                // valida los datos de la cita
+                agendas = Validar(agendas, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblCitas cita_agenda = new_agenda.Convertir(agendas);
+
+                // inserta la cita en la base de datos
+                this.Add(cita_agenda);
+
+                return cita_agenda;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -543,7 +654,7 @@ namespace HGICtrlCrm
                                                    IdSeguridad = (_agendas.IdSeguridad != null) ? _agendas.IdSeguridad : Guid.Empty
                                                }).ToList();
 
-        
+
                 return datos;
             }
             catch (Exception excepcion)
@@ -557,7 +668,7 @@ namespace HGICtrlCrm
         /// Obtiene el Detallado Por Código
         /// </summary>
         /// <param name="codigo_agenda">codigo_agenda</param>
-        /// <returns></returns>
+        /// <returns>Detallado por código</returns>
         public AgendaDetallada ObtenerDetallaporCodigo(int codigo_agenda)
         {
             Ctrl_Areas ctrl_Areas = new Ctrl_Areas(autenticacion);
@@ -618,28 +729,28 @@ namespace HGICtrlCrm
                 int new_codigo_agenda = 0;
                 int.TryParse(codigo_agenda, out new_codigo_agenda);
                 List<AgendaDetallada> reporte_detallado = (from item in context.TblCitas
-                                                  where (item.IdCita == new_codigo_agenda || codigo_agenda.Equals("*"))
-                                                  select item).AsEnumerable().Select(item => new AgendaDetallada
-                                                  {
-                                                      CodigoAgenda = item.IdCita,
-                                                      Agendar = item.BitAgendar.Value,
-                                                      TodoDia = (item.BitTodoDia.HasValue) ? item.BitTodoDia.Value : false,
-                                                      Recordar = (item.BitRecordar.HasValue) ? item.BitRecordar.Value : false,
-                                                      Observaciones = item.StrObservaciones,
-                                                      FechaCreacion = item.DatFechaCreo,
-                                                      FechaInicio = item.DatInicio.Value,
-                                                      FechaFinal = item.DatFinal.Value,
-                                                      Usuario = ctrl_Usuarios.ObtenerUsuarioPorCodigo(item.StrUsuario),
-                                                      Tercero = ctrl_Terceros.ObtenerTercero(item.StrTercero),
-                                                      Area = ctrl_Areas.ObtenerAreaCita(item.IdCita),
-                                                      Actividad = ctrl_Actividades.ObtenerPorCodigo(item.StrActividad),
-                                                      Oportunidad = ctrl_Oportunidades.ObtenerOportunidades(item.Oportunidad),
-                                                      Estado = ctrl_AgendaEstados.ObtenerEstadoPorArea(item.IntEstado.ToString(), item.TblUsuarios.StrArea),
-                                                      Clasificacion = ctrl_AgendaEstados.ObtenerClasificacionPorArea(item.IntClasificacion.ToString(), item.TblUsuarios.StrArea),
-                                                      UsuarioCreacion = ctrl_Usuarios.ObtenerUsuarioPorCodigo(item.StrUsuarioCreo),
-                                                      IdEvento = (item.IntEvento != null) ? item.IntEvento.Value : 0,
-                                                      IdSeguridad = (item.IdSeguridad != null) ? item.IdSeguridad : Guid.Empty
-                                                  }).ToList();
+                                                           where (item.IdCita == new_codigo_agenda || codigo_agenda.Equals("*"))
+                                                           select item).AsEnumerable().Select(item => new AgendaDetallada
+                                                           {
+                                                               CodigoAgenda = item.IdCita,
+                                                               Agendar = item.BitAgendar.Value,
+                                                               TodoDia = (item.BitTodoDia.HasValue) ? item.BitTodoDia.Value : false,
+                                                               Recordar = (item.BitRecordar.HasValue) ? item.BitRecordar.Value : false,
+                                                               Observaciones = item.StrObservaciones,
+                                                               FechaCreacion = item.DatFechaCreo,
+                                                               FechaInicio = item.DatInicio.Value,
+                                                               FechaFinal = item.DatFinal.Value,
+                                                               Usuario = ctrl_Usuarios.ObtenerUsuarioPorCodigo(item.StrUsuario),
+                                                               Tercero = ctrl_Terceros.ObtenerTercero(item.StrTercero),
+                                                               Area = ctrl_Areas.ObtenerAreaCita(item.IdCita),
+                                                               Actividad = ctrl_Actividades.ObtenerPorCodigo(item.StrActividad),
+                                                               Oportunidad = ctrl_Oportunidades.ObtenerOportunidades(item.Oportunidad),
+                                                               Estado = ctrl_AgendaEstados.ObtenerEstadoPorArea(item.IntEstado.ToString(), item.TblUsuarios.StrArea),
+                                                               Clasificacion = ctrl_AgendaEstados.ObtenerClasificacionPorArea(item.IntClasificacion.ToString(), item.TblUsuarios.StrArea),
+                                                               UsuarioCreacion = ctrl_Usuarios.ObtenerUsuarioPorCodigo(item.StrUsuarioCreo),
+                                                               IdEvento = (item.IntEvento != null) ? item.IntEvento.Value : 0,
+                                                               IdSeguridad = (item.IdSeguridad != null) ? item.IdSeguridad : Guid.Empty
+                                                           }).ToList();
 
                 return reporte_detallado;
             }
@@ -903,7 +1014,127 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las citas por código
+        /// </summary>
+        /// <param name="codigo_agenda">codigo_agenda</param>
+        /// <returns>Lista de las citas por código</returns>
+        public List<TblCitas> ObtenerPorCodigo(string codigo_agenda)
+        {
+            try
+            {
+                var citas = (from cita in context.TblCitas
+                             where (cita.IdCita.Equals(codigo_agenda) || codigo_agenda.Equals("*"))
+                             select cita).ToList();
+
+                return citas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #region Validar
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida los datos de la agenda
+        /// </summary>
+        /// <param name="agenda">agenda</param>
+        /// <param name="operador">operador</param>
+        /// <returns>Datos de la agenda validados</returns>
+        public Agenda Validar(Agenda agenda, Crud operador)
+        {
+            Agenda _citas = new Agenda();
+
+            if (operador == Crud.Actualizar)
+            {
+                //valida la existencia del código de la cita.
+                _citas = _citas.Convertir(ObtenerPorCodigo(agenda.CodigoAgenda.ToString()).FirstOrDefault());
+                if (_citas == null)
+                    throw new ApplicationException(string.Format("El código de la cita {0} no existe.", agenda.CodigoAgenda));
+
+                if (_citas.IdSeguridad == null || _citas.IdSeguridad == Guid.Empty)
+                    agenda.IdSeguridad = Guid.NewGuid();
+
+                agenda.UsuarioCreacion = _citas.UsuarioCreacion;
+                agenda.FechaCreacion = _citas.FechaCreacion;
+            }
+
+            Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
+            TblTerceros tercero = _tercero.ConsultarPorCodigo(agenda.CodigoTercero);
+
+            //valida la existencia del código del tercero
+            if (tercero == null)
+                throw new ApplicationException(string.Format("El número de identificación del tercero {0} no existe.", agenda.CodigoTercero));
+
+            //Valida la existencia del Código de la oportunidad
+            Ctrl_Oportunidades _oportunidad = new Ctrl_Oportunidades(autenticacion);
+            TblOportunidades oportunidades = _oportunidad.Consultar(agenda.CodigoOportunidad);
+            if (oportunidades == null)
+                throw new ApplicationException(string.Format("El código de la oportunidad {0} no existe.", agenda.CodigoOportunidad));
+
+            //valida la existencia del código de la actividad
+            Ctrl_Actividades _actividad = new Ctrl_Actividades(autenticacion);
+            TblActividades actividad = _actividad.Consultar(agenda.CodigoActividad);
+            if (actividad == null)
+                throw new ApplicationException(string.Format("El código de la actividad {0} no existe.", agenda.CodigoActividad));
+
+            Ctrl_Usuarios _usuario = new Ctrl_Usuarios(autenticacion);
+            TblUsuarios usuario = _usuario.ObtenerUsuario(agenda.Usuario);
+            //valida el usuario al cual se le asigna la cita
+            if (usuario == null)
+                throw new ApplicationException(string.Format("El usuario {0} no existe.", agenda.Usuario));
+
+            Ctrl_AgendaEstados _estado = new Ctrl_AgendaEstados(autenticacion);
+            TblAgendaEstados estado = _estado.ConsultarListaAreaEstado(agenda.CodigoEstado.ToString(), usuario.StrArea).FirstOrDefault();
+            //valida la existencia del código del estado
+            if (estado == null)
+                throw new ApplicationException(string.Format("El código del estado {0} no existe.", agenda.CodigoEstado));
+
+            Ctrl_AgendaEstados _clasificacion = new Ctrl_AgendaEstados(autenticacion);
+            TblAgendaEstados clasificacion = _clasificacion.ConsultarLista(agenda.CodigoClasificacion.ToString(), usuario.StrArea).FirstOrDefault();
+            //valida la existencia del código de la clasificacion
+            if (estado == null)
+                throw new ApplicationException(string.Format("El código de la clasificación {0} no existe.", agenda.CodigoClasificacion));
+
+            //Valida que la fecha de inicio no sea nula
+            if (agenda.FechaInicio == null)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Fecha inicial", "DateTime"));
+
+            //Valida que la fecha final no sea nula
+            if (agenda.FechaFinal == null)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Fecha final", "DateTime"));
+
+            //valida si el agendamiento de la cita será todo el día
+            if (agenda.TodoDia)
+            {
+                agenda.FechaInicio = Convert.ToDateTime(agenda.FechaInicio.ToString(Cl_Fecha.formato_fecha_hginet) + " 00:00:00 ");
+                agenda.FechaFinal = Convert.ToDateTime(agenda.FechaInicio.ToString(Cl_Fecha.formato_fecha_hginet) + " 00:00:00 ").AddDays(+1);
+            }
+            else
+            {
+                if (agenda.FechaFinal <= agenda.FechaInicio)
+                    throw new ApplicationException(string.Format("La fecha final {0} no puede ser menor a la fecha inicial {1}.", agenda.FechaFinal, agenda.FechaInicio));
+            }
+
+            if (operador == Crud.Insertar)
+            {
+                agenda.IdSeguridad = Guid.NewGuid();
+                agenda.FechaCreacion = Cl_Fecha.GetFecha();
+                agenda.UsuarioCreacion = autenticacion.App_Parametros.UsuarioNombre;
+            }
+
+            //asigna el valor verdadero a agendar cita.
+            agenda.Agendar = true;
+
+            return agenda;
+        }
+
+        #endregion
+
         #endregion
 
     }

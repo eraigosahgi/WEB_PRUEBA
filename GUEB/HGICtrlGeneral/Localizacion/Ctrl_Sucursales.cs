@@ -15,12 +15,12 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Localizacion
 {
-	public class Ctrl_Sucursales : BaseObject<TblSucursales>
-	{
+    public class Ctrl_Sucursales : BaseObject<TblSucursales>
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_Sucursales(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_Sucursales(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
         #endregion
 
@@ -31,25 +31,25 @@ namespace HGICtrlGeneral.Localizacion
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
         public TblSucursales Insertar(TblSucursales objeto)
-		{
-			TblSucursales objeto_retorno = null;
+        {
+            TblSucursales objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
                 objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
                 objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
-		}
+        }
         #endregion
 
         #region Actualizar
@@ -60,47 +60,47 @@ namespace HGICtrlGeneral.Localizacion
         /// <param name="codigo">código actual</param>
         /// <returns>objeto</returns>
         public TblSucursales Actualizar(TblSucursales objeto, string codigo)
-		{
-			TblSucursales objeto_retorno = null;
+        {
+            TblSucursales objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				if (string.IsNullOrEmpty(codigo))
-					codigo = objeto.StrIdSucursal;
+                if (string.IsNullOrEmpty(codigo))
+                    codigo = objeto.StrIdSucursal;
 
-				//Se crea lista de parametros	
-				List<SqlParameter> sql_parametros = new List<SqlParameter>()
-				{
-					new SqlParameter("@codigo", codigo),
-					new SqlParameter("@StrIdSucursal", objeto.StrIdSucursal),
-					new SqlParameter("@StrDescripcion", Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
-					new SqlParameter("@IntDato1", (objeto.IntDato1.HasValue) ? objeto.IntDato1 : 0),
-					new SqlParameter("@IntEstado", objeto.IntEstado),
-				};
+                //Se crea lista de parametros	
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@codigo", codigo),
+                    new SqlParameter("@StrIdSucursal", objeto.StrIdSucursal),
+                    new SqlParameter("@StrDescripcion", Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
+                    new SqlParameter("@IntDato1", (objeto.IntDato1.HasValue) ? objeto.IntDato1 : 0),
+                    new SqlParameter("@IntEstado", objeto.IntEstado),
+                };
 
-				string cambio_codigo = (codigo != objeto.StrIdSucursal) ? "StrIdSucursal = @StrIdSucursal," : string.Empty;
+                string cambio_codigo = (codigo != objeto.StrIdSucursal) ? "StrIdSucursal = @StrIdSucursal," : string.Empty;
 
-				string sql_script = string.Format("UPDATE TblSucursales set {0} ", cambio_codigo)
-				+ "StrDescripcion = @StrDescripcion, "
-				+ "IntDato1 = @IntDato1, "
-				+ "IntEstado = @IntEstado "
-				+ "WHERE StrIdSucursal = @codigo";
+                string sql_script = string.Format("UPDATE TblSucursales set {0} ", cambio_codigo)
+                + "StrDescripcion = @StrDescripcion, "
+                + "IntDato1 = @IntDato1, "
+                + "IntEstado = @IntEstado "
+                + "WHERE StrIdSucursal = @codigo";
 
-				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
-				objeto_retorno = Consultar(objeto.StrIdSucursal);
+                objeto_retorno = Consultar(objeto.StrIdSucursal);
 
-			}
-			catch (Exception e)
-			{
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
-		}
+        }
         #endregion
 
         #region Eliminar
@@ -110,17 +110,17 @@ namespace HGICtrlGeneral.Localizacion
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
         public TblSucursales Eliminar(TblSucursales objeto)
-		{
-			TblSucursales objeto_retorno = null;
+        {
+            TblSucursales objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
                 var terceros = (from item in context.TblTerceros
-                             where item.StrSucursal == objeto.StrIdSucursal
-                             select item).FirstOrDefault();
+                                where item.StrSucursal == objeto.StrIdSucursal
+                                select item).FirstOrDefault();
 
                 if (terceros != null)
                 {
@@ -128,15 +128,15 @@ namespace HGICtrlGeneral.Localizacion
                 }
 
                 this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
-		}
+        }
 
         #endregion
 
@@ -146,47 +146,28 @@ namespace HGICtrlGeneral.Localizacion
         /// </summary>
         /// <returns>objetos</returns>
         public List<TblSucursales> Consultar()
-		{
-			var datos = (from item in context.TblSucursales
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 select item).ToList();
+        {
+            var datos = (from item in context.TblSucursales
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item).ToList();
 
-			return datos;
-		}
-
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public TblSucursales Consultar(string codigo)
-		{
-			if (string.IsNullOrEmpty(codigo))
-				throw new ApplicationException("No se encontró el código.");
-
-			var datos = (from item in context.TblSucursales
-						 where item.StrIdSucursal.Equals(codigo)
-						 && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 select item).FirstOrDefault();
-
-			return datos;
-		}
+            return datos;
+        }
 
         /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de sucursales o una especifica por código
+        /// Obtiene datos por código
         /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Lista de TblSucursales</returns>
-        public List<TblSucursales> ConsultarCodigo(string codigo)
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblSucursales Consultar(string codigo)
         {
             if (string.IsNullOrEmpty(codigo))
                 throw new ApplicationException("No se encontró el código.");
 
             var datos = (from item in context.TblSucursales
-                         where (item.StrIdSucursal.Equals(codigo) || codigo.Equals("*"))
+                         where item.StrIdSucursal.Equals(codigo)
                          && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         select item).ToList();
+                         select item).FirstOrDefault();
 
             return datos;
         }
@@ -243,6 +224,27 @@ namespace HGICtrlGeneral.Localizacion
             else
                 throw new ApplicationException("El tercero no existe o no está activo.");
         }
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de sucursales o una especifica por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblSucursales</returns>
+        public List<TblSucursales> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblSucursales
+                         where (item.StrIdSucursal.Equals(codigo) || codigo.Equals("*"))
+                         && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item).ToList();
+
+            return datos;
+        }
+        #endregion
 
     }
 }

@@ -423,6 +423,59 @@ namespace HGIWebApi.ApiControllers
 
         #region Servicios web
         [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Oportunidades/Crear")]
+        public HttpResponseMessage Crear(List<Oportunidades> datos_registros)
+        {
+            try
+            {
+                if (datos_registros == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (datos_registros.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+                List<Oportunidades> lista_registros = ctrl_Oportunidades.Agregar(datos_registros);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Oportunidades/CrearDetalle")]
+        public HttpResponseMessage CrearDetalle(List<Agenda> cita_agenda)
+        {
+            try
+            {
+                if (cita_agenda == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                if (cita_agenda.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth); 
+                List<Agenda> citas_agenda = ctrl_Citas.Agregar(cita_agenda);
+
+                return Request.CreateResponse(HttpStatusCode.OK, citas_agenda);                
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        
+        [JwtAuthentication]
         [HttpGet]
         [Route("Api/Oportunidades/Obtener")]
         public HttpResponseMessage Obtener(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
@@ -734,6 +787,8 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
+
         #endregion
+
     }
 }

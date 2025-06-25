@@ -589,7 +589,32 @@ namespace HGIWebApi.ApiControllers
         #endregion
 
         #region Servicios web
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Agenda/Crear")]
+        public HttpResponseMessage CrearAgenda(List<Agenda> datos_registros)
+        {
+            try
+            {
+                if (datos_registros == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (datos_registros.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
 
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
+                List<Agenda> lista_registros = ctrl_Citas.Agregar(datos_registros);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Agenda/Obtener")]
