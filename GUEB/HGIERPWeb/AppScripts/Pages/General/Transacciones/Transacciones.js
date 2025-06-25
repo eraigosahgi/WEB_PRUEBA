@@ -963,7 +963,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntTipoEnsamble: datos.IntTipoEnsamble,
             IntIncluyeProductoEnsamble: datos.IntIncluyeProductoEnsamble,
             IntEnsamblexBodega: datos.IntEnsamblexBodega,
-            IntIvaenCosto: datos.IntIvaenCosto,
             IntImpuesto1Costo: datos.IntImpuesto1Costo,
             IntImpuesto2Costo: datos.IntImpuesto2Costo,
             IntCostoAgregado: datos.IntCostoAgregado,
