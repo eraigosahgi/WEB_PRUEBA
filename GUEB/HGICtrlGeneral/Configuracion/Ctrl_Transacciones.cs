@@ -469,9 +469,6 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntTipoTransaccion = objeto.IntTipoTransaccion;
                     objeto_retorno.IntTipoCosteo = objeto.IntTipoCosteo;
                     objeto_retorno.IntControlExistencias = objeto.IntControlExistencias;
-                    objeto_retorno.IntValidaCantidad = objeto.IntValidaCantidad;
-                    objeto_retorno.IntRegrabaDoc = objeto.IntRegrabaDoc;
-
                     objeto_retorno.IntPermiteAjuste = objeto.IntPermiteAjuste;
                     //-- costo
                     objeto_retorno.IntMuestraCosto = objeto.IntMuestraCosto;
@@ -640,6 +637,26 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntNoCantidadFactor = objeto.IntNoCantidadFactor;
                     objeto_retorno.IntAsignaFactor = objeto.IntAsignaFactor;
                     objeto_retorno.IntCantidadxFactor = objeto.IntCantidadxFactor;
+                    objeto_retorno.IntMensajeMin = objeto.IntMensajeMin;
+                    objeto_retorno.IntMensajeMAx = objeto.IntMensajeMAx;
+                    objeto_retorno.IntManMenudeo = objeto.IntManMenudeo;
+                    objeto_retorno.IntValidaCantidad = objeto.IntValidaCantidad;
+                    objeto_retorno.IntUndMedida = objeto.IntUndMedida;
+                    objeto_retorno.IntCambiaVrUnitario = objeto.IntCambiaVrUnitario;
+                    objeto_retorno.IntPromocionxCantidad = objeto.IntPromocionxCantidad;
+                    objeto_retorno.IntRegrabaDoc = objeto.IntRegrabaDoc;
+                    objeto_retorno.IntManEnsamble = objeto.IntManEnsamble;
+                    objeto_retorno.IntTrEnsamble = objeto.IntTrEnsamble;
+                    objeto_retorno.IntTipoEnsamble = objeto.IntTipoEnsamble;
+                    objeto_retorno.IntIncluyeProductoEnsamble = objeto.IntIncluyeProductoEnsamble;
+                    objeto_retorno.IntEnsamblexBodega = objeto.IntEnsamblexBodega;
+                    objeto_retorno.IntIvaenCosto = objeto.IntIvaenCosto;
+                    objeto_retorno.IntImpuesto1Costo = objeto.IntImpuesto1Costo;
+                    objeto_retorno.IntImpuesto2Costo = objeto.IntImpuesto2Costo;
+                    objeto_retorno.IntCostoAgregado = objeto.IntCostoAgregado;
+                    objeto_retorno.IntCostoAValidar = objeto.IntCostoAValidar;
+                    objeto_retorno.IntTotalCantidadXFactor = objeto.IntTotalCantidadXFactor;
+                    objeto_retorno.IntValidaCantidadFactor = objeto.IntValidaCantidadFactor;
 
                     //Pedidos
                     objeto_retorno.IntManejaPuntos = objeto.IntManejaPuntos;

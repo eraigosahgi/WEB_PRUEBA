@@ -844,56 +844,117 @@
                                                 <div id="TxtTransaccion_Control_Existencias"></div>
                                             </div>
 
-                                            <div class="col-md-8">
+                                            <div class="col-md-4">
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_PermiteAjuste"></div>
                                                 </div>
+                                                <div ng-show="Edicion>1">
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_Mensaje_Minimo"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_Mensaje_Maximo"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_Maneja_Menudeo"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_Validad_Cantidad"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4" ng-show="Edicion>1">
                                                 <div class="dx-field">
-                                                    <div id="TxtTransaccion_Validad_Cantidad"></div>
+                                                    <div id="TxtTransaccion_Unidad_Medida"></div>
                                                 </div>
-
-                                                <!--<div class="dx-field">
-                                                    <div id="TxtTransaccion_Unidad_Media"></div>
-                                                </div>
-
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_CambiaVr_Unitario"></div>
-                                                </div>-->
-
+                                                </div>
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_Regraba_Doc"></div>
+                                                </div>
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_Promocion_Cantidad"></div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div class="col-md-4">
-                                        <label class="font-weight-semibold">Costo</label>
-                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-                                        <div class="dx-field">
-                                            <div id="TxtTransaccion_MuestraCosto"></div>
+                                        <div ng-show="Edicion>1">
+                                            <div class="dx-field">
+                                                <div id="TxtTransaccion_Ensamble"></div>
+                                            </div>
+                                            <br />
+                                            <div class="dx-field">
+                                                <div class="editor_personalizado" id="TxtTransaccion_TransaccionEnsamble"></div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_TipoEnsamble"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_IncluyeProductoEnsamble"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_IntEnsamblexBodega"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <label class="font-weight-semibold">Costo</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
-                                        <div class="dx-field">
-                                            <div id="TxtTransaccion_CapturaCosto"></div>
-                                        </div>
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_MuestraCosto"></div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_CapturaCosto"></div>
+                                                </div>
+
+                                                <div ng-show="Edicion>1">
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_IntImpuestosEnCosto"></div>
+                                                    </div>
+
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_IntImpuestosEnCosto1"></div>
+                                                    </div>
+
+                                                    <div class="dx-field">
+                                                        <div id="TxtTransaccion_IntImpuestosEnCosto2"></div>
+                                                    </div>
+
+                                                    <br />
+
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="txtTransaccion_Inv_CostoAgregado"></div>
+                                                    </div>
+
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="txtTransaccion_Inv_CostoAValidar"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="font-weight-semibold">Valida Costo</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                                <div id="TxtTransaccion_Valida_Costo"></div>
+                                            </div>
+                                        </div>                               
 
                                         <!--<div class="dx-field">
                                             <div id="TxtTransaccion_ImpuestosCosto"></div>
                                         </div>-->
                                     </div>
 
-                                    <div class="col-md-4">
-                                        <label class="font-weight-semibold">Valida Costo</label>
-                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-                                        <div id="TxtTransaccion_Valida_Costo"></div>
-                                    </div>
-                                </div>
-
-                                <div class="row" ng-show="Edicion>1">
-                                    <div class="col-6 col-md-4">
-                                        <hr />
+                                    <div class="col-md-4" ng-show="Edicion>1">
                                         <div class="dx-field">
                                             <div id="txtTransaccion_IntCalculoFactor"></div>
                                         </div>
@@ -915,11 +976,24 @@
                                         </div>
 
                                         <div class="dx-field">
-                                            <div id="txtTransaccion_IntCantidadxFactor"></div>
+                                            <div id="TxtTransaccion_TotalCantidadFactor"></div>
                                         </div>
 
+                                        <div class="dx-field">
+                                            <div id="TxtTransaccion_ValidaCantidadFactor"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtTransaccion_IntCantidadxFactor"></div>
+                                        </div>
                                     </div>
                                 </div>
+
+                                <!--<div class="row" >
+                                    <div class="col-6 col-md-4">
+
+                                    </div>
+                                </div>-->
                             </div>
 
                             <!-- Happgi plus > Pestaña Pedidos -->
