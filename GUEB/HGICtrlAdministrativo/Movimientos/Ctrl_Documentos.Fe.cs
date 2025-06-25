@@ -126,7 +126,7 @@ namespace HGICtrlAdministrativo.Movimientos
 							respuesta_error.CodigoRegistro = item.ToString();
 							respuesta_Fe.Add(respuesta_error);
 						}
-						else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+						else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebitoNoReferenciada.GetHashCode())
 						{
 							Lista_documentos = new List<HGInetFeAPI.ServicioNotaDebito.NotaDebito>();
 							respuesta_Fe = new List<HGInetFeAPI.ServicioNotaDebito.DocumentoRespuesta>();
@@ -205,13 +205,13 @@ namespace HGICtrlAdministrativo.Movimientos
 							{
 								respuesta_Fe = HGInetFeAPI.Ctl_NotaCredito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 							}
-							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebitoNoReferenciada.GetHashCode())
 							{
 								respuesta_Fe = HGInetFeAPI.Ctl_NotaDebito.Enviar(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, Lista_documentos);
 							}
+
 							_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 							_facturae.Actualizar(respuesta_Fe, transaccion);
-
 						}
 					}
 					catch (Exception ex)
@@ -233,7 +233,6 @@ namespace HGICtrlAdministrativo.Movimientos
 								respuesta.IdProceso = 94;
 								respuesta.IdEstado = 0;
 								error_msg = "No fue posible enviar el Documento. Por favor no hacer modificación de este y enviar de nuevo";
-
 							}
 							else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
 							{
@@ -261,7 +260,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
 						_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 						_facturae.Actualizar(respuesta_Fe, transaccion, error_msg);
-
 					}
 
 				}
@@ -293,8 +291,6 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 
 			return true;
-
-
 
 			//}
 			//catch (ExcepcionHgi e)
@@ -508,7 +504,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				monto_escrito = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
 				Anexo = new HGInetFeAPI.ServicioNotaCredito.Anexo();
 			}
-			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebitoNoReferenciada.GetHashCode())
 			{
 				documento_obj = new NotaDebito();
 				documento_obj.IdentificacionIntegrador = identificacion_integrador;
@@ -521,8 +517,27 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException(string.Format("No se encontro documento Referencia -  Transaccion: {0} , Documento {1}", documento.IntTranAux, documento.IntDocRef));
 				}
 
-				documento_obj.CufeFactura = Cl_FuncionesBD.GetDocumentoCampoString(documento.IntTransaccion, documento.IntDocumento, "StrFacturaECufe", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
-				documento_obj.DocumentoRef = documento.IntDocRef.ToString();
+				if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebitoNoReferenciada.GetHashCode())
+				{
+					documento_obj.CufeFactura = Cl_FuncionesBD.GetDocumentoCampoString(documento.IntTransaccion, documento.IntDocumento, "StrFacturaECufe", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
+					documento_obj.DocumentoRef = documento.IntDocRef.ToString();
+
+					//755173 - Se agrega el prefijo del documento que se va afectar
+					try
+					{
+						documento_obj.PrefijoFactura = Cl_FuncionesBD.GetTransaccionCampoString(documento.IntTransaccion, "StrPrefijo", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
+					}
+					catch (Exception)
+					{
+					}
+
+				}
+				else
+				{
+					tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>(2);
+					documento_obj.TipoOperacion = 32;
+				}
+
 				documento_obj.FechaFactura = doc_factura.DatFecha;
 				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaDebito.Formato();
@@ -1790,7 +1805,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 			catch (Exception ex)
 			{
-                return false;
+				return false;
 			}
 		}
 
@@ -2121,7 +2136,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 						ListaRespuesta.Add(documento_cufe);
 					}
-					else if (PTransaccionG.IntTipoDocumentoElectronico == 2)
+					else if (PTransaccionG.IntTipoDocumentoElectronico == 2 || PTransaccionG.IntTipoDocumentoElectronico == 12)
 					{
 						// Tipo Nota Débito
 						// Falta agregar pin_sw por la clave tecnica
@@ -2140,7 +2155,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						documento_cufe.Prefijo = PTransaccionG.StrPrefijo;
 						documento_cufe.ClaveTecnica = PinSoftware;
 						documento_cufe.Fecha = fecha_doc;
-						documento_cufe.DocumentoTipo = PTransaccionG.IntTipoDocumentoElectronico;
+						documento_cufe.DocumentoTipo = (PTransaccionG.IntTipoDocumentoElectronico == 12) ? 2 : PTransaccionG.IntTipoDocumentoElectronico;
 						documento_cufe.IdVersionDian = VersionDian;
 						documento_cufe.IdentificacionAdquiriente = PDocumentoG.StrTercero;
 						documento_cufe.IdentificacionObligado = Ident_Obligado;

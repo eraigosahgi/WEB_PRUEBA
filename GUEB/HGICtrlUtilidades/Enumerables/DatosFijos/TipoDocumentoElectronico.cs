@@ -36,14 +36,16 @@ namespace HGICtrlUtilidades
         [Description("Nota Documento Soporte")]
         NotaDocumetoSoporte = 8,
 
-        [Description("Nota Credito No Referenciada")]
+        [Description("Nota Crédito No Referenciada")]
         NotaCreditoNoReferenciada = 9,
 
-        [Description("POS electronico")]
+        [Description("POS Electrónico")]
         POSelectronico = 10,
 
         [Description("Nota POS electronico")]
         NotaPOSelectronico = 11,
 
+		[Description("Nota Debito No Referenciada")]
+		NotaDebitoNoReferenciada = 12,
     }
 }

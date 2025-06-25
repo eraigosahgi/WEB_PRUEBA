@@ -17,39 +17,39 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 	{
 		private string CodigoOpcion = CodigosPermisos.Documentos;
 
-        #region ActualizarPermisoAplicacion
-        /// <summary>
-        /// actualiza el permiso según la aplicación actual del Token
-        /// </summary>
-        private void ActualizarPermisoAplicacion()
-        {
-            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+		#region ActualizarPermisoAplicacion
+		/// <summary>
+		/// actualiza el permiso según la aplicación actual del Token
+		/// </summary>
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-            switch (aplicacion)
-            {
+			switch (aplicacion)
+			{
 
-                case 26:
-                    CodigoOpcion = CodigosPermisos.PosDocumentos;//Permiso POS
-                    break;
-                default:
-                    CodigoOpcion = CodigosPermisos.Documentos; //Permiso administrativo
-                    break;
-            }
-        }
-        #endregion
+				case 26:
+					CodigoOpcion = CodigosPermisos.PosDocumentos;//Permiso POS
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Documentos; //Permiso administrativo
+					break;
+			}
+		}
+		#endregion
 
-        // GET: api/DocumentosApi
-        [JwtAuthentication]
+		// GET: api/DocumentosApi
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConceptosNotasDIAN/Consultar")]
 		public HttpResponseMessage Consultar(int tipo_documento)
 		{
 			try
 			{
-                //Metodo para actualizar el permiso según la aplicación
-                ActualizarPermisoAplicacion();
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosNotasDIAN _conceptos = new HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosNotasDIAN(auth);
 
@@ -60,19 +60,24 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
 				}
 
-                //Validacion para Nota Credito No Referenciada
-                if (tipo_documento == TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode())
-                {
-                    tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
-                }
+				//Validacion para Nota Credito No Referenciada
+				if (tipo_documento == TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode())
+				{
+					tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
+				}
 
-                //Validacion para Nota POS electronico
-                if (tipo_documento == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
-                {
-                    tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
-                }
+				//Validacion para Nota POS electronico
+				if (tipo_documento == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
+				{
+					tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
+				}
 
-                List<TblConceptosNotasDIAN> conceptos = _conceptos.Consultar(tipo_documento);
+				if (tipo_documento == TipoDocumentoElectronico.NotaDebitoNoReferenciada.GetHashCode())
+				{
+					tipo_documento = TipoDocumentoElectronico.NotaDebito.GetHashCode();
+				}
+
+				List<TblConceptosNotasDIAN> conceptos = _conceptos.Consultar(tipo_documento);
 
 				if (conceptos == null)
 				{
