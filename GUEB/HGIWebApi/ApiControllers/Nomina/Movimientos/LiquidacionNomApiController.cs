@@ -1,6 +1,7 @@
 ﻿using HGICtrlNomina.Maestros;
 using HGICtrlNomina.Movimientos;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -17,6 +18,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
     public class LiquidacionNomApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.LiquidacionNom;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Documentos };
 
         #region Consultar
         // GET: api/Contrato
@@ -161,18 +163,18 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
                     auth.App_Opcion_Usuario.Imprimir,
                     Datos = new
                     {
-                       Liquidacion.IdSeguridad,
-                       Liquidacion.StrConcepto,
-                       Liquidacion.IntContrato,
-                       Liquidacion.IntDocumento,
-                       Liquidacion.DatFecha,
-                       Liquidacion.StrSucursal,
-                       Liquidacion.StrCCosto,
-                       Liquidacion.StrSubCCosto,
-                       Liquidacion.intHoras,
-                       Liquidacion.intValor,
-                       Liquidacion.DatFechaInicial,
-                       Liquidacion.DatFechaFinal
+                        Liquidacion.IdSeguridad,
+                        Liquidacion.StrConcepto,
+                        Liquidacion.IntContrato,
+                        Liquidacion.IntDocumento,
+                        Liquidacion.DatFecha,
+                        Liquidacion.StrSucursal,
+                        Liquidacion.StrCCosto,
+                        Liquidacion.StrSubCCosto,
+                        Liquidacion.intHoras,
+                        Liquidacion.intValor,
+                        Liquidacion.DatFechaInicial,
+                        Liquidacion.DatFechaFinal
                     }
                 };
 
@@ -232,11 +234,36 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
         }
         #endregion
 
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/LiquidacionDefinitiva/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_empleado, string codigo_contrato)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_empleado))
+                    throw new Exception("El Código del Empleado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_contrato))
+                    throw new Exception("El Código del Contrato es obligatorio.");
+                
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_LiquidacionNom ctrl_LiquidacionNom = new Ctrl_LiquidacionNom(auth);
+                List<DocumentoLiquidacionDefinitiva> liquidacion_definitiva = ctrl_LiquidacionNom.ObtenerDocumentos(codigo_empleado, codigo_contrato);
+
+                return Request.CreateResponse(HttpStatusCode.OK, liquidacion_definitiva);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
     }
+
     #endregion
-
-
-
 
 }
 

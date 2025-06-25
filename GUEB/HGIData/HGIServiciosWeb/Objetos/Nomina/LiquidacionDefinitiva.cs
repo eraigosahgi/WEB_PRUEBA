@@ -45,7 +45,19 @@ namespace HGIData.HGIServiciosWeb
         public string StrLiquidacionInteresesCesantiasAnoAnterior { get; set; }
         public string OtrosPagos { get; set; }
         public string OtrasDeducciones { get; set; }
-        public string TipoContratoTexto { get; set; }
+        public string TipoContratoTexto
+        {
+            get
+            {
+                switch (TipoContrato)
+                {
+                    case 1: return "Indefinido";
+                    case 2: return "Fijo";
+                    case 3: return "Terminación/Obra";
+                    default: return "";
+                }
+            }
+        }
         public Error Error { get; set; }
 
         /// <summary>

@@ -349,6 +349,7 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleGastosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosElectronicosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosInterfazApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosMovilApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\Herramientas\TomaFisicaApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosAnexosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\MovimientoBancarioApiController.cs" />
@@ -536,6 +537,7 @@
     <Compile Include="ApiControllers\IIS\IISController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\NoLiquidablesApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Movimientos\LiquidacionNomApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Movimientos\VacacionesApiController.cs" />
     <Compile Include="ApiControllers\Nomina\NominaE\DocumentosNominaElectronicaApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Procesos\DispersionFondosController.cs" />
     <Compile Include="ApiControllers\Pos\Archivos\ImpuestosUnidades\DenominacionesApiController.cs" />

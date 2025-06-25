@@ -334,6 +334,33 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
         #region Servicios Web
         [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/AdmonTurno/Crear")]
+        public HttpResponseMessage Crear(List<CambioTurno> cambios_turno)
+        {
+            try
+            {
+                if (cambios_turno == null)
+                    throw new ArgumentException("La petición se encuentra vacía.");
+                if (cambios_turno.Count() == 0)
+                    throw new ArgumentException("La petición se encuentra vacía.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_Turnos ctrl_Turnos = new Ctrl_Turnos(auth);
+                List<CambioTurno> lista_registros = ctrl_Turnos.Agregar(cambios_turno);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
         [HttpGet]
         [Route("Api/Turnos/Obtener")]
         public HttpResponseMessage Obtener(string codigo)
@@ -364,6 +391,75 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                 List<Turno> lista_turnos = (from turno in turnos select new_turno.Convertir(turno)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, lista_turnos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/AdmonTurno/Obtener")]
+        public HttpResponseMessage Obtener(DateTime fecha, string codigo_turno, string codigo_caja)
+        {
+            try
+            {
+                if (fecha == null)
+                    throw new Exception("La Fecha es obligatoria.");
+                if (string.IsNullOrWhiteSpace(codigo_turno))
+                    throw new Exception("El Código del Turno es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_caja))
+                    throw new Exception("El Código de la Caja es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Turnos ctrl_Turnos = new Ctrl_Turnos(auth);
+                List<CambioTurno> lista_retorno = ctrl_Turnos.Obtener(fecha, codigo_turno, codigo_caja);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_retorno);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/AdmonTurno/ObtenerTurno")]
+        public HttpResponseMessage ObtenerTurno(DateTime fecha, int codigo_turno, string codigo_caja, string dispensador, string codigo_producto)
+        {
+            try
+            {
+                if (fecha == null)
+                    throw new Exception("La Fecha es obligatoria.");
+                if (codigo_turno == null)
+                    throw new Exception("El Código del Turno es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_caja))
+                    throw new Exception("El Código de la Caja es obligatorio.");
+                if (string.IsNullOrWhiteSpace(dispensador))
+                    throw new Exception("El Dispensador es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_producto))
+                    throw new Exception("El Código del Producto es obligatorio.");
+                if (codigo_caja.Equals("*"))
+                    throw new Exception("El Código de la Caja no permite el carácter * (asterisco).");
+                if (dispensador.Equals("*"))
+                    throw new Exception("El Dispensador no permite el carácter * (asterisco).");
+                if (codigo_producto.Equals("*"))
+                    throw new Exception("El Código del Producto no permite el carácter * (asterisco).");
+                
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Turnos ctrl_Turnos = new Ctrl_Turnos(auth);
+                TblCambioTurno datos_tbl = ctrl_Turnos.ObtenerTurno(fecha, codigo_turno, codigo_caja, dispensador, codigo_producto);
+
+                CambioTurno cambio_turno = new CambioTurno();
+                CambioTurno cambio_turno_retorno = cambio_turno.Convertir(datos_tbl);
+
+                return Request.CreateResponse(HttpStatusCode.OK, cambio_turno_retorno);
             }
             catch (Exception excepcion)
             {

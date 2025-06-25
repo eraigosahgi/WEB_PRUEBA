@@ -1,6 +1,7 @@
 ﻿using HGIData.ControllerSql;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,12 +23,14 @@ using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlUtilidades.ManejoDatos;
 using HGICtrlUtilidades.Recursos;
 using HGIData.HGIServiciosWeb;
+using HGInetControladores;
+using Newtonsoft.Json;
+
 
 namespace HGICtrlAdministrativo.Movimientos
 {
     public partial class Ctrl_Documentos : BaseObject<TblDocumentos>
     {
-
         #region Constructores 
 
         public Ctrl_Documentos(ModeloAutenticacion autenticacion) : base(autenticacion) { }
@@ -4397,6 +4400,100 @@ namespace HGICtrlAdministrativo.Movimientos
         #region Servicios web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Envía el PDF del documento
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="correo_destino">correo_destino</param>
+        /// <returns></returns>
+        public string EnviarMailDocumento(string codigo_transaccion, int numero_documento, string correo_destino)
+        {
+            try
+            {
+                // Obtiene transacción
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                short tipoTransaccion = 1;
+
+                // Valida la transacción de tipo documento
+                TblTransacciones tbl_transaccion = _transaccion.Validar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, codigo_transaccion, tipoTransaccion);
+
+                // Obtiene documento desde tu modelo
+                TblDocumentos tbl_documento = ObtenerDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, codigo_transaccion, numero_documento);
+                if (tbl_documento == null)
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el Documento", numero_documento));
+
+                // Configuración adicional
+                HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(
+                    HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos,
+                    autenticacion.Empresa_Identificacion,
+                    autenticacion.Codigo_Cia,
+                    autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                    Cl_Dms.DmsTipo.Documento,
+                    true);
+
+                HGICtrlGeneral.Cl_VariablesGlobales.MostrarBarraEstado = false;
+                ConexionDatosHGInet.TblTransacciones tbl_transacciones = ConvertToConexionDatosHGInet(tbl_transaccion);
+
+                // Invoca el método de envío
+                ObjVariablesGlobales obj_variables_globales = null;
+                //Cl_FuncionesGenerales.EnviarMailDocumento(tbl_documento, tbl_transacciones, correo_destino, ref obj_variables_globales);
+
+                return correo_destino;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los documentos por filtro
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="codigo_local">codigo_local</param>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <returns>Documentos por filtro</returns>
+        public List<TblDocumentos> Obtener(string codigo_transaccion, string numero_documento, string codigo_tercero, string codigo_vendedor, string codigo_local, DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                int id_documento = -1;
+                int.TryParse(numero_documento, out id_documento);
+                char separador = ',';
+
+                // TblTransacciones.IntCausacion
+                short tipoTransaccion = 1;
+
+                List<string> vendedores = Cl_Coleccion.ConvertirLista(codigo_vendedor, separador);
+
+                var _informe = (from documento in context.TblDocumentos
+                                join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                where (documento.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                 && (documento.IntDocumento == id_documento || numero_documento.Equals("*"))
+                                 && (documento.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                 && (documento.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                                 && (vendedores.Contains(documento.StrDVendedor) || codigo_vendedor.Equals("*"))
+                                 && (documento.StrLocal.Equals(codigo_local) || codigo_local.Equals("*"))
+                                 && (documento.DatFecha >= fecha_inicial.Date && documento.DatFecha <= fecha_final.Date)
+                                 && (transaccion.IntCausacion == tipoTransaccion)
+                                orderby documento.IntTransaccion, documento.IntDocumento
+                                select documento).Distinct().ToList();
+
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los documentos
         /// </summary>
         /// <param name="codigo_empresa">codigo_empresa</param>
@@ -4426,6 +4523,37 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los documentos
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns></returns>
+        public List<TblDocumentos> ObtenerDocumentos(short empresa, string codigo_transaccion, int numero_documento)
+        {
+            try
+            {
+                short tipoTransaccion = 1;
+
+                var _informe = (from documento in context.TblDocumentos
+                                join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                where (documento.IntDocumento == numero_documento)
+                                && (documento.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                && (transaccion.IntCausacion == tipoTransaccion)
+                                && (documento.IntEmpresa == empresa)
+                                select documento).Distinct().ToList();
+
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -4460,6 +4588,388 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los documentos por id de pago campo StrReferencia3
+        /// </summary>
+        /// <param name="id_pago">id_pago</param>
+        /// <returns>Documentos por id de pago campo StrReferencia3</returns>
+        public List<TblDocumentos> ObtenerPorIdPago(string id_pago)
+        {
+            try
+            {
+                var _informe = (from documento in context.TblDocumentos
+                                where (documento.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                && (documento.StrReferencia3.Equals(id_pago))
+                                orderby documento.IntTransaccion, documento.IntDocumento
+                                select documento).ToList();
+
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene una lista de documentos detalle para reporte
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="documento">documento</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="codigo_local">codigo_local</param>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="tipo_documento">tipo_documento</param>
+        /// <returns>Lista de documentos detalle para reporte</returns>
+        public List<DocumentoDetalleReporte> ConsultarListaReporte(string codigo_empresa, string codigo_transaccion, string documento, string codigo_tercero, string codigo_vendedor, string codigo_local, DateTime fecha_inicial, DateTime fecha_final, string codigo_producto, string tipo_documento)
+        {
+            try
+            {
+                short id_empresa = -1;
+                short.TryParse(codigo_empresa, out id_empresa);
+
+                int id_documento = -1;
+                int.TryParse(documento, out id_documento);
+
+                short doc_ventas = -1;
+                short.TryParse(tipo_documento, out doc_ventas);
+
+                short tipoTransaccion = 1;
+
+                DateTime fechaInicio = fecha_inicial.Date;
+                DateTime fechaFin = fecha_final.Date.AddDays(1);
+
+                List<DocumentoDetalleReporte> _informe = (from det in context.TblDetalleDocumentos
+                                                          join prod in context.TblProductos on det.StrProducto equals prod.StrIdProducto into producto
+                                                          from data in producto.DefaultIfEmpty()
+                                                          join doc in context.TblDocumentos on new { det.IntTransaccion, det.IntDocumento, det.IntEmpresa } equals new { doc.IntTransaccion, doc.IntDocumento, doc.IntEmpresa }
+                                                          join vend in context.TblVendedores on doc.StrDVendedor equals vend.StrIdVendedor
+                                                          join linea in context.TblLineas on data.StrLinea equals linea.StrIdLinea
+                                                          join grupo in context.TblGrupos on data.StrGrupo equals grupo.StrIdGrupo
+                                                          join und in context.TblUnidades on data.StrUnidad equals und.StrIdUnidad
+                                                          join ter in context.TblTerceros on doc.StrTercero equals ter.StrIdTercero
+                                                          join bod in context.TblBodegas on det.IntBodega equals bod.IntIdBodega
+                                                          join ter_prov in context.TblTerceros on data.StrProveedor equals ter_prov.StrIdTercero
+                                                          join ciu_prov in context.TblCiudades on ter_prov.StrCiudad equals ciu_prov.StrIdCiudad
+                                                          join prod_param1 in context.TblProdParametro1 on data.StrPParametro1 equals prod_param1.StrIdPParametro1
+                                                          join ciu in context.TblCiudades on ter.StrCiudad equals ciu.StrIdCiudad
+                                                          join zona_ter in context.TblZonas on ciu.StrZona equals zona_ter.StrIdZona
+                                                          join subc_costo in context.TblSubCCosto on doc.StrSubCCosto equals subc_costo.StrIdSubCCosto
+                                                          join trans in context.TblTransacciones on new { tra = det.IntTransaccion, emp = det.IntEmpresa } equals new { tra = trans.IntIdTransaccion, emp = trans.IntEmpresa }
+                                                          //La solución estaba en poner nombre a las propiedades de las clases anónimas que usamos para las claves compuestas
+                                                          join lote in context.TblLotes on new { lot = det.StrLote, pro = data.StrIdProducto } equals new { lot = lote.StrLote, pro = lote.StrProducto }
+
+                                                          where (codigo_empresa.Equals("*") || det.IntEmpresa == id_empresa)
+                                                          && (det.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                                          && (documento.Equals("*") || det.IntDocumento == id_documento)
+                                                          && (doc.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                                                          && (doc.StrDVendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*"))
+                                                          && (doc.StrLocal.Equals(codigo_local) || codigo_local.Equals("*"))
+                                                          && (det.StrProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                                          && (doc.DatFecha >= fechaInicio && doc.DatFecha < fechaFin)
+                                                          && doc.TblTransacciones.IntCausacion == tipoTransaccion
+                                                          && (doc.TblTransacciones.IntFactura == doc_ventas || tipo_documento.Equals("*"))
+                                                          orderby doc.DatFecha descending
+
+                                                          select new DocumentoDetalleReporte
+                                                          {
+                                                              Anyo = doc.IntAno,
+                                                              Mes = doc.IntPeriodo,
+                                                              Dia = doc.DatFecha.Day,
+                                                              Fecha = doc.DatFecha,
+                                                              FechaVencimiento = doc.DatVencimiento,
+                                                              CodigoTransaccion = det.IntTransaccion,
+                                                              NombreTransaccion = trans.StrDescripcion,
+                                                              ValorTotal = doc.IntTotal,
+
+                                                              CodigoProducto = det.StrProducto,
+                                                              NombreProducto = data.StrDescripcion,
+                                                              CodigoEAN = data.Strauxiliar,
+                                                              NombreVendedor = vend.StrNombre,
+                                                              CodigoLinea = data.StrLinea,
+                                                              NombreLinea = linea.StrDescripcion,
+                                                              CodigoGrupo = data.StrGrupo,
+                                                              NombreGrupo = grupo.StrDescripcion,
+                                                              CodigoParametro1Producto = data.StrPParametro1,
+                                                              NombreParametro1Producto = prod_param1.StrDescripcion,
+                                                              CodigoAlterno = data.StrCodAlterno,
+                                                              CodigoUnidadMedida = data.StrUnidad,
+                                                              NombreUnidadMedida = und.StrDescripcion,
+                                                              NumeroDocumento = doc.IntDocumento,
+                                                              CodigoBodega = det.IntBodega,
+                                                              NombreBodega = bod.StrBodega,
+                                                              Lote = det.StrLote,
+                                                              CodigoSubcentroCosto = doc.StrSubCCosto,
+                                                              NombreSubcentroCosto = subc_costo.StrDescripcion,
+                                                              Dato3Producto = data.StrParam3,
+
+                                                              NitProveedor = data.StrProveedor,
+                                                              NombreProveedor = ter_prov.StrNombre,
+                                                              NombreCiudadProveedor = ciu_prov.StrDescripcion,
+
+                                                              NombreTercero = ter.StrNombre,
+                                                              NitTercero = doc.StrTercero,
+                                                              NombreZonaTercero = zona_ter.StrDescripcion,
+                                                              DireccionTercero = ter.StrDireccion,
+                                                              TelefonoTercero = ter.StrTelefono,
+                                                              NombreCiudadTercero = ciu.StrDescripcion,
+                                                              //Valida la transacción que tipo de operación realiza el documento suma=1,resta=-1 y ninguno=0
+                                                              ValorUnitario = (trans.IntOperacionDoc == 1) ? det.IntValorUnitario : (-1 * det.IntValorUnitario),
+                                                              CantidadDocumento = (trans.IntOperacionDoc == 1) ? det.IntCantidadDoc : (-1 * det.IntCantidadDoc),
+                                                              ValorTotalDetalle = (trans.IntOperacionDoc == 1) ? det.IntValorTotal : (-1 * det.IntValorTotal),
+                                                              ValorNeto = (trans.IntOperacionDoc == 1) ? doc.IntNeto : (-1 * doc.IntNeto),
+                                                              CostoUnitario = det.IntValorUnitarioW,
+                                                              CostoTotal = det.IntValorCosto,
+                                                              IvaUnitario = (trans.IntOperacionDoc == 1) ? det.IntValorIva : (-1 * det.IntValorIva),
+                                                              IvaTotal = (trans.IntOperacionDoc == 1) ? doc.IntIva : (-1 * doc.IntIva),
+                                                              ValorDescuentoDetalle = (trans.IntOperacionDoc == 1) ? det.IntValorDescuento : (-1 * det.IntValorDescuento),
+                                                              ValorDescuentoTotal = (trans.IntOperacionDoc == 1) ? doc.IntDDescuento : (-1 * doc.IntDDescuento),
+                                                              MargenUtilidad = (det.IntValorTotal - det.IntValorCosto),
+
+                                                              Id = det.IntId,
+                                                              FechaVencimientoLote = lote.DatVencimiento,
+                                                              NumeroPedido = det.IntDocRefD,
+                                                              TipoEvento = (doc.StrTipoEvento != null) ? doc.StrTipoEvento : string.Empty,
+                                                              DescripcionTipoEvento = (doc.StrTipoEvento != null) ? doc.TblTiposEvento.StrDescripcion : string.Empty
+                                                          }).ToList();
+
+                return _informe.ToList();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los datos para el reporte de pedidos pendientes
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="documento">documento</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="fecha_documento">fecha_documento</param>
+        /// <returns>Lista de datos para el reporte de pedidos pendientes</returns>
+        public List<PedidoPendienteReporte> ObtenerPedidosPendientesReporte(string codigo_empresa, string codigo_transaccion, string documento, string codigo_tercero, string codigo_vendedor, DateTime fecha_documento)
+        {
+            try
+            {
+                short id_empresa = -1;
+                short.TryParse(codigo_empresa, out id_empresa);
+
+                short id_documento = -1;
+                short.TryParse(documento, out id_documento);
+
+                short tipoTransaccion = 1;
+
+                List<PedidoPendienteReporte> _informe =
+                    (
+                    from ped in context.QrySaldoPedidos
+                    join doc in context.TblDocumentos on new { ped.IntDocumento, ped.IntTransaccion }
+                        equals new { doc.IntDocumento, doc.IntTransaccion }
+                    join ter in context.TblTerceros on ped.StrTercero equals ter.StrIdTercero
+                    join ciu in context.TblCiudades on ter.StrCiudad equals ciu.StrIdCiudad
+                    join zona in context.TblZonas on ciu.StrZona equals zona.StrIdZona
+                    join vend in context.TblVendedores on ped.StrDVendedor equals vend.StrIdVendedor
+                    join suc in context.TblSucursales on doc.StrSucursal equals suc.StrIdSucursal into sucu
+                    from dataSuc in sucu.DefaultIfEmpty()
+                    join tran in context.TblTransacciones on ped.IntTransaccion equals tran.IntIdTransaccion
+                    join refe in context.TblReferencias on doc.StrReferencia equals refe.StrIdReferencia
+                    join evento in context.TblTiposEvento on doc.StrTipoEvento equals evento.StrIdTipo
+
+                    where (codigo_empresa.Equals("*") || ped.intEmpresa == id_empresa)
+                    && (ped.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                    && (ped.intEmpresa == doc.IntEmpresa)
+                    && (ped.intEmpresa == tran.IntEmpresa)
+                    && (documento.Equals("*") || ped.IntDocumento == id_documento)
+                    && (ped.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                    && (ped.StrDVendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*"))
+                    && (ped.IntAno == fecha_documento.Year)
+                    && (ped.IntPeriodo == fecha_documento.Month)
+                    && doc.TblTransacciones.IntCausacion == tipoTransaccion
+                    && ped.IntSaldoFinal != 0
+
+                    select new PedidoPendienteReporte
+                    {
+                        Empresa = ped.intEmpresa,
+                        Ano = ped.IntAno,
+                        Periodo = ped.IntPeriodo,
+                        CodigoProducto = ped.StrProducto,
+                        NitTercero = ped.StrTercero,
+                        NombreTercero = ter.StrNombre,
+                        CodigoZona = ciu.StrZona,
+                        NombreZona = zona.StrDescripcion,
+                        OtrosDatosTercero = ter.StrOtrosDatos,
+                        CodigoSucursal = doc.StrSucursal,
+                        NombreSucursal = dataSuc.StrDescripcion,
+                        CodigoVendedor = ped.StrDVendedor,
+                        NombreVendedor = vend.StrNombre,
+                        FechaDocumento = ped.DatFecha,
+                        CodigoTransaccion = ped.IntTransaccion,
+                        NombreTransaccion = tran.StrDescripcion,
+                        NumeroDocumento = ped.IntDocumento,
+                        DocumentoReferencia = doc.IntDocRef,
+                        ValorUnitario = ped.IntValor,
+                        ValorTotalDetalle = (ped.IntSaldoFinal * ped.IntValor),
+                        CantidadDocumento = (ped.IntPedido + ped.IntSaldoAnterior),
+                        Despachado = ped.IntDespachado,
+                        Cancelado = ped.IntCancelado,
+                        SaldoFinal = ped.IntSaldoFinal,
+                        CodigoBodega = ped.IntBodega,
+                        CodigoReferencia = doc.StrReferencia,
+                        NombreReferencia = refe.StrDescripcion,
+                        Id = ped.IntId,
+                        Observacion = doc.StrObservaciones,
+                        TipoEvento = evento.StrIdTipo,
+                        DescripcionEvento = evento.StrDescripcion
+
+                    }).OrderBy(x => x.FechaDocumento).ToList();
+
+                foreach (PedidoPendienteReporte item in _informe)
+                {
+                    if (item.Cancelado != 0)
+                        item.Estado = "Cancelado";
+                    else if (item.SaldoFinal > 0 && item.CantidadDocumento > item.SaldoFinal)
+                        item.Estado = "Parcial";
+                    else if (item.SaldoFinal == 0)
+                        item.Estado = "Despachado";
+                    else
+                        item.Estado = "Pendiente";
+                }
+
+                return _informe;
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los detalles del documento, incluyendo la imagen del producto
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="documento">documento</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="codigo_local">codigo_local</param>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="tipo_documento">tipo_documento</param>
+        /// <param name="ruta_WS">ruta_WS</param>
+        /// <param name="nit">nit</param>
+        /// <returns>Lista de los detalles del documento, incluyendo la imagen del producto</returns>
+        public List<DocumentoDetalleReporte> ObtenerDetalles(string codigo_empresa, string codigo_transaccion, string documento, string codigo_tercero, string codigo_vendedor, string codigo_local, DateTime fecha_inicial, DateTime fecha_final, string codigo_producto, string tipo_documento, string ruta_WS = "", string nit = "")
+        {
+            try
+            {
+                Ctrl_ProductoImagen _imagen = new Ctrl_ProductoImagen(autenticacion);
+                Ctrl_Productos _producto = new Ctrl_Productos(autenticacion);
+
+                List<DocumentoDetalleReporte> datos = ConsultarListaReporte(codigo_empresa, codigo_transaccion, documento, codigo_tercero, codigo_vendedor, codigo_local, fecha_inicial, fecha_final, codigo_producto, tipo_documento);
+
+                foreach (var item in datos)
+                {
+                    //List<TblImagenes> imagenes = _imagen.ObtenerProductoImagen(item.CodigoProducto);
+                    //List<TblImagenes> imagenes_producto = imagenes.Where(_img => _img.StrIdCodigo.Equals(item.CodigoProducto)).ToList();
+
+                    //TblProductos producto = _producto.ObtenerProductos(item.CodigoProducto, "*", "*", "*", "*").FirstOrDefault();
+                    //Producto datos_producto = _producto.Convertir(producto, imagenes_producto, true, ruta_WS, nit);
+                    //item.FotoProducto = datos_producto.FotoEcommerce;
+                    //item.ActualizaFoto = datos_producto.Actualiza;
+
+                    List<TblImagenes> imagenes = _imagen.ObtenerProductoImagen(item.CodigoProducto);
+                    List<ProductoImagenUrl> lista_imagenes = _imagen.GestionImagenes(imagenes.ToList(), item.CodigoProducto, ruta_WS, nit, false);
+
+                    if (lista_imagenes.Count > 0)
+                        item.FotoProducto = lista_imagenes.FirstOrDefault().Url;
+
+                    item.ActualizaFoto = false;
+                }
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los documentos por transacción y tercero.
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <returns>Lista de los documentos por transacción y tercero.</returns>
+        public List<TblDocumentos> ObtenerDocumentos(string codigo_transaccion, string codigo_tercero)
+        {
+            try
+            {
+                var _informe = (from documento in context.TblDocumentos
+                                join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                where (documento.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                && (documento.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                && (documento.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                                orderby documento.IntTransaccion, documento.IntDocumento
+                                select documento).ToList();
+
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los documentos por tercero y rango de fechas
+        /// </summary>
+        /// <param name="tercero">tercero</param>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <returns>Lista de los documentos por tercero y rango de fechas</returns>
+        public List<Documento> ObtenerDocumentos(string tercero, DateTime fecha_inicial, DateTime fecha_final)
+        {
+            var objDocPagos = (from doc in context.TblDocumentos
+                               join vendedor in context.TblVendedores on doc.StrDVendedor equals vendedor.StrIdVendedor
+                               where (doc.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                               && doc.StrTercero.Equals(tercero)
+                               && (doc.DatFecha >= fecha_inicial.Date && doc.DatFecha <= fecha_final.Date)
+                               select new Documento
+                               {
+                                   Fecha = doc.DatFecha,
+                                   Transaccion = doc.IntTransaccion,
+                                   Numero = doc.IntDocumento,
+                                   Sucursal = doc.StrSucursal,
+                                   Bodega = doc.IntBodega,
+                                   Vendedor = doc.StrDVendedor,
+                                   Vencimiento = doc.DatVencimiento,
+                                   Valor = doc.IntValor,
+                                   Subtotal = doc.IntSubtotal,
+                                   PorcentajeDescuento = doc.IntDDescuento,
+                                   Iva = doc.IntIva,
+                                   Total = doc.IntTotal,
+                                   Neto = doc.IntNeto,
+                                   DescuentoTotalDocumento = doc.IntDDescuento,
+                                   NombreVendedor = vendedor.StrNombre
+                               }).ToList();
+
+            return objDocPagos;
+
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -4490,6 +5000,176 @@ namespace HGICtrlAdministrativo.Movimientos
             catch (Exception excepcion)
             {
                 throw new ApplicationException(excepcion.Message);
+            }
+        }
+
+        ///Api Api/Documentos/ObtenerPorPermisos en DocumentosApiController
+        //public List<Documento> ObtenerPorPermisos(string codigo_tercero, DateTime fecha_inicial, DateTime fecha_final)
+        //{
+        //    try
+        //    {
+        //        Ctrl_OpcionesExtrasPorUsuario trx_extra = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+
+        //        /// Revisar el metodo ObtenerPorUsuario lo agrege en Ctrl_OpcionesExtrasPorUsuario no se si va ahí 
+        //        List<TransaccionOpcionExtra> lista_trx_usuario = trx_extra.ObtenerPorUsuario(autenticacion.App_Usuario, autenticacion.App_Parametros.UsuarioCodigoEmpresa.ToString());
+        //        List<string> transacciones_usuario = new List<string>();
+
+        //        if (lista_trx_usuario != null)
+        //            transacciones_usuario = lista_trx_usuario.Select(x => x.Codigo).ToList();
+
+        //        var lista_documentos = (from doc in context.TblDocumentos
+        //                                join vendedor in context.TblVendedores on doc.StrDVendedor equals vendedor.StrIdVendedor
+        //                                where (doc.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+        //                                && doc.StrTercero.Equals(codigo_tercero)
+        //                                && (transacciones_usuario.Contains(doc.IntTransaccion))
+        //                                && (doc.DatFecha >= fecha_inicial.Date && doc.DatFecha <= fecha_final.Date)
+        //                                select new Documento
+        //                                {
+        //                                    Fecha = doc.DatFecha,
+        //                                    Transaccion = doc.IntTransaccion,
+        //                                    Numero = doc.IntDocumento,
+        //                                    Sucursal = doc.StrSucursal,
+        //                                    Bodega = doc.IntBodega,
+        //                                    Vendedor = doc.StrDVendedor,
+        //                                    Vencimiento = doc.DatVencimiento,
+        //                                    Valor = doc.IntValor,
+        //                                    Subtotal = doc.IntSubtotal,
+        //                                    PorcentajeDescuento = doc.IntDDescuento,
+        //                                    Iva = doc.IntIva,
+        //                                    Total = doc.IntTotal,
+        //                                    Neto = doc.IntNeto,
+        //                                    DescuentoTotalDocumento = doc.IntDDescuento,
+        //                                    NombreVendedor = vendedor.StrNombre
+        //                                }).ToList();
+
+        //        return lista_documentos;
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+        //    }
+        //}
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los documentos con transacción de tipo pedido
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="codigo_local">codigo_local</param>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <returns>Lista de los documentos con transacción de tipo pedido</returns>
+        public List<TblDocumentos> ObtenerDocumentosPedido(string codigo_transaccion, string numero_documento, string codigo_tercero, string codigo_vendedor, string codigo_local, DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                int id_documento = -1;
+                int.TryParse(numero_documento, out id_documento);
+
+                DateTime fechaLimite = fecha_final.Date.AddDays(1);
+
+                char separador = ',';
+
+                List<string> vendedores = Cl_Coleccion.ConvertirLista(codigo_vendedor, separador);
+
+                var _informe = (from documento in context.TblDocumentos
+                                join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                where (documento.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                 && (documento.IntDocumento == id_documento || numero_documento.Equals("*"))
+                                 && (documento.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                 && (documento.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                                 && (vendedores.Contains(documento.StrDVendedor) || codigo_vendedor.Equals("*"))
+                                 && (documento.StrLocal.Equals(codigo_local) || codigo_local.Equals("*"))
+                                 && (documento.DatFecha >= fecha_inicial.Date && documento.DatFecha < fechaLimite)
+                                 && (transaccion.IntTipoPedido == 1)
+                                select documento)
+                                .Distinct()
+                                .OrderBy(d => d.IntTransaccion)
+                                .ThenBy(d => d.IntDocumento)
+                                .ToList();
+
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los documentos pendientes por pagar
+        /// </summary>
+        /// <param name="tercero">tercero</param>
+        /// <returns>Lista de los documentos pendientes por pagar</returns>
+        public List<Documento> ObtenerDocumentosPendientePago(string tercero)
+        {
+            try
+            {
+                Ctrl_Transacciones transaccion = new Ctrl_Transacciones(autenticacion);
+                Ctrl_Empresas empresa_bd = new Ctrl_Empresas(autenticacion);
+
+                TblEmpresas datos_empresa = empresa_bd.ConsultarEmpresa();
+
+                if (string.IsNullOrWhiteSpace(datos_empresa.StrTransaccionDocCRM))
+                    throw new ApplicationException("No se encontró una transacción configurada el los parámetros de la compañía");
+
+                TblTransacciones datos_transaccion = transaccion.ConsultarTransaccion(datos_empresa.IntIdEmpresa, datos_empresa.StrTransaccionDocCRM);
+                List<TblDocumentos> documentos_pendientes = new List<TblDocumentos>();
+
+                if (datos_transaccion != null && datos_transaccion.IntPuntoVenta == 1)
+                    documentos_pendientes = ObtenerDocumentos(datos_empresa.StrTransaccionDocCRM, tercero).Where(datos => datos.IntPago == 0 && datos.IntValor != 0).ToList();
+
+                return (from doc_pendiente in documentos_pendientes select ConvertirWS(doc_pendiente)).ToList();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las ventas acumuladas del vendedor por rango de fechas
+        /// </summary>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <returns>Lista de las ventas acumuladas del vendedor por rango de fechas</returns>
+        public List<ResumenVentasVendedor> ObtenerVentasVendedor(string codigo_vendedor, DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                char separador = ',';
+                short tipoTransaccion = 1;
+
+                List<string> vendedores = Cl_Coleccion.ConvertirLista(codigo_vendedor, separador);
+
+                List<ResumenVentasVendedor> resumen = (from documento in context.TblDocumentos
+                                                       join vendedor in context.TblVendedores on documento.StrDVendedor equals vendedor.StrIdVendedor
+                                                       join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                                       where (vendedores.Contains(documento.StrDVendedor) || codigo_vendedor.Equals("*"))
+                                                       && (documento.DatFecha >= fecha_inicial && documento.DatFecha <= fecha_final)
+                                                       && (transaccion.IntCausacion == tipoTransaccion)
+                                                       group new { documento, vendedor } by new { documento.StrDVendedor } into datos
+                                                       select new ResumenVentasVendedor
+                                                       {
+                                                           CodigoVendedor = datos.FirstOrDefault().documento.StrDVendedor,
+                                                           NombreVendedor = datos.FirstOrDefault().vendedor.StrNombre,
+                                                           CantidadDocumentos = datos.Select(x => x.documento).Distinct().Count(),
+                                                           SubtotalVentasAcumuladas = datos.Sum(x => x.documento.IntSubtotal),
+                                                           DescuentoVentasAcumuladas = datos.Sum(x => x.documento.IntDDescuento),
+                                                           IvaVentasAcumuladas = datos.Sum(x => x.documento.IntIva),
+                                                           TotalVentasAcumuladas = datos.Sum(x => x.documento.IntTotal)
+                                                       }).OrderBy(x => x.CodigoVendedor).ToList();
+                return resumen;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
 
@@ -4524,6 +5204,137 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los datos de una transacción
+        /// </summary>
+        /// <param name="identificacion_tercero">identificacion_tercero</param>
+        /// <param name="codigo_vinculado">codigo_vinculado</param>
+        /// <returns>Datos de la transacción</returns>
+        public List<PedidoPendienteEncabezado> ObtenerPedidosPendientesReporte(string identificacion_tercero, string codigo_vinculado)
+        {
+            try
+            {
+                DateTime fecha_actual = Cl_Fecha.GetFecha();
+                short tipoTransaccion = 1;
+
+                List<PedidoPendienteEncabezado> pedidos_pendientes =
+                            (
+                            from pedido in context.QrySaldoPedidos
+                            join documento in context.TblDocumentos on new { pedido.IntDocumento, pedido.IntTransaccion } equals new { documento.IntDocumento, documento.IntTransaccion }
+                            join tercero in context.TblTerceros on pedido.StrTercero equals tercero.StrIdTercero
+
+                            join producto in context.TblProductos on pedido.StrProducto equals producto.StrIdProducto
+
+                            where (pedido.intEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                            && (pedido.StrTercero.Equals(identificacion_tercero) || identificacion_tercero.Equals("*"))
+                            && (documento.IntVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*"))
+                            && (pedido.IntAno == fecha_actual.Year)
+                            && (pedido.IntPeriodo == fecha_actual.Month)
+                            && documento.TblTransacciones.IntCausacion == tipoTransaccion)
+                            group new { pedido, documento, tercero, producto }
+                            by new { pedido.IntTransaccion, pedido.IntDocumento }
+                            into retorno
+
+                            select new PedidoPendienteEncabezado
+                            {
+                                Empresa = retorno.FirstOrDefault().pedido.intEmpresa,
+                                Anyo = retorno.FirstOrDefault().pedido.IntAno,
+                                Periodo = retorno.FirstOrDefault().pedido.IntPeriodo,
+                                FechaDocumento = retorno.FirstOrDefault().pedido.DatFecha,
+                                CodigoTransaccion = retorno.FirstOrDefault().pedido.IntTransaccion,
+                                NumeroDocumento = retorno.FirstOrDefault().pedido.IntDocumento,
+                                NitTercero = retorno.FirstOrDefault().tercero.IntIdentificacion,
+                                NombreTercero = retorno.FirstOrDefault().tercero.StrNombre,
+                                Gestion = retorno.FirstOrDefault().pedido.IntGestion,
+                                DetallesPedido = (retorno.Select(x => new PedidoPendienteReporte
+                                {
+                                    Empresa = x.pedido.intEmpresa,
+                                    Ano = x.pedido.IntAno,
+                                    Periodo = x.pedido.IntPeriodo,
+                                    CodigoProducto = x.pedido.StrProducto,
+                                    DescripcionProducto = x.producto.StrDescripcion,
+                                    NitTercero = x.pedido.StrTercero,
+                                    NombreTercero = x.tercero.StrNombre,
+                                    OtrosDatosTercero = x.tercero.StrOtrosDatos,
+                                    CodigoSucursal = x.documento.StrSucursal,
+                                    CodigoVendedor = x.pedido.StrDVendedor,
+                                    FechaDocumento = x.pedido.DatFecha,
+                                    CodigoTransaccion = x.pedido.IntTransaccion,
+                                    NumeroDocumento = x.pedido.IntDocumento,
+                                    DocumentoReferencia = x.documento.IntDocRef,
+                                    ValorUnitario = x.pedido.IntValor,
+                                    ValorTotalDetalle = (x.pedido.IntSaldoFinal * x.pedido.IntValor),
+                                    CantidadDocumento = x.pedido.IntPedido,
+                                    Despachado = x.pedido.IntDespachado,
+                                    Cancelado = x.pedido.IntCancelado,
+                                    SaldoFinal = x.pedido.IntSaldoFinal,
+                                    CodigoBodega = x.pedido.IntBodega,
+                                    CodigoReferencia = x.documento.StrReferencia,
+                                    Id = x.pedido.IntId,
+                                    Observacion = x.documento.StrObservaciones,
+                                }).ToList())
+                            }).ToList();
+
+                Ctrl_Transacciones transacciones_bd = new Ctrl_Transacciones(autenticacion);
+
+                foreach (var item in pedidos_pendientes)
+                {
+                    List<string> productos_pedido = item.DetallesPedido.Select(x => x.CodigoProducto).Distinct().ToList();
+
+                    List<PedidoPendienteReporte> nuevos_detalles = new List<PedidoPendienteReporte>();
+
+                    foreach (var producto in productos_pedido)
+                    {
+                        PedidoPendienteReporte nuevo_item = new PedidoPendienteReporte();
+                        List<PedidoPendienteReporte> producto_detalle = item.DetallesPedido.Where(x => x.CodigoProducto.Equals(producto)).ToList();
+
+                        nuevo_item.Empresa = producto_detalle.FirstOrDefault().Empresa;
+                        nuevo_item.Ano = producto_detalle.FirstOrDefault().Ano;
+                        nuevo_item.Periodo = producto_detalle.FirstOrDefault().Periodo;
+                        nuevo_item.CodigoProducto = producto_detalle.FirstOrDefault().CodigoProducto;
+                        nuevo_item.DescripcionProducto = producto_detalle.FirstOrDefault().DescripcionProducto;
+                        nuevo_item.NitTercero = producto_detalle.FirstOrDefault().NitTercero;
+                        nuevo_item.NombreTercero = producto_detalle.FirstOrDefault().NombreTercero;
+                        nuevo_item.OtrosDatosTercero = producto_detalle.FirstOrDefault().OtrosDatosTercero;
+                        nuevo_item.CodigoSucursal = producto_detalle.FirstOrDefault().CodigoSucursal;
+                        nuevo_item.CodigoVendedor = producto_detalle.FirstOrDefault().CodigoVendedor;
+                        nuevo_item.FechaDocumento = producto_detalle.FirstOrDefault().FechaDocumento;
+                        nuevo_item.CodigoTransaccion = producto_detalle.FirstOrDefault().CodigoTransaccion;
+                        nuevo_item.NombreTransaccion = producto_detalle.FirstOrDefault().NombreTransaccion;
+                        nuevo_item.NumeroDocumento = producto_detalle.FirstOrDefault().NumeroDocumento;
+                        nuevo_item.DocumentoReferencia = producto_detalle.FirstOrDefault().DocumentoReferencia;
+                        nuevo_item.ValorUnitario = producto_detalle.FirstOrDefault().ValorUnitario;
+                        nuevo_item.CantidadDocumento = producto_detalle.Sum(x => x.CantidadDocumento);
+                        nuevo_item.Despachado = producto_detalle.Sum(x => x.Despachado);
+                        nuevo_item.Cancelado = producto_detalle.Sum(x => x.Cancelado);
+                        nuevo_item.SaldoFinal = producto_detalle.Sum(x => x.SaldoFinal);
+                        nuevo_item.CodigoBodega = producto_detalle.FirstOrDefault().CodigoBodega;
+                        nuevo_item.CodigoReferencia = producto_detalle.FirstOrDefault().CodigoReferencia;
+                        nuevo_item.Id = producto_detalle.FirstOrDefault().Id;
+                        nuevo_item.Observacion = producto_detalle.FirstOrDefault().Observacion;
+                        nuevo_item.ValorTotalDetalle = (nuevo_item.SaldoFinal * nuevo_item.ValorUnitario);
+                        nuevos_detalles.Add(nuevo_item);
+                    }
+
+                    item.DetallesPedido = new List<PedidoPendienteReporte>();
+                    item.DetallesPedido = nuevos_detalles;
+
+                    TblTransacciones datos_transaccion = transacciones_bd.ConsultarTransaccion(autenticacion.App_Parametros.UsuarioCodigoEmpresa, item.CodigoTransaccion);
+
+                    if (datos_transaccion != null)
+                        item.NombreTransaccion = datos_transaccion.StrDescripcion;
+                }
+
+                return pedidos_pendientes;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         #region Indicadores
         /// <summary>
@@ -4910,6 +5721,397 @@ namespace HGICtrlAdministrativo.Movimientos
             {
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
+        }
+
+        /// <summary>
+        /// Convierte una instancia de HGIData.Modelo.TblTransacciones a ConexionDatosHGInet.TblTransacciones.
+        /// Realiza un mapeo explícito propiedad por propiedad.
+        /// </summary>
+        /// <param name="source">La instancia de HGIData.Modelo.TblTransacciones a convertir.</param>
+        /// <returns>Una nueva instancia de ConexionDatosHGInet.TblTransacciones con los datos mapeados, o null si la fuente es null.</returns>
+        public ConexionDatosHGInet.TblTransacciones ConvertToConexionDatosHGInet(
+            HGIData.Modelo.TblTransacciones source)
+        {
+            if (source == null)
+            {
+                return null;
+            }
+
+            ConexionDatosHGInet.TblTransacciones destination = new ConexionDatosHGInet.TblTransacciones();
+
+            destination.IntEmpresa = source.IntEmpresa;
+            destination.IntIdTransaccion = source.IntIdTransaccion;
+            destination.StrDescripcion = source.StrDescripcion;
+            destination.IntTipoTransaccion = source.IntTipoTransaccion;
+            destination.IntOperacionDoc = source.IntOperacionDoc;
+            destination.IntFacturaE = source.IntFacturaE;
+            destination.IntFactura = source.IntFactura;
+            destination.IntPuntoVenta = source.IntPuntoVenta;
+            destination.IntTipoDocumentoElectronico = source.IntTipoDocumentoElectronico;
+            destination.IntPagoF3 = source.IntPagoF3;
+            destination.IntIva = source.IntIva;
+            destination.IntIvaIncluido = source.IntIvaIncluido;
+            destination.IntIvaMonofasico = source.IntIvaMonofasico;
+            destination.IntManImpuesto1 = source.IntManImpuesto1;
+            destination.IntBaseReteFteXTercero = source.IntBaseReteFteXTercero;
+            destination.IntBaseReteIvaXTercero = source.IntBaseReteIvaXTercero;
+            destination.IntBaseReteCreeAIU = source.IntBaseReteCreeAIU;
+            destination.IntActividadCreetercero = source.IntActividadCreetercero;
+            destination.IntPrecioUnitario = source.IntPrecioUnitario;
+            destination.IntCxC = source.IntCxC;
+            destination.IntCxP = source.IntCxP;
+            destination.IntRevCartera = source.IntRevCartera;
+            destination.IntCarteraOtroPeriodo = source.IntCarteraOtroPeriodo;
+            destination.IntSoloNeto = source.IntSoloNeto;
+            destination.IntManCuotas = source.IntManCuotas;
+            destination.IntIntervaloCuotas = source.IntIntervaloCuotas;
+            destination.IntManInteres = source.IntManInteres;
+            destination.IntCapPorIntereses = source.IntCapPorIntereses;
+            destination.IntCapCartera = source.IntCapCartera;
+            destination.IntDefaultCartera = source.IntDefaultCartera;
+            destination.IntDctoRef = source.IntDctoRef;
+            destination.IntValidaDocRef = source.IntValidaDocRef;
+            destination.IntBodega = source.IntBodega;
+            destination.IntBodegaDestino = source.IntBodegaDestino;
+            destination.IntBodegaAux = source.IntBodegaAux;
+            destination.IntVendedor = source.IntVendedor;
+            destination.IntVendedorUsuario = source.IntVendedorUsuario;
+            destination.IntPedido = source.IntPedido;
+            destination.IntGestionPedidos = source.IntGestionPedidos;
+            destination.IntVinculado = source.IntVinculado;
+            destination.IntImagenes = source.IntImagenes;
+            destination.IntCasos = source.IntCasos;
+            destination.IntResumen = source.IntResumen;
+            destination.IntValidaEstado = source.IntValidaEstado;
+            destination.IntImpresionLote = source.IntImpresionLote;
+            destination.IntEmailAuto = source.IntEmailAuto;
+            destination.IntEmailDependencia = source.IntEmailDependencia;
+            destination.IntParametro1 = source.IntParametro1;
+            destination.IntOpControlReferencia = source.IntOpControlReferencia;
+            destination.IntControlReferencia = source.IntControlReferencia;
+            destination.IntPagos = source.IntPagos;
+            destination.IntForPagoDIAN = source.IntForPagoDIAN;
+            destination.IntConceptoDocAdicional = source.IntConceptoDocAdicional;
+            destination.IntGratis = source.IntGratis;
+            destination.IntVlrBaseImpto = source.IntVlrBaseImpto;
+            destination.IntTalla = source.IntTalla;
+            destination.IntColor = source.IntColor;
+            destination.IntLote = source.IntLote;
+            destination.IntManReferencia = source.IntManReferencia;
+            destination.StrTextoReferencia = source.StrTextoReferencia;
+            destination.IntValReferencia = source.IntValReferencia;
+            destination.IntCapturaTotal = source.IntCapturaTotal;
+            destination.IntAjuste = source.IntAjuste;
+            destination.IntAjusteValor = source.IntAjusteValor;
+            destination.IntDescuento = source.IntDescuento;
+            destination.IntCampoProdDet = source.IntCampoProdDet;
+            destination.IntBaseImptoDet = source.IntBaseImptoDet;
+            destination.IntCapturaDescuento = source.IntCapturaDescuento;
+            destination.IntCapPorDescuento = source.IntCapPorDescuento;
+            destination.IntDescuentoPrioridad1 = source.IntDescuentoPrioridad1;
+            destination.IntDescuentoPrioridad2 = source.IntDescuentoPrioridad2;
+            destination.IntDescuentoPrioridad3 = source.IntDescuentoPrioridad3;
+            destination.IntDescMaxPrioridad1 = source.IntDescMaxPrioridad1;
+            destination.IntDescMaxPrioridad2 = source.IntDescMaxPrioridad2;
+            destination.IntDescMaxPrioridad3 = source.IntDescMaxPrioridad3;
+            destination.IntDescMaxPrioridad4 = source.IntDescMaxPrioridad4;
+            destination.IntDescuentoAplicacion = source.IntDescuentoAplicacion;
+            destination.IntValidaPorDescuento = source.IntValidaPorDescuento;
+            destination.IntDescuentoFin = source.IntDescuentoFin;
+            destination.IntDescuentoFinProd = source.IntDescuentoFinProd;
+            destination.IntTipoCosteo = source.IntTipoCosteo;
+            destination.IntMuestraCosto = source.IntMuestraCosto;
+            destination.IntMuestraExistencias = source.IntMuestraExistencias;
+            destination.IntCapturaCosto = source.IntCapturaCosto;
+            destination.IntIvaenCosto = source.IntIvaenCosto;
+            destination.IntMuestra = source.IntMuestra;
+            destination.StrPrefijo = source.StrPrefijo;
+            destination.StrResolucion = source.StrResolucion;
+            destination.DatFechaAprob = source.DatFechaAprob;
+            destination.DatFechaResol = source.DatFechaResol;
+            destination.DatFechaIniResol = source.DatFechaIniResol;
+            destination.IntDocI = source.IntDocI;
+            destination.IntDocF = source.IntDocF;
+            destination.StrNumResolucion = source.StrNumResolucion;
+            destination.StrIdSetDian = source.StrIdSetDian;
+            destination.StrClaveTecnicaDIAN = source.StrClaveTecnicaDIAN;
+            destination.IntControlRangos = source.IntControlRangos;
+            destination.IntAvisoRango = source.IntAvisoRango;
+            destination.IntAvisoRangoDias = source.IntAvisoRangoDias;
+            destination.IntMandatario = source.IntMandatario;
+            destination.IntManejaAnexos = source.IntManejaAnexos;
+            destination.IntVersionFe = source.IntVersionFe;
+            destination.IntEstadoFacturaE = source.IntEstadoFacturaE;
+            destination.IntDocRefDian = source.IntDocRefDian;
+            destination.InDespatchReference = source.InDespatchReference;
+            destination.IntAdditionalReference = source.IntAdditionalReference;
+            destination.IntFechaAdditionalReference = source.IntFechaAdditionalReference;
+            destination.IntReceiptDocument = source.IntReceiptDocument;
+            destination.IntAgrupaDetalle = source.IntAgrupaDetalle;
+            destination.StrObservaciones = source.StrObservaciones;
+            destination.IntObservacionTercero = source.IntObservacionTercero;
+            destination.IntManConsecutivo = source.IntManConsecutivo;
+            destination.IntControlCambios = source.IntControlCambios;
+            destination.IntManLista = source.IntManLista;
+            destination.IntCantidadUno = source.IntCantidadUno;
+            destination.IntCantidadMinima = source.IntCantidadMinima;
+            destination.IntMuestraCantidad = source.IntMuestraCantidad;
+            destination.IntManFactor = source.IntManFactor;
+            destination.IntCalculoFactor = source.IntCalculoFactor;
+            destination.StrFactorTexto = source.StrFactorTexto;
+            destination.IntNoCantidadFactor = source.IntNoCantidadFactor;
+            destination.IntFactorFactor = source.IntFactorFactor;
+            destination.IntTotalCantidadXFactor = source.IntTotalCantidadXFactor;
+            destination.IntValidaCantidadFactor = source.IntValidaCantidadFactor;
+            destination.IntAsignaFactor = source.IntAsignaFactor;
+            destination.IntControlExistencias = source.IntControlExistencias;
+            destination.IntManEvento = source.IntManEvento;
+            destination.IntManSerie = source.IntManSerie;
+            destination.IntIncrementaSerie = source.IntIncrementaSerie;
+            destination.IntManSerie1 = source.IntManSerie1;
+            destination.IntManSerie2 = source.IntManSerie2;
+            destination.IntManSerie3 = source.IntManSerie3;
+            destination.IntManDocRefD = source.IntManDocRefD;
+            destination.IntManEnsamble = source.IntManEnsamble;
+            destination.IntTrEnsamble = source.IntTrEnsamble;
+            destination.IntTipoEnsamble = source.IntTipoEnsamble;
+            destination.IntEnsamblexBodega = source.IntEnsamblexBodega;
+            destination.IntManMenudeo = source.IntManMenudeo;
+            destination.IntPermiteAjuste = source.IntPermiteAjuste;
+            destination.IntTransaccionPedido = source.IntTransaccionPedido;
+            destination.IntTipoComprobante = source.IntTipoComprobante;
+            destination.IntVisible = source.IntVisible;
+            destination.IntProductoProduccion = source.IntProductoProduccion;
+            destination.IntCantidadProduccion = source.IntCantidadProduccion;
+            destination.IntVrUnitarioProduccion = source.IntVrUnitarioProduccion;
+            destination.IntPermitePago = source.IntPermitePago;
+            destination.IntTipoReciboPago = source.IntTipoReciboPago;
+            destination.StrConceptoPago = source.StrConceptoPago;
+            destination.StrTipoCarteraDiferencia = source.StrTipoCarteraDiferencia;
+            destination.IntBloqueaPagoNoTercero = source.IntBloqueaPagoNoTercero;
+            destination.IntIncluyeProductoEnsamble = source.IntIncluyeProductoEnsamble;
+            destination.IntActualizaIvaIncluido = source.IntActualizaIvaIncluido;
+            destination.IntActualizaConsecutivo = source.IntActualizaConsecutivo;
+            destination.IntPlazoDoc = source.IntPlazoDoc;
+            destination.IntTotalesManual = source.IntTotalesManual;
+            destination.IntTipoPedido = source.IntTipoPedido;
+            destination.IntCausacion = source.IntCausacion;
+            destination.IntTerceroRfcia = source.IntTerceroRfcia;
+            destination.StrNombreTerceroRef = source.StrNombreTerceroRef;
+            destination.StrTipoTerceroRef = source.StrTipoTerceroRef;
+            destination.IntBasesTerceroReferencia = source.IntBasesTerceroReferencia;
+            destination.IntGenDocumento = source.IntGenDocumento;
+            destination.IntGenDocumentoCar = source.IntGenDocumentoCar;
+            destination.IntTransaccionGenDocumento = source.IntTransaccionGenDocumento;
+            destination.IntPorcentajeGen = source.IntPorcentajeGen;
+            destination.IntDocumentoAuxTerceroAux = source.IntDocumentoAuxTerceroAux;
+            destination.StrMonedaDocAux = source.StrMonedaDocAux;
+            destination.IntFecha1 = source.IntFecha1;
+            destination.IntFecha2 = source.IntFecha2;
+            destination.IntFormatoFecha = source.IntFormatoFecha;
+            destination.IntManReferencia2 = source.IntManReferencia2;
+            destination.StrTextoReferencia2 = source.StrTextoReferencia2;
+            destination.IntManReferencia3 = source.IntManReferencia3;
+            destination.StrTextoReferencia3 = source.StrTextoReferencia3;
+            destination.IntReferenciaDatosLote = source.IntReferenciaDatosLote;
+            destination.IntSmartPdfAdjunto = source.IntSmartPdfAdjunto;
+            destination.StrCampania = source.StrCampania;
+            destination.IntFletes = source.IntFletes;
+            destination.IntFleteNoBases = source.IntFleteNoBases;
+            destination.IntFleteXCiudad = source.IntFleteXCiudad;
+            destination.IntManejaPuntos = source.IntManejaPuntos;
+            destination.DatVencePuntos = source.DatVencePuntos;
+            destination.IntMuestraTexto1 = source.IntMuestraTexto1;
+            destination.IntAnchoRef1 = source.IntAnchoRef1;
+            destination.IntUtilidad = source.IntUtilidad;
+            destination.IntCapturaEncabezado = source.IntCapturaEncabezado;
+            destination.IntManClase = source.IntManClase;
+            destination.IntLocalEnc = source.IntLocalEnc;
+            destination.IntInicial = source.IntInicial;
+            destination.StrBodegaDef = source.StrBodegaDef;
+            destination.StrBodegaDDef = source.StrBodegaDDef;
+            destination.StrTerceroDef = source.StrTerceroDef;
+            destination.StrClaseDef = source.StrClaseDef;
+            destination.StrFPAnticiposDef = source.StrFPAnticiposDef;
+            destination.StrCCostoDef = source.StrCCostoDef;
+            destination.StrSubCCostoDef = source.StrSubCCostoDef;
+            destination.StrSucursalesDef = source.StrSucursalesDef;
+            destination.StrTransaccionDef = source.StrTransaccionDef;
+            destination.StrFormaDePagoDef = source.StrFormaDePagoDef;
+            destination.StrConceptoDocAdicionalDef = source.StrConceptoDocAdicionalDef;
+            destination.StrTipoCarteraDef = source.StrTipoCarteraDef;
+            destination.IntFinal = source.IntFinal;
+            destination.IntDiferencia = source.IntDiferencia;
+            destination.IntValidaPrecio1 = source.IntValidaPrecio1;
+            destination.IntManSucursal = source.IntManSucursal;
+            destination.IntManCCosto = source.IntManCCosto;
+            destination.IntManSubCCosto = source.IntManSubCCosto;
+            destination.IntContFecha = source.IntContFecha;
+            destination.IntFechas = source.IntFechas;
+            destination.StrFecha1 = source.StrFecha1;
+            destination.StrFecha2 = source.StrFecha2;
+            destination.StrFecha3 = source.StrFecha3;
+            destination.StrFecha4 = source.StrFecha4;
+            destination.StrFechaDif = source.StrFechaDif;
+            destination.IntBloqueaPrecioMenorCosto = source.IntBloqueaPrecioMenorCosto;
+            destination.IntListaPreciosMinimo = source.IntListaPreciosMinimo;
+            destination.IntCantidadHoras = source.IntCantidadHoras;
+            destination.IntTipoEvento = source.IntTipoEvento;
+            destination.IntMoneda = source.IntMoneda;
+            destination.IntCargarF8 = source.IntCargarF8;
+            destination.IntCCostoDet = source.IntCCostoDet;
+            destination.IntImportar = source.IntImportar;
+            destination.IntCostoAlImportar = source.IntCostoAlImportar;
+            destination.IntManMoneda = source.IntManMoneda;
+            destination.IntSucursalDet = source.IntSucursalDet;
+            destination.IntSubCCostoDet = source.IntSubCCostoDet;
+            destination.IntVendedorDet = source.IntVendedorDet;
+            destination.IntTerceroDet = source.IntTerceroDet;
+            destination.IntVinculadoDet = source.IntVinculadoDet;
+            destination.IntAlfaRef2 = source.IntAlfaRef2;
+            destination.IntAlfaRef3 = source.IntAlfaRef3;
+            destination.IntCuadre = source.IntCuadre;
+            destination.IntValParametro1 = source.IntValParametro1;
+            destination.IntValParametro2 = source.IntValParametro2;
+            destination.IntValParametro3 = source.IntValParametro3;
+            destination.IntValParametro4 = source.IntValParametro4;
+            destination.StrValParametro1 = source.StrValParametro1;
+            destination.StrValParametro2 = source.StrValParametro2;
+            destination.StrValParametro3 = source.StrValParametro3;
+            destination.StrValParametro4 = source.StrValParametro4;
+            destination.IntPorValParametro1 = source.IntPorValParametro1;
+            destination.IntPorValParametro2 = source.IntPorValParametro2;
+            destination.IntPorValParametro3 = source.IntPorValParametro3;
+            destination.IntPorValParametro4 = source.IntPorValParametro4;
+            destination.IntAplicaValParametro1 = source.IntAplicaValParametro1;
+            destination.IntAplicaValParametro2 = source.IntAplicaValParametro2;
+            destination.IntAplicaValParametro3 = source.IntAplicaValParametro3;
+            destination.IntAplicaValParametro4 = source.IntAplicaValParametro4;
+            destination.StrDescDianVal1 = source.StrDescDianVal1;
+            destination.StrDescDianVal2 = source.StrDescDianVal2;
+            destination.StrDescDianVal3 = source.StrDescDianVal3;
+            destination.StrDescDianVal4 = source.StrDescDianVal4;
+            destination.IntEditableValor1 = source.IntEditableValor1;
+            destination.IntEditableValor2 = source.IntEditableValor2;
+            destination.IntEditableValor3 = source.IntEditableValor3;
+            destination.IntEditableValor4 = source.IntEditableValor4;
+            destination.IntPorOrigen1 = source.IntPorOrigen1;
+            destination.IntPorMaximo = source.IntPorMaximo;
+            destination.IntSumValaTotal = source.IntSumValaTotal;
+            destination.IntAfectaCosto = source.IntAfectaCosto;
+            destination.IntControlFechaLote = source.IntControlFechaLote;
+            destination.IntMensajeMAx = source.IntMensajeMAx;
+            destination.IntMensajeMin = source.IntMensajeMin;
+            destination.IntBloqueoFecha = source.IntBloqueoFecha;
+            destination.IntControlPeriodo = source.IntControlPeriodo;
+            destination.IntBodegaDet = source.IntBodegaDet;
+            destination.IntFormaPagoCap = source.IntFormaPagoCap;
+            destination.IntManReferencia1 = source.IntManReferencia1;
+            destination.StrTextoReferencia1 = source.StrTextoReferencia1;
+            destination.IntAlfaRef1 = source.IntAlfaRef1;
+            destination.IntCargaDescripcion1 = source.IntCargaDescripcion1;
+            destination.IntFormatoFactura = source.IntFormatoFactura;
+            destination.IntFormato1 = source.IntFormato1;
+            destination.IntFormato2 = source.IntFormato2;
+            destination.IntImprimeCant0 = source.IntImprimeCant0;
+            destination.StrPagoAbr = source.StrPagoAbr;
+            destination.IntTipoPago = source.IntTipoPago;
+            destination.IntNit = source.IntNit;
+            destination.IntTercero2Detalle = source.IntTercero2Detalle;
+            destination.IntDetalle = source.IntDetalle;
+            destination.IntMuestraCxcYCxp = source.IntMuestraCxcYCxp;
+            destination.IntMonedaPago = source.IntMonedaPago;
+            destination.IntManCartera = source.IntManCartera;
+            destination.IntBase = source.IntBase;
+            destination.IntCuenta = source.IntCuenta;
+            destination.IntComision = source.IntComision;
+            destination.IntTerceroDefecto = source.IntTerceroDefecto;
+            destination.IntAccion = source.IntAccion;
+            destination.IntTipoReciboAux = source.IntTipoReciboAux;
+            destination.IntCambiar = source.IntCambiar;
+            destination.IntBeneficiario = source.IntBeneficiario;
+            destination.IntOrigenConceptoPago = source.IntOrigenConceptoPago;
+            destination.IntDocRefF9 = source.IntDocRefF9;
+            destination.StrComprobante = source.StrComprobante;
+            destination.IntCostoAgregado = source.IntCostoAgregado;
+            destination.IntValidaCantidad = source.IntValidaCantidad;
+            destination.IntUndMedida = source.IntUndMedida;
+            destination.IntCambiaVrUnitario = source.IntCambiaVrUnitario;
+            destination.IntRegrabaDoc = source.IntRegrabaDoc;
+            destination.IntValidaCosto = source.IntValidaCosto;
+            destination.IntDecimalesDet = source.IntDecimalesDet;
+            destination.IntDecimalesCartera = source.IntDecimalesCartera;
+            destination.IntDecimalesTotales = source.IntDecimalesTotales;
+            destination.IntActPosVenta = source.IntActPosVenta;
+            destination.IntManPresupuesto = source.IntManPresupuesto;
+            destination.IntEstado = source.IntEstado;
+            destination.IdSeguridad = source.IdSeguridad;
+            destination.IntPermitePedidoCero = source.IntPermitePedidoCero;
+            destination.IntBtnTerminar = source.IntBtnTerminar;
+            destination.IntManUbicacion = source.IntManUbicacion;
+            destination.IntValorPagoPasarela = source.IntValorPagoPasarela;
+            destination.IntAccionGestionPedido = source.IntAccionGestionPedido;
+            destination.IntExtensionDIAN = source.IntExtensionDIAN;
+            destination.IntCostoAValidar = source.IntCostoAValidar;
+            destination.IntCostoXEtapas = source.IntCostoXEtapas;
+            destination.IntOrigenPrecioUnitario = source.IntOrigenPrecioUnitario;
+            destination.StrTextoFormatoMovil = source.StrTextoFormatoMovil;
+            destination.IntPosicionTextoFormatoMovil = source.IntPosicionTextoFormatoMovil;
+            destination.IntFormatoMovil = source.IntFormatoMovil;
+            destination.IntEnvioGratis = source.IntEnvioGratis;
+            destination.IntPagoContraEntrega = source.IntPagoContraEntrega;
+            destination.IntRecoleccionTienda = source.IntRecoleccionTienda;
+            destination.IntPaqueteTienda = source.IntPaqueteTienda;
+            destination.IntManejaEnvio = source.IntManejaEnvio;
+            destination.IntPlazoDesFinanciero = source.IntPlazoDesFinanciero;
+            destination.IntFormaPagoDian = source.IntFormaPagoDian;
+            destination.IntSincronizaWS = source.IntSincronizaWS;
+            destination.IntAlertaAnexos = source.IntAlertaAnexos;
+            destination.IntEditAlertaCasos = source.IntEditAlertaCasos;
+            destination.IntEdadxFechaPago = source.IntEdadxFechaPago;
+            destination.IntActivoFijo = source.IntActivoFijo;
+            destination.IntControlUVT = source.IntControlUVT;
+            destination.IntAlertaDiferenciaPrecio = source.IntAlertaDiferenciaPrecio;
+            destination.IntDependenciaTerceroAux = source.IntDependenciaTerceroAux;
+            destination.IntVendedorPorCaja = source.IntVendedorPorCaja;
+            destination.IntCreaEncabezadoDoc = source.IntCreaEncabezadoDoc;
+            destination.IntCantidadxFactor = source.IntCantidadxFactor;
+            destination.IntImpPlastico = source.IntImpPlastico;
+            destination.IntIngresoTicket = source.IntIngresoTicket;
+            destination.IntGestionPagos = source.IntGestionPagos;
+            destination.IntControlDiasCartera = source.IntControlDiasCartera;
+            destination.IntDiasBloqueoCartera = source.IntDiasBloqueoCartera;
+            destination.IntDiasXDependencia = source.IntDiasXDependencia;
+            destination.IntLotexVencimiento = source.IntLotexVencimiento;
+            destination.InrNoPermite0 = source.InrNoPermite0;
+            destination.IntManImpuesto2 = source.IntManImpuesto2;
+            destination.IntNoPermite0 = source.IntNoPermite0;
+            destination.IntImpuesto2Costo = source.IntImpuesto2Costo;
+            destination.IntOpcionEnvioDianPos = source.IntOpcionEnvioDianPos;
+            destination.IntOpcionImpresion = source.IntOpcionImpresion;
+            destination.IntValidaPrecioMaximo = source.IntValidaPrecioMaximo;
+            destination.IntListaPreciosMaximo = source.IntListaPreciosMaximo;
+            //destination.StrTerceroAuxDef = source.StrTerceroAuxDef;
+            //destination.StrCodPrestadorSalud = source.StrCodPrestadorSalud;
+            //destination.IntValidacionPrMin = source.IntValidacionPrMin;
+            //destination.IntCambiaFPago = source.IntCambiaFPago;
+            //destination.IntImpuesto1Costo = source.IntImpuesto1Costo;
+            //destination.IntBusquedaPosTactil = source.IntBusquedaPosTactil;
+            //destination.IntPeso = source.IntPeso;
+            //destination.IntPromocionxCantidad = source.IntPromocionxCantidad;
+            //destination.StrNombreComercialAdd = source.StrNombreComercialAdd;
+            //destination.StrDireccionAdd = source.StrDireccionAdd;
+            //destination.StrTelefonoAdd = source.StrTelefonoAdd;
+            //destination.StrCorreoAdd = source.StrCorreoAdd;
+            //destination.StrCiudadAdd = source.StrCiudadAdd;
+            //destination.IntFormatoPlataformaFE = source.IntFormatoPlataformaFE;
+            //destination.StrDetalleAddFE1 = source.StrDetalleAddFE1;
+            //destination.StrDetalleAddFE2 = source.StrDetalleAddFE2;
+            //destination.StrDetalleAddFE3 = source.StrDetalleAddFE3;
+            //destination.StrDetalleAddFE4 = source.StrDetalleAddFE4;
+            //destination.StrDetalleAddFE5 = source.StrDetalleAddFE5;
+
+            return destination;
         }
 
         #endregion

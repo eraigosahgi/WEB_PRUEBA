@@ -8,6 +8,7 @@ using HGIData.Modelo;
 using HGICtrlUtilidades.Recursos;
 using HGIData.HGIServiciosWeb;
 using HGICtrlNomina.Configuracion;
+using HGICtrlNomina.Maestros;
 
 namespace HGICtrlNomina.Movimientos
 {
@@ -83,6 +84,101 @@ namespace HGICtrlNomina.Movimientos
         }
 
         #endregion
+
+        #endregion
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las liquidaciones definitivas de empleados
+        /// </summary>
+        /// <param name="codigo_empleado">codigo_empleado</param>
+        /// <param name="codigo_contrato">codigo_contrato</param>
+        /// <returns>Lista de las liquidaciones definitivas de empleados</returns>
+        public List<DocumentoLiquidacionDefinitiva> ObtenerDocumentos(string codigo_empleado, string codigo_contrato)
+        {
+            try
+            {
+                // obtiene el reporte de liquidación definitiva
+                var liquidaciones = ConsultarLista(codigo_empleado, codigo_contrato);
+
+                // convierte el reporte
+                LiquidacionDefinitiva liquidacion_definitiva = new LiquidacionDefinitiva();
+                List<LiquidacionDefinitiva> detalles = (from liquidacion in liquidaciones select liquidacion_definitiva.Convertir(liquidacion)).ToList();
+
+                List<DocumentoLiquidacionDefinitiva> lista_documento = new List<DocumentoLiquidacionDefinitiva>();
+
+                foreach (var item in detalles)
+                {
+                    // obtiene el empleado de la liquidación
+                    Ctrl_Empleados ctrl_Empleados = new Ctrl_Empleados(autenticacion);
+                    TblEmpleados empleado = ctrl_Empleados.Consultar(item.Codigo);
+
+                    // crea el documento de liquidación definitiva
+                    Empleado empleados = new Empleado();
+                    DocumentoLiquidacionDefinitiva doc_liq_def = DocLiquidacionDefinitiva(item, empleados.Convertir(empleado));
+                    lista_documento.Add(doc_liq_def);
+                }
+
+                return lista_documento;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// El documento de la liquidación definitivas de empleados
+        /// </summary>
+        /// <param name="liquidacion_definitiva">liquidacion_definitiva</param>
+        /// <param name="empleado">empleado</param>
+        /// <returns>Documento de la liquidación definitivas de empleados</returns>
+        public DocumentoLiquidacionDefinitiva DocLiquidacionDefinitiva(LiquidacionDefinitiva liquidacion_definitiva, Empleado empleado)
+        {
+            DocumentoLiquidacionDefinitiva doc_liq_definitiva = new DocumentoLiquidacionDefinitiva();
+            doc_liq_definitiva.LiquidacionDefinitiva = liquidacion_definitiva;
+            doc_liq_definitiva.Empleado = empleado;
+
+            return doc_liq_definitiva;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las liquidaciones definitivas de empleados
+        /// </summary>
+        /// <param name="codigo_empleado">codigo_empleado</param>
+        /// <param name="codigo_contrato">codigo_contrato</param>
+        /// <returns>Lista de las liquidaciones definitivas de empleados</returns>
+        public List<TblEmpleadosContratos> ConsultarLista(string codigo_empleado, string codigo_contrato)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_empleado))
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "string", "codigo_empleado"));
+
+                if (string.IsNullOrWhiteSpace(codigo_contrato))
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "string", "codigo_contrato"));
+
+                short id_contrato = -1;
+                short.TryParse(codigo_contrato, out id_contrato);
+
+                var liquidaciones = (from liquidacion in context.TblEmpleadosContratos
+                                    join empleado in context.TblEmpleados on liquidacion.StrEmpleado equals empleado.StrIdEmpleado
+                                    where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
+                                    && (liquidacion.IntContrato == id_contrato || codigo_contrato.Equals("*"))
+                                    && (liquidacion.IntEstado == 0)
+                                    orderby empleado.StrIdEmpleado, liquidacion.IntContrato
+                                    select liquidacion).ToList();
+
+                return liquidaciones;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         #endregion
 

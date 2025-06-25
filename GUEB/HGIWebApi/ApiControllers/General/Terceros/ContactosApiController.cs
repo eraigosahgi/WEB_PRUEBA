@@ -19,6 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using System.Net.Http.Formatting;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers.General.Terceros
 {
@@ -26,6 +27,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
     public class ContactosApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.Terceros;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Terceros };
 
         #region Actualizar Permisos
         /// <summary>
@@ -301,6 +303,36 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 
             return resultado;
         }
+
+        #endregion
+
+        #region Servicios Web 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/ContactosTercero/Obtener")]
+        public HttpResponseMessage Obtener(string numero_identificacion)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(numero_identificacion))
+                    throw new Exception("Número de Identificación es obligatorio");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Contactos ctrl_Contactos = new Ctrl_Contactos(auth);
+                TerceroContacto tercero_contacto = new TerceroContacto();
+
+                List<TerceroContacto> lista_contactos = (from contacto in ctrl_Contactos.ConsultarLista(numero_identificacion) select tercero_contacto.Convertir(contacto)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_contactos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         #endregion
 
     }

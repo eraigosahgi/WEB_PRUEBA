@@ -264,7 +264,25 @@ namespace HGICtrlGeneral
 
             return datos;
         }
+
         #endregion
+
+        #region Servicios Web
+        /// <summary>
+        /// Obtiene la lista de los contactos por tercero
+        /// </summary>
+        /// <param name="id_tercero">id_tercero</param>
+        /// <returns>Lista de los contactos por tercero</returns>
+        public List<TblContactos> ConsultarLista(string id_tercero)
+        {
+            var contactos = (from contacto in context.TblContactos
+                             where (contacto.StrTercero.Equals(id_tercero) || id_tercero.Equals("*"))
+                             select contacto).ToList();
+
+            return contactos;
+        }
+
+        #endregion 
 
     }
 }

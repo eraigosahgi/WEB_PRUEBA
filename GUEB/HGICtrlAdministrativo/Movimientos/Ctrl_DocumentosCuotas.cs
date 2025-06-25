@@ -420,6 +420,37 @@ namespace HGICtrlAdministrativo
 
         #endregion
 
+        #region Servicios Web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de cuotas
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>lista de coutas</returns>
+        public List<TblDocumentosCuotas> ObtenerCuotas(short empresa, string codigo_transaccion, int numero_documento)
+        {
+            try
+            {
+                var _cuotas = (from cuota in context.TblDocumentosCuotas
+                              join transaccion in context.TblTransacciones on cuota.IntTransaccion equals transaccion.IntIdTransaccion
+                              where (cuota.IntDocumento == numero_documento)
+                              && (cuota.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                              && (cuota.IntEmpresa == empresa)
+                              select cuota).Distinct().OrderBy(cuota => cuota.IntDocumento).ToList();
+
+                return _cuotas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion 
+
     }
 }
 

@@ -42,7 +42,7 @@ namespace HGIData.HGIServiciosWeb
         public string TipoEvento { get; set; }
         public string DescripcionEvento { get; set; }
     }
-
+    
 
     public class PedidoPendienteEncabezado
     {
