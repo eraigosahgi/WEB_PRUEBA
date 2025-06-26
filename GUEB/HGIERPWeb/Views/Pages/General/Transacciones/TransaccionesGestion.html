@@ -31,6 +31,7 @@
                             <li class="nav-item"><a href="!#tabs_transaccion_content_Cartera" id="tabs_documento_Cartera" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Cartera</a></li>
                             <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_transaccion_content_Inventarios" id="tabs_documento_Inventarios" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
                             <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_transaccion_content_Pedidos" id="tabs_documento_Pedidos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Pedidos</a></li>
+                            <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_transaccion_content_Produccion" id="tabs_documento_Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-box mr-2"></i> Producción</a></li>
                             <li class="nav-item"><a href="!#tabs_transaccion_content_Dian" id="tabs_documento_Dian" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-check mr-2"></i> DIAN</a></li>
                             <li class="nav-item"><a href="!#tabs_transaccion_content_Parametros" id="tabs_documento_Parametros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-hammer-wrench mr-2"></i> Parámetros</a></li>
                             <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_transaccion_content_Pagos" id="tabs_documento_Pagos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cash mr-2"></i> Pagos</a></li>
@@ -1108,6 +1109,57 @@
                                 <!--<div class="row">
 
                                 </div>-->
+
+                            </div>
+
+                            <!-- Pestaña Producción -->
+                            <div class="tab-pane p-0" id="tabs_transaccion_content_Produccion">
+
+                                <div class="row">
+
+                                    <div class="col-md-4">
+
+                                        <div class="dx-field">
+                                            <div id="TxtTransaccion_IntProductoProduccion"></div>
+                                        </div>
+                                        <br />
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <label class="font-weight-semibold">**Cantidad Producción**</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                                <div id="TxtTransaccion_IntCantidadProduccion"></div>
+                                            </div>
+                                        </div>
+                                        <br />                                                                             
+                                    </div>
+                                    <div class="col-md-4">
+
+                                        <div class="dx-field">
+                                            <div id="TxtTransaccion_IntBtnTerminar"></div>
+                                        </div>
+                                        <br />
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <div class="dx-field">
+                                                    <div class="editor_personalizado" id="txtTransaccion_IntCostoXEtapas"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <label class="font-weight-semibold">**Valor Unitario Producción**</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                                <div id="TxtTransaccion_IntVrUnitarioProduccion"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
 
                             </div>
 

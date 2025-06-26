@@ -244,6 +244,13 @@ Datos_Pedidos_ManejaPuntos = 0,
 Datos_Pedidos_VencePuntos = new Date().toDateString(),
 Datos_IntAccionGestionPedido = 0,
 
+//Produccion
+Datos_IntProductoProduccion = 0,
+Datos_tr_IntCantidadProduccion = 0,
+Datos_IntBtnTerminar = 0,
+Datos_IntCostoXEtapas = 0,
+Datos_tr_IntVrUnitarioProduccion = 0,
+
 //Dian
 Datos_Dian_NroResolucion = "",
 Datos_Dian_Prefijo = "",
@@ -849,6 +856,13 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntManejaPuntos: datos.IntManejaPuntos,
             DatVencePuntos: datos.DatVencePuntos,
             IntAccionGestionPedido: datos.IntAccionGestionPedido,
+
+            //Produccion
+            IntProductoProduccion: datos.IntProductoProduccion,
+            IntCantidadProduccion: datos.IntCantidadProduccion,
+            IntBtnTerminar: datos.IntBtnTerminar,
+            IntCostoXEtapas: datos.IntCostoXEtapas,
+            IntVrUnitarioProduccion: datos.IntVrUnitarioProduccion,
 
             //Dian
             StrNumResolucion: datos.StrNumResolucion,
@@ -4988,6 +5002,68 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    $("#TxtTransaccion_IntProductoProduccion").dxCheckBox({
+        tabIndex: 1015,
+        text: '**Producción**',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+
+            Datos_IntProductoProduccion = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_IntCantidadProduccion").dxRadioGroup({
+        tabIndex: 1015,
+        items: datos_IntCantidadProduccion,
+        layout: "vertical",
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
+        onValueChanged: function (data) {
+            Datos_tr_IntCantidadProduccion = data.value;
+        },
+    });
+
+    $("#TxtTransaccion_IntBtnTerminar").dxCheckBox({
+        tabIndex: 1015,
+        text: '**Bton Terminar**',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+
+            Datos_IntBtnTerminar = data.value;
+        }
+    });
+
+    CargarListaLookupC("", "txtTransaccion_IntCostoXEtapas", "", "ID", "Descripcion");
+    $("#txtTransaccion_IntCostoXEtapas").dxLookup({
+        label: "**Tipo de Proceso**",
+        dataSource: new DevExpress.data.ArrayStore({
+            key: "ID",
+            data: datos_IntCostoXEtapas
+        }),
+        displayExpr: "Descripcion",
+        valueExpr: "ID",
+        tabIndex: 1015,
+        onValueChanged: function (data) {
+            Datos_IntCostoXEtapas = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_IntVrUnitarioProduccion").dxRadioGroup({
+        tabIndex: 1015,
+        items: datos_IntVrUnitarioProduccion,
+        layout: "vertical",
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
+        onValueChanged: function (data) {
+            Datos_tr_IntVrUnitarioProduccion = data.value;
+        },
+    });
 
     /**
      * Pestaña DIAN
@@ -6521,6 +6597,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 DatVencePuntos: Datos_Pedidos_VencePuntos,
                 IntAccionGestionPedido: Datos_IntAccionGestionPedido,
 
+                //Producción
+                IntProductoProduccion: Datos_IntProductoProduccion,
+                IntCantidadProduccion: Datos_tr_IntCantidadProduccion,
+                IntBtnTerminar: Datos_IntBtnTerminar,
+                IntCostoXEtapas: Datos_IntCostoXEtapas,
+                IntVrUnitarioProduccion: Datos_tr_IntVrUnitarioProduccion,
+
                 //Dian
                 StrNumResolucion: Datos_Dian_NroResolucion,
                 StrPrefijo: Datos_Dian_Prefijo,
@@ -6872,6 +6955,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntManejaPuntos: Datos_Pedidos_ManejaPuntos,
                 DatVencePuntos: Datos_Pedidos_VencePuntos,
                 IntAccionGestionPedido: Datos_IntAccionGestionPedido,
+
+                //Producción
+                IntProductoProduccion: Datos_IntProductoProduccion,
+                IntCantidadProduccion: Datos_tr_IntCantidadProduccion,
+                IntBtnTerminar: Datos_IntBtnTerminar,
+                IntCostoXEtapas: Datos_IntCostoXEtapas,
+                IntVrUnitarioProduccion: Datos_tr_IntVrUnitarioProduccion,
 
                 //Dian
                 StrNumResolucion: Datos_Dian_NroResolucion,
@@ -7303,6 +7393,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_DatVencePuntos").dxDateBox({ value: data.DatVencePuntos, disabled: solo_ver });
         $("#txtTransaccion_IntAccionGestionPedido").dxLookup({ value: data.IntAccionGestionPedido, disabled: solo_ver });
 
+        //Producción
+        $("#TxtTransaccion_IntProductoProduccion").dxCheckBox({ value: data.IntProductoProduccion, disabled: solo_ver });
+        $("#TxtTransaccion_IntCantidadProduccion").dxRadioGroup({ value: datos_IntCantidadProduccion[SeleccionarItem(datos_IntCantidadProduccion, data.IntCantidadProduccion)].Codigo, disabled: solo_ver });
+        $("#TxtTransaccion_IntBtnTerminar").dxCheckBox({ value: data.IntBtnTerminar, disabled: solo_ver });
+        $("#txtTransaccion_IntCostoXEtapas").dxLookup({ value: data.IntCostoXEtapas, disabled: solo_ver });
+        $("#TxtTransaccion_IntVrUnitarioProduccion").dxRadioGroup({ value: datos_IntVrUnitarioProduccion[SeleccionarItem(datos_IntVrUnitarioProduccion, data.IntVrUnitarioProduccion)].Codigo, disabled: solo_ver });
 
         //Dian
         $("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({ value: data.IntControlRangos, disabled: solo_ver });
@@ -7726,6 +7822,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_DatVencePuntos").dxDateBox({ value: Datos_Pedidos_VencePuntos, disabled: true });
         $("#txtTransaccion_IntAccionGestionPedido").dxLookup({ value: "0", disabled: false });
         //Set_TxtTransaccion_Pagos_TCarteraDife("0"),
+
+        //Producción
+        $("#TxtTransaccion_IntProductoProduccion").dxCheckBox({ value: 0, disabled: false });
+        $("#TxtTransaccion_IntCantidadProduccion").dxRadioGroup({ value: datos_IntCantidadProduccion[0].Codigo, disabled: false });
+        $("#TxtTransaccion_IntBtnTerminar").dxCheckBox({ value: 0, disabled: false });
+        $("#txtTransaccion_IntCostoXEtapas").dxLookup({ value: "0", disabled: false });
+        $("#TxtTransaccion_IntVrUnitarioProduccion").dxRadioGroup({ value: datos_IntVrUnitarioProduccion[0].Codigo, disabled: false });
 
         //Dian
         $("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({ value: 0, disabled: false });
@@ -8525,6 +8628,16 @@ var datos_valida_costo = [
 { Codigo: 2, Descripcion: 'Bloqueo', },
 ]
 
+var datos_IntCantidadProduccion = [
+{ Codigo: 0, Descripcion: 'Unidades', },
+{ Codigo: 1, Descripcion: 'Sumatoria Cantidad', },
+]
+
+var datos_IntVrUnitarioProduccion = [
+{ Codigo: 0, Descripcion: 'Costo', },
+{ Codigo: 1, Descripcion: 'Captura Vr. Unitario', },
+]
+
 var datos_AplicaA = [
 { Codigo: 1, Descripcion: 'CxC', },
 { Codigo: 2, Descripcion: 'CxP', },
@@ -8667,6 +8780,12 @@ var datos_Pedidos_Maneja_Puntos = [
     { ID: 3, Descripcion: "Manual" },
 ];
 
+var datos_IntCostoXEtapas = [
+    { ID: 0, Descripcion: "Ninguno" },
+    { ID: 1, Descripcion: "Costo por Etapas" },
+    { ID: 2, Descripcion: "Relacionar Documentos" },
+];
+
 var AjusteValor = [
     {
         Codigo: 0,
@@ -8772,6 +8891,9 @@ function CambiarTab(Tab, $rootScope) {
 
     $("#tabs_documento_Pedidos").removeClass("active");
     $("#tabs_transaccion_content_Pedidos").removeClass("active");
+
+    $("#tabs_documento_Produccion").removeClass("active");
+    $("#tabs_transaccion_content_Produccion").removeClass("active");
 
     $("#tabs_documento_Parametros").removeClass("active");
     $("#tabs_transaccion_content_Parametros").removeClass("active");

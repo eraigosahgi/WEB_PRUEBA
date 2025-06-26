@@ -664,6 +664,13 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntAccionGestionPedido = objeto.IntAccionGestionPedido;
                     objeto_retorno.StrMonedaDocAux = objeto.StrMonedaDocAux;
 
+                    //Producción
+                    objeto_retorno.IntProductoProduccion = objeto.IntProductoProduccion;
+                    objeto_retorno.IntCantidadProduccion = objeto.IntCantidadProduccion;
+                    objeto_retorno.IntBtnTerminar = objeto.IntBtnTerminar;
+                    objeto_retorno.IntCostoXEtapas = objeto.IntCostoXEtapas;
+                    objeto_retorno.IntVrUnitarioProduccion = objeto.IntVrUnitarioProduccion;
+
                     //Parametros
                     objeto_retorno.IntTerceroRfcia = objeto.IntTerceroRfcia;
                     objeto_retorno.StrNombreTerceroRef = objeto.StrNombreTerceroRef;

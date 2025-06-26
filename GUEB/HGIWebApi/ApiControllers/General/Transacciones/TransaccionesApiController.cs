@@ -336,6 +336,13 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntAccionGestionPedido,
                             transaccion.StrMonedaDocAux,
 
+                            //PRODUCCION
+                            transaccion.IntProductoProduccion,
+                            transaccion.IntCantidadProduccion,
+                            transaccion.IntBtnTerminar,
+                            transaccion.IntCostoXEtapas,
+                            transaccion.IntVrUnitarioProduccion,
+
                             //DIAN
                             transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
@@ -1216,6 +1223,13 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntAccionGestionPedido,
                         transaccion.StrMonedaDocAux,
 
+                        //PRODUCCION
+                        transaccion.IntProductoProduccion,
+                        transaccion.IntCantidadProduccion,
+                        transaccion.IntBtnTerminar,
+                        transaccion.IntCostoXEtapas,
+                        transaccion.IntVrUnitarioProduccion,
+
                         //DIAN
                         transaccion.IntControlRangos,
 						transaccion.IntManejaAnexos,
@@ -2004,6 +2018,13 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntAccionGestionPedido,
                             transaccion.StrMonedaDocAux,
 
+                            //PRODUCCION
+                            transaccion.IntProductoProduccion,
+                            transaccion.IntCantidadProduccion,
+                            transaccion.IntBtnTerminar,
+                            transaccion.IntCostoXEtapas,
+                            transaccion.IntVrUnitarioProduccion,
+
                             //DIAN
                             transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
@@ -2406,6 +2427,13 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntAccionGestionPedido,
                             transaccion.StrMonedaDocAux,
 
+                            //PRODUCCION
+                            transaccion.IntProductoProduccion,
+                            transaccion.IntCantidadProduccion,
+                            transaccion.IntBtnTerminar,
+                            transaccion.IntCostoXEtapas,
+                            transaccion.IntVrUnitarioProduccion,
+
                             //DIAN
                             transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
@@ -2802,6 +2830,13 @@ namespace HGIWebApi.ApiControllers
 							transaccion.DatVencePuntos,
                             transaccion.IntAccionGestionPedido,
                             transaccion.StrMonedaDocAux,
+
+                            //PRODUCCION
+                            transaccion.IntProductoProduccion,
+                            transaccion.IntCantidadProduccion,
+                            transaccion.IntBtnTerminar,
+                            transaccion.IntCostoXEtapas,
+                            transaccion.IntVrUnitarioProduccion,
 
                             //DIAN
                             transaccion.IntControlRangos,
