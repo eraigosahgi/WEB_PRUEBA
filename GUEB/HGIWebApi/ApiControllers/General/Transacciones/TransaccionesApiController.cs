@@ -333,9 +333,11 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoComprobante,
 							transaccion.IntManejaPuntos,
 							transaccion.DatVencePuntos,
+                            transaccion.IntAccionGestionPedido,
+                            transaccion.StrMonedaDocAux,
 
-							//DIAN
-							transaccion.IntControlRangos,
+                            //DIAN
+                            transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
 							transaccion.IntEmailDependencia,
 							transaccion.IntMandatario,
@@ -382,7 +384,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.StrNombreTerceroRef,
 							transaccion.StrCampania,
 							transaccion.IntSmartPdfAdjunto,
-							transaccion.StrMonedaDocAux,
 							transaccion.IntAplicaValParametro1,
 							transaccion.IntAplicaValParametro2,
 							transaccion.IntAplicaValParametro3,
@@ -1212,9 +1213,11 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntTipoComprobante,
 						transaccion.IntManejaPuntos,
 						transaccion.DatVencePuntos,
+                        transaccion.IntAccionGestionPedido,
+                        transaccion.StrMonedaDocAux,
 
-						//DIAN
-						transaccion.IntControlRangos,
+                        //DIAN
+                        transaccion.IntControlRangos,
 						transaccion.IntManejaAnexos,
 						transaccion.IntEmailDependencia,
 						transaccion.IntMandatario,
@@ -1257,7 +1260,6 @@ namespace HGIWebApi.ApiControllers
 						transaccion.StrNombreTerceroRef,
 						transaccion.StrCampania,
 						transaccion.IntSmartPdfAdjunto,
-						transaccion.StrMonedaDocAux,
 						transaccion.IntAplicaValParametro1,
 						transaccion.IntAplicaValParametro2,
 						transaccion.IntAplicaValParametro3,
@@ -1999,9 +2001,11 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoComprobante,
 							transaccion.IntManejaPuntos,
 							transaccion.DatVencePuntos,
+                            transaccion.IntAccionGestionPedido,
+                            transaccion.StrMonedaDocAux,
 
-							//DIAN
-							transaccion.IntControlRangos,
+                            //DIAN
+                            transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
 							transaccion.IntEmailDependencia,
 							transaccion.IntMandatario,
@@ -2046,7 +2050,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.StrTipoTerceroRef,
 							transaccion.StrNombreTerceroRef,
 							transaccion.IntSmartPdfAdjunto,
-							transaccion.StrMonedaDocAux,
 							transaccion.IntAplicaValParametro1,
 							transaccion.IntAplicaValParametro2,
 							transaccion.IntAplicaValParametro3,
@@ -2400,9 +2403,11 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoComprobante,
 							transaccion.IntManejaPuntos,
 							transaccion.DatVencePuntos,
+                            transaccion.IntAccionGestionPedido,
+                            transaccion.StrMonedaDocAux,
 
-							//DIAN
-							transaccion.IntControlRangos,
+                            //DIAN
+                            transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
 							transaccion.IntEmailDependencia,
 							transaccion.IntMandatario,
@@ -2447,7 +2452,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.StrTipoTerceroRef,
 							transaccion.StrNombreTerceroRef,
 							transaccion.IntSmartPdfAdjunto,
-							transaccion.StrMonedaDocAux,
 							transaccion.IntAplicaValParametro1,
 							transaccion.IntAplicaValParametro2,
 							transaccion.IntAplicaValParametro3,
@@ -2796,9 +2800,11 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoComprobante,
 							transaccion.IntManejaPuntos,
 							transaccion.DatVencePuntos,
+                            transaccion.IntAccionGestionPedido,
+                            transaccion.StrMonedaDocAux,
 
-							//DIAN
-							transaccion.IntControlRangos,
+                            //DIAN
+                            transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
 							transaccion.IntEmailDependencia,
 							transaccion.IntMandatario,
@@ -2843,7 +2849,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.StrTipoTerceroRef,
 							transaccion.StrNombreTerceroRef,
 							transaccion.IntSmartPdfAdjunto,
-							transaccion.StrMonedaDocAux,
 							transaccion.IntAplicaValParametro1,
 							transaccion.IntAplicaValParametro2,
 							transaccion.IntAplicaValParametro3,

@@ -661,6 +661,8 @@ namespace HGICtrlGeneral.Configuracion
                     //Pedidos
                     objeto_retorno.IntManejaPuntos = objeto.IntManejaPuntos;
                     objeto_retorno.DatVencePuntos = objeto.DatVencePuntos;
+                    objeto_retorno.IntAccionGestionPedido = objeto.IntAccionGestionPedido;
+                    objeto_retorno.StrMonedaDocAux = objeto.StrMonedaDocAux;
 
                     //Parametros
                     objeto_retorno.IntTerceroRfcia = objeto.IntTerceroRfcia;
@@ -1015,13 +1017,13 @@ namespace HGICtrlGeneral.Configuracion
 
                 //Pedidos
                 objeto.IntTipoComprobante = "0";
+                objeto.StrMonedaDocAux = "0";
 
                 //Dian
                 objeto.IntVersionFe = 1;
 
                 //Parametros
                 objeto.StrTipoTerceroRef = "*";
-                objeto.StrMonedaDocAux = "0";
                 objeto.IntAplicaValParametro1 = 0;
                 objeto.IntAplicaValParametro2 = 0;
                 objeto.IntAplicaValParametro3 = 0;

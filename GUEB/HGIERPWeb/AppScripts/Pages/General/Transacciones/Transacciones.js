@@ -205,7 +205,7 @@ Datos_CambiarVr_Unitario = 0,
 Datos_Regraba_Doc = 0,
 Datos_Promocion_Cantidad = 0,
 Datos_Ensamble = 0,
-Datos_Transaccion_Inventario = 0,
+Datos_Transaccion_Inventario = "",
 Datos_TipoEnsamble_Inventario = 0,
 Datos_IncluyeProducto_Ensamble = 0,
 Datos_PorBodega_Ensamble = 0,
@@ -238,9 +238,11 @@ Datos_DocAuxCartera = 0,
 Datos_porcentaje = 0,
 Datos_Transaccion_Transaccion = "",
 Datos_Transaccion_TransaccionPedidos = "",
+Datos_Transaccion_StrMonedaDocAux = "",
 Datos_Pagos_Concepto = "",
 Datos_Pedidos_ManejaPuntos = 0,
 Datos_Pedidos_VencePuntos = new Date().toDateString(),
+Datos_IntAccionGestionPedido = 0,
 
 //Dian
 Datos_Dian_NroResolucion = "",
@@ -842,9 +844,11 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntDocumentoAuxTerceroAux: datos.IntDocumentoAuxTerceroAux,
             IntGenDocumentoCar: datos.IntGenDocumentoCar,
             IntTransaccionGenDocumento: datos.IntTransaccionGenDocumento,
+            StrMonedaDocAux: datos.StrMonedaDocAux,
             IntPorcentajeGen: datos.IntPorcentajeGen,
             IntManejaPuntos: datos.IntManejaPuntos,
             DatVencePuntos: datos.DatVencePuntos,
+            IntAccionGestionPedido: datos.IntAccionGestionPedido,
 
             //Dian
             StrNumResolucion: datos.StrNumResolucion,
@@ -4912,6 +4916,19 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
+    CargarListaLookup("/api/Monedas/ObtenerLista?valida_permiso=false", "TxtTransaccion_StrMonedaDocAux", "", "StrIdMoneda", "StrDescripcion");
+    $("#TxtTransaccion_StrMonedaDocAux").dxLookup({
+        label: "**Moneda**",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Transaccion_StrMonedaDocAux = e.value;
+        },
+    });
+
     $("#TxtTransaccion_Porcentaje").dxNumberBox({
         label: "Porcentaje",
         format: "#,##0.##%",
@@ -4954,6 +4971,21 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 Datos_Pedidos_VencePuntos = new Date(data.value).toDateString();
             }
         },
+    });
+
+    CargarListaLookupC("", "txtTransaccion_IntAccionGestionPedido", "", "ID", "Descripcion");
+    $("#txtTransaccion_IntAccionGestionPedido").dxLookup({
+        label: "**Acción**",
+        dataSource: new DevExpress.data.ArrayStore({
+            key: "ID",
+            data: datos_accion_gestion_pedido
+        }),
+        displayExpr: "Descripcion",
+        valueExpr: "ID",
+        tabIndex: 1015,
+        onValueChanged: function (data) {
+            Datos_IntAccionGestionPedido = data.value;
+        }
     });
 
 
@@ -6483,9 +6515,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntDocumentoAuxTerceroAux: Datos_TerceroAux,
                 IntGenDocumentoCar: Datos_DocAuxCartera,
                 IntTransaccionGenDocumento: Datos_Transaccion_TransaccionPedidos,
+                StrMonedaDocAux: Datos_Transaccion_StrMonedaDocAux,
                 IntPorcentajeGen: Datos_porcentaje,
                 IntManejaPuntos: Datos_Pedidos_ManejaPuntos,
                 DatVencePuntos: Datos_Pedidos_VencePuntos,
+                IntAccionGestionPedido: Datos_IntAccionGestionPedido,
 
                 //Dian
                 StrNumResolucion: Datos_Dian_NroResolucion,
@@ -6833,9 +6867,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntDocumentoAuxTerceroAux: Datos_TerceroAux,
                 IntGenDocumentoCar: Datos_DocAuxCartera,
                 IntTransaccionGenDocumento: Datos_Transaccion_TransaccionPedidos,
+                StrMonedaDocAux: Datos_Transaccion_StrMonedaDocAux,
                 IntPorcentajeGen: Datos_porcentaje,
                 IntManejaPuntos: Datos_Pedidos_ManejaPuntos,
                 DatVencePuntos: Datos_Pedidos_VencePuntos,
+                IntAccionGestionPedido: Datos_IntAccionGestionPedido,
 
                 //Dian
                 StrNumResolucion: Datos_Dian_NroResolucion,
@@ -7261,9 +7297,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_TerceroAux").dxCheckBox({ value: data.IntDocumentoAuxTerceroAux, disabled: solo_ver });
         $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: data.IntGenDocumentoCar, disabled: solo_ver });
         $("#TxtTransaccion_TransaccionPedidos").dxLookup({ value: data.IntTransaccionGenDocumento, disabled: solo_ver });
+        $("#TxtTransaccion_StrMonedaDocAux").dxLookup({ value: data.StrMonedaDocAux, disabled: solo_ver });
         $("#TxtTransaccion_Porcentaje").dxNumberBox({ value: data.IntPorcentajeGen, disabled: solo_ver });
         $("#TxtTransaccion_ManejaPuntos").dxLookup({ value: data.IntManejaPuntos, disabled: solo_ver });
         $("#TxtTransaccion_DatVencePuntos").dxDateBox({ value: data.DatVencePuntos, disabled: solo_ver });
+        $("#txtTransaccion_IntAccionGestionPedido").dxLookup({ value: data.IntAccionGestionPedido, disabled: solo_ver });
 
 
         //Dian
@@ -7649,7 +7687,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Regraba_Doc").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_Promocion_Cantidad").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_Ensamble").dxCheckBox({ value: 0, disabled: false });
-        $("#TxtTransaccion_TransaccionEnsamble").dxLookup({ value: "03A", disabled: false });
+        $("#TxtTransaccion_TransaccionEnsamble").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_TipoEnsamble").dxNumberBox({ value: "0", disabled: false });
         $("#TxtTransaccion_IncluyeProductoEnsamble").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_IntEnsamblexBodega").dxCheckBox({ value: 0, disabled: false });
@@ -7680,11 +7718,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_BodegaAux").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_TerceroAux").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: 0, disabled: false });
-        $("#TxtTransaccion_TransaccionPedidos").dxLookup({ value: "03A", disabled: false });
+        $("#TxtTransaccion_TransaccionPedidos").dxLookup({ value: "0", disabled: false });
+        $("#TxtTransaccion_StrMonedaDocAux").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_Porcentaje").dxNumberBox({ value: 0, disabled: false });
         $("#TxtTransaccion_Pagos_Concepto").dxLookup({ value: "0", disabled: true });
         $("#TxtTransaccion_ManejaPuntos").dxLookup({ value: 0, disabled: false });
         $("#TxtTransaccion_DatVencePuntos").dxDateBox({ value: Datos_Pedidos_VencePuntos, disabled: true });
+        $("#txtTransaccion_IntAccionGestionPedido").dxLookup({ value: "0", disabled: false });
         //Set_TxtTransaccion_Pagos_TCarteraDife("0"),
 
         //Dian
@@ -8594,6 +8634,11 @@ var datos_costo_agregado = [
 var datos_costo_a_validar = [
     { ID: 0, Descripcion: "Costo" },
     { ID: 1, Descripcion: "Costo + Rentabilidad" },
+];
+
+var datos_accion_gestion_pedido = [
+    { ID: 0, Descripcion: "Ninguna" },
+    { ID: 1, Descripcion: "Bloqueo" },
 ];
 
 var datos_pedido = [
