@@ -9232,6 +9232,16 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryCarteraVencida' no tiene defin
           <Property Name="IntCupo" Type="bigint" />
         </EntityType>
         <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'QA_Hgi.dbo.QryPlanContableNDNIIF' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="QryPlanContableNDNIIF">
+          <Property Name="Cuenta" Type="varchar" MaxLength="50" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'QA_Hgi.dbo.QryPlanContableNDPCGA' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="QryPlanContableNDPCGA">
+          <Property Name="Cuenta" Type="varchar" MaxLength="50" />
+        </EntityType>-->
+        <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QrySaldoPedidos">
           <Key>
