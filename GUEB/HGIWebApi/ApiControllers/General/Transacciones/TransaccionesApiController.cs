@@ -368,9 +368,14 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntEstadoFacturaE,
 							transaccion.StrIdSetDian,
 							transaccion.IntOpcionEnvioDianPos,
+                            transaccion.IntValorPagoPasarela,
+                            transaccion.IntExtensionDIAN,
+                            transaccion.IntFormaPagoDian,
+                            transaccion.IntAlertaAnexos,
+                            transaccion.StrCodPrestadorSalud,
 
-							//PARAMETROS
-							transaccion.IntManReferencia1,
+                            //PARAMETROS
+                            transaccion.IntManReferencia1,
 							transaccion.StrTextoReferencia1,
 							transaccion.IntManReferencia2,
 							transaccion.StrTextoReferencia2,
@@ -1255,8 +1260,13 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntEstadoFacturaE,
 						transaccion.StrIdSetDian,
 						transaccion.IntOpcionEnvioDianPos,
-						//PARAMETROS
-						transaccion.IntManReferencia1,
+                        transaccion.IntValorPagoPasarela,
+                        transaccion.IntExtensionDIAN,
+                        transaccion.IntFormaPagoDian,
+                        transaccion.IntAlertaAnexos,
+                        transaccion.StrCodPrestadorSalud,
+                        //PARAMETROS
+                        transaccion.IntManReferencia1,
 						transaccion.StrTextoReferencia1,
 						transaccion.IntManReferencia2,
 						transaccion.StrTextoReferencia2,
@@ -2050,8 +2060,13 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntEstadoFacturaE,
 							transaccion.StrIdSetDian,
 							transaccion.IntOpcionEnvioDianPos,
-							//PARAMETROS
-							transaccion.IntManReferencia1,
+                            transaccion.IntValorPagoPasarela,
+                            transaccion.IntExtensionDIAN,
+                            transaccion.IntFormaPagoDian,
+                            transaccion.IntAlertaAnexos,
+                            transaccion.StrCodPrestadorSalud,
+                            //PARAMETROS
+                            transaccion.IntManReferencia1,
 							transaccion.StrTextoReferencia1,
 							transaccion.IntManReferencia2,
 							transaccion.StrTextoReferencia2,
@@ -2459,8 +2474,13 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntEstadoFacturaE,
 							transaccion.StrIdSetDian,
 							transaccion.IntOpcionEnvioDianPos,
-							//PARAMETROS
-							transaccion.IntManReferencia1,
+                            transaccion.IntValorPagoPasarela,
+                            transaccion.IntExtensionDIAN,
+                            transaccion.IntFormaPagoDian,
+                            transaccion.IntAlertaAnexos,
+                            transaccion.StrCodPrestadorSalud,
+                            //PARAMETROS
+                            transaccion.IntManReferencia1,
 							transaccion.StrTextoReferencia1,
 							transaccion.IntManReferencia2,
 							transaccion.StrTextoReferencia2,
@@ -2863,8 +2883,13 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntEstadoFacturaE,
 							transaccion.StrIdSetDian,
 							transaccion.IntOpcionEnvioDianPos,
-							//PARAMETROS
-							transaccion.IntManReferencia1,
+                            transaccion.IntValorPagoPasarela,
+                            transaccion.IntExtensionDIAN,
+                            transaccion.IntFormaPagoDian,
+                            transaccion.IntAlertaAnexos,
+                            transaccion.StrCodPrestadorSalud,
+                            //PARAMETROS
+                            transaccion.IntManReferencia1,
 							transaccion.StrTextoReferencia1,
 							transaccion.IntManReferencia2,
 							transaccion.StrTextoReferencia2,

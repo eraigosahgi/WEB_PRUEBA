@@ -277,6 +277,11 @@ Datos_Dian_DespatchDocumentReference = "0",
 Datos_Dian_ReceiptDocumentReference = "0",
 Datos_Dian_AdditionalDocumentReference = "0",
 Datos_Dian_FechaAdditionalDocument = "0",
+Datos_tr_IntValorPagoPasarela = 0,
+Datos_tr_IntExtensionDIAN = 0,
+Datos_tr_IntFormaPagoDian = 0,
+Datos_IntAlertaAnexos = 0,
+Datos_Tr_StrCodPrestadorSalud = "",
 
 //Parametros
 Datos_Parametros_TReferencia1 = 0,
@@ -888,6 +893,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntReceiptDocument: datos.IntReceiptDocument,
             IntAdditionalReference: datos.IntAdditionalReference,
             IntFechaAdditionalReference: datos.IntFechaAdditionalReference,
+            IntValorPagoPasarela: datos.IntValorPagoPasarela,
             IntOpcionEnvioDianPos: datos.IntOpcionEnvioDianPos,
 
             //Parametros
@@ -3920,6 +3926,79 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
+    CargarListaLookupC("", "txtTransaccion_IntValorPagoPasarela", "", "ID", "Descripcion");
+    $("#txtTransaccion_IntValorPagoPasarela").dxLookup({
+        label: "**Valor para Pago**",
+        dataSource: new DevExpress.data.ArrayStore({
+            key: "ID",
+            data: datos_IntValorPagoPasarela
+        }),
+        displayExpr: "Descripcion",
+        valueExpr: "ID",
+        tabIndex: 1015,
+        onValueChanged: function (data) {
+            Datos_tr_IntValorPagoPasarela = data.value;
+        }
+    });
+
+    CargarListaLookupC("", "txtTransaccion_IntExtensionDIAN", "", "ID", "Descripcion");
+    $("#txtTransaccion_IntExtensionDIAN").dxLookup({
+        label: "**Extensión**",
+        dataSource: new DevExpress.data.ArrayStore({
+            key: "ID",
+            data: datos_IntExtensionDIAN
+        }),
+        displayExpr: "Descripcion",
+        valueExpr: "ID",
+        tabIndex: 1015,
+        onValueChanged: function (data) {
+            if (data.value == 1) {
+                $("#TxtTransaccion_StrCodPrestadorSalud").dxTextBox({ visible: true });
+                $("#codprestadorcontainer").show();
+            } else {
+                $("#TxtTransaccion_StrCodPrestadorSalud").dxTextBox({ visible: false });
+                $("#codprestadorcontainer").hide();
+            }       
+            Datos_tr_IntExtensionDIAN = data.value;
+        }
+    });
+
+    CargarListaLookupC("", "txtTransaccion_IntFormaPagoDian", "", "ID", "Descripcion");
+    $("#txtTransaccion_IntFormaPagoDian").dxLookup({
+        label: "**Forma Pago DIAN**",
+        dataSource: new DevExpress.data.ArrayStore({
+            key: "ID",
+            data: datos_IntFormaPagoDian
+        }),
+        displayExpr: "Descripcion",
+        valueExpr: "ID",
+        tabIndex: 1015,
+        onValueChanged: function (data) {
+            Datos_tr_IntFormaPagoDian = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_IntAlertaAnexos").dxCheckBox({
+        tabIndex: 1015,
+        text: '**Alerta de Impresión**',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+
+            Datos_IntAlertaAnexos = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_StrCodPrestadorSalud").dxTextBox({
+        label: "**Cod Prestador**",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Tr_StrCodPrestadorSalud = data.value;
+        }
+    });
+
     SrvDatosFijos.AsumeCantidad().then(function (Datos) {
         Lista_Datos_CarteraAsumeCantidad = Datos;
         CargarListaLookupC("", "TxtTransaccion_Cartera_AsumeCantidad", "", "Codigo", "Descripcion");
@@ -6628,6 +6707,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntReceiptDocument: Datos_Dian_ReceiptDocumentReference,
                 IntAdditionalReference: Datos_Dian_AdditionalDocumentReference,
                 IntFechaAdditionalReference: Datos_Dian_FechaAdditionalDocument,
+                IntValorPagoPasarela: Datos_tr_IntValorPagoPasarela,
+                IntExtensionDIAN: Datos_tr_IntExtensionDIAN,
+                IntFormaPagoDian: Datos_tr_IntFormaPagoDian,
+                IntAlertaAnexos: Datos_IntAlertaAnexos,
+                StrCodPrestadorSalud: Datos_Tr_StrCodPrestadorSalud,
                 IntOpcionEnvioDianPos: $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxLookup("instance").option().value,
 
                 //Parametros
@@ -6987,6 +7071,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntReceiptDocument: Datos_Dian_ReceiptDocumentReference,
                 IntAdditionalReference: Datos_Dian_AdditionalDocumentReference,
                 IntFechaAdditionalReference: Datos_Dian_FechaAdditionalDocument,
+                IntValorPagoPasarela: Datos_tr_IntValorPagoPasarela,
+                IntExtensionDIAN: Datos_tr_IntExtensionDIAN,
+                IntFormaPagoDian: Datos_tr_IntFormaPagoDian,
+                IntAlertaAnexos: Datos_IntAlertaAnexos,
+                StrCodPrestadorSalud: Datos_Tr_StrCodPrestadorSalud,
                 IntOpcionEnvioDianPos: $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxLookup("instance").option().value,
 
                 //Parametros
@@ -7428,6 +7517,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         } catch (e) {
 
         }
+        $("#txtTransaccion_IntValorPagoPasarela").dxLookup({ value: data.IntValorPagoPasarela, disabled: solo_ver });
+        $("#txtTransaccion_IntExtensionDIAN").dxLookup({ value: data.IntExtensionDIAN, disabled: solo_ver });
+        $("#txtTransaccion_IntFormaPagoDian").dxLookup({ value: data.IntFormaPagoDian, disabled: solo_ver });
+        $("#TxtTransaccion_IntAlertaAnexos").dxCheckBox({ value: data.IntAlertaAnexos, disabled: solo_ver });
+        $("#TxtTransaccion_StrCodPrestadorSalud").dxTextBox({ value: data.StrCodPrestadorSalud, disabled: solo_ver });
 
         //Parametros
 
@@ -7857,6 +7951,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Dian_ReceiptDocumentReference").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_Dian_AdditionalDocumentReference").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_Dian_Fecha_AdditionalDocument").dxLookup({ value: "0", disabled: false });
+        $("#txtTransaccion_IntValorPagoPasarela").dxLookup({ value: "0", disabled: false });
+        $("#txtTransaccion_IntExtensionDIAN").dxLookup({ value: "0", disabled: false });
+        $("#txtTransaccion_IntFormaPagoDian").dxLookup({ value: "0", disabled: false });
+        $("#TxtTransaccion_IntAlertaAnexos").dxCheckBox({ value: 0, disabled: false });
+        $("#TxtTransaccion_StrCodPrestadorSalud").dxTextBox({ value: "", disabled: false });
 
         //$("#TxtTransaccion_Parametros_Referencia2").dxCheckBox({ value: 0 });
         //$("#TxtTransaccion_Texto2").dxTextBox({ value: "" });
@@ -8785,6 +8884,27 @@ var datos_IntCostoXEtapas = [
     { ID: 1, Descripcion: "Costo por Etapas" },
     { ID: 2, Descripcion: "Relacionar Documentos" },
 ];
+
+var datos_IntValorPagoPasarela = [
+    { ID: 0, Descripcion: "Total" },
+    { ID: 1, Descripcion: "Neto" },
+    { ID: 2, Descripcion: "Valor 1" },
+    { ID: 3, Descripcion: "Valor 2" },
+    { ID: 4, Descripcion: "Valor 3" },
+    { ID: 5, Descripcion: "Valor 4" },
+];
+
+var datos_IntExtensionDIAN = [
+    { ID: 0, Descripcion: "Ninguna" },
+    { ID: 1, Descripcion: "Sector Salud" },
+    { ID: 2, Descripcion: "Sector Transporte" },
+];
+
+var datos_IntFormaPagoDian = [
+    { ID: 0, Descripcion: "Por Cartera" },
+    { ID: 1, Descripcion: "Por Plazo" },
+];
+
 
 var AjusteValor = [
     {

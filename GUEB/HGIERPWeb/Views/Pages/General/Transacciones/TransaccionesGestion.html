@@ -1168,7 +1168,7 @@
 
                                 <div class="row">
 
-                                    <div class="col-md-6 col-lg-4">
+                                    <div class="col-md-4">
 
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="TxtTransaccion_Dian_NroResolucion"></div>
@@ -1250,7 +1250,7 @@
 
                                     </div>
 
-                                    <div class="col-md-6 col-lg-4">
+                                    <div class="col-md-4">
 
                                         <label class="font-weight-semibold">Doc Ref XML</label>
                                         <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
@@ -1279,6 +1279,24 @@
 
                                         <hr>
 
+                                        <div ng-show="Edicion>1">
+                                            <div class="dx-field">
+                                                <div class="editor_personalizado" id="txtTransaccion_IntValorPagoPasarela"></div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="editor_personalizado" id="txtTransaccion_IntExtensionDIAN"></div>
+                                            </div>
+
+                                            <div class="dx-field" id="codprestadorcontainer">
+                                                <div class="editor_personalizado" id="TxtTransaccion_StrCodPrestadorSalud"></div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="editor_personalizado" id="txtTransaccion_IntFormaPagoDian"></div>
+                                            </div>
+                                        </div>
+
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="TxtTransaccion_Dian_IdSetDian"></div>
                                         </div>
@@ -1306,6 +1324,13 @@
                                                 <div class="editor_personalizado" id="TxtTransaccion_Dian_POS_Tipo_Envio"></div>
                                             </div>
 
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4" ng-show="Edicion>1">
+                                        <label class="font-weight-semibold">Anexos</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                        <div class="dx-field">
+                                            <div id="TxtTransaccion_IntAlertaAnexos"></div>
                                         </div>
                                     </div>
 

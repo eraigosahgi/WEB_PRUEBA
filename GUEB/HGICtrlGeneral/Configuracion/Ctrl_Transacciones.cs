@@ -671,6 +671,13 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntCostoXEtapas = objeto.IntCostoXEtapas;
                     objeto_retorno.IntVrUnitarioProduccion = objeto.IntVrUnitarioProduccion;
 
+                    //Dian
+                    objeto_retorno.IntValorPagoPasarela = objeto.IntValorPagoPasarela;
+                    objeto_retorno.IntExtensionDIAN = objeto.IntExtensionDIAN;
+                    objeto_retorno.IntFormaPagoDian = objeto.IntFormaPagoDian;
+                    objeto_retorno.IntAlertaAnexos = objeto.IntAlertaAnexos;
+                    objeto_retorno.StrCodPrestadorSalud = objeto.StrCodPrestadorSalud;
+
                     //Parametros
                     objeto_retorno.IntTerceroRfcia = objeto.IntTerceroRfcia;
                     objeto_retorno.StrNombreTerceroRef = objeto.StrNombreTerceroRef;
