@@ -810,6 +810,12 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, sql, "20252103", conexion_sql, Version);
 			}
 
+			//Version 2025.2 Rev4(20252104)
+			if (Version < 20252104)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20252104", conexion_sql, Version, false);
+			}
+
 		}
 
 		/// <summary>
