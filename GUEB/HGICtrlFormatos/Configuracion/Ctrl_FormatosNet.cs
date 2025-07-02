@@ -508,10 +508,10 @@ namespace HGICtrlFormatos
 						break;
 					case TipoFormato.Planilla:
 						break;
-					/*case TipoFormato.Caso:
-						break;
 					case TipoFormato.Productos:
 						break;
+					/*case TipoFormato.Caso:
+						break;					
 					case TipoFormato.Terceros:
 						break;
 					case TipoFormato.Asamblea:

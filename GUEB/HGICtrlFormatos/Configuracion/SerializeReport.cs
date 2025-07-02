@@ -91,14 +91,12 @@ namespace HGICtrlFormatos
 					this.ColumnasTercero(ref dataSet, ref principal, nombre_tipo, datos_formato);
 					break;
 
+				case TipoFormato.Productos:
+					this.ColumnasProducto(ref dataSet, ref principal, nombre_tipo, datos_formato);
+					break;
+
 				/*case TipoFormato.Caso:
 					break;
-
-				case TipoFormato.Productos:
-					break;
-
-				
-
 				case TipoFormato.Asamblea:
 					break;
 

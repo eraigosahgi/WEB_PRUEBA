@@ -24,6 +24,9 @@ namespace HGICtrlUtilidades
 		[Description("Planilla")]
 		Planilla = 5,
 
+		[Description("Productos")]
+		Productos = 7,
+
 		[Description("Terceros")]
 		Terceros = 8,
 
@@ -33,9 +36,6 @@ namespace HGICtrlUtilidades
         /*[Description("Caso")]
 		Caso = 6,
 
-		[Description("Productos")]
-		Productos = 7,		
-
 		[Description("Asamblea")]
 		Asamblea = 9,
 
@@ -44,7 +44,6 @@ namespace HGICtrlUtilidades
 
 		[Description("LiquidacionDef")]
 		LiquidacionDef = 11,
-
 
 		[Description("Prima")]
 		Prima = 13,
