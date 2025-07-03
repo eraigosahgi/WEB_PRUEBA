@@ -2629,9 +2629,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "264061412", "Crea Lotes", "UCreaLotes", "Ppal", 1, "Crea Lotes", "2640614", 1, 0, "icon-primitive-dot");
 				//script += GestionPermisoBD(26, "2640615", "Asignar Precios", "UAsingnarPreciosVenta", "Ppal", 2, "Asignar Precios de Venta", "264061", 1, 0);
 				script += GestionPermisoBD(26, "2640616", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "264061", 1, 0, "icon-flickr2", "ParametrizacionPuntos");
-
-
-				//script += GestionPermisoBD(26, "2640617", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "264061", 1, 0);
+				script += GestionPermisoBD(26, "2640617", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "264061", 1, 0, "icon-price-tags2", "GestionOfertas");
 
 				//Otras Aplicaciones
 				//script += GestionPermisoBD(26, "26499", "Otras Aplicaciones", "UOtrasAP", "Ppal", 3, "", "26", 0, 1);
@@ -2788,7 +2786,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(27, "2710222", "Gestión Terceros", "CGCGestionTerceros", "Ppal", 3, "Gestión de Terceros", "271022", 1, 1, "fas fa-people-carry", "GestionTerceros");
 				//script += GestionPermisoBD(27, "2710223", "Tipo Encuestas", "ATipoEncuestas", "Ppal", 3, "Tipo Encuestas", "271022", 1, 0);
 				//script += GestionPermisoBD(27, "2710224", "Parametrización Puntos", "CGPuntos", "Ppal", 3, "Parametrización de Puntos", "271022", 1, 1);
-				//script += GestionPermisoBD(27, "2710225", "Ofertas", "CGOfertas", "Ppal", 3, "Ofertas", "271022", 1, 1);
+				script += GestionPermisoBD(27, "2710225", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "271022", 1, 0, "icon-price-tags2", "GestionOfertas");
 
 				//Visor Gerencial
 				script += GestionPermisoBD(27, "271023", "Visor Gerencial", "CGVisorGerencial", "Ppal", 3, "Visor Gerencial", "27102", 0, 0, "icon-primitive-dot");
