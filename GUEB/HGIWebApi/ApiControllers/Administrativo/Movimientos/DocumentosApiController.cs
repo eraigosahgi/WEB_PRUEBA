@@ -5,7 +5,9 @@ using HGICtrlAdministrativo;
 using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
+using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -315,9 +317,57 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
 
+                Ctrl_Empresas _emp = new Ctrl_Empresas(auth);
+                TblEmpresas empresa_info = _emp.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
                 if (documento == null)
-                    throw new ApplicationException("Documento no encontrado");
+                {
+                    if (empresa_info.IntTempxUsuario)
+                    {
+                        Ctrl_UsuariosTemporales _temp = new Ctrl_UsuariosTemporales(auth);
+                        List<TblUsuariosTemporales> temp_usuario = _temp.ConsultarListaxUsuario(auth.App_Usuario);
+
+                        if (temp_usuario.Any(u => u.StrTemporal == codigo_documento.ToString()))
+                        {
+                            TblDocumentos new_doc = new TblDocumentos();
+
+                            new_doc.IntDocumento = codigo_documento;
+                            new_doc.IntTransaccion = codigo_transaccion;
+                            new_doc.DatFecha = DateTime.Today;
+                            new_doc.DatFecha1 = DateTime.Today;
+                            new_doc.DatFecha2 = DateTime.Today;
+                            new_doc.DatFecha3 = DateTime.Today;
+                            new_doc.DatFecha4 = DateTime.Today;
+                            new_doc.DatVencimiento = DateTime.Today;
+                            new_doc.DatFechaGra = DateTime.Now;
+                            new_doc.DatFeclDescuentoFin = DateTime.Today;
+
+                            documento = _documento.Insertar(new_doc, true);
+                        }
+                        else
+                        {
+                            throw new ApplicationException("Documento no encontrado");
+                        }
+                    }
+                    else
+                    {
+                        throw new ApplicationException("Documento no encontrado");
+                    }
+                }
+
+                if (empresa_info.IntTempxUsuario)
+                {
+                    Ctrl_UsuariosTemporales _temp = new Ctrl_UsuariosTemporales(auth);
+                    List<TblUsuariosTemporales> docs_temporales = _temp.Consultar();
+
+                    if (docs_temporales.Any(u => u.StrTemporal == codigo_documento.ToString()))
+                    {
+                        List<TblUsuariosTemporales> temp_usuario = _temp.ConsultarListaxUsuario(auth.App_Usuario);
+
+                        if (!temp_usuario.Any(u => u.StrTemporal == codigo_documento.ToString()))
+                            throw new ApplicationException("Documento temporal no esta asignado a este usuario");
+                    }
+                }
 
                 //Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
                 //**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros

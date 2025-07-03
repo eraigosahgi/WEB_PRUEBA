@@ -134,7 +134,26 @@ namespace HGICtrlGeneral.Usuarios
             return datos;
         }
 
+        /// <summary>
+        /// Consulta todos los temporales de un usuario
+        /// </summary>
+        /// <param name="usuario"></param>
+        /// <returns></returns>
+        public List<TblUsuariosTemporales> ConsultarListaxUsuario(string usuario)
+        {
+            var datos = (from item in context.TblUsuariosTemporales
+                         where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.StrUsuario.Equals(usuario)
+                         select item).ToList();
 
+            return datos;
+        }
+
+        /// <summary>
+        /// Consulta primer temporal del usuario
+        /// </summary>
+        /// <param name="usuario"></param>
+        /// <returns></returns>
         public TblUsuariosTemporales ConsultarXUsuario(string usuario)
         {
             var datos = (from item in context.TblUsuariosTemporales
@@ -208,7 +227,7 @@ namespace HGICtrlGeneral.Usuarios
         public TblUsuariosTemporales Consultar(Guid codigo)
         {
             if (codigo == null)
-                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+                throw new ApplicationException("No se encontró el código.");
 
             var datos = (from item in context.TblUsuariosTemporales
                          where item.IdSeguridad == codigo

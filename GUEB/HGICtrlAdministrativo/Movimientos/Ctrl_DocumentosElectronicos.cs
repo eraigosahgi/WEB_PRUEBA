@@ -49,6 +49,37 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				objeto_retorno = Consultar(list_id_documento);
 
+                if (objeto_retorno.Count() == 1)
+                {
+                    var item = objeto_retorno[0];
+                    if (item.IntEstado == 300 && transaccion.IntOpcionImpresion == 2)
+                    {
+                        try
+                        {
+                            string urlPdf = item.StrRutaPDF;
+                            string nombreArchivo = $"Factura_{item.IdSeguridad}.pdf";
+                            string carpetaDestino = context.TblEmpresas.Where(x => x.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).Select(x => x.StrRutaDocumentos).FirstOrDefault();
+                            string ruta = String.Format(@"{0}\{1}\{2}\cia{3}\emp{4}\{5}\{6}\{7}", carpetaDestino, "dms", autenticacion.Empresa_Identificacion, autenticacion.Codigo_Cia, autenticacion.App_Parametros.UsuarioCodigoEmpresa, "documentos", autenticacion.App_Usuario, transaccion.IntFormatoFactura);
+
+                            // Verificar y crear la carpeta si no existe
+                            if (!Directory.Exists(ruta))
+                            {
+                                Directory.CreateDirectory(ruta);
+                            }
+
+                            string rutaDestino = Path.Combine(ruta, nombreArchivo);
+
+                            using (WebClient client = new WebClient())
+                            {
+                                client.DownloadFile(urlPdf, rutaDestino);
+                            }
+                        }
+                        catch (Exception)
+                        {
+
+                        }
+                    }
+                }
 
 			}
 			catch (Exception e)

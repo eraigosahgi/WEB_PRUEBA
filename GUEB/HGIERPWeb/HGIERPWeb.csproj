@@ -3713,9 +3713,12 @@
     <Content Include="Views\Pages\General\ProcesosCartera.html" />
     <Content Include="Views\Pages\General\ProcesosGenerales.html" />
     <Content Include="Views\Pages\General\ProcesosPedidos.html" />
+    <Content Include="Views\Pages\General\PuntoDeVenta_F4Ccosto.html" />
     <Content Include="Views\Pages\General\PuntoDeVenta_F4Colores.html" />
     <Content Include="Views\Pages\General\PuntoDeVenta_F4Lotes.html" />
     <Content Include="Views\Pages\General\PuntoDeVenta_F4Productos.html" />
+    <Content Include="Views\Pages\General\PuntoDeVenta_F4SubCcosto.html" />
+    <Content Include="Views\Pages\General\PuntoDeVenta_F4Sucursales.html" />
     <Content Include="Views\Pages\General\PuntoDeVenta_F4Tallas.html" />
     <Content Include="Views\Pages\General\Reportes\Administrativo\ADRCostos.html" />
     <Content Include="Views\Pages\General\Reportes\Administrativo\ADRDocumentos.html" />

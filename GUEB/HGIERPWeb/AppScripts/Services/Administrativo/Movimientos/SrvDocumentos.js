@@ -171,8 +171,8 @@
     }
     //**********************************************************************************************************************************************************
     //Guardar Detalle del Documento
-    this.GuardarDetalle = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+    this.GuardarDetalle = function (datos, obtiene_detalle) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Insertar?obtiene_detalle=' + obtiene_detalle, data: datos, method: 'Post' }).then(function (response) {
             return response.data;
             imagen_de_carga = true;
         }, function (response) {

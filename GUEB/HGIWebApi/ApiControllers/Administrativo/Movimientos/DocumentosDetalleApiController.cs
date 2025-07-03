@@ -93,7 +93,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         [JwtAuthentication]
         [HttpPost]
         [Route("api/DocumentosDetalle/Insertar")]
-        public HttpResponseMessage Insertar(TblDetalleDocumentos TblDocumentosDetalle)
+        public HttpResponseMessage Insertar(TblDetalleDocumentos TblDocumentosDetalle, bool obtiene_detalle = true)
         {
 
             try
@@ -115,7 +115,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 //Guardamos registro
                 TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
-                _detalle.Insertar(TblDocumentosDetalle);
+                _detalle.Insertar(TblDocumentosDetalle, obtiene_detalle);
 
                 //_detalle.ConsultarPorCodigo();
 

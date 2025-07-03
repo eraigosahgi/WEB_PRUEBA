@@ -8769,7 +8769,7 @@ var datos_opcionesImpresion = [
     },
     {
         Codigo: 2,
-        Descripcion: 'Imprisión directa',
+        Descripcion: 'Impresión directa',
     },
 ]
 

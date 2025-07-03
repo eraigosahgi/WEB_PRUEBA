@@ -277,11 +277,11 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (string.IsNullOrWhiteSpace(objeto.IntBodegaDes))
                     objeto.IntBodegaDes = "0";
                 //objeto.IntCaja = "0";
-                objeto.StrCCosto = (!string.IsNullOrWhiteSpace(objeto.StrCCosto) || !objeto.StrCCosto.Equals("0")) ? objeto.StrCCosto : "0";
-                objeto.StrSubCCosto = (!string.IsNullOrWhiteSpace(objeto.StrSubCCosto) || !objeto.StrSubCCosto.Equals("0")) ? objeto.StrSubCCosto : "0";
-                objeto.StrSucursal = (!string.IsNullOrWhiteSpace(objeto.StrSucursal) || !objeto.StrSucursal.Equals("0")) ? objeto.StrSucursal : "0";
+                objeto.StrCCosto = (!string.IsNullOrWhiteSpace(objeto.StrCCosto)) ? objeto.StrCCosto : "0";
+                objeto.StrSubCCosto = (!string.IsNullOrWhiteSpace(objeto.StrSubCCosto)) ? objeto.StrSubCCosto : "0";
+                objeto.StrSucursal = (!string.IsNullOrWhiteSpace(objeto.StrSucursal)) ? objeto.StrSucursal : "0";
                 objeto.StrCampo1 = "0";
-                objeto.StrClase = (!string.IsNullOrWhiteSpace(objeto.StrClase) || !objeto.StrClase.Equals("0")) ? objeto.StrClase : "0";
+                objeto.StrClase = (!string.IsNullOrWhiteSpace(objeto.StrClase)) ? objeto.StrClase : "0";
                 objeto.StrLocal = "0";
                 objeto.StrFacturaECufe = "0";
                 objeto.IntPasoCupo = 0;
@@ -345,6 +345,10 @@ namespace HGICtrlAdministrativo.Movimientos
                         {
                             throw new ApplicationException("Documento temporal no es valido");
                         }
+
+                        objeto.StrTercero = (string.IsNullOrEmpty(objeto.StrTercero)) ? transaacion.StrTerceroDef : objeto.StrTercero;
+                        objeto.IntDocRef = (!string.IsNullOrEmpty(objeto.IntDocRef)) ? objeto.IntDocRef : "0";
+
                     }
                 }
 
@@ -587,7 +591,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     string mensaje_dian = string.Empty;
                     try
                     {
-                        Enviar_documentos.Fe_Enviar(list_id_documento, trans);
+                        _ctrl_doce.Enviar_FE(list_id_documento, trans.IntIdTransaccion);
 
                         TblFacturaE objeto_retorno_FE = _ctrl_doce.ConsultarPorCodigo(doc_idSeguridad);
 
@@ -2807,10 +2811,10 @@ namespace HGICtrlAdministrativo.Movimientos
             }
 
             //Se agrega orden al proceso de actualización ya que se pierde el orden real[601757]
-            foreach (TblDetalleDocumentos item in objeto.TblDetalleDocumentos.OrderBy(x => x.IntId))
-            {
-                _detalle.Actualizar(item);
-            }
+            //foreach (TblDetalleDocumentos item in objeto.TblDetalleDocumentos.OrderBy(x => x.IntId))
+            //{
+            //    _detalle.Actualizar(item);
+            //}
 
             //Proceso Inventario
             Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
