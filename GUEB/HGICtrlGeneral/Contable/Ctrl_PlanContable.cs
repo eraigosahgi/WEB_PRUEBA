@@ -719,5 +719,146 @@ namespace HGICtrlGeneral.Contable
         }
 
 
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la cuenta PCGA con el código y el estado 
+        /// </summary>
+        /// <param name="cuentaPCGA">cuentaPCGA</param>
+        /// <param name="estado">estado</param>
+        /// <returns>Cuenta PCGA con el código y el estado</returns>
+        TblPlanContablePCGA ConsultarPCGA(string cuentaPCGA, short estado)
+        {
+            try
+            {
+                TblPlanContablePCGA datos = (from item in context.TblPlanContablePCGA
+                                             where (item.StrIdCuenta.Equals(cuentaPCGA) || cuentaPCGA.Equals("*"))
+                                                     && item.IntEstado == estado                             
+                                                 select item).FirstOrDefault();
+
+                return datos;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException("Error al consultar el detalle del documento.", excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la cuenta NIIF con el código y el estado 
+        /// </summary>
+        /// <param name="cuentaNIIF">cuentaNIIF</param>
+        /// <param name="estado">estado</param>
+        /// <returns>Cuenta NIIF con el código y el estado</returns>
+        TblPlanContableNIIF ConsultarNIIF(string cuentaNIIF, short estado)
+        {
+            try
+            {
+                TblPlanContableNIIF datos = (from item in context.TblPlanContableNIIF
+                                             where (item.StrIdCuenta.Equals(cuentaNIIF) || cuentaNIIF.Equals("*"))
+                                                     && item.IntEstado == estado
+                                             select item).FirstOrDefault();
+
+                return datos;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException("Error al consultar el detalle del documento.", excepcion);
+            }
+        }
+
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida si la cuenta PCGA esta con el estado 1
+        /// </summary>
+        /// <param name="cuentaPCGA">cuentaPCGA</param>
+        /// <param name="estado">estado</param>
+        /// <returns>Cuenta PCGA esta con el estado 1</returns>
+        public TblPlanContablePCGA ValidarExistenciaPCGA(string cuentaPCGA, short estado)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(cuentaPCGA))
+                throw new ApplicationException("No se encontró la cuenta cuentaPCGA.");
+
+            TblPlanContablePCGA validacion_cuentaPCGA = ConsultarPCGA(cuentaPCGA, estado);
+
+            if (validacion_cuentaPCGA.IntEstado != 1)
+                throw new ApplicationException("No se encontró el estado.");
+
+            return validacion_cuentaPCGA;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException("Error al consultar el detalle del documento.", excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida si la cuenta NIIF esta con el estado 1
+        /// </summary>
+        /// <param name="cuentaNIIF">cuentaNIIF</param>
+        /// <param name="estado">estado</param>
+        /// <returns>Cuenta NIIF esta con el estado 1</returns>
+        public TblPlanContableNIIF ValidarExistenciaNIIF(string cuentaNIIF, short estado)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(cuentaNIIF))
+                    throw new ApplicationException("No se encontró la cuenta cuentaPCGA.");
+
+                TblPlanContableNIIF validacion_cuentaNIIF = ConsultarNIIF(cuentaNIIF, estado);
+
+                if (validacion_cuentaNIIF.IntEstado != 1)
+                    throw new ApplicationException("No se encontró el estado.");
+
+                return validacion_cuentaNIIF;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException("Error al consultar el detalle del documento.", excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida que la cuenta PCGA sea de nivel detalle
+        /// </summary>
+        /// <param name="numero_cuenta">numero_cuenta</param>
+        /// <returns>Indica si es cuenta de nivel detalle (true) o no (false)</returns>
+        //public bool ValidarNivelDetalle(string numero_cuenta)
+        //{
+        //    try
+        //    {
+        //        if (numero_cuenta.Equals("0") || numero_cuenta.Equals("="))
+        //            return true;
+        //        else if (string.IsNullOrWhiteSpace(numero_cuenta))
+        //            return false;
+        //        else if (numero_cuenta.Length == 1)
+        //            return false;
+
+        //        var cuenta = from pcga in this.context.QryPlanContableNDPCGA
+        //                     where pcga.Cuenta.Equals(numero_cuenta)
+        //                     select pcga;
+
+        //        if (cuenta.Any())
+        //            return false;
+        //        else
+        //            return true;
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+        //    }
+        //}
+        
+        #endregion
+
+        #endregion
     }
 }

@@ -186,32 +186,7 @@ namespace HGICtrlAdministrativo.Productos
 
             return datos;
         }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de clase o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Lista de TblClases</returns>
-        public List<TblClases> ConsultarCodigo(string codigo)
-        {
-            try
-            {
-                if (string.IsNullOrEmpty(codigo))
-                    throw new ApplicationException("No se encontró el código.");
-
-                var datos = (from item in context.TblClases
-                             where (item.StrIdClase.Equals(codigo) || codigo.Equals("*"))
-                             select item).ToList();
-
-                return datos;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
+        
         /// <summary>
         /// Obtener lista Clases
         /// </summary>
@@ -245,6 +220,33 @@ namespace HGICtrlAdministrativo.Productos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de clase o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblClases</returns>
+        public List<TblClases> ConsultarCodigo(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(codigo))
+                    throw new ApplicationException("No se encontró el código.");
+
+                var datos = (from item in context.TblClases
+                             where (item.StrIdClase.Equals(codigo) || codigo.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion 
 
     }
 }

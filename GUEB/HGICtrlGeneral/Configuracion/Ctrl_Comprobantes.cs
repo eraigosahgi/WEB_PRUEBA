@@ -261,12 +261,39 @@ namespace HGICtrlGeneral.Configuracion
 
 
 
-		#endregion
+        #endregion
 
-		#region Convertir
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los datos de un comprobante
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_comprobante">codigo_comprobante</param>
+        /// <returns>Datos del comprobante</returns>
+        public TblComprobantes Consultar(int codigo_empresa, string codigo_comprobante)
+        {
+            try
+            {
+                var _comprobante = from comprobante in context.TblComprobantes
+                                   where comprobante.IntEmpresa == codigo_empresa
+                                   && comprobante.StrIdComprobante.Equals(codigo_comprobante)
+                                   select comprobante;
+
+                return _comprobante.FirstOrDefault();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+        #region Convertir
 
 
-		public TblComprobantes Convertir(TblComprobantes objeto)
+        public TblComprobantes Convertir(TblComprobantes objeto)
 		{
 			try
 			{

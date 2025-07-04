@@ -11,6 +11,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using HGIData.HGIServiciosWeb; 
 
 namespace HGIWebApi.ApiControllers.SeguimientoGps
 {
@@ -20,6 +21,32 @@ namespace HGIWebApi.ApiControllers.SeguimientoGps
         private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.SmartSeguimientoGps };
 
         #region Servicios web
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/SeguimientoGps/Crear")]
+        public HttpResponseMessage Crear(List<HGIData.HGIServiciosWeb.SeguimientoGps> seguimientos)
+        {
+            try
+            {
+                if (seguimientos == null)
+                    throw new ArgumentException("La petición se encuentra vacía.");
+                if (seguimientos.Count() == 0)
+                    throw new ArgumentException(string.Format("No se encontraron datos."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_SeguimientoGps ctrl_SeguimientoGps = new Ctrl_SeguimientoGps(auth);
+                List<HGIData.HGIServiciosWeb.SeguimientoGps> lista_seguimientos = ctrl_SeguimientoGps.Crear(seguimientos);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_seguimientos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/SeguimientoGps/Obtener")]

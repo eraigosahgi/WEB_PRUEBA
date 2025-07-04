@@ -1290,7 +1290,7 @@ namespace HGICtrlGeneral.Configuracion
             {
                 var _transaccion = (from transaccion in context.TblTransacciones
                                     where transaccion.IntEmpresa == codigo_empresa
-                                    && transaccion.IntIdTransaccion.Equals(codigo_transaccion)
+                                    && (transaccion.IntIdTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
                                     select transaccion).FirstOrDefault();
 
                 if (_transaccion == null)

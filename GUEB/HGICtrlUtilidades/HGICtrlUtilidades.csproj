@@ -118,6 +118,7 @@
     <Compile Include="Enumerables\DatosFijos\DocRefDian.cs" />
     <Compile Include="Enumerables\DatosFijos\DocRefDianFecha.cs" />
     <Compile Include="Enumerables\DatosFijos\EstadosProcesoPagosE.cs" />
+    <Compile Include="Enumerables\DatosFijos\IntervaloCuotas.cs" />
     <Compile Include="Enumerables\DatosFijos\Maestros.cs" />
     <Compile Include="Enumerables\DatosFijos\ParametrosProductoMovil.cs" />
     <Compile Include="Enumerables\DatosFijos\PlantillaCorreo.cs" />

@@ -1,4 +1,6 @@
 ﻿using HGICtrlGeneral;
+using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Localizacion;
 using HGICtrlNomina.Configuracion;
 using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
@@ -22,7 +24,7 @@ namespace HGICtrlNomina.Novedades
         public Ctrl_NovedadesG(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
         #endregion
-        
+
         #region Consultar
         /// <summary>
         /// Obtiene todos los datos
@@ -70,7 +72,7 @@ namespace HGICtrlNomina.Novedades
             return novedad;
         }
         #endregion
-        
+
         /// <summary>
         /// Crear
         /// </summary>
@@ -150,7 +152,7 @@ namespace HGICtrlNomina.Novedades
         }
 
         #endregion Actualizar
-        
+
         #region Eliminar
         /// <summary>
         /// Eliminar
@@ -198,7 +200,7 @@ namespace HGICtrlNomina.Novedades
                 Concepto conceptos = new Concepto();
                 Ctrl_Empleados ctrl_Empleados = new Ctrl_Empleados(autenticacion);
                 Ctrl_Conceptos ctrl_Conceptos = new Ctrl_Conceptos(autenticacion);
-                
+
                 novedad.Ano = _objeto.IntAno;
                 novedad.Periodo = _objeto.IntPeriodo;
                 novedad.CodigoEmpleado = _objeto.StrEmpleado;
@@ -221,7 +223,7 @@ namespace HGICtrlNomina.Novedades
                     novedad.Empleado = new_empleados.Convertir(ctrl_Empleados.Consultar(_objeto.StrEmpleado));
 
                 if (!string.IsNullOrWhiteSpace(_objeto.StrConcepto) && objeto_completo)
-                    novedad.Concepto = conceptos.Convertir(ctrl_Conceptos.Consultar( _objeto.StrConcepto));
+                    novedad.Concepto = conceptos.Convertir(ctrl_Conceptos.Consultar(_objeto.StrConcepto));
 
                 return novedad;
             }
@@ -283,6 +285,82 @@ namespace HGICtrlNomina.Novedades
         #region Servicios Web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de novedades
+        /// </summary>
+        /// <param name="novedades">novedades</param>
+        /// <returns>Lista de novedades</returns>
+        public List<Novedad> Agregar(List<Novedad> novedades)
+        {
+            try
+            {
+                foreach (var item in novedades)
+                {
+                    try
+                    {
+                        TblNovedadesG novedades_grales = Agregar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return novedades;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega el objeto noveda a la base de datos
+        /// </summary>
+        /// <param name="novedad">novedad</param>
+        /// <returns>TblNovedadesG</returns>
+        public TblNovedadesG Agregar(Novedad novedad)
+        {
+            try
+            {
+                // valida si el objeto empleado viene con datos y asigna el código del mismo al objeto principal
+                if (novedad.Empleado != null && string.IsNullOrWhiteSpace(novedad.CodigoEmpleado))
+                    novedad.CodigoEmpleado = novedad.Empleado.Codigo;
+
+                // valida si el objeto concepto viene con datos y asigna el id del mismo al objeto principal
+                if (novedad.Concepto != null)
+                    novedad.CodigoConcepto = novedad.Concepto.IdConcepto;
+
+                // valida los datos de la novedad general
+                novedad = Validar(novedad, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblNovedadesG novedad_gral = Convertir(novedad, true);
+
+                //Ctrl_CalendarioNom ctrl_CalendarioNom = new Ctrl_CalendarioNom(autenticacion);
+                               
+                //novedad_gral.TblCalendarioNom = ctrl_CalendarioNom.Consultar(novedad_gral.IntAno, novedad_gral.IntPeriodo);
+
+                //if (novedad_gral.DatFechaInicial == DateTime.MinValue)
+                //    novedad_gral.DatFechaInicial = novedad_gral.DatFecha;
+
+                //if (novedad_gral.DatFechaFinal == DateTime.MinValue)
+                //    novedad_gral.DatFechaFinal = DateTime.Now.AddDays(5);
+
+                // inserta el registro en la base de datos
+                this.Add(novedad_gral);
+
+                return novedad_gral;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de las novedades generales de los empleados
         /// </summary>
         /// <param name="ano">ano</param>
@@ -304,15 +382,15 @@ namespace HGICtrlNomina.Novedades
                 short.TryParse(periodo, out id_periodo);
 
                 var novedades = (from novedad in context.TblNovedadesG
-                                where (novedad.IntAno == id_ano || ano.Equals("*"))
-                                && (novedad.IntPeriodo == id_periodo || periodo.Equals("*"))
-                                && (novedad.StrConcepto.Equals(concepto) || concepto.Equals("*"))
-                                && (novedad.StrEmpleado.Equals(empleado) || empleado.Equals("*"))
-                                && (novedad.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
-                                && (novedad.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
-                                && (novedad.StrSubCCosto.Equals(subcentro_costo) || subcentro_costo.Equals("*"))
-                                orderby novedad.StrEmpleado
-                                select novedad).ToList();
+                                 where (novedad.IntAno == id_ano || ano.Equals("*"))
+                                 && (novedad.IntPeriodo == id_periodo || periodo.Equals("*"))
+                                 && (novedad.StrConcepto.Equals(concepto) || concepto.Equals("*"))
+                                 && (novedad.StrEmpleado.Equals(empleado) || empleado.Equals("*"))
+                                 && (novedad.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                 && (novedad.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
+                                 && (novedad.StrSubCCosto.Equals(subcentro_costo) || subcentro_costo.Equals("*"))
+                                 orderby novedad.StrEmpleado
+                                 select novedad).ToList();
 
                 return novedades;
             }
@@ -321,6 +399,52 @@ namespace HGICtrlNomina.Novedades
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Validar la información de la novedad general
+        /// </summary>
+        /// <param name="novedad">datos de la novedad general</param>
+        /// <param name="operacion">indica el tipo de operación en base de datos</param>
+        public Novedad Validar(Novedad novedad, Crud operacion)
+        {
+            // valida el objeto recibido
+            if (novedad == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "novedad", "Novedad"));
+
+            // valida si el período esta abierto (0)
+            Ctrl_Calendario _calendario = new Ctrl_Calendario(autenticacion);
+
+            if (_calendario.PeriodoGuardado(autenticacion.App_Parametros.UsuarioCodigoEmpresa, novedad.Ano, novedad.Periodo, (short)ConexionDatosHGInet.HGInet.Version.ObtenerIdAplicacion("HGInet Nómina")))
+                throw new ApplicationException(string.Format("El período {0} de {1} se encuentra guardado; el registro no se creó.", novedad.Periodo, novedad.Ano));
+
+            // valida la existencia y estado del empleado
+            Ctrl_Empleados _empleado = new Ctrl_Empleados(autenticacion);
+            _empleado.ValidarExistenciaEmpleados(novedad.CodigoEmpleado, novedad.Sucursal, novedad.CentroCosto, "1");
+
+            // valida la existencia del concepto
+            Ctrl_Conceptos _concepto = new Ctrl_Conceptos(autenticacion);
+            _concepto.ValidarExistenciaConcepto(novedad.CodigoConcepto);
+
+            // valida la existencia del contrato del empleado            
+            // valida la existencia del documento de la novedad
+            // valida la existencia de la sucursal
+            Ctrl_Sucursales ctrl_Sucursales = new Ctrl_Sucursales(autenticacion);
+            ctrl_Sucursales.ValidarExistenciaSucursales(novedad.Sucursal);
+
+            // valida la existencia del centro de costo
+            Ctrl_CentrosCostos ctrl_CentrosCostos = new Ctrl_CentrosCostos(autenticacion);
+            ctrl_CentrosCostos.ValidarExistenciaCentroCosto(novedad.CentroCosto);
+
+            // valida la existencia del subcentro de costo
+            Ctrl_SubcentrosCostos ctrl_SubcentrosCostos = new Ctrl_SubcentrosCostos(autenticacion);
+            ctrl_SubcentrosCostos.ValidarExistenciaSubcentrosCostos(novedad.SubcentroCosto);
+
+            return novedad;
+        }
+
+        #endregion
 
         #endregion
 

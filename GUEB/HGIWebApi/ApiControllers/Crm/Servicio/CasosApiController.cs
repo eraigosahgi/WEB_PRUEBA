@@ -884,6 +884,57 @@ namespace HGIWebApi.ApiControllers
         #endregion
 
         #region Servicios web
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Casos/Crear")]
+        public HttpResponseMessage Crear(List<Casos> datos_registros)
+        {
+            try
+            {
+                if (datos_registros == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (datos_registros.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_Casos ctrl_Casos = new Ctrl_Casos(auth);
+                List<Casos> lista_registros = ctrl_Casos.Agregar(datos_registros);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Casos/CrearActividades")]
+        public HttpResponseMessage CrearActividades(List<ActividadCasos> datos_registros)
+        {
+            try
+            {
+                if (datos_registros == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (datos_registros.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_DetalleEventos ctrl_DetalleEventos = new Ctrl_DetalleEventos(auth);
+                List<ActividadCasos> lista_registros = ctrl_DetalleEventos.Agregar(datos_registros);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
 
         [JwtAuthentication]
         [HttpGet]

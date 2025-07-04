@@ -260,7 +260,6 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			}
 		}
 
-
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/ConDocumentos/Insertar")]
@@ -325,8 +324,6 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 
 		}
 
-
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConDocumentos/DuplicarComprobante")]
@@ -390,7 +387,6 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			}
 
 		}
-
 
 		[JwtAuthentication]
 		[HttpPut]
@@ -481,7 +477,57 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 		}
 
         #region Servicios web
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/DocumentosContables/Crear")]
+        public HttpResponseMessage Crear(List<DocumentoContable> documentos_contables)
+        {
+            try
+            {
+                if (documentos_contables == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_contables.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
 
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_ConDocumentos ctrl_ConDocumentos = new Ctrl_ConDocumentos(auth);
+                List<DocumentoContable> lista_documentos = ctrl_ConDocumentos.Agregar(documentos_contables);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_documentos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/DocumentosContables/CrearDetalle")]
+        public HttpResponseMessage CrearDetalle(List<DocumentoContableDetalle> documentos_contables_detalle)
+        {
+            try
+            {
+                if (documentos_contables_detalle == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_contables_detalle.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_ConDocumentosDetalle ctrl_ConDocumentosDetalle = new Ctrl_ConDocumentosDetalle(auth);
+                List<DocumentoContableDetalle> lista_documentos = ctrl_ConDocumentosDetalle.Agregar(documentos_contables_detalle);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_documentos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/DocumentosContables/Obtener")]

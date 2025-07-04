@@ -2,6 +2,7 @@
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -447,7 +448,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
         }
 
         #endregion
@@ -468,7 +468,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 Ctrl_Bodegas ctrl_Bodegas = new Ctrl_Bodegas(auth);
                 List<TblBodegas> datos = ctrl_Bodegas.ConsultarCodigo(codigo);
 
-                List<HGIData.HGIServiciosWeb.Bodega> resultado = (from item in datos select HGIData.HGIServiciosWeb.Bodega.Convertir(item)).ToList();
+                Bodega new_bodega = new Bodega();
+                List<Bodega> resultado = (from item in datos select new_bodega.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -478,6 +479,28 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Bodegas/ObtenerPorUsuario")]
+        public HttpResponseMessage ObtenerPorUsuario(string codigo_usuario)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Bodegas ctrl_Bodegas = new Ctrl_Bodegas(auth);
+                List<Bodega> lista_bodegas = ctrl_Bodegas.ObtenerPorUsuario(codigo_usuario, auth.App_Parametros.UsuarioCodigoEmpresa.ToString());
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_bodegas);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         #endregion
 
     }

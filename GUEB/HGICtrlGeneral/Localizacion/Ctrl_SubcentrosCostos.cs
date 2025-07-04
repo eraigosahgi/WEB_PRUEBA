@@ -156,25 +156,7 @@ namespace HGICtrlGeneral.Localizacion
 
 			return datos;
 		}
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de los sub centros de costos o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Lista de TblSubCCosto</returns>
-        public List<TblSubCCosto> ConsultarCodigo(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
-
-            var datos = (from item in context.TblSubCCosto
-                         where (item.StrIdSubCCosto.Equals(codigo) || codigo.Equals("*")
-                         && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-                         select item).ToList();
-
-            return datos;
-        }
-
+        
         /// <summary>
         /// Obtener lista Subcentros de costo
         /// </summary>
@@ -226,6 +208,27 @@ namespace HGICtrlGeneral.Localizacion
             else
                 throw new ApplicationException("El tercero no existe o no está activo.");
         }
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los sub centros de costos o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblSubCCosto</returns>
+        public List<TblSubCCosto> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblSubCCosto
+                         where (item.StrIdSubCCosto.Equals(codigo) || codigo.Equals("*")
+                         && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                         select item).ToList();
+
+            return datos;
+        }
+        #endregion 
 
     }
 }

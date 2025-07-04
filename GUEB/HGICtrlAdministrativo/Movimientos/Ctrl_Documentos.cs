@@ -25,7 +25,12 @@ using HGICtrlUtilidades.Recursos;
 using HGIData.HGIServiciosWeb;
 using HGInetControladores;
 using Newtonsoft.Json;
-
+using HGICtrlAdministrativo.SeguimientoGPS;
+using HGICtrlGeneral.Localizacion;
+using HGICtrlUtilidades.Enumerables.DatosFijos;
+using System.Reflection;
+using TblDocumentosModelo = HGIData.Modelo.TblDocumentos;
+using TblDocumentosConexion = ConexionDatosHGInet.TblDocumentos;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -4404,45 +4409,209 @@ namespace HGICtrlAdministrativo.Movimientos
         #region Servicios web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
-        /// Envía el PDF del documento
+        /// Insertar los documentos en la base de datos
         /// </summary>
-        /// <param name="codigo_transaccion">codigo_transaccion</param>
-        /// <param name="numero_documento">numero_documento</param>
-        /// <param name="correo_destino">correo_destino</param>
-        /// <returns></returns>
-        public string EnviarMailDocumento(string codigo_transaccion, int numero_documento, string correo_destino)
+        /// <param name="documentos"></param>
+        /// <returns>Datos de los documentos creados</returns>
+        public List<Documento> Agregar(List<Documento> documentos)
         {
+            Documento _documento = new Documento();
+            List<Documento> docs_retorno = new List<Documento>();
             try
             {
-                // Obtiene transacción
-                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-                short tipoTransaccion = 1;
+                foreach (var item in documentos)
+                {
+                    Cl_RegistroLog.EscribirLog(new ApplicationException("Proceso documento: -EnviarDIAN: " + item.EnviarDIAN + " -EnvioDianAsincrono: " + item.EnvioDianAsincrono), MensajeCategoria.Auditoria, MensajeTipo.Ninguno, MensajeAccion.ninguna);
 
-                // Valida la transacción de tipo documento
-                TblTransacciones tbl_transaccion = _transaccion.Validar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, codigo_transaccion, tipoTransaccion);
+                    bool agrego_documento = false;
 
-                // Obtiene documento desde tu modelo
-                TblDocumentos tbl_documento = ObtenerDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, codigo_transaccion, numero_documento);
-                if (tbl_documento == null)
-                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el Documento", numero_documento));
+                    try
+                    {
+                        _documento = item;
 
-                // Configuración adicional
-                HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(
-                    HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos,
-                    autenticacion.Empresa_Identificacion,
-                    autenticacion.Codigo_Cia,
-                    autenticacion.App_Parametros.UsuarioCodigoEmpresa,
-                    Cl_Dms.DmsTipo.Documento,
-                    true);
+                        TblDocumentos tmp_documento = null;
 
-                HGICtrlGeneral.Cl_VariablesGlobales.MostrarBarraEstado = false;
-                ConexionDatosHGInet.TblTransacciones tbl_transacciones = ConvertToConexionDatosHGInet(tbl_transaccion);
+                        // genera el id de seguridad si no lo envían
+                        if (item.IdSeguridad == null || item.IdSeguridad == Guid.Empty)
+                            item.IdSeguridad = Guid.NewGuid();
+                        else
+                        {
+                            //tmp_documento = Obtener<TblDocumentos>("IdSeguridad", item.IdSeguridad);
+                            tmp_documento = ObtenerIdSeguridad(item.IdSeguridad);
 
-                // Invoca el método de envío
-                ObjVariablesGlobales obj_variables_globales = null;
-                //Cl_FuncionesGenerales.EnviarMailDocumento(tbl_documento, tbl_transacciones, correo_destino, ref obj_variables_globales);
+                            //if (tmp_documento != null)
+                            //    tmp_documento.GenericDetach<TblDocumentos>();
+                        }
 
-                return correo_destino;
+                        //valida si el documento existe y lo agrega 
+                        if (tmp_documento == null)
+                            // agrega el encabezado del documento
+                            tmp_documento = Agregar(item);
+                        else
+                        {
+                            //Valida si el objeto enviado es igual al que se tiene en la BD
+                            if (!tmp_documento.IntTransaccion.Equals(item.Transaccion))
+                                throw new ApplicationException("El documento no coincide con la transacción enviada");
+                            else if (tmp_documento.IntEmpresa != item.Empresa)
+                                throw new ApplicationException("El documento no coincide con la empresa enviada");
+
+                            //Asigna el numero del documento de BD al enviado
+                            item.Numero = tmp_documento.IntDocumento;
+
+                            //valida si el documento ya se encuentra sincronizado a la dian.
+                            ValidarEstadoDian(tmp_documento.IntTransaccion, tmp_documento.IntDocumento, tmp_documento.IntAno, tmp_documento.IntPeriodo);
+
+                            //Se actualiza la demas informacion segun objeto enviado
+                            tmp_documento = Actualizar(item);
+
+                            //Elimino detalle que tengo para ingresar informacion del objeto enviado
+                            Ctrl_DocumentosDetalle _detalle_documento = new Ctrl_DocumentosDetalle(autenticacion);
+
+                            _detalle_documento.Eliminar(tmp_documento.IntEmpresa, tmp_documento.IntTransaccion, tmp_documento.IntDocumento, "*");
+
+                        }
+
+                        agrego_documento = true;
+
+                        Ctrl_Transacciones transaccion = new Ctrl_Transacciones(autenticacion);
+
+                        TblTransacciones tran_doc = transaccion.ConsultarTransaccion(item.Empresa, item.Transaccion);
+
+                        if (tran_doc != null)
+                        {
+                            if (tran_doc.IntManCuotas == 1)
+                            {
+                                Ctrl_DocumentosCuotas cuotas = new Ctrl_DocumentosCuotas(autenticacion);
+                                item.CuotasDocumento = cuotas.CuotasDocumento(item);
+                            }
+
+                            // actualiza el número consecutivo del documento
+                            item.Numero = tmp_documento.IntDocumento;
+
+                            // agrega los detalles del documento
+                            if (item.DocumentoDetalle != null && item.DocumentoDetalle.Any())
+                            {
+                                Ctrl_DocumentosDetalle _detalle_documento = new Ctrl_DocumentosDetalle(autenticacion);
+
+                                // agrega los detalles del documento
+                                item.DocumentoDetalle = _detalle_documento.Agregar(item.Numero, item.DocumentoDetalle, tran_doc, item.Tercero, Convert.ToDouble(item.PorcentajeDescuento), true, _documento.Vinculado);
+                            }
+
+                            //agrega las formas de pago del documento una vez se halla procesado.
+                            if (item.FormaPago != null && item.FormaPago.Any())
+                            {
+                                Ctrl_DocumentoDetallePago _forma_pago = new Ctrl_DocumentoDetallePago(autenticacion);
+                                //Valida si la transacción es de tipo punto de venta y agrega las formas de pago del documento
+                                if (tran_doc.IntPuntoVenta == 1)
+                                {
+                                    item.FormaPago = _forma_pago.Agregar(tmp_documento.IntTransaccion, tmp_documento.IntDocumento, item.FormaPago);
+                                }
+                            }
+
+                            TblDocumentos doc_procesado = new TblDocumentos();
+
+                            //Totaliza y realiza los procesos auxiliares del documento, envia email.
+                            doc_procesado = ProcesoDocumento(tmp_documento, agrego_documento, _documento.EnviaEmail, tran_doc, item.EnviarDIAN, item.EnvioDianAsincrono);
+
+                            //Añade el documento procesado a la lista de retorno
+                            Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(autenticacion);
+                            Documento doc_retorno = ctrl_Documentos.ConvertirWS(doc_procesado);
+
+                            if (doc_retorno.DocumentoDetalle == null)
+                            {
+                                doc_retorno.DocumentoDetalle = item.DocumentoDetalle;
+                            }
+
+
+                            if (doc_retorno.FormaPago == null)
+                            {
+                                doc_retorno.FormaPago = item.FormaPago;
+                            }
+
+                            //Valida si el documento trae trazas de seguimiento y las almacena en base de datos
+                            try
+                            {
+                                if (item.TrazasGPS != null)
+                                {
+                                    if (item.TrazasGPS.Count > 0)
+                                    {
+                                        Ctrl_SeguimientoGps clase_gps = new Ctrl_SeguimientoGps(autenticacion);
+
+                                        for (int i = 0; i < item.TrazasGPS.Count; i++)
+                                        {
+                                            item.TrazasGPS[i].Transaccion = doc_retorno.Transaccion;
+                                            item.TrazasGPS[i].Documento = doc_retorno.Numero;
+                                        }
+
+                                        doc_retorno.TrazasGPS = clase_gps.Crear(item.TrazasGPS);
+                                    }
+                                }
+                            }
+                            catch (Exception) { }
+
+                            docs_retorno.Add(doc_retorno);
+                        }
+
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+
+                        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.Servicio, MensajeTipo.Error, MensajeAccion.creacion);
+
+                        context = null;
+                        // proceso para eliminar la informacion del documento si presenta error después de agregar encabezado
+                        try
+                        {
+                            if (agrego_documento)
+                                RollBackDocumento(_documento);
+                        }
+                        catch (Exception excepcion_roll)
+                        {
+                            error.Mensaje = string.Format("{0}  Error al realizar RollBack del Documento: {1}", error.Mensaje, excepcion_roll.Message);
+                            throw;
+                        }
+
+                        // agrega el error en los detalles del documento de pago
+                        if (item.DocumentoDetalle != null && item.DocumentoDetalle.Any())
+                        {
+                            // agrega el error cuando no se genera el encabezado del documento
+                            if (!agrego_documento)
+                            {
+                                ApplicationException error_encabezado = new ApplicationException("No se generó el documento");
+                                Error error_det = new Error(Error.CodigoError.ERROR_AGREGAR, error_encabezado);
+
+                                foreach (var itemDetalle in item.DocumentoDetalle)
+                                {
+                                    itemDetalle.Error = error_det;
+                                }
+                            }
+                        }
+
+                        //agrega el error a las formas de pago del documento si presenta error después de agregar encabezado
+                        if (item.FormaPago != null && item.FormaPago.Any())
+                        {
+                            // agrega el error cuando no se genera el encabezado del documento
+                            if (!agrego_documento)
+                            {
+                                ApplicationException error_encabezado = new ApplicationException("No se generó el documento");
+                                Error error_det = new Error(Error.CodigoError.ERROR_AGREGAR, error_encabezado);
+
+                                foreach (var itemFormaPago in item.FormaPago)
+                                {
+                                    itemFormaPago.Error = error_det;
+                                }
+                            }
+                        }
+                        docs_retorno.Add(item);
+                    }
+                }
+
+                if (docs_retorno.Count() > 0)
+                    return docs_retorno;
+                else
+                    return documentos;
             }
             catch (Exception excepcion)
             {
@@ -4450,6 +4619,146 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Insertar el documento en la base de datos
+        /// </summary>
+        /// <param name="documento">documento</param>
+        /// <returns>datos del documento de pago creado</returns>     
+        public TblDocumentos Agregar(Documento documento)
+        {
+            try
+            {
+                //    DatosDataContext nuevo_modelo = this.Model_db;
+                //    Model_db = null;
+                //Ctrl_DocumentoBD clase_documento = new DocumentoBD();
+                //clase_documento.Model_db = nuevo_modelo;
+
+                // valida que el objeto no contenga error
+                if (documento.Error != null)
+                    return ConvertirWS(documento);
+
+                // valida los datos del documento
+                documento = Validar(documento, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblDocumentos doc = ConvertirWS(documento);
+
+                // inserta el documento de pago en la base de datos
+                var flag_datos = doc;
+                this.Add(doc);
+
+                return doc;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(string.Format("Encabezado Documento - {0}", excepcion.Message), excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza el documento en la base de datos
+        /// </summary>
+        /// <param name="documento">documento</param>
+        /// <returns>Documento actualizado</returns>
+        public TblDocumentos Actualizar(Documento documento)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                if (documento.Error != null)
+                    return ConvertirWS(documento);
+
+                // valida los datos del documento
+                documento = Validar(documento, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblDocumentos doc = ConvertirWS(documento);
+
+                // actualiza el documento en la base de datos
+                //this.Editar<TblDocumentos>(doc, new string[] { "IntEmpresa", "IntTransaccion", "IntDocumento" });
+                this.context.SaveChanges();
+                return doc;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Elimina el el encabezado del documento.
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns></returns>
+        public TblDocumentos EliminarEncabezado(short empresa, string codigo_transaccion, int numero_documento)
+        {
+            try
+            {
+                TblDocumentos obj = (from documento in context.TblDocumentos
+                                     where (documento.IntDocumento == numero_documento)
+                                     && (documento.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                     && (documento.IntEmpresa == empresa)
+                                     select documento).FirstOrDefault();
+
+                if (obj != null)
+                {
+                    try
+                    {
+                        ValidarEstadoDian(obj.IntTransaccion, obj.IntDocumento, obj.IntAno, obj.IntPeriodo);
+
+                        var flag_datos = obj; 
+                        //this.Delete(obj); 
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_ELIMINAR, excepcion);
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+                }
+                else
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", numero_documento));
+
+                return obj;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene un documento por id de seguridad.
+        /// </summary>
+        /// <param name="id_seguridad">id_seguridad</param>
+        /// <returns>Documento por id de seguridad</returns>
+        public TblDocumentos ObtenerIdSeguridad(Guid id_seguridad)
+        {
+            try
+            {
+                short tipoTransaccion = 1;
+
+                TblDocumentos info_documento = (from documento in context.TblDocumentos
+                                                join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                                where documento.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                                && (documento.IdSeguridad.Equals(id_seguridad))
+                                                && (transaccion.IntCausacion == tipoTransaccion)
+                                                orderby documento.IntTransaccion, documento.IntDocumento
+                                                select documento).FirstOrDefault();
+
+                return info_documento;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los documentos por filtro
@@ -4558,7 +4867,6 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
-
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene un Documento
@@ -4609,6 +4917,41 @@ namespace HGICtrlAdministrativo.Movimientos
                                 select documento).ToList();
 
                 return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el próximo consecutivo del documento
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <returns>Consecutivo del documento</returns>
+        public int ObtenerConsecutivo(int codigo_empresa, string codigo_transaccion)
+        {
+            try
+            {
+                short tipoTransaccion = 1;
+
+                var _informe = from documento in context.TblDocumentos
+                               where documento.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && documento.IntTransaccion.Equals(codigo_transaccion)
+                               && documento.TblTransacciones.IntCausacion == tipoTransaccion
+                               orderby documento.IntDocumento descending
+                               select documento;
+
+                if (_informe.Any())
+                {
+                    int consecutivo = Convert.ToInt32(_informe.First().IntDocumento);
+
+                    return Convert.ToInt32(consecutivo + 1);
+                }
+                else
+                    return 1;
             }
             catch (Exception excepcion)
             {
@@ -5179,6 +5522,58 @@ namespace HGICtrlAdministrativo.Movimientos
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Envía el PDF del documento
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="correo_destino">correo_destino</param>
+        /// <returns></returns>
+        public string EnviarMailDocumento(string codigo_transaccion, int numero_documento, string correo_destino)
+        {
+            try
+            {
+                // Obtiene transacción
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                short tipoTransaccion = 1;
+
+                // Valida la transacción de tipo documento
+                TblTransacciones tbl_transaccion = _transaccion.Validar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, codigo_transaccion, tipoTransaccion);
+
+                // Obtiene documento desde tu modelo
+                TblDocumentos tbl_documento = ObtenerDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, codigo_transaccion, numero_documento);
+                if (tbl_documento == null)
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el Documento", numero_documento));
+
+                // Configuración adicional
+                HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(
+                    HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos,
+                    autenticacion.Empresa_Identificacion,
+                    autenticacion.Codigo_Cia,
+                    autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                    Cl_Dms.DmsTipo.Documento,
+                    true);
+
+                var documento_conexion = MapByReflection<TblDocumentos, ConexionDatosHGInet.TblDocumentos>(tbl_documento);
+                var transaccion_conexion = MapByReflection<TblTransacciones, ConexionDatosHGInet.TblTransacciones>(tbl_transaccion);
+
+                // Invoca el método de envío
+                ObjVariablesGlobales obj_variables_globales = null;
+                Cl_FuncionesGenerales.EnviarMailDocumento(
+                    documento_conexion,
+                    transaccion_conexion,
+                    correo_destino,
+                    ref obj_variables_globales);
+
+                return correo_destino;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la cantidad de ventas por rango de fechas.
         /// </summary>
         /// <param name="codigo_tercero">codigo_tercero</param>
@@ -5339,7 +5734,6 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
-
         #region Indicadores
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -5447,6 +5841,596 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         #endregion
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Totaliza y realiza los procesos auxiliares del documento y envía email.
+        /// </summary>
+        /// <param name="documento">documento</param>
+        /// <param name="agrego_documento">agrego_documento</param>
+        /// <param name="envia_email">envia_email</param>
+        /// <param name="transaccion">transaccion</param>
+        /// <returns>TblDocumentos</returns>
+        public TblDocumentos ProcesoDocumento(TblDocumentos documento, bool agrego_documento, short envia_email, TblTransacciones transaccion = null, bool enviar_dian = false, bool enviar_dian_asincrono = false)
+        {
+            try
+            {
+                // establecer conexión
+                // Cl_Conexion.Establecer(this.IdAplicativo, this.Conexion.EmpresaNit, this.CodigoEmpresa, documento.IntAno, documento.IntPeriodo, this.Usuario, this.Conexion.EmpresaServidor, this.Conexion.EmpresaBaseDatos, this.Conexion.UsuarioBaseDatos, this.Conexion.ClaveBaseDatos, this.Conexion.ModoAutenticacion.ToString());
+
+                // valida si la transacción es nula y la obtiene
+                if (transaccion == null)
+                {
+                    // obtiene la información de la transacción
+                    ObjVariablesGlobales obj_var_globales = null;
+                    DataTable Transacciones = Cl_FuncionesBD.GetTabla("TblTransacciones", documento.IntTransaccion, 0, ref obj_var_globales);
+
+                    // convierte el DataTable al objeto
+                    transaccion = ConexionDatosHGInet.Convertir.DataTableToList2<TblTransacciones>(Transacciones).FirstOrDefault();
+                }
+
+                //Si la variable envia_email y el parametro IntEmailAuto se encuentran true se envia el email, de lo contrario el email no será enviado.
+                bool envio_email_doc = false;
+
+                if (envia_email == 1 && transaccion.IntEmailAuto == 1)
+                    envio_email_doc = true;
+
+                HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos, autenticacion.Empresa_Identificacion, autenticacion.Codigo_Cia, autenticacion.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Documento, true);
+                HGICtrlGeneral.Cl_VariablesGlobales.MostrarBarraEstado = false;
+
+                Cl_FuncionesGenerales.CodRespuesta = new List<string>();
+                
+                //REPARAR EL PARAMETRO FORM()
+                ////Totaliza y realiza los procesos auxiliares del documento, envía email.
+                ObjVariablesGlobales obj_variables_globales = null;
+                //Respuesta respuesta_procesos = Cl_FuncionesGenerales.GrabarProcesosDocumento(ref documento, ref transaccion, 0, false, false, true, ref agrego_documento, envio_email_doc, transaccion.IntFormatoFactura, new Form(), false, enviar_dian, enviar_dian_asincrono, ref obj_variables_globales);
+
+                //Cl_RegistroLog.EscribirLog(new ApplicationException("Respuesta GrabarProcesosDocumento " + documento.IntTransaccion + "-" + documento.IntDocumento + ": " + respuesta_procesos.Mensaje), MensajeCategoria.Auditoria, MensajeTipo.Ninguno, MensajeAccion.ninguna);
+
+                //bool carga_excepcion = ValidarRespuesta(respuesta_procesos.IdRespuesta);
+
+                //// si se genera error en el proceso lanza la excepción
+                //if (carga_excepcion && !string.IsNullOrWhiteSpace(respuesta_procesos.Mensaje))
+                //    throw new ApplicationException(respuesta_procesos.Mensaje, respuesta_procesos.Excepcion);
+
+                //TblDocumentos tmp_documento = new TblDocumentos();
+                ////tmp_documento.GenericDetach<TblDocumentos>();
+                //tmp_documento = ObtenerIdSeguridad(documento.IdSeguridad);
+
+                TblDocumentosModelo documentoModelo = ObtenerIdSeguridad(documento.IdSeguridad);
+                TblDocumentosConexion tmp_documento = MapByReflection<TblDocumentosModelo, TblDocumentosConexion>(documentoModelo);
+
+                //Valida si la transacción es de tipo documento electrónico y si no se realiza el envio automatico a la dian desde WS para crear el registro en TblFacturaE
+                try
+                {
+                    if (enviar_dian == false && transaccion.IntTipoDocumentoElectronico != 0)
+                    {
+                        Cl_FuncionesGenerales.CreaDatosFacturaElectronica(tmp_documento, ref obj_variables_globales);
+                    }
+                }
+                catch (Exception excepcion)
+                {
+                    Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.Servicio, MensajeTipo.Error, MensajeAccion.creacion);
+                }
+
+                HGIData.Modelo.TblDocumentos tmp_documento_modelo = MapByReflection<TblDocumentosConexion, TblDocumentosModelo>(tmp_documento);
+
+                return tmp_documento_modelo;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida estado documento DIAN
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="anyo">anyo</param>
+        /// <param name="periodo">periodo</param>
+        public void ValidarEstadoDian(string codigo_transaccion, int numero_documento, int anyo, int periodo)
+        {
+            try
+            {
+                // establecer conexión
+                //Cl_Conexion.Establecer(this.IdAplicativo, this.Conexion.EmpresaNit, this.CodigoEmpresa, anyo, periodo, this.Usuario, this.Conexion.EmpresaServidor, this.Conexion.EmpresaBaseDatos, this.Conexion.UsuarioBaseDatos, this.Conexion.ClaveBaseDatos, this.Conexion.ModoAutenticacion.ToString());
+
+                ObjVariablesGlobales obj_variables_globales = null;
+                if (Cl_FuncionesBD.ValidaModificarDocumento(codigo_transaccion, numero_documento, ref obj_variables_globales) == false)
+                {
+                    throw new ApplicationException(string.Format("El documento {0}  de la transacción {1}, se encuentra sincronizado a la Dian", numero_documento, codigo_transaccion));
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la información del documento
+        /// </summary>
+        /// <param name="documento">documento</param>
+        /// <param name="operacion">operacion</param>
+        /// <returns>Documento validado</returns>
+        public Documento Validar(Documento documento, Crud operacion)
+        {
+            #region Datos 1
+            short tipoTransaccion = 1;
+
+            // valida objeto recibido
+            if (documento == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "documento", "Documento"));
+
+            // validar el número del documento
+            if (documento.Numero < 0)
+                throw new ApplicationException(string.Format("El número consecutivo del documento {0} debe ser mayor a cero.", documento.Numero));
+
+            // valida periodo (año y mes)
+            if (documento.Fecha.Month != documento.Periodo || documento.Fecha.Year != documento.Ano)
+                throw new ArgumentException(string.Format("La fecha no corresponde con el periodo indicado."));
+
+            // valida la empresa del documento con respecto a la empresa de autenticación
+            if (documento.Empresa != autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                throw new ArgumentException(string.Format("La empresa del documento no corresponde con la empresa de autenticación."));
+
+
+            //VALIDA LOS CAMPOS EN BLANCO.
+            #region ValidacionesDatosNull
+
+            if (documento.Ano == null)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Ano", "Short"));
+
+            if (documento.Periodo == null)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Periodo", "Short"));
+
+            if (string.IsNullOrWhiteSpace(documento.Transaccion))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Transaccion", "String"));
+
+            if (string.IsNullOrWhiteSpace(documento.Tercero))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Tercero", "String"));
+
+            if (string.IsNullOrWhiteSpace(documento.Vinculado))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Vinculado", "String"));
+
+            if (string.IsNullOrWhiteSpace(documento.TerceroAuxiliar))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "TerceroAuxiliar", "String"));
+
+            if (string.IsNullOrWhiteSpace(documento.Bodega))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Bodega", "String"));
+
+            if (string.IsNullOrWhiteSpace(documento.BodegaDestino))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "BodegaDestino", "String"));
+
+            if (string.IsNullOrWhiteSpace(documento.Referencia))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Referencia", "String"));
+
+            if (string.IsNullOrWhiteSpace(documento.Local))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Local", "String"));
+
+            if (string.IsNullOrWhiteSpace(documento.Transportador))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Transportador", "String"));
+
+            #endregion
+
+            // valida que el período del documento esté abierto (0)
+            Ctrl_Calendario _calendario = new Ctrl_Calendario(autenticacion);
+            if (_calendario.PeriodoGuardado(autenticacion.App_Parametros.UsuarioCodigoEmpresa, documento.Ano, documento.Periodo, (short)ConexionDatosHGInet.HGInet.Version.ObtenerIdAplicacion("HGInet Administrativo")))
+                throw new ApplicationException(string.Format("El periodo {0} de {1} se encuentra guardado; el documento no se creó.", documento.Periodo, documento.Ano));
+
+            // obtener la transacción del documento
+            Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+
+            // valida la transacción de tipo documento
+            TblTransacciones transaccion = _transaccion.Validar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, documento.Transaccion, tipoTransaccion);
+
+            Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
+
+            //valida la existencia y estado del tercero
+            TblTerceros tercero = _tercero.ConsultarPorCodigo(documento.Tercero);
+
+            if (tercero == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el tercero", documento.Tercero));
+
+            if (tercero.IntTEstado == 0)
+                throw new ApplicationException(string.Format("El tercero {0}, se encuentra inactivo.", documento.Tercero));
+
+            //valida si el tercero tiene dcto comercial asociado
+            if (tercero.IntDescuento > 0)
+                documento.PorcentajeDescuento = tercero.IntDescuento;
+
+            // valida la existencia del vinculado asociado al tercero
+            Ctrl_Vinculados _vinculado = new Ctrl_Vinculados(autenticacion);
+
+            TblVinculados tbl_vinculado = _vinculado.Obtener(documento.Vinculado, documento.Tercero);
+            if (tbl_vinculado == null)
+                throw new ApplicationException(string.Format("El Vinculado {0}, no se encuentra configurado para el Tercero {1}.", documento.Vinculado, documento.Tercero));
+
+            // valida la existencia del vendedor
+            Ctrl_Vendedores _vendedor = new Ctrl_Vendedores(autenticacion);
+            TblVendedores tbl_vendedor = _vendedor.ConsultarCodigo(documento.Vendedor).FirstOrDefault();
+            if (tbl_vendedor == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Vendedor", documento.Vendedor));
+
+            TblTerceros tercero_auxiliar = _tercero.ConsultarPorCodigo(documento.Tercero);
+
+            if (tercero_auxiliar == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el tercero auxiliar", documento.TerceroAuxiliar));
+
+            if (tercero_auxiliar.IntTEstado == 0)
+                throw new ApplicationException(string.Format("El tercero auxiliar {0}, se encuentra inactivo.", documento.Tercero));
+
+            /*Si la bodega del vinculado es diferente de cero, la asigna al encabezado del documento*/
+            if (!tbl_vinculado.StrBodega.Equals("0"))
+                documento.Bodega = tbl_vinculado.StrBodega;
+
+            // valida la existencia de la bodega
+            Ctrl_Bodegas _bodega = new Ctrl_Bodegas(autenticacion);
+
+            if (string.IsNullOrWhiteSpace(documento.BodegaDestino) || documento.BodegaDestino.Equals("0") || documento.BodegaDestino.Equals(documento.Bodega))
+                documento.BodegaDestino = transaccion.StrBodegaDDef.ToString();
+
+            TblBodegas tbl_bodega = _bodega.Consultar(documento.Bodega);
+            if (tbl_bodega == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Bodega", documento.Bodega));
+
+            // valida la existencia de la bodega de destino (aplica para transacciones de traslados)
+            TblBodegas tbl_bodega_aux = _bodega.Consultar(documento.BodegaDestino);
+            if (tbl_bodega_aux == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Bodega Auxiliar", documento.BodegaDestino));
+
+            // valida la existencia de la referencia
+            Ctrl_Referencias _referencia = new Ctrl_Referencias(autenticacion);
+
+            TblReferencias tbl_referencia = _referencia.Consultar(documento.Referencia);
+            if (tbl_referencia == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Referencia", documento.Referencia));
+
+            Ctrl_ProductosClase _clase = new Ctrl_ProductosClase(autenticacion);
+
+            //valida si la clase viene null o en cero y le asigna la clase defecto de la transacción.
+            if (string.IsNullOrWhiteSpace(documento.Clase) || documento.Clase.Equals("0"))
+                documento.Clase = transaccion.StrClaseDef;
+            else
+            {   // valida la existencia de la clase
+                TblClases tbl_clase = _clase.Consultar(documento.Clase);
+                if (tbl_clase == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Clase", documento.Clase));
+            }
+
+            // valida la existencia del inmueble
+            Ctrl_Locales _local = new Ctrl_Locales(autenticacion);
+
+            TblLocales tbl_local = _local.Consultar(documento.Local);
+            if (tbl_local == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Local", documento.Local));
+
+            // validar cantidad máxima de caracteres en observaciones
+            if (documento.Observaciones != null && documento.Observaciones.Length > 1000)
+                throw new ApplicationException(string.Format("La cantidad máxima de caracteres para el campo {0} es {1}.", "Observaciones", 1000));
+
+            int dias_plazo = 0;
+
+            if (documento.Vencimiento == DateTime.MinValue)
+                documento.Vencimiento = documento.Fecha.Date;
+
+            // valida que la fecha de vencimiento sea mayor que la fecha del documento
+            //Se comenta validación según caso 732217
+            /*if (documento.Vencimiento.Date < documento.Fecha.Date)
+			{
+				throw new ApplicationException(string.Format("La fecha de vencimiento {0} debe ser mayor a la del documento {1}.", documento.Vencimiento.ToString(Fecha.formato_fecha_hginet), documento.Fecha.ToString(Fecha.formato_fecha_hginet)));
+			}*/
+            // valida si la fecha de vencimiento es igual a la fecha del documento
+            if (documento.Vencimiento.Date == documento.Fecha.Date)
+            {
+                documento.Vencimiento = documento.Fecha.AddDays(Convert.ToInt32(tercero.IntPlazo));
+            }
+
+            switch (transaccion.IntPlazoDoc)
+            {
+                //Plazo del Tercero
+                case 0:
+                    dias_plazo = Convert.ToInt32(tercero.IntPlazo);
+                    break;
+
+                //Plazo del Documento
+                case 1:
+                    TimeSpan ts = documento.Vencimiento - documento.Fecha;
+                    dias_plazo = ts.Days;
+                    break;
+
+                //Sin plazo
+                case 2:
+                    dias_plazo = 0;
+                    break;
+
+                //Defecto - captura el valor recibido en el objeto del documento
+                default:
+                    bool esDiasPlazo = Int32.TryParse(documento.Plazo, out dias_plazo);
+
+                    if (esDiasPlazo)
+                        dias_plazo = Convert.ToInt32(documento.Plazo);
+                    break;
+            }
+
+            documento.Plazo = dias_plazo.ToString();
+
+            // valida que el valor ingresado del descuento sea en el rango de 0 - 100
+            if (documento.PorcentajeDescuento < 0 || documento.PorcentajeDescuento > 100)
+                throw new ApplicationException(string.Format("El valor del descuento no puede ser " + documento.PorcentajeDescuento) + "%.");
+
+            // valida el código de la transacción de los detalles del documento y del encabezado
+            if (documento.DocumentoDetalle != null && documento.DocumentoDetalle.Any())
+            {
+                // obtiene los detalles con transacción diferente del encabezado
+                List<DocumentoDetalle> detalles_error = documento.DocumentoDetalle.Where(_detalle => !_detalle.Transaccion.Equals(documento.Transaccion)).ToList();
+
+                foreach (DocumentoDetalle item in detalles_error)
+                {
+                    ApplicationException excepcion_detalle = new ApplicationException(string.Format("La transacción {0} del encabezado no corresponde con la transacción {1} del detalle.", documento.Transaccion, item.Transaccion));
+
+                    item.Error = new Error(Error.CodigoError.VALIDACION, excepcion_detalle);
+                }
+
+                if (detalles_error.Any())
+                    throw new ApplicationException("El código de la transacción en los detalles del documento, no corresponde con el código de la transacción del encabezado.");
+
+            }
+
+            // obtiene el documento
+            TblDocumentos doc = ObtenerDocumento(documento.Empresa, documento.Transaccion, documento.Numero);
+
+            if (operacion == Crud.Insertar)
+            {
+                if (documento.Numero == 0)
+                {
+                    // obtiene el próximo consecutivo si el número de documento es 0
+                    documento.Numero = ObtenerConsecutivo(documento.Empresa, documento.Transaccion);
+                }
+                else
+                {
+                    //valida si la transacción controla consecutivo
+                    if (transaccion.IntManConsecutivo == 1)
+                    {   // obtiene el próximo consecutivo
+                        documento.Numero = ObtenerConsecutivo(documento.Empresa, documento.Transaccion);
+                    }
+                    else if (transaccion.IntManConsecutivo == 0)
+                    {
+                        // valida la existencia del documento
+                        if (doc != null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectExistError, "el documento", documento.Numero));
+                    }
+                }
+            }
+            else if (operacion == Crud.Actualizar && doc == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", documento.Numero));
+
+            // almacena la fecha del documento sin hora
+            documento.Fecha = documento.Fecha.Date;
+            documento.FechaGraba = Cl_Fecha.GetFecha();
+
+            // cartera predeterminada
+            if (transaccion.IntDefaultCartera == 1)
+                documento.Cartera = 1;
+
+            //valida si el año cartera viene en cero y le asigna el año del documento.
+            if (documento.AnyoCartera == 0 || documento.AnyoCartera == null)
+                documento.AnyoCartera = documento.Ano;
+            //valida si el periodo cartera viene en cero y le asigna el periodo del documento.
+            if (documento.PeriodoCartera == 0 || documento.PeriodoCartera == null)
+                documento.PeriodoCartera = documento.Periodo;
+
+            #endregion
+
+            #region Datos 2
+
+            // valida la existencia de la sucursal
+            Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(autenticacion);
+
+            TblSucursales tbl_sucursales = _sucursal.Consultar(documento.Sucursal);
+            if (tbl_sucursales == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Sucursal", documento.Sucursal));
+
+            if (string.IsNullOrWhiteSpace(documento.CentroCosto) || documento.CentroCosto.Equals("0"))
+                documento.CentroCosto = transaccion.StrCCostoDef;
+
+            if (string.IsNullOrWhiteSpace(documento.SubcentroCosto) || documento.SubcentroCosto.Equals("0"))
+                documento.SubcentroCosto = transaccion.StrSubCCostoDef;
+
+            // valida la existencia del centro de costo
+            Ctrl_CentrosCostos _ccosto = new Ctrl_CentrosCostos(autenticacion);
+
+            TblCCosto tbl_costo = _ccosto.Consultar(documento.CentroCosto);
+            if (tbl_costo == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CentroCosto", documento.CentroCosto));
+
+            // valida la existencia del subcentro de costo
+            Ctrl_SubcentrosCostos _subcentro_costo = new Ctrl_SubcentrosCostos(autenticacion);
+
+            TblSubCCosto tbl_subcosto = _subcentro_costo.Consultar(documento.SubcentroCosto);
+            if (tbl_subcosto == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el SubcentroCosto", documento.SubcentroCosto));
+
+            // valida la existencia del tipo de evento
+            TblTiposEvento tbl_tipo_evento = (from _evento in context.TblTiposEvento
+                                              where _evento.StrIdTipo.Equals(documento.TipoEvento)
+                                              select _evento).FirstOrDefault();
+
+            if (tbl_tipo_evento == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el TipoEvento", documento.TipoEvento));
+
+            // valida la existencia de la moneda
+            Ctrl_Monedas _moneda = new Ctrl_Monedas(autenticacion);
+            TblMonedas tbl_moneda = _moneda.Consultar(documento.Moneda);
+
+            if (tbl_moneda == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Moneda", documento.Moneda));
+
+            // valida la existencia del producto principal
+            Ctrl_Productos _producto = new Ctrl_Productos(autenticacion);
+            TblProductos tbl_producto = _producto.Consultar(documento.ProductoP);
+
+            if (tbl_producto == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el ProductoP", documento.ProductoP));
+
+            // valida la existencia del transportador
+            Ctrl_Transportadores _transportador = new Ctrl_Transportadores(autenticacion);
+            TblTransportadores tbl_transportador = _transportador.Consultar(documento.Transportador);
+
+            if (tbl_transportador == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Transportador", documento.Transportador));
+
+            // valida si cuotas es número no negativo
+            if (documento.Cuotas < 0)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "Cuotas", documento.Cuotas));
+
+            // valida los valores que toma el intervalo de cuotas			
+            if ((documento.IntervaloCuotas != IntervaloCuotas.SEMANAL.GetHashCode()) &&
+                (documento.IntervaloCuotas != IntervaloCuotas.CATORCENAL.GetHashCode()) &&
+                (documento.IntervaloCuotas != IntervaloCuotas.QUINCENAL.GetHashCode()) &&
+                (documento.IntervaloCuotas != IntervaloCuotas.MENSUAL.GetHashCode()) &&
+                (documento.IntervaloCuotas != IntervaloCuotas.QUINCE_DIAS.GetHashCode()))
+                throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el intervalo de cuotas", documento.IntervaloCuotas));
+
+            // valida si la transacción permite descuento financiero
+            if (transaccion.IntDescuentoFin == 1)
+            {
+                if (!documento.FechaDescuentoFinanciero.HasValue)
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "FechaDescuentoFinanciero", "DateTime"));
+                else if (documento.Fecha > documento.FechaDescuentoFinanciero.Value)
+                    throw new ApplicationException(string.Format("La fecha de descuento financiero {0} debe ser mayor a la del documento {1}." + documento.FechaDescuentoFinanciero.Value.ToString(Cl_Fecha.formato_fecha_hginet), documento.Fecha.ToString(Cl_Fecha.formato_fecha_hginet)));
+
+                // valida que el valor ingresado del descuento financiero sea en el rango de 0 - 100
+                if (documento.PorcentajeDescuentoFinanciero < 0 || documento.PorcentajeDescuentoFinanciero > 100)
+                    throw new ApplicationException(string.Format("El valor del descuento financiero no puede ser " + documento.PorcentajeDescuentoFinanciero) + "%.");
+            }
+            else
+            {
+                if (documento.PorcentajeDescuentoFinanciero > 0)
+                    throw new ApplicationException(string.Format("La transacción {0} no permite descuento financiero.", transaccion.IntIdTransaccion));
+            }
+
+            #endregion
+
+            #region Validar dato cero en maestros
+
+            // obtener los parámetros de configuración general
+            Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+
+            General parametros_general = _empresa.ObtenerParametrosGeneral();
+
+            // validar que el objeto no permita datos en cero
+            if (parametros_general.IntPermiteDatoCero == 0)
+                ValidarDatosCero(documento, transaccion);
+
+            #endregion
+
+            #region Valores
+
+            #endregion
+
+            return documento;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida los datos que no pueden estar con valor cero
+        /// </summary>
+        /// <param name="documento">documento</param>
+        public void ValidarDatosCero(Documento documento, TblTransacciones transaccion)
+        {
+
+            if (transaccion.IntVendedor == 1)
+            {
+                if (documento.Vendedor.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "vendedor", documento.Vendedor));
+            }
+
+            if (transaccion.IntBodega == 1)
+            {
+                if (documento.Bodega.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "bodega", documento.Bodega));
+            }
+
+            if (transaccion.IntManReferencia == 1)
+            {
+                if (documento.Referencia.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "referencia", documento.Referencia));
+            }
+
+            if (transaccion.IntManClase == 1)
+            {
+                if (documento.Clase.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "clase", documento.Clase));
+            }
+
+
+            if (transaccion.IntLocalEnc == 1)
+            {
+                if (documento.Local.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "local", documento.Local));
+            }
+
+            if (transaccion.IntManSucursal == 1)
+            {
+                if (documento.Sucursal.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "sucursal", documento.Sucursal));
+            }
+
+            if (transaccion.IntManCCosto == 1)
+            {
+                if (documento.CentroCosto.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "centro de costo", documento.CentroCosto));
+            }
+
+            if (transaccion.IntManSubCCosto == 1)
+            {
+                if (documento.SubcentroCosto.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "subcentro de costo", documento.SubcentroCosto));
+            }
+
+            if (transaccion.IntManEvento == 1)
+            {
+                if (documento.TipoEvento.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "tipo de evento", documento.TipoEvento));
+            }
+
+            if (transaccion.IntManMoneda == 1)
+            {
+                if (documento.Moneda.Equals("0"))
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "moneda", documento.Moneda));
+            }
+        }
+
+        /// <summary>
+        /// Indica si debe o no retornar la excepción con el mensaje de la respuesta.
+        /// </summary>
+        /// <param name="id_respuesta"></param>
+        /// <returns>Bool</returns>
+        public bool ValidarRespuesta(List<string> id_respuesta)
+        {
+            try
+            {
+                foreach (string item in id_respuesta)
+                {
+                    if (!item.Equals("1"))
+                        return true;
+                }
+
+                return false;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
 
         #endregion
 
@@ -6116,6 +7100,97 @@ namespace HGICtrlAdministrativo.Movimientos
             //destination.StrDetalleAddFE5 = source.StrDetalleAddFE5;
 
             return destination;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Convieret una tabla de un modelo de bd a otro modelo de bd
+        /// </summary>
+        /// <typeparam name="TOrigen">TOrigen</typeparam>
+        /// <typeparam name="TDestino"TDestino></typeparam>
+        /// <param name="origen">origen</param>
+        /// <returns>Tabla convertida de un modelo a otro</returns>
+        private TDestino MapByReflection<TOrigen, TDestino>(TOrigen origen)
+         where TDestino : class, new()
+        {
+            if (origen == null)
+                throw new ArgumentNullException("origen");
+
+            TDestino destino = new TDestino();
+
+            var propsOrigen = typeof(TOrigen).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            var propsDestino = typeof(TDestino).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+
+            var propsDestinoDict = new Dictionary<string, PropertyInfo>();
+            foreach (var prop in propsDestino)
+                propsDestinoDict[prop.Name] = prop;
+
+            foreach (var propOrigen in propsOrigen)
+            {
+                PropertyInfo propDestino;
+                if (propsDestinoDict.TryGetValue(propOrigen.Name, out propDestino))
+                {
+                    if (propDestino.CanWrite && propDestino.PropertyType == propOrigen.PropertyType)
+                    {
+                        object valor = propOrigen.GetValue(origen, null);
+                        propDestino.SetValue(destino, valor, null);
+                    }
+                }
+            }
+
+            return destino;
+        }
+
+        #endregion
+
+        #region RollBack
+
+        /// <summary>
+        /// Elimina los detalles y el encabezado del documento si ocurre una excepción durante el registro.
+        /// </summary>
+        /// <param name="documento">documento</param>
+        /// <returns></returns>
+        public void RollBackDocumento(Documento documento)
+        {
+            try
+            {
+                Ctrl_Documentos _documentos = new Ctrl_Documentos(autenticacion);               
+                Ctrl_DocumentosDetalle _detalles = new Ctrl_DocumentosDetalle(autenticacion);
+                Ctrl_DocumentoDetallePago _forma_pago = new Ctrl_DocumentoDetallePago(autenticacion);
+                Ctrl_DocumentosCuotas _cuotas = new Ctrl_DocumentosCuotas(autenticacion);
+
+                //obtiene las formas de pago del documento
+                List<TblDocumentosPago> forma_pago = _forma_pago.Obtener(documento.Transaccion, documento.Numero.ToString());
+                //obtiene los detalles del documento
+                List<TblDetalleDocumentos> _detalles_datos = _detalles.ObtenerDetallesDocumento(documento.Empresa, documento.Transaccion, documento.Numero);
+                //Obtiene el encabezado del documento
+                List<TblDocumentos> _encabezado_datos = _documentos.ObtenerDocumentos(documento.Empresa, documento.Transaccion, documento.Numero);
+
+                foreach (var item in forma_pago)
+                {
+                    //elimina las formas de pago del documento
+                    _forma_pago.Eliminar(item.IntTransaccion, item.IntDocumento, item.IntForPago, item.StrDocref);
+                }
+
+                foreach (var item_detalle in _detalles_datos)
+                {
+                    //Elimina los detalles del documento
+                    _detalles.EliminarPorId(item_detalle.IntId);
+                }
+
+                foreach (var item_encabezado in _encabezado_datos)
+                {
+                    //Elimina las cuotas
+                    _cuotas.Eliminar(item_encabezado.IntEmpresa, item_encabezado.IntTransaccion, item_encabezado.IntDocumento);
+
+                    //Elimina el encabezado del documento
+                    _documentos.EliminarEncabezado(item_encabezado.IntEmpresa, item_encabezado.IntTransaccion, item_encabezado.IntDocumento);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         #endregion

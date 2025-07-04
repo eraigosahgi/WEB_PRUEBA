@@ -194,6 +194,33 @@ namespace HGICtrlContable.ActivosFijos
 			}
 		}
 
+        #endregion
+
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el activo fijo de una empresa
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="comprobante">comprobante</param>
+        /// <returns>Activo fijo de una empresa</returns>
+        public TblConActivos ConsultarActivos(short empresa, string comprobante)
+        {
+            try
+            {
+                var datos = (from item in context.TblConActivos
+                             where item.IntEmpresa == empresa 
+                                  && (item.StrIdActivo.Equals(comprobante) || comprobante.Equals("*"))
+                             select item).FirstOrDefault();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de activos o uno especifico por código
@@ -208,12 +235,12 @@ namespace HGICtrlContable.ActivosFijos
                 short.TryParse(empresa, out empresa_query);
 
                 var _informe = (from activo in context.TblConActivos
-                               where (activo.IntEmpresa == empresa_query || empresa.Equals("*"))
-                               && (activo.StrIdActivo.Equals(codigo_activo) || codigo_activo.Equals("*"))
-                               && (activo.StrSerie.Equals(serie_activo) || serie_activo.Equals("*"))
-                               && (activo.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
-                               orderby activo.StrIdActivo
-                               select activo).ToList();
+                                where (activo.IntEmpresa == empresa_query || empresa.Equals("*"))
+                                && (activo.StrIdActivo.Equals(codigo_activo) || codigo_activo.Equals("*"))
+                                && (activo.StrSerie.Equals(serie_activo) || serie_activo.Equals("*"))
+                                && (activo.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                orderby activo.StrIdActivo
+                                select activo).ToList();
 
                 return _informe;
             }
@@ -222,6 +249,32 @@ namespace HGICtrlContable.ActivosFijos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la existencia del documento contable detallado
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="comprobante">comprobante</param>
+        /// <param name="documento">documento</param>
+        /// <param name="id">id</param>
+        /// <returns>Bool</returns>
+        public bool ValidarExistenciaActivoFijo(short empresa, string comprobante)
+        {
+            if (empresa <= 0)
+                throw new ApplicationException("No se encontró la empresa.");
+
+            if (string.IsNullOrEmpty(comprobante))
+                throw new ApplicationException("No se encontró el comprobante.");
+
+            var DoConDetalle_validado = ConsultarActivos(empresa, comprobante);
+
+            if (DoConDetalle_validado != null)
+                return true;
+            else
+                throw new ApplicationException("El activo fijo no existe.");
+        }
+
         #endregion
 
 

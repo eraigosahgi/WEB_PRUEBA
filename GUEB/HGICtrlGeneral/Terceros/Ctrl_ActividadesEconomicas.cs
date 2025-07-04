@@ -171,7 +171,7 @@ namespace HGICtrlGeneral.Terceros
             try
             {
                 var datos_empresas = (from item in context.TblActividadEco
-                                      where item.StrIdActividadEco == StrIdActividadEco
+                                      where (item.StrIdActividadEco == StrIdActividadEco || StrIdActividadEco.Equals("*"))
                                       select item).FirstOrDefault();
 
                 return datos_empresas;

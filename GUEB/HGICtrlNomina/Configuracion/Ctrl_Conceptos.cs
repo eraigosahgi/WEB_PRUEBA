@@ -522,7 +522,29 @@ namespace HGICtrlNomina.Configuracion
             }
         }
 
-        #endregion 
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la existencia de un concepto
+        /// </summary>
+        /// <param name="StrIdConcepto">StrIdConcepto</param>
+        /// <returns>Bool</returns>
+        public bool ValidarExistenciaConcepto(string StrIdConcepto)
+        {
+            if (string.IsNullOrEmpty(StrIdConcepto))
+                throw new ApplicationException("No se encontró el código del tercero.");
+
+            var sucursales_empleados = Consultar(StrIdConcepto);
+
+            if (sucursales_empleados != null)
+                return true;
+            else
+                throw new ApplicationException("El Concepto no existe o no está activo.");
+        }
+
+        #endregion
+
+        #endregion
 
     }
 }

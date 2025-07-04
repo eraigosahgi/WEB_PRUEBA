@@ -234,7 +234,6 @@ namespace HGICtrlAdministrativo
         #endregion
 
         #region Servicios web
-
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene el Maestro de Presentaciones por Código o Convensión de caracteres (*)
@@ -249,7 +248,6 @@ namespace HGICtrlAdministrativo
         {
             try
             {
-
                 // Estado = IntVigente (0:inactivo - 1:activo)
                 short id_estado = -1;
                 short.TryParse(estado, out id_estado);
@@ -307,8 +305,7 @@ namespace HGICtrlAdministrativo
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Agrega la lista a la base de datos.
@@ -348,6 +345,34 @@ namespace HGICtrlAdministrativo
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la cantidad por presentación del producto por el id y la unidad de medida.
+        /// </summary>
+        /// <param name="producto">producto</param>
+        /// <param name="unidad">unidad</param>
+        /// <returns>Cantidad de la presentación del producto </returns>
+        public decimal ObtenerCantidadPorPresentacion(string producto, string unidad)
+        {
+            try
+            {
+                var _catidad = from presentaciones in context.TblPresentacion
+                               where presentaciones.StrProducto.Equals(producto)
+                               && presentaciones.StrUnidad.Equals(unidad)
+                               select presentaciones;
+
+                if (!_catidad.Any())
+                    throw new ApplicationException(string.Format("No se encontró en la presentación del producto {0} la unidad {1}", producto, unidad));
+
+                return _catidad.FirstOrDefault().IntCantidad;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         #region Validaciones
         /// <summary>

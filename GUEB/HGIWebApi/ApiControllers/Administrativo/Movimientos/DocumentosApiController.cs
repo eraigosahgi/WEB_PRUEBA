@@ -105,8 +105,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         }
-
-
+        
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -193,9 +192,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         }
-
-
-
+        
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -233,8 +230,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         }
-
-
+        
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -298,9 +294,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         }
-
-
-
+        
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -493,8 +487,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
         }
-
-
+        
         [JwtAuthentication]
         [HttpPut]
         [Route("api/Documentos/Actualizar")]
@@ -592,8 +585,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
         }
-
-
+        
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/Documentos/Eliminar")]
@@ -623,8 +615,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
         }
-
-
+        
         /// <summary>
         /// Convertir la respuesta de documentos
         /// </summary>
@@ -887,9 +878,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         }
 
-        #region Pedidos
-
-
+        #region Pedidos        
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Documentos/CargarPedido")]
@@ -963,7 +952,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
         }
         #endregion
-
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Documentos/CargarDocumentoF8")]
@@ -1228,8 +1216,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
-
-
+        
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Documentos/ObtenerDocTempSinDetalle")]
@@ -2640,6 +2627,86 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         #endregion
 
         #region Servicios Web 
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Documentos/Crear")]
+        public HttpResponseMessage Crear(List<Documento> listado_documentos)
+        {
+            try
+            {
+                if (listado_documentos == null)
+                    throw new ArgumentException("La petición se encuentra vacía.");
+                if (listado_documentos.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(auth);
+                List<Documento> lista_registros = ctrl_Documentos.Agregar(listado_documentos);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Documentos/CrearDetalle")]
+        public HttpResponseMessage CrearDetalle(List<DocumentoDetalle> documentos_detalle)
+        {
+            try
+            {
+                if (documentos_detalle == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_detalle.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_DocumentosDetalle ctrl_DocumentoDetalle = new Ctrl_DocumentosDetalle(auth);
+                List<DocumentoDetalle> documentos_detalle_procesados = ctrl_DocumentoDetalle.Agregar(documentos_detalle);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_detalle_procesados);
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/DocumentosDetallePago/Crear")]
+        public HttpResponseMessage Crear(List<DocumentoDetallePago> forma_pago)
+        {
+            try
+            {
+                if (forma_pago == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (forma_pago.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                // agrega los documentos
+                Ctrl_DocumentoDetallePago ctrl_DocumentoDetallePago = new Ctrl_DocumentoDetallePago(auth);
+                List<DocumentoDetallePago> documentos_procesados = ctrl_DocumentoDetallePago.Agregar(forma_pago);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Documentos/Obtener")]

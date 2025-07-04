@@ -299,21 +299,21 @@ namespace HGICtrlGeneral.Usuarios
                         //if (permisoPerfil.Activado || permisoPerfil.Anular || permisoPerfil.Editar || permisoPerfil.Eliminar ||
                         //    permisoPerfil.Gestion || permisoPerfil.Imprimir || permisoPerfil.Ingresar)
                         //{
-                            // agrega la opción en la lista de permisos del usuario
-                            lista_permisos.Add(new PermisoUsuario
-                            {
+                        // agrega la opción en la lista de permisos del usuario
+                        lista_permisos.Add(new PermisoUsuario
+                        {
 
-                                Activado = permisoPerfil.Activado,
-                                Editar = permisoPerfil.Editar,
-                                Ingresar = permisoPerfil.Ingresar,
-                                Eliminar = permisoPerfil.Eliminar,
-                                Anular = permisoPerfil.Anular,
-                                Imprimir = permisoPerfil.Imprimir,
-                                Gestion = permisoPerfil.Gestion,
-                                Descripcion = permisoPerfil.Descripcion,
-                                Opcion = permisoPerfil.Opcion
+                            Activado = permisoPerfil.Activado,
+                            Editar = permisoPerfil.Editar,
+                            Ingresar = permisoPerfil.Ingresar,
+                            Eliminar = permisoPerfil.Eliminar,
+                            Anular = permisoPerfil.Anular,
+                            Imprimir = permisoPerfil.Imprimir,
+                            Gestion = permisoPerfil.Gestion,
+                            Descripcion = permisoPerfil.Descripcion,
+                            Opcion = permisoPerfil.Opcion
 
-                            });
+                        });
                         //}
                     }
                 }
@@ -510,11 +510,13 @@ namespace HGICtrlGeneral.Usuarios
         {
             try
             {
+                int valorTipo = (int)tipo;
+
                 var _permisoporusuario = (from permiso in context.TblOpcExtrasXUsuario
-                                         where permiso.IntEmpresa == codigo_empresa
-                                         && permiso.Usuario.Equals(codigo_usuario)
-                                         && permiso.IntTipo == tipo.GetHashCode()
-                                         select permiso).ToList();
+                                          where permiso.IntEmpresa == codigo_empresa
+                                          && permiso.Usuario.Equals(codigo_usuario)
+                                          && permiso.IntTipo == valorTipo
+                                          select permiso).ToList();
 
                 return _permisoporusuario;
             }
@@ -523,6 +525,8 @@ namespace HGICtrlGeneral.Usuarios
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
         #endregion
+
     }
 }

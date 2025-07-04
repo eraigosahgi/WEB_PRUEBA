@@ -124,8 +124,8 @@ namespace HGICtrlNomina.Maestros
                 if (objeto != null)
                     mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdEmpleado);
 
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
+                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+            }
 
             return objeto_retorno;
         }
@@ -200,8 +200,8 @@ namespace HGICtrlNomina.Maestros
                 if (objeto != null)
                     mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdEmpleado);
 
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
+                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+            }
 
             return objeto_retorno;
         }
@@ -222,7 +222,7 @@ namespace HGICtrlNomina.Maestros
             lista_empleado = ConsultarPorTurno(turno.IntIdTurno);
 
             foreach (TblEmpleados item in lista_empleado)
-            {                
+            {
                 item.IntHorasDia = turno.IntHorasBase.Value;
                 Edit(item);
                 empleados_actualizados += 1;
@@ -253,8 +253,8 @@ namespace HGICtrlNomina.Maestros
             }
             catch (Exception e)
             {
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
             return objeto_retorno;
         }
@@ -410,8 +410,8 @@ namespace HGICtrlNomina.Maestros
                 if (objeto != null)
                     mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdEmpleado);
 
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
+                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+            }
 
             return objeto;
 
@@ -435,22 +435,22 @@ namespace HGICtrlNomina.Maestros
                 if (solo_activos == "0")
                 {
                     var _empleados = (from empleado in context.TblEmpleados
-                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
-                                     && (empleado.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
-                                     && (empleado.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
-                                     && (empleado.IntEstado == 0)
-                                     select empleado).ToList();
+                                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
+                                                     && (empleado.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                                     && (empleado.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
+                                                     && (empleado.IntEstado == 0)
+                                                     select empleado).ToList();
 
                     return _empleados;
                 }
                 else if (solo_activos == "1")
                 {
                     var _empleados = (from empleado in context.TblEmpleados
-                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
-                                     && (empleado.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
-                                     && (empleado.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
-                                     && (empleado.IntEstado == 1)
-                                     select empleado).ToList();
+                                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
+                                                     && (empleado.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                                     && (empleado.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
+                                                     && (empleado.IntEstado == 1)
+                                                     select empleado).ToList();
 
                     return _empleados;
 
@@ -458,10 +458,10 @@ namespace HGICtrlNomina.Maestros
                 else if (solo_activos == "*")
                 {
                     var _empleados = (from empleado in context.TblEmpleados
-                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
-                                     && (empleado.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
-                                     && (empleado.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
-                                     select empleado).ToList();
+                                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
+                                                     && (empleado.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                                     && (empleado.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
+                                                     select empleado).ToList();
 
                     return _empleados;
                 }
@@ -473,6 +473,31 @@ namespace HGICtrlNomina.Maestros
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida si hay empleados activos
+        /// </summary>
+        /// <param name="codigo_empleado">codigo_empleado</param>
+        /// <param name="sucursal">sucursal</param>
+        /// <param name="centro_costo">centro_costo</param>
+        /// <param name="solo_activos">solo_activos</param>
+        /// <returns>Bool</returns>
+        public bool ValidarExistenciaEmpleados(string codigo_empleado, string sucursal = "*", string centro_costo = "*", string solo_activos = "*")
+        {
+            if (string.IsNullOrEmpty(codigo_empleado))
+                throw new ApplicationException("No se encontró el código del empleado.");
+
+            List<TblEmpleados> sucursales_empleados = ObtenerEmpleados(codigo_empleado, sucursal, centro_costo, solo_activos);
+
+            if (sucursales_empleados != null && sucursales_empleados.Count > 0)
+                return true;
+            else
+                throw new ApplicationException("El empleado no existe o no está activo.");
+        }
+
+        #endregion
 
         #endregion
     }

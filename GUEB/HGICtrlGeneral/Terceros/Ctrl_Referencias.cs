@@ -233,7 +233,7 @@ namespace HGICtrlGeneral.Terceros
                 throw new ApplicationException("No se encontró el código.");
 
             var datos = (from item in context.TblReferencias
-                         where item.StrIdReferencia.Equals(codigo)
+                         where (item.StrIdReferencia.Equals(codigo) || codigo.Equals("*"))
                          select item).FirstOrDefault();
 
             return datos;

@@ -1,5 +1,6 @@
 ﻿using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -19,6 +20,172 @@ namespace HGICtrlAdministrativo.Movimientos
         public Ctrl_DocumentoDetallePago(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
         #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de documentos detalle pago
+        /// </summary>
+        /// <param name="forma_pago">forma_pago</param>
+        /// <returns>Lista de documentos detalle pago</returns>
+        public List<DocumentoDetallePago> Agregar(List<DocumentoDetallePago> forma_pago)
+        {
+            try
+            {
+                foreach (var item in forma_pago)
+                {
+                    try
+                    {
+                        TblDocumentosPago tmp_detalle_doc = Agregar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+                }
+
+                return forma_pago;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega el objeto a la tabla 
+        /// </summary>
+        /// <param name="forma_pago">forma_pago</param>
+        /// <returns>TblDocumentosPago</returns>
+        public TblDocumentosPago Agregar(DocumentoDetallePago forma_pago)
+        {
+            try
+            {   // valida que el objeto no contenga error
+                DocumentoDetallePago doc_detalle_pago = new DocumentoDetallePago(); 
+
+                if (forma_pago.Error != null)
+                    return doc_detalle_pago.Convertir(forma_pago);
+
+                //valida los datos del detalle documento
+                forma_pago = Validar(forma_pago, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblDocumentosPago registro = doc_detalle_pago.Convertir(forma_pago);
+
+                // inserta  la forma de pago del documento en la base de datos
+                this.Add(registro);
+      
+                
+                //Actualiza el valor de pago en el documento.
+                List<TblDocumentosPago> pagos_doc = Obtener(forma_pago.CodigoTransaccion, forma_pago.NumeroDocumento.ToString());
+                decimal vlr_pago_doc = 0;
+                foreach (var item in pagos_doc)
+                {
+                    vlr_pago_doc += item.IntValor;
+                }
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);              
+                TblDocumentos documento = _documento.ObtenerDocumento(forma_pago.CodigoEmpresa, forma_pago.CodigoTransaccion, forma_pago.NumeroDocumento);
+
+                if (documento == null)
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", forma_pago.NumeroDocumento));
+
+                documento.IntPago = vlr_pago_doc;
+
+                context.SaveChanges();
+
+                return registro;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega las formas de pago de los documentos.
+        /// </summary>
+        /// <param name="transaccion">transaccion</param>
+        /// <param name="documento">documento</param>
+        /// <param name="forma_pago">forma_pago</param>
+        /// <returns>La lista de los documentos detalle pago</returns>
+        public List<DocumentoDetallePago> Agregar(string transaccion, int documento, List<DocumentoDetallePago> forma_pago)
+        {
+            try
+            {
+                foreach (var item in forma_pago)
+                {
+                    try
+                    {
+                        // genera el id de seguridad si no lo envían
+                        if (item.IdSeguridad == null || item.IdSeguridad == Guid.Empty)
+                            item.IdSeguridad = Guid.NewGuid();
+
+                        item.NumeroDocumento = documento;
+                        item.CodigoTransaccion = transaccion;
+
+                        TblDocumentosPago tmp_detalle_doc = Agregar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+                }
+
+                return forma_pago;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Elimina las formas de pago del documento por transacción, numero documento y empresa.
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>Lista sin lo eliminado</returns>
+        public List<TblDocumentosPago> Eliminar(string codigo_transaccion, int numero_documento, int forma_pago, string documento_referencia)
+        {
+            try
+            {
+                List<TblDocumentosPago> obj = Obtener(numero_documento.ToString(), codigo_transaccion).Where(datos => datos.IntForPago == forma_pago && datos.StrDocref.Equals(documento_referencia)).ToList();
+
+                if (obj != null)
+                {
+                    foreach (TblDocumentosPago item in obj)
+                    {
+                        try
+                        {
+                            var flag_datos = item; 
+                            //this.Delete(item);  
+                        }
+                        catch
+                        {
+                            continue;
+                        }
+                    }
+                }
+                else
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "la forma de pago del documento", numero_documento));
+
+                // obtiene nuevamente la información
+                obj = Obtener(numero_documento.ToString(), codigo_transaccion);
+
+                return obj;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         #region Obtener
         /// <summary>
@@ -84,7 +251,29 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
         #endregion
+        
+        public TblDocumentosPago ConsultarFormaPagoDetalle(short codigo_empresa, string codigo_transaccion, int numero_Documento, short codigo_formapago, string documento_referencia)
+        {
+            var existe = (from item in context.TblDocumentosPago
+                          where item.IntEmpresa == codigo_empresa
+                                && (item.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                && (item.IntDocumento == numero_Documento || numero_Documento.Equals("*"))
+                                && item.IntForPago == codigo_formapago
+                                && (item.StrDocref.Equals(documento_referencia) || documento_referencia.Equals("*"))
+                          select item).FirstOrDefault();
 
+            return existe;
+
+        }
+
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Validar la existencia del banco
+        /// </summary>
+        /// <param name="forma_pago">forma_pago</param>
+        /// <param name="operacion">operacion</param>
+        /// <returns>Existencia del banco</returns>
         public DocumentoDetallePago Validar(DocumentoDetallePago forma_pago, Crud operacion)
         {
             Ctrl_FormasPago ctrl_FormasPago = new Ctrl_FormasPago(autenticacion);
@@ -102,19 +291,6 @@ namespace HGICtrlAdministrativo.Movimientos
             return forma_pago;
         }
 
-        public TblDocumentosPago ConsultarFormaPagoDetalle(short codigo_empresa, string codigo_transaccion, int numero_Documento, short codigo_formapago, string documento_referencia)
-        {
-            var existe = (from item in context.TblDocumentosPago
-                          where item.IntEmpresa == codigo_empresa
-                                && (item.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
-                                && (item.IntDocumento == numero_Documento || numero_Documento.Equals("*"))
-                                && item.IntForPago == codigo_formapago
-                                && (item.StrDocref.Equals(documento_referencia) || documento_referencia.Equals("*"))
-                          select item).FirstOrDefault();
-
-            return existe;
-
-        }       
 
         public bool ValidarExistenciaFormaPagoDetalle(short codigo_empresa, string codigo_transaccion, int numero_Documento, short codigo_formapago, string documento_referencia)
         {
@@ -137,8 +313,8 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException("La Forma de Pago no existe.");
         }
 
-
-
+        #endregion
+        
         #endregion
     }
 }

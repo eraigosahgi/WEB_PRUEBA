@@ -21,6 +21,7 @@ using HGICtrlGeneral.HGIErp_Funciones;
 using HGIDataMigraciones;
 using HGIData.HGIServiciosWeb.Objetos.Terceros;
 using HGICtrlAdministrativo.Productos;
+using HGICtrlGeneral.Localizacion;
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -605,6 +606,71 @@ namespace HGICtrlGeneral.Terceros
         }
 
         #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Insertar los terceros en la base de datos
+        /// </summary>
+        /// <param name="terceros">terceros</param>
+        /// <returns>datos de los terceros creados</returns>
+        public List<Tercero> Agregar(List<Tercero> terceros)
+        {
+            try
+            {
+                foreach (var item in terceros)
+                {
+                    try
+                    {
+                        // agrega el tercero
+                        TblTerceros tmp_tercero = Agregar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return terceros;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Insertar el tercero en la base de datos
+        /// </summary>
+        /// <param name="tercero">datos del documento</param>
+        /// <returns>datos del tercero creado</returns>
+        public TblTerceros Agregar(Tercero tercero)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                Ctrl_Terceros new_tercero = new Ctrl_Terceros(autenticacion);
+
+                if (tercero.Error != null)
+                    return new_tercero.ConvertirWS(tercero);
+
+                // valida los datos del tercero
+                tercero = Validar(tercero, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblTerceros ter = new_tercero.ConvertirWS(tercero, false);
+
+                // inserta el tercero en la base de datos
+                var flag_datos = ter;
+                this.Add(ter);
+
+                return ter;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -1572,26 +1638,7 @@ namespace HGICtrlGeneral.Terceros
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Valida la Existencia del Tercero
-        /// </summary>
-        /// <param name="terceroCodigo">terceroCodigo</param>
-        /// <returns>Existencia del Tercero</returns>
-        public bool ValidarExistenciaTercero(string terceroCodigo)
-        {
-            if (string.IsNullOrEmpty(terceroCodigo))
-                throw new ApplicationException("No se encontró el código del tercero.");
-
-            var tercero_validado = Consultar(terceroCodigo);
-
-            if (tercero_validado != null && tercero_validado.IntTEstado == 1)
-                return true;
-            else
-                throw new ApplicationException("El tercero no existe o no está activo.");
-        }
-
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los datos del tercero por transaccion y documento
@@ -1617,6 +1664,323 @@ namespace HGICtrlGeneral.Terceros
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el estado
+        /// </summary>
+        /// <param name="estado">estado</param>
+        /// <returns>Estado</returns>
+        TblEstados ConsultarEstado(short estado)
+        {
+            try
+            {
+                TblEstados datos = (from item in context.TblEstados
+                                    where item.IntIdEstado == estado
+                                    select item).FirstOrDefault();
+
+                return datos;
+            }
+
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+        #region Validadores
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Validar la información del tercero 
+        /// </summary>
+        /// <param name="tercero">tercero</param>
+        /// <param name="operacion">operacion</param>
+        /// <returns>El objeto Validado</returns>
+        public Tercero Validar(Tercero tercero, Crud operacion)
+        {
+            #region Validaciones
+            ValidarObligatorios(tercero);
+
+            // valida objeto recibido
+            if (tercero == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "tercero", "Tercero"));
+
+            // valida la existencia del tercero según sea para insertar o actualizar
+            Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
+            if (operacion == Crud.Insertar && ctrl_Terceros.ValidarExistenciaTerceroSinEstado(tercero.NumeroIdentificacion))
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectExistError, "el tercero", tercero.NumeroIdentificacion));
+
+            else if (operacion == Crud.Actualizar)
+            {
+
+                TblTerceros tercero_bd = ConsultarPorCodigo(tercero.NumeroIdentificacion);
+                //valida la existencia del código del tercero
+                if (tercero_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el tercero", tercero.NumeroIdentificacion));
+
+                if (tercero_bd.IdSeguridad == null || tercero_bd.IdSeguridad == Guid.Empty)
+                    tercero.IdSeguridad = Guid.NewGuid();
+
+                tercero.FechaActualizacion = Cl_Fecha.GetFecha();
+            }
+            else
+            {
+                tercero.IdSeguridad = Guid.NewGuid();
+            }
+
+            //Calcula DV
+            byte digito_verificacion = Cl_Generales.CalculoDv(tercero.NumeroIdentificacion);
+            tercero.DigitoVerificacion = digito_verificacion;
+
+            // valida la existencia del tipo de tercero
+            Ctrl_TiposTercero _tercero_tipo = new Ctrl_TiposTercero(autenticacion);
+            TblTiposTercero tbl_tipo_tercero = _tercero_tipo.ConsultarTipo(tercero.CodigoTipoTercero).FirstOrDefault();
+
+            if (tbl_tipo_tercero == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoTipoTercero", tercero.CodigoTipoTercero));
+
+            // valida la existencia de la ciudad
+            Ctrl_Ciudades _ciudad = new Ctrl_Ciudades(autenticacion);
+
+            TblCiudades tbl_ciudades = _ciudad.Consultar(tercero.CodigoCiudad);
+            if (tbl_ciudades == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoCiudad", tercero.CodigoCiudad));
+
+            // valida la existencia del sector
+            Ctrl_Sectores _sector = new Ctrl_Sectores(autenticacion);
+            TblSectores tbl_sector = _sector.Consultar(tercero.CodigoSector);
+
+            if (tbl_sector == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoSector", tercero.CodigoSector));
+
+            // valida la existencia del barrio
+            Ctrl_Barrios _barrio = new Ctrl_Barrios(autenticacion);
+            TblBarrios tbl_barrio = _barrio.Consultar(tercero.CodigoBarrio);
+
+            if (tbl_barrio == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoBarrio", tercero.CodigoBarrio));
+
+            // valida la existencia de la sucursal
+            Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(autenticacion);
+            TblSucursales tbl_sucursales = _sucursal.Consultar(tercero.CodigoSucursal);
+
+            if (tbl_sucursales == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoSucursal", tercero.CodigoSucursal));
+
+            // valida la existencia del vendedor
+            Ctrl_Vendedores _vendedor = new Ctrl_Vendedores(autenticacion);
+            TblVendedores tbl_vendedor = _vendedor.ConsultarCodigo(tercero.CodigoVendedor).FirstOrDefault();
+
+            if (tbl_vendedor == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoVendedor", tercero.CodigoVendedor));
+
+            // valida el valor del tipo de cuenta (1:Corriente - 2:Ahorro)
+            if (tercero.CodigoTipoCuentaBancaria < 0 || tercero.CodigoTipoCuentaBancaria > 2)
+                throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el tipo de cuenta", tercero.CodigoTipoCuentaBancaria));
+
+            // valida la existencia del estado
+            ValidarExistenciaEstado(tercero.Estado);
+
+            // valida la existencia de la causa de retiro
+            Ctrl_Causas _causa = new Ctrl_Causas(autenticacion);
+            Causa causa = _causa.ObtenerCausa(tercero.CodigoCausaRetiro);
+            if (causa == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoCausaRetiro", tercero.CodigoCausaRetiro));
+
+            // valida la existencia de la actividad económica
+            Ctrl_ActividadesEconomicas _actividad = new Ctrl_ActividadesEconomicas(autenticacion);
+            TblActividadEco tbl_actividad_eco = _actividad.Consultar(tercero.CodigoActividadEconomica);
+            if (tbl_actividad_eco == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoActividadEconomica", tercero.CodigoActividadEconomica));
+
+            // valida la existencia del representante legal
+            Ctrl_Terceros _representante_legal = new Ctrl_Terceros(autenticacion);
+            TblTerceros tbl_representante_legal = _representante_legal.Consultar(tercero.CodigoRepresentanteLegal);
+            if (tbl_representante_legal == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoRepresentanteLegal", tercero.CodigoRepresentanteLegal));
+
+            // valida la existencia del parámetro 1 del tercero
+            Ctrl_Parametro1Terceros _parametro1 = new Ctrl_Parametro1Terceros(autenticacion);
+            TblTerParametro1 tbl_prm1 = _parametro1.Obtener(tercero.CodigoParametro1).FirstOrDefault();
+            if (tbl_prm1 == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoParametro1", tercero.CodigoParametro1));
+
+            // valida la existencia del parámetro 2 del tercero         
+            TblTerParametro1 tbl_prm2 = _parametro1.Obtener(tercero.CodigoParametro2).FirstOrDefault();
+            if (tbl_prm2 == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "CodigoParametro2", tercero.CodigoParametro2));
+
+            #endregion
+
+            #region Validar dato cero en maestros
+            // obtener los parámetros de configuración general
+            Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);           
+            General parametros_general = _empresa.ObtenerParametrosGeneral();
+
+            // validar que el objeto no permita datos en cero
+            if (parametros_general.IntPermiteDatoCero == 0)
+                ValidarDatosCero(tercero);
+
+            #endregion
+
+            return tercero;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la Existencia del Tercero con estado 1
+        /// </summary>
+        /// <param name="terceroCodigo">terceroCodigo</param>
+        /// <returns>Existencia del Tercero</returns>
+        public bool ValidarExistenciaTercero(string terceroCodigo)
+        {
+            if (string.IsNullOrEmpty(terceroCodigo))
+                throw new ApplicationException("No se encontró el código del tercero.");
+
+            var tercero_validado = Consultar(terceroCodigo);
+
+            if (tercero_validado != null && tercero_validado.IntTEstado == 1)
+                return true;
+            else
+                throw new ApplicationException("El tercero no existe o no está activo.");
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la Existencia del Tercero
+        /// </summary>
+        /// <param name="terceroCodigo">terceroCodigo</param>
+        /// <returns>Bool</returns>
+        public bool ValidarExistenciaTerceroSinEstado(string terceroCodigo)
+        {
+            if (string.IsNullOrEmpty(terceroCodigo))
+                throw new ApplicationException("No se encontró el código del tercero.");
+
+            var tercero_validado = Consultar(terceroCodigo);
+
+            if (tercero_validado != null)
+                return true;
+
+            else if (tercero_validado == null)
+                return false;
+
+            else
+                throw new ApplicationException("El tercero no existe o no está activo.");
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida las propiedades de tercero
+        /// </summary>
+        /// <param name="tercero">tercero</param>
+        /// <returns>Propiedades del tercero validadas</returns>
+        public void ValidarObligatorios(Tercero tercero)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(tercero.NumeroIdentificacion))
+                    throw new ApplicationException("La propiedad NumeroIdentificacion debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.Nombre))
+                    throw new ApplicationException("La propiedad Nombre debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoTipoTercero))
+                    throw new ApplicationException("La propiedad CodigoTipoTercero debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoCiudad))
+                    throw new ApplicationException("La propiedad CodigoCiudad debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoSector))
+                    throw new ApplicationException("La propiedad CodigoSector debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoBarrio))
+                    throw new ApplicationException("La propiedad CodigoBarrio debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoSucursal))
+                    throw new ApplicationException("La propiedad CodigoSucursal debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoVendedor))
+                    throw new ApplicationException("La propiedad CodigoVendedor debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoCausaRetiro))
+                    throw new ApplicationException("La propiedad CodigoCausaRetiro debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoActividadEconomica))
+                    throw new ApplicationException("La propiedad CodigoActividadEconomica debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoRepresentanteLegal))
+                    throw new ApplicationException("La propiedad CodigoRepresentanteLegal debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoParametro1))
+                    throw new ApplicationException("La propiedad CodigoParametro1 debe tener un valor");
+
+                if (string.IsNullOrWhiteSpace(tercero.CodigoParametro2))
+                    throw new ApplicationException("La propiedad CodigoParametro2 debe tener un valor");
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida al existencia del estado
+        /// </summary>
+        /// <param name="estado">estado</param>
+        /// <returns>Bool</returns>
+        public bool ValidarExistenciaEstado(short estado)
+        {
+            if (estado <= 0)
+                throw new ApplicationException("No se encontró el estado.");           
+
+            var estado_validado = ConsultarEstado(estado);
+
+            if (estado_validado != null)
+                return true;
+            else
+                throw new ApplicationException("El estado no existe.");
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida los datos que no pueden estar con valor cero
+        /// </summary>
+        /// <param name="tercero">tercero</param>
+        public void ValidarDatosCero(Tercero tercero)
+        {
+            if (tercero.CodigoTipoTercero.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "tipo tercero", tercero.CodigoTipoTercero));
+
+            if (tercero.CodigoCiudad.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "ciudad", tercero.CodigoCiudad));
+
+            if (tercero.CodigoBarrio.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "barrio", tercero.CodigoBarrio));
+
+            if (tercero.CodigoSector.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "sector", tercero.CodigoSector));
+
+            if (tercero.CodigoVendedor.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "vendedor", tercero.CodigoVendedor));
+
+            if (tercero.CodigoEntidadBancaria.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "entidad bancaria", tercero.CodigoEntidadBancaria));
+
+            if (tercero.Estado.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "estado", tercero.Estado));
+
+            if (tercero.CodigoCausaRetiro.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "causa de retiro", tercero.CodigoCausaRetiro));
+
+            if (tercero.CodigoParametro1.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "parámetro 1", tercero.CodigoParametro1));
+
+            if (tercero.CodigoParametro2.Equals("0"))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "parámetro 2", tercero.CodigoParametro2));
         }
 
         #endregion

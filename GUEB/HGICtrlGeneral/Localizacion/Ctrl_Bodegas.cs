@@ -10,6 +10,10 @@ using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
 using Newtonsoft.Json.Linq;
+using HGIData.HGIServiciosWeb;
+using HGICtrlGeneral.Usuarios;
+using HGICtrlGeneral.Perfiles;
+using HGICtrlUtilidades.Enumerables;
 
 namespace HGICtrlGeneral.Localizacion
 {
@@ -41,24 +45,6 @@ namespace HGICtrlGeneral.Localizacion
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
-        }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de bodegas o uno especifico por código
-        /// </summary>
-        /// <param name="codigo"></param>
-        /// <returns></returns>
-        public List<TblBodegas> ConsultarCodigo(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
-
-            var datos = (from item in context.TblBodegas
-                         where (item.IntIdBodega.Equals(codigo) || codigo.Equals("*"))
-                         select item).ToList();
-
-            return datos;
         }
 
         /// <summary>
@@ -222,6 +208,67 @@ namespace HGICtrlGeneral.Localizacion
         }
         #endregion
 
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de bodegas o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de bodegas</returns>
+        public List<TblBodegas> ConsultarCodigo(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(codigo))
+                    throw new ApplicationException("No se encontró el código.");
+
+                var datos = (from item in context.TblBodegas
+                             where (item.IntIdBodega.Equals(codigo) || codigo.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException("Error al consultar el detalle del documento.", excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las bodegas que tiene permisos el usuario configuradas bien sea por perfil o por usuarios
+        /// </summary>
+        /// <param name="codigo_usuario">codigo_usuario</param>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <returns>Bodegas que tiene permisos el usuario configuradas bien sea por perfil o por usuarios</returns>
+        public List<Bodega> ObtenerPorUsuario(string codigo_usuario, string codigo_empresa)
+        {
+            Ctrl_OpcionesExtrasPorUsuario ctrl_OpcionesExtrasPorUsuario = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+            Ctrl_OpcionesExtrasPorPerfil ctrl_OpcionesExtrasPorPerfil = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+
+            List<Bodega> bodega = new List<Bodega>();
+            Bodega new_bodega = new Bodega();
+
+            // obtiene todas las bodegas
+            List<TblBodegas> bodegas_db = Consultar();
+
+            //Obtiene las bodegas por usuarios.
+            List<TblOpcExtrasXUsuario> _permisos_usuarios = ctrl_OpcionesExtrasPorUsuario.ObtenerPermisosPorUsuario(codigo_usuario, autenticacion.App_Parametros.UsuarioCodigoEmpresa, TipoOpcionExtra.Bodega);
+            foreach (var item in _permisos_usuarios)
+            {
+                bodega.Add(new_bodega.Convertir(bodegas_db.Where(_bodega => _bodega.IntIdBodega.Equals(item.StrValor)).FirstOrDefault()));
+            }
+            //Obtiene las bodegas por perfil.
+            List<TblOpcExtrasXPerfil> _permisos_perfil = ctrl_OpcionesExtrasPorPerfil.ObtenerPermisosPorPerfilUsuario(codigo_usuario, autenticacion.App_Parametros.UsuarioCodigoEmpresa, TipoOpcionExtra.Bodega);
+            foreach (var item in _permisos_perfil)
+            {
+                bodega.Add(new_bodega.Convertir(bodegas_db.Where(_bodega => _bodega.IntIdBodega.Equals(item.StrValor)).FirstOrDefault()));
+            }
+
+            return bodega.GroupBy(_x => _x.Codigo).Select(g => g.First()).ToList();
+        }
+
+        #endregion 
 
     }
 }

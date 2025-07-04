@@ -168,7 +168,7 @@ namespace HGICtrlGeneral.Localizacion
             try
             {
                 var datos = (from item in context.TblSectores
-                             where item.StrIdSector.Equals(StrIdSector)
+                             where (item.StrIdSector.Equals(StrIdSector) || StrIdSector.Equals("*"))
                              select item).FirstOrDefault();
 
                 return datos;

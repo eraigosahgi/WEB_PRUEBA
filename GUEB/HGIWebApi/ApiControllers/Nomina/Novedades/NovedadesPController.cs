@@ -17,7 +17,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 {
 	public class NovedadesPController : ApiController
 	{
-		//
 		private string CodigoOpcion = CodigosPermisos.NovedadesPorEmpleado;
 		private string CodigoOpcion2 = CodigosPermisos.NovedadesPorConcepto;
         private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Nomina_Novedades };
@@ -93,8 +92,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 
 
 		}
-
-
+        
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/NovedadesP/ConsultarPorConcepto")]
@@ -430,6 +428,33 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
         #endregion
 
         #region Servicios Web
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Novedades/CrearNovedadesPeriodo")]
+        public HttpResponseMessage CrearNovedadesPeriodo(List<Novedad> novedades)
+        {
+            try
+            {     
+                if (novedades == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (novedades.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_NovedadesP ctrl_NovedadesP = new Ctrl_NovedadesP(auth);
+                List<Novedad> novedades_periodo_procesadas = ctrl_NovedadesP.Agregar(novedades);
+
+                return Request.CreateResponse(HttpStatusCode.OK, novedades_periodo_procesadas);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Novedades/ObtenerNovedadesPeriodo")]

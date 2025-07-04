@@ -17,7 +17,34 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
     public class NovedadesGController : ApiController
     {
         private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Nomina_Novedades};
-        
+
+        #region Servicios Web 
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Novedades/CrearNovedadesGenerales")]
+        public HttpResponseMessage CrearNovedadesGenerales(List<Novedad> novedades)
+        {
+            try
+            {
+                if (novedades == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (novedades.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_NovedadesG ctrl_NovedadesG = new Ctrl_NovedadesG(auth);
+                List<Novedad> novedades_generales_procesadas = ctrl_NovedadesG.Agregar(novedades);
+
+                return Request.CreateResponse(HttpStatusCode.OK, novedades_generales_procesadas);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Novedades/ObtenerNovedadesGenerales")]
@@ -55,6 +82,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
+
+        #endregion
 
     }
 }

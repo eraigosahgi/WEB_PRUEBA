@@ -5,6 +5,7 @@ using HGICtrlGeneral;
 using HGICtrlGeneral.Terceros;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -166,9 +167,7 @@ namespace HGICtrlCrm.Servicio
 
             return objeto_retorno;
         }
-
-
-
+        
         /// <summary>
         /// Actualiza un registro existente en TblEventos
         /// </summary>
@@ -302,6 +301,91 @@ namespace HGICtrlCrm.Servicio
         #endregion
 
         #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de casos 
+        /// </summary>
+        /// <param name="casos">casos</param>
+        /// <returns>Lista de casos</returns>
+        public List<Casos> Agregar(List<Casos> casos)
+        {
+            try
+            {
+                foreach (var item in casos)
+                {
+                    try
+                    {
+                        // agrega el caso
+                        TblEventos tmp_casos = Agregar(item);
+
+                        // agrega las citas del caso
+                        if (item.DetalleCaso != null && item.DetalleCaso.Any())
+                        {
+                            Ctrl_DetalleEventos _actividad_caso = new Ctrl_DetalleEventos(autenticacion);
+
+                            // agrega las citas del caso
+                            item.DetalleCaso = _actividad_caso.Agregar(item.Codigo.ToString(), item.DetalleCaso);
+                        }
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
+                        // agrega el error en los detalles del caso
+                        if (item.DetalleCaso != null && item.DetalleCaso.Any())
+                        {
+                            foreach (var itemDetalle in item.DetalleCaso)
+                            {
+                                itemDetalle.Error = error;
+                            }
+                        }
+                    }
+                }
+
+                return casos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega el objeto a la base de datos
+        /// </summary>
+        /// <param name="casos">casos</param>
+        /// <returns>TblEventos</returns>
+        public TblEventos Agregar(Casos casos)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                Casos new_casos = new Casos();
+                if (casos.Error != null)
+                    return new_casos.Convertir(casos);
+
+                // valida los datos del caso
+                casos = Validar(casos, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblEventos _caso = new_casos.Convertir(casos);
+
+                // inserta el caso en la base de datos
+                var flag_datos = _caso;
+                this.Add(_caso);
+
+                //Model_db.TblEventos.InsertOnSubmit(_caso);
+                //Model_db.SubmitChanges();
+
+                return _caso;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -563,7 +647,6 @@ namespace HGICtrlCrm.Servicio
             }
         }
 
-
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los Casos de los Terceros
@@ -742,7 +825,6 @@ namespace HGICtrlCrm.Servicio
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -935,6 +1017,263 @@ namespace HGICtrlCrm.Servicio
         }
 
         #endregion
+
+        #region Validar 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida el objeto de casos
+        /// </summary>
+        /// <param name="casos">casos</param>
+        /// <param name="operador">operador</param>
+        /// <returns>El objeto validado</returns>
+        public Casos Validar(Casos casos, Crud operador)
+        {
+            Casos _casos = new Casos();
+            Ctrl_TiposEvento _tipo_evento = new Ctrl_TiposEvento(autenticacion);
+            Ctrl_Usuarios _usuario = new Ctrl_Usuarios(autenticacion);
+
+            if (operador == Crud.Insertar)
+            {
+                TblEventos evento = new TblEventos();
+                Ctrl_Casos _caso = new Ctrl_Casos(autenticacion);
+
+                //validar existencia de codigo del caso para crear
+                if (casos.Codigo <= 0)
+                    casos.Codigo = ObtenerConsecutivo();
+                else
+                if (_caso.ObtenerPorNumero(casos.Codigo.ToString()).FirstOrDefault() != null)
+                {
+                    throw new ApplicationException(string.Format("El código del caso {0} ya existe.", casos.Codigo));
+                }
+
+                casos.IdSeguridad = Guid.NewGuid();
+
+                //validar que fecha de creación no sea nula.
+                if (_casos.Fecha == null)
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Fecha de Inicio", "DateTime"));
+
+                if (casos.CodigoTercero == null && casos.Oportunidad == null)
+                    throw new ApplicationException(string.Format("Debe selecciona un tercero o una oportunidad."));
+
+                Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
+                TblTerceros tercero = _tercero.ConsultarPorCodigo(casos.CodigoTercero);
+                //valida la existencia del código del tercero
+                if (tercero == null)
+                    throw new ApplicationException(string.Format("El código del tercero {0} no existe.", casos.CodigoTercero));
+
+                Ctrl_Oportunidades _oportunidad = new Ctrl_Oportunidades(autenticacion);
+                TblOportunidades oportunidades = _oportunidad.Consultar(casos.Oportunidad);
+                if (oportunidades == null)
+                    throw new ApplicationException(string.Format("El código de la oportunidad {0} no existe.", casos.Oportunidad));
+
+                TipoEvento tipoeventoinicial = _tipo_evento.Obtener(casos.TipoEventoInicial);
+                //validar la existencia del código del tipo de evento inicial    
+                if (tipoeventoinicial == null)
+                    throw new ApplicationException(string.Format("El código del evento inicial {0} no existe.", casos.TipoEventoInicial));
+
+                TblUsuarios usuario = _usuario.ObtenerUsuario(casos.UsuarioRecibio);
+                //valida el usuario al cual se le asigna la cita
+                if (usuario == null)
+                    //validar la existencia del código del usuario que recibió
+                    throw new ApplicationException(string.Format("El código del usuario {0} que recibió, no existe.", casos.UsuarioRecibio));
+
+                usuario = _usuario.ObtenerUsuario(casos.UsuarioAtendio);
+                //validar la existencia del código del usuario que atendió
+                if (usuario == null)
+                    throw new ApplicationException(string.Format("El código del usuario {0} que atendió, no existe.", casos.UsuarioAtendio));
+            }
+
+            if (operador == Crud.Actualizar)
+            {
+                //valida la existencia del código del evento (caso)
+                TblEventos caso = ObtenerPorNumero(casos.Codigo.ToString()).FirstOrDefault();
+                _casos = _casos.Convertir(caso);
+                //caso.GenericDetach<TblEventos>();
+
+                if (_casos == null)
+                    throw new ApplicationException(string.Format("El código del caso {0} no existe.", casos.Codigo));
+
+                if (caso.IdSeguridad == null || caso.IdSeguridad == Guid.Empty)
+                    casos.IdSeguridad = Guid.NewGuid();
+
+                Ctrl_Estados ctrl_Estados = new Ctrl_Estados(autenticacion);
+                TblEstado _estado_bd = ctrl_Estados.Consultar(_casos.CodigoEstado);
+
+                if (_estado_bd.IntEditar == 0)
+                    throw new ApplicationException(string.Format("Datos no actualizados, el caso {0} ya se encuentra cerrado.", casos.Codigo));
+
+                casos.Fecha = _casos.Fecha;
+                casos.Empresa = _casos.Empresa;
+                casos.TipoEventoInicial = _casos.TipoEventoInicial;
+                casos.CodigoTercero = _casos.CodigoTercero;
+
+                //asignar el usuario autenticado al usuario que atendio
+                //Valida si el caso va hacer atendido por primera vez
+                if (caso.TblDetalleEventos.Count > 0 && caso.TblDetalleEventos != null)
+                    casos.UsuarioAtendio = _casos.UsuarioAtendio;
+
+                //asignar el usuario autenticado al usuario que recibió
+                casos.UsuarioRecibio = _casos.UsuarioRecibio;
+
+                Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(autenticacion); 
+                TblEmpresas empresa = ctrl_Empresas.Consultar(Convert.ToInt16(autenticacion.App_Parametros.UsuarioCodigoEmpresa));
+                //actualiza el valor ingresado por el usuario por el codigo contenido dentro de la configuración de parametros 
+                //Valida si el caso va hacer atendido por primera vez
+                if (casos.DetalleCaso != null && casos.DetalleCaso.Count > 0)
+                {
+                    //Se agrega validacion para que guarde el codigo de actividad que se esta enviando.
+                    if (casos.DetalleCaso.FirstOrDefault().Actividad == null || casos.DetalleCaso.FirstOrDefault().Actividad == "0")
+                    {
+                        //Si el codigo de actividad es cero(0) o null, entonces si busca el valor por defecto.
+                        casos.DetalleCaso.FirstOrDefault().Actividad = empresa.TblActividadDef;
+                    }
+                }
+
+            }
+
+            Ctrl_Referencias _referencia = new Ctrl_Referencias(autenticacion);
+            Referencia referencia = new Referencia();
+
+            referencia = _referencia.ObtenerReferencia(casos.CodigoReferencia);
+            //validar la existencia del código de la referencia
+            if (referencia == null)
+                throw new ApplicationException(string.Format("El código de la referencia {0} no existe.", casos.CodigoReferencia));
+
+            TipoEvento tipoevento = _tipo_evento.Obtener(casos.TipoEvento);
+            //validar la existencia del código del tipo de evento
+            if (tipoevento == null)
+                throw new ApplicationException(string.Format("El código del evento {0} no existe.", casos.TipoEvento));
+
+            Ctrl_Diagnosticos _diagnostico = new Ctrl_Diagnosticos(autenticacion);
+            Diagnostico diagnostico = new Diagnostico();
+
+            diagnostico = _diagnostico.ObtenerCodigo(casos.CodigoDiagnostico);
+            //validar la existencia del código del diagnostico
+            if (diagnostico == null)
+                throw new ApplicationException(string.Format("El código del diagnostico {0} no existe.", casos.CodigoDiagnostico));
+
+            Ctrl_Causas _causa = new Ctrl_Causas(autenticacion);
+            Causa causa = new Causa();
+
+            causa = _causa.ObtenerCausa(casos.CodigoCausa);
+            //validar existencia del código de la causa
+            if (causa == null)
+                throw new ApplicationException(string.Format("El código de la causa {0} no existe.", casos.CodigoCausa));
+
+            Ctrl_Areas _area = new Ctrl_Areas(autenticacion);
+            Area area = new Area();
+
+            area = _area.ObtenerPorCodigo(casos.CodigoArea);
+            //validar la existencia del código del area
+            if (area == null)
+                throw new ApplicationException(string.Format("El código del area {0} no existe.", casos.CodigoArea));
+
+            Ctrl_NivelEvento _nivel_evento = new Ctrl_NivelEvento(autenticacion);
+            NivelEvento nivelevento = new NivelEvento();
+
+            nivelevento = _nivel_evento.ObtenerNivel(casos.CodigoNivel);
+            //validar la existencia del código del nivel
+            if (nivelevento == null)
+                throw new ApplicationException(string.Format("El código del nivel {0} no existe.", casos.CodigoNivel));
+
+            Ctrl_Estados _estado = new Ctrl_Estados(autenticacion);
+            Estado estado = new Estado();
+
+            estado = _estado.ObtenerEstado(casos.CodigoEstado);
+            //validar la existencia del código del estado
+            if (estado == null)
+                throw new ApplicationException(string.Format("El código del estado {0} no existe.", casos.CodigoEstado));
+
+            Ctrl_Versiones _version = new Ctrl_Versiones(autenticacion);
+            Versiones version = new Versiones();
+
+            version = _version.Obtener(casos.CodigoVersion);
+            //validar la existencia del código de la versión
+            //if (!_version.ValidarExistencia<TblVersiones>("StrIdVersion", casos.CodigoVersion))
+            if (version == null)
+                throw new ApplicationException(string.Format("El código de la versión {0} no existe.", casos.CodigoVersion));
+
+            //asigna la empresa autenticada a la empresa del caso
+            casos.Empresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+            TblEstado _estado_caso = _estado.Consultar(casos.CodigoEstado);
+
+            if (_estado_caso.IntEditar == 0)
+            {
+                //Valida si la solución contiene información.
+                if (string.IsNullOrWhiteSpace(casos.Solucion))
+                    throw new ApplicationException("La solución del caso, es obligatoria.");
+
+                casos.UsuarioCerro = autenticacion.App_Parametros.UsuarioNombre;
+                casos.FechaCerro = Cl_Fecha.GetFecha();
+                casos.FechaSolucion = Cl_Fecha.GetFecha();
+            }
+            else
+            {
+                casos.UsuarioCerro = "";
+            }
+
+            return casos;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el próximo consecutivo del caso
+        /// </summary>	
+        /// <returns>próximo consecutivo del caso</returns>
+        public int ObtenerConsecutivo()
+        {
+            try
+            {
+                var _informe = from documento in context.TblEventos
+                               orderby documento.IntIdEvento descending
+                               select documento;
+
+                if (_informe.Any())
+                {
+                    int consecutivo = Convert.ToInt32(_informe.First().IntIdEvento);
+
+                    return Convert.ToInt32(consecutivo + 1);
+                }
+                else
+                    return 1;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza la fecha de última actividad en el objeto Caso
+        /// </summary>
+        /// <param name="fecha">fecha</param>  
+        /// <param name="numero_caso">numero_caso</param>
+        /// <returns>La fecha de última actividad en el objeto Caso Actualizada</returns>
+        public TblEventos ActualizarFechaUltimaActividad(DateTime fecha, int numero_caso)
+        {
+            try
+            {
+                // actualiza la fecha de ultima actividad del caso
+                TblEventos evento_actual = (from casos in context.TblEventos
+                                            where casos.IntIdEvento == numero_caso
+                                            && casos.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                            select casos).FirstOrDefault();
+
+                evento_actual.DatFechaUltAct = fecha;
+                this.context.SaveChanges();
+
+                return evento_actual;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         #endregion
     }

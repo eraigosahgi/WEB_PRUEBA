@@ -211,20 +211,7 @@ namespace HGICtrlGeneral.Localizacion
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-        public bool ValidarExistenciaSucursales(string sucursales)
-        {
-            if (string.IsNullOrEmpty(sucursales))
-                throw new ApplicationException("No se encontró el código del tercero.");
-
-            var sucursales_validado = Consultar(sucursales);
-
-            if (sucursales_validado != null)
-                return true;
-            else
-                throw new ApplicationException("El tercero no existe o no está activo.");
-        }
-
+        
         #region Servicios Web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -244,6 +231,29 @@ namespace HGICtrlGeneral.Localizacion
 
             return datos;
         }
+
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la existencia de Sucursal
+        /// </summary>
+        /// <param name="sucursales">sucursales</param>
+        /// <returns>Bool</returns>
+        public bool ValidarExistenciaSucursales(string sucursales)
+        {
+            if (string.IsNullOrEmpty(sucursales))
+                throw new ApplicationException("No se encontró el código del tercero.");
+
+            var sucursales_validado = Consultar(sucursales);
+
+            if (sucursales_validado != null)
+                return true;
+            else
+                throw new ApplicationException("La Sucursal no existe o no está activo.");
+        }
+
+        #endregion
+
         #endregion
 
     }

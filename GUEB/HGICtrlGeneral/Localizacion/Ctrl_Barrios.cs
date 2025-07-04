@@ -169,7 +169,7 @@ namespace HGICtrlGeneral.Localizacion
             try
             {
                 var datos = (from item in context.TblBarrios
-                             where item.StrIdBarrio.Equals(StrIdBarrio)
+                             where (item.StrIdBarrio.Equals(StrIdBarrio) || StrIdBarrio.Equals("*"))
                              select item).FirstOrDefault();
 
                 return datos;

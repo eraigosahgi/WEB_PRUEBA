@@ -201,7 +201,7 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
             var datos = (from item in context.TblLocales
 						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
-                         where item.StrIdLocal == codigo
+                         where (item.StrIdLocal == codigo || codigo.Equals("*"))
                          select item).FirstOrDefault();
 
             return datos;

@@ -226,6 +226,12 @@ namespace HGICtrlGeneral.Terceros
             return tipoterceros.GroupBy(_x => _x.Codigo).Select(g => g.First()).ToList();
         }
 
+        /// <summary>
+        ///    /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el tipo del tercero
+        /// </summary>
+        /// <param name="codigo_tipo">codigo_tipo</param>
+        /// <returns>Tipo del tercero</returns>
         public List<TblTiposTercero> ConsultarTipo(string codigo_tipo)
         {
             try

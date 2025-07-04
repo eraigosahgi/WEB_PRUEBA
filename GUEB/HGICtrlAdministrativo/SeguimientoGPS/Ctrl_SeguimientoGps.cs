@@ -27,6 +27,70 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
         #region Servicios web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Se crea la lista seguimientos gps
+        /// </summary>
+        /// <param name="seguimientos">seguimientos</param>
+        /// <returns>Lista seguimientos gps</returns>
+        public List<SeguimientoGps> Crear(List<SeguimientoGps> seguimientos)
+        {
+            try
+            {
+                foreach (var item in seguimientos)
+                {
+                    try
+                    {
+                        TblSeguimientoGps tmp_seguimiento = Crear(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return seguimientos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Se valid y crea el objeto en la base de datos 
+        /// </summary>
+        /// <param name="seguimiento"></param>
+        /// <returns>TblSeguimientoGp</returns>
+        public TblSeguimientoGps Crear(SeguimientoGps seguimiento)
+        {
+            try
+            {  
+                SeguimientoGps clase_gps = new SeguimientoGps();
+
+                //Valida que el objeto no contenga error
+                if (seguimiento.Error != null)
+                    return Convertir(seguimiento);
+
+                //Valida los datos del seguimiento
+                seguimiento = Validar(seguimiento);
+
+                //Convertir el objeto a base de datos
+                TblSeguimientoGps seg = Convertir(seguimiento);
+
+                //Inserta el seguimiento en la base de datos
+                this.Add(seg);
+
+                return seg;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de tablas TblSeguimientoGps con los datos
         /// para ConsultarListaGps y poder hacer las consultas y validación de los controladores 
         /// que no se pueden hacer en los objetos de SeguimientoGpsConsulta
@@ -254,6 +318,71 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
 
         #endregion
 
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la información de Seguimeintos Gps
+        /// </summary>
+        /// <param name="seguimientoGps">seguimientoGps</param>
+        /// <returns>Seguimeintos Gps validado</returns>
+        public SeguimientoGps Validar(SeguimientoGps seguimientoGps)
+        {
+            if (seguimientoGps == null)// valida objeto recibido
+                throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "seguimientoGps", "SeguimientoGps"));
+
+            ValidarDatosCero(seguimientoGps);//valida que el objeto no tenga datos 0
+
+            Ctrl_Usuarios _usuario = new Ctrl_Usuarios(autenticacion); 
+            TblUsuarios tbl_usuario = _usuario.ObtenerUsuario(seguimientoGps.Usuario);
+
+            if (tbl_usuario == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Usuario ", seguimientoGps.Usuario));
+
+            if (string.IsNullOrWhiteSpace(seguimientoGps.Transaccion) || seguimientoGps.Transaccion.Equals("0"))
+            {
+                seguimientoGps.Transaccion = "0";
+                seguimientoGps.Documento = 0;
+            }
+            else
+            {
+                //validar la existencia del documento
+                Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
+
+                TblDocumentos datos_documento = _documento.ObtenerDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, seguimientoGps.Transaccion, seguimientoGps.Documento.Value);
+
+                if (datos_documento == null)
+                {
+                    seguimientoGps.Transaccion = "0";
+                    seguimientoGps.Documento = 0;
+                }
+
+            }
+
+            return seguimientoGps;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida que los datos no tengan valor 0
+        /// </summary>
+        /// <param name="seguimientoGps">objeto seguimientoGps</param>
+        public void ValidarDatosCero(SeguimientoGps seguimientoGps)
+        {
+            if (seguimientoGps.Accion < 0 || seguimientoGps.Accion > 1)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "Accion", seguimientoGps.Accion));
+
+            if (seguimientoGps.Longitud.Equals("0") || string.IsNullOrWhiteSpace(seguimientoGps.Longitud))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "Longitud", seguimientoGps.Longitud));
+
+            if (seguimientoGps.Latitud.Equals("0") || string.IsNullOrWhiteSpace(seguimientoGps.Latitud))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "Latitud", seguimientoGps.Latitud));
+
+            if (seguimientoGps.Usuario.Equals("0") || string.IsNullOrWhiteSpace(seguimientoGps.Usuario))
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "Usuario", seguimientoGps.Usuario));
+
+        }
+
+        #endregion
 
     }
 }

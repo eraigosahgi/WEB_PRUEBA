@@ -3352,192 +3352,7 @@ namespace HGICtrlAdministrativo.Productos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB*******
-        /// Valida los datos del objeto
-        /// </summary>
-        /// <param name="datos">datos</param>
-        /// <param name="operacion_crud">operacion_crud</param>
-        /// <returns>Objeto validado</returns>
-        public Producto Validar(Producto datos, Crud operacion_crud)
-        {
-            try
-            {
-                if (datos != null)
-                {
-                    TblProductos datos_producto = Consultar(datos.Codigo);
-
-                    if (operacion_crud.GetHashCode() == Crud.Insertar.GetHashCode())
-                    {
-                        if (datos_producto != null)
-                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectExistError, "el Producto", datos.Codigo));
-                    }
-
-                    if (operacion_crud.GetHashCode() == Crud.Actualizar.GetHashCode())
-                    {
-                        if (datos_producto == null)
-                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Producto", datos.Codigo));
-                    }
-
-                    //Línea
-                    Ctrl_ProductosLinea linea_bd = new Ctrl_ProductosLinea(autenticacion);
-                    TblLineas tbl_linea = linea_bd.ObtenerTodo(datos.CodigoLinea).FirstOrDefault();
-                    if (tbl_linea == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoLinea", datos.CodigoLinea));
-
-                    //Grupo
-                    Ctrl_ProductosGrupos grupo_bd = new Ctrl_ProductosGrupos(autenticacion);
-                    TblGrupos tbl_grupo = grupo_bd.Consultar(datos.CodigoGrupo);
-                    if (tbl_grupo == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoGrupo", datos.CodigoGrupo));
-
-                    //Clase
-                    Ctrl_ProductosClase clase_bd = new Ctrl_ProductosClase(autenticacion);
-                    TblClases tbl_clase = clase_bd.ConsultarCodigo(datos.CodigoClase).FirstOrDefault();
-                    if (tbl_clase == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoClase", datos.CodigoClase));
-
-                    //Tipo
-                    Ctrl_ProductosTipos tipo_bd = new Ctrl_ProductosTipos(autenticacion);
-
-                    TblTipos tbl_tipos = tipo_bd.ConsultarLista(datos.CodigoTipo).FirstOrDefault();
-                    if (tbl_tipos == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTipo", datos.CodigoTipo));
-
-                    //Unidad Inventario
-                    Ctrl_Unidades unidad_bd = new Ctrl_Unidades(autenticacion);
-                    TblUnidades tbl_unidad = unidad_bd.Consultar(datos.CodigoUnidad);
-                    if (tbl_unidad == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoUnidad", datos.CodigoUnidad));
-
-                    //Unidad Compra
-                    TblUnidades tbl_unidad_compra = unidad_bd.Consultar(datos.CodigoUnidadCompra);
-                    if (tbl_unidad_compra == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoUnidadCompra", datos.CodigoUnidadCompra));
-
-                    //Tarifa Iva                   
-                    Ctrl_TarifasIva iva_bd = new Ctrl_TarifasIva(autenticacion);
-                    TblIvas tbl_iva = iva_bd.ConsultarCodigo(datos.CodigoTarifaIVA).FirstOrDefault();
-                    if (tbl_iva == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaIVA", datos.CodigoTarifaIVA));
-
-                    //Impuesto 1
-                    Ctrl_TarifasImpto1 tarifa_impuestos_bd = new Ctrl_TarifasImpto1(autenticacion);
-                    TblImpuesto1 tbl_impuesto1 = tarifa_impuestos_bd.ConsultarCodigo(datos.CodigoTarifaImpuesto1).FirstOrDefault();
-                    if (tbl_impuesto1 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaImpuesto1", datos.CodigoTarifaImpuesto1));
-
-                    //Impuesto2
-                    TblImpuesto1 tbl_impuesto2 = tarifa_impuestos_bd.ConsultarCodigo(datos.CodigoTarifaImpuesto2).FirstOrDefault();
-                    if (tbl_impuesto2 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaImpuesto2", datos.CodigoTarifaImpuesto2));
-
-                    //Tarifa ReteFuente
-                    Ctrl_TarifasRetenciones retefte_bd = new Ctrl_TarifasRetenciones(autenticacion);
-                    TblRetencionFte tbl_retencion_fte = retefte_bd.ConsultarLista(datos.CodigoTarifaRteFte).FirstOrDefault();
-                    if (tbl_retencion_fte == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaRteFte", datos.CodigoTarifaRteFte));
-
-                    //Moneda
-                    Ctrl_Monedas moneda_bd = new Ctrl_Monedas(autenticacion);
-                    TblMonedas tbl_moneda = moneda_bd.Consultar(datos.CodigoMoneda);
-                    if (tbl_moneda == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoMoneda", datos.CodigoMoneda));
-
-                    //Proveedor
-                    Ctrl_Terceros tercero_bd = new Ctrl_Terceros(autenticacion);
-                    TblTerceros tbl_terceros = tercero_bd.ConsultarPorCodigo(datos.CodigoProveedor);
-                    if (tbl_moneda == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoProveedor", datos.CodigoProveedor));
-
-                    //Producto Principal / Pestaña Parametros
-                    TblProductos datos_producto_ppal = Consultar(datos.CodigoProductoPrincipal);
-                    if (datos_producto_ppal == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoProductoPrincipal", datos.CodigoProductoPrincipal));
-
-                    //Concepto / Pestaña Parametros
-                    Ctrl_ConceptosPago concepto_pago_bd = new Ctrl_ConceptosPago(autenticacion);
-                    TblConceptosPago tbl_conceptos_pago = concepto_pago_bd.Consultar(datos.CodigoConceptoPago);
-                    if (tbl_conceptos_pago == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoConceptoPago", datos.CodigoConceptoPago));
-
-                    Ctrl_ProdParametro1 prm1_bd = new Ctrl_ProdParametro1(autenticacion);
-                    Ctrl_ProdParametro2 prm2_bd = new Ctrl_ProdParametro2(autenticacion);
-                    Ctrl_ProdParametro3 prm3_bd = new Ctrl_ProdParametro3(autenticacion);
-                    Ctrl_ProdParametro4 prm4_bd = new Ctrl_ProdParametro4(autenticacion);
-                    Ctrl_ProdParametro5 prm5_bd = new Ctrl_ProdParametro5(autenticacion);
-                    Ctrl_ProdParametro6 prm6_bd = new Ctrl_ProdParametro6(autenticacion);
-
-                    //Parametro 1 / Pestaña Parametros
-                    TblProdParametro1 tbl_prm1 = prm1_bd.ObtenerTodo(datos.CodigoParametro1).FirstOrDefault();
-                    if (tbl_prm1 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro1", datos.CodigoParametro1));
-
-                    //Parametro 2 / Pestaña Parametros
-                    TblProdParametro2 tbl_prm2 = prm2_bd.ObtenerTodo(datos.CodigoParametro2).FirstOrDefault();
-                    if (tbl_prm2 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro2", datos.CodigoParametro2));
-
-                    //Parametro 3 / Pestaña Parametros
-                    TblProdParametro3 tbl_prm3 = prm3_bd.ObtenerTodo(datos.CodigoParametro3).FirstOrDefault();
-                    if (tbl_prm3 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro3", datos.CodigoParametro3));
-
-                    //Parametro 4 / Pestaña Parametros
-                    TblProdParametro4 tbl_prm4 = prm4_bd.ObtenerTodo(datos.CodigoParametro4).FirstOrDefault();
-                    if (tbl_prm4 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro4", datos.CodigoParametro4));
-
-                    //Parametro 5 / Pestaña Parametros
-                    TblProdParametro5 tbl_prm5 = prm5_bd.ObtenerTodo(datos.CodigoParametro5).FirstOrDefault();
-                    if (tbl_prm5 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro5", datos.CodigoParametro5));
-
-                    //Parametro 6 / Pestaña Parametros
-                    TblProdParametro6 tbl_prm6 = prm6_bd.ObtenerTodo(datos.CodigoParametro6).FirstOrDefault();
-                    if (tbl_prm6 == null)
-                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro6", datos.CodigoParametro6));
-                }
-
-                return datos;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
         
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Valida la actualización de los archivos
-        /// </summary>
-        /// <param name="_objeto">_objeto TblProductos</param>
-        /// <returns></returns>
-        public bool validarActualizacion(TblProductos _objeto)
-        {
-            try
-            {
-                bool respuesta = false;
-
-                if (_objeto.DatFechaSmart != null && _objeto.DatFechaAct != null)
-                {
-                    if (_objeto.DatFechaSmart > _objeto.DatFechaAct)
-                        respuesta = false;
-                    else respuesta = true;
-                }
-
-                if (respuesta)
-                    ActualizarFechas(_objeto);
-
-                return respuesta;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de los Productos con o sin foto
@@ -4144,6 +3959,194 @@ namespace HGICtrlAdministrativo.Productos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        #region Validaciones 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB*******
+        /// Valida los datos del objeto
+        /// </summary>
+        /// <param name="datos">datos</param>
+        /// <param name="operacion_crud">operacion_crud</param>
+        /// <returns>Objeto validado</returns>
+        public Producto Validar(Producto datos, Crud operacion_crud)
+        {
+            try
+            {
+                if (datos != null)
+                {
+                    TblProductos datos_producto = Consultar(datos.Codigo);
+
+                    if (operacion_crud.GetHashCode() == Crud.Insertar.GetHashCode())
+                    {
+                        if (datos_producto != null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectExistError, "el Producto", datos.Codigo));
+                    }
+
+                    if (operacion_crud.GetHashCode() == Crud.Actualizar.GetHashCode())
+                    {
+                        if (datos_producto == null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Producto", datos.Codigo));
+                    }
+
+                    //Línea
+                    Ctrl_ProductosLinea linea_bd = new Ctrl_ProductosLinea(autenticacion);
+                    TblLineas tbl_linea = linea_bd.ObtenerTodo(datos.CodigoLinea).FirstOrDefault();
+                    if (tbl_linea == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoLinea", datos.CodigoLinea));
+
+                    //Grupo
+                    Ctrl_ProductosGrupos grupo_bd = new Ctrl_ProductosGrupos(autenticacion);
+                    TblGrupos tbl_grupo = grupo_bd.Consultar(datos.CodigoGrupo);
+                    if (tbl_grupo == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoGrupo", datos.CodigoGrupo));
+
+                    //Clase
+                    Ctrl_ProductosClase clase_bd = new Ctrl_ProductosClase(autenticacion);
+                    TblClases tbl_clase = clase_bd.ConsultarCodigo(datos.CodigoClase).FirstOrDefault();
+                    if (tbl_clase == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoClase", datos.CodigoClase));
+
+                    //Tipo
+                    Ctrl_ProductosTipos tipo_bd = new Ctrl_ProductosTipos(autenticacion);
+
+                    TblTipos tbl_tipos = tipo_bd.ConsultarLista(datos.CodigoTipo).FirstOrDefault();
+                    if (tbl_tipos == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTipo", datos.CodigoTipo));
+
+                    //Unidad Inventario
+                    Ctrl_Unidades unidad_bd = new Ctrl_Unidades(autenticacion);
+                    TblUnidades tbl_unidad = unidad_bd.Consultar(datos.CodigoUnidad);
+                    if (tbl_unidad == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoUnidad", datos.CodigoUnidad));
+
+                    //Unidad Compra
+                    TblUnidades tbl_unidad_compra = unidad_bd.Consultar(datos.CodigoUnidadCompra);
+                    if (tbl_unidad_compra == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoUnidadCompra", datos.CodigoUnidadCompra));
+
+                    //Tarifa Iva                   
+                    Ctrl_TarifasIva iva_bd = new Ctrl_TarifasIva(autenticacion);
+                    TblIvas tbl_iva = iva_bd.ConsultarCodigo(datos.CodigoTarifaIVA).FirstOrDefault();
+                    if (tbl_iva == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaIVA", datos.CodigoTarifaIVA));
+
+                    //Impuesto 1
+                    Ctrl_TarifasImpto1 tarifa_impuestos_bd = new Ctrl_TarifasImpto1(autenticacion);
+                    TblImpuesto1 tbl_impuesto1 = tarifa_impuestos_bd.ConsultarCodigo(datos.CodigoTarifaImpuesto1).FirstOrDefault();
+                    if (tbl_impuesto1 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaImpuesto1", datos.CodigoTarifaImpuesto1));
+
+                    //Impuesto2
+                    TblImpuesto1 tbl_impuesto2 = tarifa_impuestos_bd.ConsultarCodigo(datos.CodigoTarifaImpuesto2).FirstOrDefault();
+                    if (tbl_impuesto2 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaImpuesto2", datos.CodigoTarifaImpuesto2));
+
+                    //Tarifa ReteFuente
+                    Ctrl_TarifasRetenciones retefte_bd = new Ctrl_TarifasRetenciones(autenticacion);
+                    TblRetencionFte tbl_retencion_fte = retefte_bd.ConsultarLista(datos.CodigoTarifaRteFte).FirstOrDefault();
+                    if (tbl_retencion_fte == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoTarifaRteFte", datos.CodigoTarifaRteFte));
+
+                    //Moneda
+                    Ctrl_Monedas moneda_bd = new Ctrl_Monedas(autenticacion);
+                    TblMonedas tbl_moneda = moneda_bd.Consultar(datos.CodigoMoneda);
+                    if (tbl_moneda == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoMoneda", datos.CodigoMoneda));
+
+                    //Proveedor
+                    Ctrl_Terceros tercero_bd = new Ctrl_Terceros(autenticacion);
+                    TblTerceros tbl_terceros = tercero_bd.ConsultarPorCodigo(datos.CodigoProveedor);
+                    if (tbl_moneda == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoProveedor", datos.CodigoProveedor));
+
+                    //Producto Principal / Pestaña Parametros
+                    TblProductos datos_producto_ppal = Consultar(datos.CodigoProductoPrincipal);
+                    if (datos_producto_ppal == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoProductoPrincipal", datos.CodigoProductoPrincipal));
+
+                    //Concepto / Pestaña Parametros
+                    Ctrl_ConceptosPago concepto_pago_bd = new Ctrl_ConceptosPago(autenticacion);
+                    TblConceptosPago tbl_conceptos_pago = concepto_pago_bd.Consultar(datos.CodigoConceptoPago);
+                    if (tbl_conceptos_pago == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoConceptoPago", datos.CodigoConceptoPago));
+
+                    Ctrl_ProdParametro1 prm1_bd = new Ctrl_ProdParametro1(autenticacion);
+                    Ctrl_ProdParametro2 prm2_bd = new Ctrl_ProdParametro2(autenticacion);
+                    Ctrl_ProdParametro3 prm3_bd = new Ctrl_ProdParametro3(autenticacion);
+                    Ctrl_ProdParametro4 prm4_bd = new Ctrl_ProdParametro4(autenticacion);
+                    Ctrl_ProdParametro5 prm5_bd = new Ctrl_ProdParametro5(autenticacion);
+                    Ctrl_ProdParametro6 prm6_bd = new Ctrl_ProdParametro6(autenticacion);
+
+                    //Parametro 1 / Pestaña Parametros
+                    TblProdParametro1 tbl_prm1 = prm1_bd.ObtenerTodo(datos.CodigoParametro1).FirstOrDefault();
+                    if (tbl_prm1 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro1", datos.CodigoParametro1));
+
+                    //Parametro 2 / Pestaña Parametros
+                    TblProdParametro2 tbl_prm2 = prm2_bd.ObtenerTodo(datos.CodigoParametro2).FirstOrDefault();
+                    if (tbl_prm2 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro2", datos.CodigoParametro2));
+
+                    //Parametro 3 / Pestaña Parametros
+                    TblProdParametro3 tbl_prm3 = prm3_bd.ObtenerTodo(datos.CodigoParametro3).FirstOrDefault();
+                    if (tbl_prm3 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro3", datos.CodigoParametro3));
+
+                    //Parametro 4 / Pestaña Parametros
+                    TblProdParametro4 tbl_prm4 = prm4_bd.ObtenerTodo(datos.CodigoParametro4).FirstOrDefault();
+                    if (tbl_prm4 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro4", datos.CodigoParametro4));
+
+                    //Parametro 5 / Pestaña Parametros
+                    TblProdParametro5 tbl_prm5 = prm5_bd.ObtenerTodo(datos.CodigoParametro5).FirstOrDefault();
+                    if (tbl_prm5 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro5", datos.CodigoParametro5));
+
+                    //Parametro 6 / Pestaña Parametros
+                    TblProdParametro6 tbl_prm6 = prm6_bd.ObtenerTodo(datos.CodigoParametro6).FirstOrDefault();
+                    if (tbl_prm6 == null)
+                        throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CodigoParametro6", datos.CodigoParametro6));
+                }
+
+                return datos;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la actualización de los archivos
+        /// </summary>
+        /// <param name="_objeto">_objeto TblProductos</param>
+        /// <returns></returns>
+        public bool validarActualizacion(TblProductos _objeto)
+        {
+            try
+            {
+                bool respuesta = false;
+
+                if (_objeto.DatFechaSmart != null && _objeto.DatFechaAct != null)
+                {
+                    if (_objeto.DatFechaSmart > _objeto.DatFechaAct)
+                        respuesta = false;
+                    else respuesta = true;
+                }
+
+                if (respuesta)
+                    ActualizarFechas(_objeto);
+
+                return respuesta;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
 
         #endregion
 

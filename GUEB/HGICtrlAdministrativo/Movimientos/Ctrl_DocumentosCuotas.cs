@@ -1,10 +1,14 @@
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Movimientos;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.ManejoDatos;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -312,8 +316,7 @@ namespace HGICtrlAdministrativo
 
             return datos;
         }
-
-
+        
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>
@@ -420,7 +423,218 @@ namespace HGICtrlAdministrativo
 
         #endregion
 
-        #region Servicios Web
+        #region Servicios Web   
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega las cuotas del documento
+        /// </summary>
+        /// <param name="cuotas_doc">cuotas_doc</param>
+        /// <returns>Lista de coutas del documento agregas</returns>
+        public List<Cuotas> Agregar(List<Cuotas> cuotas_doc)
+        {
+            try
+            {
+                foreach (var item in cuotas_doc)
+                {
+                    try
+                    {
+                        if (item.IdSeguridad == null || item.IdSeguridad == Guid.Empty)
+                            item.IdSeguridad = Guid.NewGuid();
+
+                        TblDocumentosCuotas tmp_detalle_doc = Agregar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+                }
+
+                return cuotas_doc;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la cuota del documento
+        /// </summary>
+        /// <param name="cuota_doc">cuota_doc</param>
+        /// <returns>Cuota del documento</returns>
+        public TblDocumentosCuotas Agregar(Cuotas cuota_doc)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                Cuotas new_cuotas = new Cuotas();
+
+                if (cuota_doc.Error != null)
+                    return new_cuotas.Convertir(cuota_doc);
+
+                //valida los datos del detalle documento
+                cuota_doc = Validar(cuota_doc, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblDocumentosCuotas cuotas = new_cuotas.Convertir(cuota_doc);
+
+                // inserta  la cuota del documento en la base de datos
+                var flag_datos = cuotas; 
+                this.Add(cuotas);
+
+                return cuotas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #region Eliminar
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Elimina las cuotas
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns></returns>
+        public List<TblDocumentosCuotas> Eliminar(short empresa, string codigo_transaccion, int numero_documento)
+        {
+            try
+            {
+                List<TblDocumentosCuotas> obj = (from documento in context.TblDocumentosCuotas
+                           join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                           where (documento.IntDocumento == numero_documento)
+                           && (documento.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                           && (documento.IntEmpresa == empresa)
+                           select documento).Distinct().ToList();
+
+                if (obj != null)
+                {
+                    try
+                    {
+                        foreach (var item in obj)
+                        {
+                            var flag_datos = item; 
+                            //this.Delete(item);
+                        }
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_ELIMINAR, excepcion);
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+                }
+
+                return obj;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// agrega las listas de las cuotas del documento
+        /// </summary>
+        /// <param name="documento">documento</param>
+        /// <returns>Listas de las cuotas del documento</returns>
+        public List<Cuotas> CuotasDocumento(Documento documento)
+        {
+            try
+            {
+                Ctrl_Transacciones transaccion = new Ctrl_Transacciones(autenticacion);
+               
+                TblTransacciones tran_doc = transaccion.ConsultarTransaccion(documento.Empresa, documento.Transaccion);
+
+                decimal val_documento = 0;
+
+                if (tran_doc.IntSoloNeto == 1)
+                    if (documento.Neto > 0)
+                        val_documento = documento.Neto;
+                    else
+                        throw new ApplicationException("El valor neto del documento, no puede ser 0 (Cero).");
+                else
+                    if (documento.Total > 0)
+                    val_documento = documento.Total;
+                else
+                    throw new ApplicationException("El valor total del documento, no puede ser 0 (Cero).");
+
+                if (documento.Cuotas == 0)
+                    documento.Cuotas = 1;
+
+                decimal valor_cuota = val_documento / documento.Cuotas;
+                decimal porcentaje = valor_cuota / val_documento;
+
+                List<Cuotas> cuotas_doc = new List<Cuotas>();
+
+                DateTime fecha_temp = documento.Vencimiento;
+                int count = 0;
+
+                for (int i = 0; i < documento.Cuotas; i++)
+                {
+                    Cuotas cuota = new Cuotas();
+                    count++;
+                    cuota.Cuota = Convert.ToInt16(count);
+                    cuota.Empresa = documento.Empresa;
+                    cuota.Documento = documento.Numero;
+                    cuota.Transaccion = documento.Transaccion;
+                    cuota.Interes = 0;
+                    cuota.Capital = valor_cuota;
+                    cuota.Valor = cuota.Capital + cuota.Interes;
+                    cuota.Porcentaje = porcentaje;
+
+                    if (count == 1)
+                        cuota.FechaVence = fecha_temp.Date;
+                    else
+                    {
+                        switch (documento.IntervaloCuotas)
+                        {
+                            case 0:
+                                //Intervalo Semanal
+                                fecha_temp = fecha_temp.AddDays(7);
+                                break;
+                            case 1:
+                                //Intervalo Catorcenal
+                                fecha_temp = fecha_temp.AddDays(14);
+                                break;
+                            case 2:
+                                //Intervalo Quincenal
+                                fecha_temp = Cl_Fecha.GetFechaQuincenal((cuota.Cuota * 1), documento.Vencimiento);
+                                break;
+                            case 3:
+                                //Intervalo Mensual
+                                fecha_temp = fecha_temp.AddMonths(1);
+                                break;
+                            case 4:
+                                //Intervalo Quince Días
+                                fecha_temp = fecha_temp.AddDays(15);
+                                break;
+                            default:
+
+                                break;
+                        }
+                        cuota.FechaVence = fecha_temp;
+                    }
+                    cuotas_doc.Add(cuota);
+                }
+
+                Agregar(cuotas_doc);
+
+                return cuotas_doc;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -449,7 +663,30 @@ namespace HGICtrlAdministrativo
             }
         }
 
-        #endregion 
+        #region validar
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la existencia del documento
+        /// </summary>
+        /// <param name="cuota_doc">cuota_doc</param>
+        /// <param name="operacion">operacion</param>
+        /// <returns>Existencia del documento</returns>
+        public Cuotas Validar(Cuotas cuota_doc, Crud operacion)
+        {
+            // valida la existencia del documento
+            Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
+            
+            TblDocumentos documento = _documento.ObtenerDocumento(cuota_doc.Empresa, cuota_doc.Transaccion, cuota_doc.Documento);
+
+            if (documento == null)
+                throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", cuota_doc.Documento));
+
+            return cuota_doc;
+        }
+
+        #endregion
+
+        #endregion
 
     }
 }

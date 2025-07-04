@@ -1635,11 +1635,37 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
-
         }
 
         #region Servicio web
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Terceros/Crear")]
+        public HttpResponseMessage Crear(List<Tercero> terceros)
+        {
+            try
+            {
+
+                if (terceros == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía.."));
+                if (terceros.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                // agrega los terceros
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<Tercero> terceros_procesados = ctrl_Terceros.Agregar(terceros);
+
+                return Request.CreateResponse(HttpStatusCode.OK, terceros_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
 
         [JwtAuthentication]
         [HttpGet]

@@ -272,6 +272,30 @@ namespace HGICtrlAdministrativo
         #region Servicios web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Vinculado por tercero
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <param name="tercero">tercero</param>
+        /// <returns>Vinculado por tercero</returns>
+        public TblVinculados Obtener(string codigo, string tercero)
+        {
+            try
+            {
+                var datos_retorno = from datos in context.TblVinculados
+                                    where datos.IntIdVinculado.Equals(codigo)
+                                    && datos.StrTercero.Equals(tercero)
+                                    select datos;
+
+                return datos_retorno.FirstOrDefault();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los Vinculados del Tercero.
         /// </summary>
         /// <param name="numero_identificacion">numero_identificacion</param>
@@ -324,6 +348,7 @@ namespace HGICtrlAdministrativo
             }
         }
 
+        #region Validaciones
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         ///  Validar la existencia del Vinculado
@@ -342,6 +367,8 @@ namespace HGICtrlAdministrativo
             else
                 throw new ApplicationException("El vinculado no existe.");
         }
+
+        #endregion
 
         #endregion
 

@@ -19,6 +19,10 @@ using System.Data.Entity;
 using System.Data.SqlClient;
 using HGICtrlGeneral.HGIErp_Funciones;
 using System.Globalization;
+using HGIData.HGIServiciosWeb;
+using HGICtrlUtilidades.Recursos;
+using HGIData.HGIServiciosWeb.Objetos.Productos;
+using HGICtrlGeneral.Localizacion;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -99,7 +103,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     try
                     {
-                        objeto_retorno = this.Add(objeto);
+                    objeto_retorno = this.Add(objeto);
                     }
                     catch (Exception exec)
                     {
@@ -248,7 +252,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             //        }
                             //    }
                             //}
-                        }
+                                    }
                         catch (Exception)
                         {
                             objeto.StrSerie = "1";
@@ -262,7 +266,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         {
                             objeto.StrSerie = Convert.ToString(numero_mas_alto + 1);
                         }
-                    }
+                }
                     else
                     {
                         if (string.IsNullOrWhiteSpace(detalle.StrSerie))
@@ -309,7 +313,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     decimal precio = _ctrl.ProductoVrUnitario(detalle.IntBodega, documento.StrTercero, detalle.StrVinculado, detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntCantidad, DateTime.Now, detalle.IntTransaccion);
 
                     objeto.IntValorUnitario = precio;
-                }
+            }
 
             }
             catch (Exception e)
@@ -536,7 +540,6 @@ namespace HGICtrlAdministrativo.Movimientos
             return objeto_bd;
         }
 
-
         /// <summary>
         /// Actualiza el detalle y los totales del documento
         /// </summary>
@@ -601,8 +604,6 @@ namespace HGICtrlAdministrativo.Movimientos
             return objeto_retorno;
         }
 
-
-
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
@@ -637,7 +638,6 @@ namespace HGICtrlAdministrativo.Movimientos
             return datos;
         }
 
-
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
@@ -651,8 +651,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
             return datos;
         }
-
-
 
         public TblDetalleDocumentos CalcularValores(TblDetalleDocumentos detalle)
 
@@ -1196,7 +1194,407 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Insertar los detalles de documentos en la base de datos
+        /// </summary>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="detalles_documentos">detalles_documentos</param>
+        /// <param name="transaccion_documento">transaccion_documento</param>
+        /// <param name="tercero_encabezado">tercero_encabezado</param>
+        /// <param name="descuento_tercero">descuento_tercero</param>
+        /// <param name="calcula_serie">calcula_serie</param>
+        /// <param name="vinculado_documento">vinculado_documento</param>
+        /// <returns></returns>
+        public List<DocumentoDetalle> Agregar(int numero_documento, List<DocumentoDetalle> detalles_documentos, TblTransacciones transaccion_documento, string tercero_encabezado, double descuento_tercero, bool calcula_serie = true, string vinculado_documento = "0")
+        {
+            try
+            {
+                int serie = 1;
+                Ctrl_Productos clase_producto = new Ctrl_Productos(autenticacion);
 
+                ObjVariablesGlobales obj_variables_globales = null;
+
+                foreach (var item in detalles_documentos)
+                {
+                    try
+                    {
+                        item.Documento = numero_documento;
+
+                        //valida que el tercero del detalle sea el mismo del encabezado si no lo asigna
+                        /*if (!item.Tercero.Equals(tercero_encabezado))
+							item.Tercero = tercero_encabezado;*/
+
+                        // genera el id de seguridad si no lo envían
+                        if (item.IdSeguridad == null || item.IdSeguridad == Guid.Empty)
+                            item.IdSeguridad = Guid.NewGuid();
+
+                        // valida si la transaccion auto incrementa serie 
+                        if (transaccion_documento.IntIncrementaSerie == 1 && calcula_serie)
+                            item.Serie = serie.ToString();
+
+                        TblProductos datos_producto = clase_producto.Consultar(item.Producto);
+
+                        if (datos_producto == null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "producto", item.Producto));
+
+                        decimal desc_captura_detalle = 0;
+                        if ((transaccion_documento.IntDescuento == 1))
+                        {
+                            if ((transaccion_documento.IntCapPorDescuento == 1))
+                            {
+                                desc_captura_detalle = item.PorcentajeDescuento;
+                            }
+                        }
+
+                        double vl_Unitario = 0;
+                        //Valida si la transaccion Tiene parametrizado: 1 - Precio Producto Sugerido ó 2 - Valor Kardex Sugerido
+                        //Si es asi asigna el valor enviado y lo envia a generar los demas valores. 
+                        if (transaccion_documento.IntPrecioUnitario > 0 && transaccion_documento.IntPrecioUnitario < 3)
+                        {
+                            vl_Unitario = Convert.ToDouble(item.ValorUnitario);
+                        }
+
+                        //Obtiene los valores del producto segun la parametrizacion
+                        ValoresProducto valores = clase_producto.ProcesoPrecioVenta(datos_producto, tercero_encabezado, item.Bodega, item.Lote, item.Talla, item.Color, item.Unidad, transaccion_documento, "", descuento_tercero, Convert.ToDouble(desc_captura_detalle), vinculado_documento, vl_Unitario, 1, item.ProductoGratis, item.Factor);
+
+                        //Se llena con 1 el factor para estos casos para evitar calculos erroneos
+                        if (transaccion_documento.IntManFactor == 0 && item.Factor == 0)
+                            item.Factor = 1;
+                        else if (transaccion_documento.IntManFactor == 1 && item.Factor == 0)
+                            item.Factor = 1;
+
+                        if (transaccion_documento.IntIvaIncluido == 1)
+                        {
+                            item.ValorUnitario = Convert.ToDecimal(valores.PrecioFinal);
+                        }
+                        else
+                        {
+                            item.ValorUnitario = Convert.ToDecimal(valores.PrecioBase);
+                        }
+
+                        bool procesa_descuento = true;
+
+                        if (transaccion_documento.IntCapturaDescuento == 1)
+                        {
+
+                            if (item.ValorDescuento > 0)
+                            {
+                                procesa_descuento = false;
+
+                                if (item.PorcentajeDescuento == 0)
+                                {
+                                    item.PorcentajeDescuento = item.ValorDescuento / (item.Cantidad * Convert.ToDecimal(valores.PrecioFinal)) * 100;
+                                }
+                            }
+                        }
+
+                        if (procesa_descuento)
+                        {
+                            if (valores.PorcentajeDescuento >= 0)
+                                item.PorcentajeDescuento = Convert.ToDecimal(valores.PorcentajeDescuento);
+                            else
+                                item.PorcentajeDescuento = 0;
+
+                            if (valores.ValorDescuento >= 0)
+                                item.ValorDescuento = Convert.ToDecimal(valores.ValorDescuento) * (item.Cantidad * item.Factor);
+                        }
+
+                        item.ValorIva = valores.ValorIva * (item.Cantidad * item.Factor);
+
+                        if (!item.ProductoGratis)
+                            item.ValorTotal = Convert.ToDecimal(valores.PrecioBase) * (item.Cantidad * item.Factor);
+
+                        item.ValorBaseImpuesto = Convert.ToDecimal((Convert.ToDecimal(valores.PrecioBase) * item.Cantidad));
+
+                        try
+                        {
+                            item.ReteFte = Convert.ToDecimal(Cl_FuncionesBD.RetencionProducto(datos_producto.StrIdProducto, tercero_encabezado, ref obj_variables_globales)) * (item.ValorTotal - item.ValorDescuento);
+                        }
+                        catch (Exception)
+                        {
+                            item.ReteFte = 0;
+                        }
+
+                        item.ValorImpuesto1 = (valores.ValorImpuesto1 * item.Cantidad);
+                        item.ValorImpuesto2 = (valores.ValorImpuesto2 * item.Cantidad);
+
+                        Ctrl_Documentos clase_detalle_doc = new Ctrl_Documentos(autenticacion);
+
+                        TblDetalleDocumentos tmp_detalle_doc = Agregar(item);
+                        item.Id = tmp_detalle_doc.IntId;
+                        serie++;
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+                }
+
+                return detalles_documentos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(string.Format("Detalle Documento - {0}", excepcion.Message), excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega un detalle de documento en la base de datos
+        /// </summary>
+        /// <param name="detalle">detalle</param>
+        /// <returns>Datos del detalle documento creado</returns>       
+        public TblDetalleDocumentos Agregar(DocumentoDetalle detalle)
+        {
+            try
+            {   // valida que el objeto no contenga error
+                DocumentoDetalle documento_detalle = new DocumentoDetalle();
+
+                if (detalle.Error != null)
+                    return documento_detalle.Convertir(detalle);
+
+                // valida los datos del detalle documento
+                detalle = Validar(detalle, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblDetalleDocumentos detalle_documento = documento_detalle.Convertir(detalle);
+
+                // inserta el detalle documento en la base de datos
+                var flag_datos = detalle_documento;
+                this.Add(detalle_documento);
+
+                return detalle_documento;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega los detalles de documentos en la base de datos
+        /// </summary>
+        /// <param name="detalles_documentos">detalles_documentos</param>
+        /// <returns>Datos de los detalles de documentos creados</returns>
+        public List<DocumentoDetalle> Agregar(List<DocumentoDetalle> detalles_documentos)
+        {
+            try
+            {
+                List<DocumentoDetalle> detalles_nuevos = new List<DocumentoDetalle>();
+                List<TblDocumentos> lista_documentos = new List<TblDocumentos>();
+                List<TblTransacciones> lista_transacciones = new List<TblTransacciones>();
+                Ctrl_Transacciones clase_transaccion = new Ctrl_Transacciones(autenticacion);
+                Ctrl_Documentos clase_documento = new Ctrl_Documentos(autenticacion);
+
+                TblTransacciones transaccion_documento = clase_transaccion.ConsultarTransaccion(detalles_documentos.FirstOrDefault().Empresa, detalles_documentos.FirstOrDefault().Transaccion);
+
+                if (transaccion_documento == null)
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "la transacción", detalles_documentos.FirstOrDefault().Transaccion));
+
+                lista_transacciones.Add(transaccion_documento);
+
+                TblDocumentos documento = clase_documento.ObtenerDocumento(Convert.ToInt32(detalles_documentos.FirstOrDefault().Empresa), detalles_documentos.FirstOrDefault().Transaccion, detalles_documentos.FirstOrDefault().Documento);
+
+                if (documento == null)
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", detalles_documentos.FirstOrDefault().Documento));
+
+                //valida si el documento ya se encuentra sincronizado a la dian.
+                clase_documento.ValidarEstadoDian(documento.IntTransaccion, documento.IntDocumento, documento.IntAno, documento.IntPeriodo);
+
+                lista_documentos.Add(documento);
+
+                int serie = 0;
+
+                if (documento != null)
+                    serie = documento.TblDetalleDocumentos.Count() + 1;
+
+                detalles_documentos = detalles_documentos.OrderBy(x => x.Transaccion).ThenBy(x => x.Documento).ToList();
+
+                foreach (var item in detalles_documentos)
+                {
+                    try
+                    {
+                        if (!transaccion_documento.IntIdTransaccion.Equals(item.Transaccion))
+                        {
+                            transaccion_documento = clase_transaccion.ConsultarTransaccion(item.Empresa, item.Transaccion);
+
+                            if (transaccion_documento == null)
+                                throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "la transacción", item.Transaccion));
+
+                            TblTransacciones transaccion_item = lista_transacciones.Where(x => x.IntIdTransaccion.Equals(item.Transaccion)).FirstOrDefault();
+
+                            if (transaccion_item != null)
+                                lista_transacciones.Add(transaccion_documento);
+                        }
+
+                        if (documento.IntDocumento != item.Documento)
+                        {
+                            documento = clase_documento.ObtenerDocumento(Convert.ToInt32(item.Empresa), transaccion_documento.IntIdTransaccion, item.Documento);
+                            serie = documento.TblDetalleDocumentos.Count() + 1;
+
+                            if (documento == null)
+                                throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", item.Documento));
+
+                            TblDocumentos doc_exite = lista_documentos.Where(x => x.IntDocumento == item.Documento && x.IntTransaccion == item.Transaccion).FirstOrDefault();
+
+                            if (doc_exite == null)
+                                lista_documentos.Add(documento);
+                        }
+                        try
+                        {
+                            item.Serie = serie.ToString();
+                            List<DocumentoDetalle> documentos_proceso = new List<DocumentoDetalle>();
+                            documentos_proceso.Add(item);
+                            DocumentoDetalle documento_procesado = Agregar(documento.IntDocumento, documentos_proceso, transaccion_documento, documento.StrTercero, Convert.ToDouble(documento.IntPorDescuento), false, documento.IntVinculado).FirstOrDefault();
+                            detalles_nuevos.Add(documento_procesado);
+                            serie++;
+                        }
+                        catch (Exception excepcion)
+                        {
+                            throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                        }
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                        detalles_nuevos.Add(item);
+                    }
+                }
+
+                foreach (var item in lista_documentos)
+                {
+                    TblTransacciones transaccion_item = lista_transacciones.Where(x => x.IntIdTransaccion.Equals(item.IntTransaccion)).FirstOrDefault();
+
+                    if (transaccion_item != null)
+                        clase_documento.ProcesoDocumento(item, true, 0, transaccion_item);
+                }
+
+                return detalles_nuevos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Elimina los documentos
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>Obj</returns>
+        public TblDetalleDocumentos Eliminar(short empresa, string codigo_transaccion, int numero_documento, string serie)
+        {
+            try
+            {
+                short tipoTransaccion = 1;
+
+                Ctrl_Documentos clase_documento = new Ctrl_Documentos(autenticacion);
+
+                TblDocumentos datos_documento = clase_documento.ObtenerDocumento(empresa, codigo_transaccion, numero_documento);
+
+                if (datos_documento != null)
+                {
+                    //valida si el documento ya se encuentra sincronizado a la dian.
+                    clase_documento.ValidarEstadoDian(datos_documento.IntTransaccion, datos_documento.IntDocumento, datos_documento.IntAno, datos_documento.IntPeriodo);
+                }
+
+                TblDetalleDocumentos obj = new TblDetalleDocumentos();
+
+                var _detalle = (from documento in context.TblDetalleDocumentos
+                                join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                where (documento.IntEmpresa == empresa)
+                                && (documento.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                && (documento.IntDocumento == numero_documento)
+                                && (documento.StrSerie.Equals(serie) || serie.Equals("*"))
+                                && (transaccion.IntCausacion == tipoTransaccion)
+                                select documento).Distinct();
+
+                if (_detalle.Any())
+                {
+                    foreach (var item in _detalle)
+                    {
+                        try
+                        {
+                            var flag_datos = item;
+                            //this.Delete(item);
+                        }
+                        catch (Exception excepcion)
+                        {
+                            Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                            throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                        }
+                    }
+                }
+
+                return obj;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Elimina un detalle por id
+        /// </summary>
+        /// <param name="id">id</param>
+        /// <returns>Bool</returns>
+        public bool EliminarPorId(int id)
+        {
+            try
+            {
+                bool respuesta = false;
+
+                TblDetalleDocumentos obj = (from documento in context.TblDetalleDocumentos
+                                            where (documento.IntId == id)
+                                            select documento).FirstOrDefault();
+
+                if (obj != null)
+                {
+                    try
+                    {
+                        Ctrl_Documentos clase_documento = new Ctrl_Documentos(autenticacion);
+                        TblDocumentos datos_documento = clase_documento.ObtenerDocumento(obj.IntEmpresa, obj.IntTransaccion, obj.IntDocumento);
+
+                        if (datos_documento != null)
+                        {
+                            //valida si el documento ya se encuentra sincronizado a la dian.
+                            clase_documento.ValidarEstadoDian(datos_documento.IntTransaccion, datos_documento.IntDocumento, datos_documento.IntAno, datos_documento.IntPeriodo);
+                        }
+
+                        var flag_datos = obj;
+                        //this.Delete(obj);
+
+                        respuesta = true;
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_ELIMINAR, excepcion);
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+
+                }
+                else
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el id detalle de documento", id));
+
+                return respuesta;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los documentos por Código Empresa, Código Transacción y Documento
@@ -1228,6 +1626,223 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Consulta el detalle del documento por ID
+        /// </summary>
+        /// <param name="id">id</param>
+        /// <returns>Detalle del documento por ID</returns>
+        TblDetalleDocumentos ConsultarPorId(int id)
+        {
+            try
+            {
+                TblDetalleDocumentos datos = (from item in context.TblDetalleDocumentos
+                                              where item.IntId.Equals(id)
+                                              select item).FirstOrDefault();
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB ******* 
+        /// Obtiene la lista de los detalles del documento
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>Lista de los detalles del documento</returns>
+        public List<TblDetalleDocumentos> ObtenerDetallesDocumento(short empresa, string codigo_transaccion, int numero_documento)
+        {
+            try
+            {
+                short tipoTransaccion = 1;
+
+                List<TblDetalleDocumentos> _informe = (from doc in context.TblDetalleDocumentos
+                                                      where doc.IntTransaccion.Equals(codigo_transaccion)
+                                                      && doc.IntDocumento == numero_documento
+                                                      && doc.IntEmpresa == empresa
+                                                      && doc.TblDocumentos.TblTransacciones.IntCausacion == tipoTransaccion
+                                                      orderby doc.IntTransaccion
+                                                      select doc).ToList();
+
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        #region Validaciones 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida los datos del objeto
+        /// </summary>
+        /// <param name="detalle_documento">detalle documento</param>
+        /// <param name="operacion">indica el tipo de operación en base de datos</param>
+        /// <returns>detalle documento</returns>
+        public DocumentoDetalle Validar(DocumentoDetalle detalle_documento, Crud operacion)
+        {
+            // validar objeto recibido
+            if (detalle_documento == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "detalle_documento", "DocumentoDetalle"));
+
+            if (detalle_documento.Id <= 0 && operacion == Crud.Actualizar)
+                throw new ApplicationException(string.Format("El ID del documento no puede ser {0}", detalle_documento.Id));
+
+            // valida la existencia del encabezado
+            Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
+            TblDocumentos documento = _documento.ObtenerDocumento(detalle_documento.Empresa, detalle_documento.Transaccion, detalle_documento.Documento);
+
+            if (documento == null)
+                throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", detalle_documento.Documento));
+
+            //valida si el documento ya se encuentra sincronizado a la dian.
+            _documento.ValidarEstadoDian(documento.IntTransaccion, documento.IntDocumento, documento.IntAno, documento.IntPeriodo);
+
+            // valida que la cantidad sea mayor que cero
+            if (detalle_documento.Cantidad < 0)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "cantidad", detalle_documento.Cantidad));
+
+            // valida la existencia del vinculado asociado al tercero
+            Ctrl_Vinculados _vinculado = new Ctrl_Vinculados(autenticacion);
+            TblVinculados tbl_vinculado = _vinculado.Obtener(detalle_documento.Vinculado, detalle_documento.Tercero);
+            if (tbl_vinculado == null)
+                throw new ApplicationException(string.Format("El Vinculado {0}, no se encuentra configurado para el Tercero {1}.", detalle_documento.Vinculado, detalle_documento.Tercero));
+
+            /*Si la bodega del vinculado es diferente de cero, la asigna al encabezado del documento*/
+            if (!tbl_vinculado.StrBodega.Equals("0"))
+                detalle_documento.Bodega = tbl_vinculado.StrBodega;
+
+            // valida la existencia de la bodega
+            Ctrl_Bodegas _bodega = new Ctrl_Bodegas(autenticacion);
+            TblBodegas tbl_bodega = _bodega.Consultar(detalle_documento.Bodega);
+
+            if (tbl_bodega == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Bodega", detalle_documento.Bodega));
+
+            // valida la existencia del producto
+            Ctrl_Productos _producto = new Ctrl_Productos(autenticacion);
+            TblProductos tbl_producto = _producto.Consultar(detalle_documento.Producto);
+
+            if (tbl_producto == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Producto", detalle_documento.Producto));
+
+
+            // valida que el porcentaje ingresado del descuento sea en el rango de 0 - 100
+            if (detalle_documento.PorcentajeDescuento < 0 || detalle_documento.PorcentajeDescuento > 100)
+                //throw new ApplicationException(string.Format("El valor del descuento no puede ser " + detalle_documento.PorcentajeDescuento) + "%.");
+                detalle_documento.PorcentajeDescuento = 0;
+
+            // valida la transacción de tipo documento
+            Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+            short tipoTransaccion = 1;
+
+            TblTransacciones transaccion = _transaccion.Validar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, detalle_documento.Transaccion, tipoTransaccion);
+
+            // valida la existencia de la sucursal
+            Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(autenticacion);
+            TblSucursales tbl_sucursales = _sucursal.Consultar(detalle_documento.Sucursal);
+
+            if (tbl_sucursales == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Sucursal", detalle_documento.Sucursal));
+
+            if (string.IsNullOrWhiteSpace(detalle_documento.CentroCosto) || detalle_documento.CentroCosto.Equals("0"))
+                detalle_documento.CentroCosto = transaccion.StrCCostoDef;
+
+            if (string.IsNullOrWhiteSpace(detalle_documento.SubcentroCosto) || detalle_documento.SubcentroCosto.Equals("0"))
+                detalle_documento.SubcentroCosto = transaccion.StrSubCCostoDef;
+
+            // valida la existencia del centro de costo
+            Ctrl_CentrosCostos _ccosto = new Ctrl_CentrosCostos(autenticacion);
+            TblCCosto tbl_costo = _ccosto.Consultar(detalle_documento.CentroCosto);
+
+            if (tbl_costo == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el CentroCosto", detalle_documento.CentroCosto));
+
+            // valida la existencia del subcentro de costo
+            Ctrl_SubcentrosCostos _subcentro_costo = new Ctrl_SubcentrosCostos(autenticacion);
+            TblSubCCosto tbl_subcosto = _subcentro_costo.Consultar(detalle_documento.SubcentroCosto);
+
+            if (tbl_subcosto == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el SubcentroCosto", detalle_documento.SubcentroCosto));
+
+            // valida la existencia del vendedor
+            Ctrl_Vendedores _vendedor = new Ctrl_Vendedores(autenticacion);
+            TblVendedores tbl_vendedor = _vendedor.ConsultarCodigo(detalle_documento.Vendedor).FirstOrDefault();
+
+            if (tbl_vendedor == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Vendedor", detalle_documento.Vendedor));
+
+
+            // valida la existencia y estado del tercero
+            //valida la existencia y estado del tercero
+            Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
+            TblTerceros tercero = _tercero.ConsultarPorCodigo(detalle_documento.Tercero);
+
+            if (tercero == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el tercero", detalle_documento.Tercero));
+
+            if (tercero.IntTEstado == 0)
+                throw new ApplicationException(string.Format("El tercero {0}, se encuentra inactivo.", detalle_documento.Tercero));
+
+            // valida el valor posisitivo del documento referencia
+            if (detalle_documento.DocumentoRerenciaD < 0)
+                throw new ApplicationException(string.Format("El campo documento referencia no puede tomar el valor " + detalle_documento.DocumentoRerenciaD));
+
+            //Valida que la unidad recibida se encuentre en la lista de unidades de presentación del producto.
+            Ctrl_ProductosPresentacion _presentacion = new Ctrl_ProductosPresentacion(autenticacion);
+            List<TblPresentacion> lista_presentaciones = _presentacion.ObtenerPresentaciones(detalle_documento.Producto, "*", "*", "*", "*");
+
+            TblPresentacion presentacion = lista_presentaciones.Where(x => x.StrUnidad.Equals(detalle_documento.Unidad)).FirstOrDefault();
+
+            if (presentacion == null)
+                throw new ApplicationException(string.Format("La unidad {0}, no se encuentra configurada para el producto {1}.", detalle_documento.Unidad, detalle_documento.Producto));
+
+            //calcula la cantidad del producto de acuerdo con la presentación
+            detalle_documento.Cantidad = detalle_documento.CantidadDocumento * _presentacion.ObtenerCantidadPorPresentacion(detalle_documento.Producto, detalle_documento.Unidad);
+
+            //Validacion de Talla
+            if (string.IsNullOrWhiteSpace(detalle_documento.Talla))
+                detalle_documento.Talla = "0";
+            //Validacion de Color
+            if (string.IsNullOrWhiteSpace(detalle_documento.Color))
+                detalle_documento.Color = "0";
+            //Validacion de Sarie2
+            if (string.IsNullOrWhiteSpace(detalle_documento.Serie2))
+                detalle_documento.Serie2 = "0";
+
+            // validar cantidad máxima de caracteres en descripción
+            if (detalle_documento.Descripcion1 != null && detalle_documento.Descripcion1.Length > 500)
+                throw new ApplicationException(string.Format("La cantidad máxima de caracteres para el campo {0} es {1}.", "Descripcion1", 500));
+
+            // valida valor unitario, valor total, valor iva, valor costo y valor impuesto 1
+
+            if (operacion == Crud.Actualizar)
+            {
+                //Obtiene el detalle del documento por ID
+                TblDetalleDocumentos det_existente = ConsultarPorId(detalle_documento.Id);
+
+                if (det_existente == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el id del detalle del documento", detalle_documento.Id));
+                else
+                    detalle_documento.Id = det_existente.IntId;
+            }
+
+            detalle_documento.Fecha1 = detalle_documento.Fecha1.Value.Date;
+            detalle_documento.Fecha2 = detalle_documento.Fecha2.Value.Date;
+
+            return detalle_documento;
+        }
+
         #endregion
+
+        #endregion
+
     }
 }

@@ -5,6 +5,7 @@ using HGICtrlCrm.Servicio;
 using HGICtrlGeneral;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -307,7 +308,158 @@ namespace HGICtrlCrm
         #endregion
 
         #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de actividad casos
+        /// </summary>
+        /// <param name="codigo_caso">codigo_caso</param>
+        /// <param name="actividad_casos">actividad_casos</param>
+        /// <returns>Lista de actividad casos</returns>
+        public List<ActividadCasos> Agregar(string codigo_caso, List<ActividadCasos> actividad_casos)
+        {
+            try
+            {
+                foreach (var item in actividad_casos)
+                {
+                    try
+                    {
+                        int codigo = -1;
+                        int.TryParse(codigo_caso, out codigo);
 
+                        item.Evento = codigo;
+                        TblDetalleEventos actividad_caso = Agregar(item);
+                        if (actividad_caso != null)
+                            // actualizar consecutivo de la cita 
+                            item.Id = actividad_caso.IntId;
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+                return actividad_casos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega el objeto a la base de datos 
+        /// </summary>
+        /// <param name="actividad_casos">actividad_casos</param>
+        /// <returns>TblDetalleEventos</returns>
+        public TblDetalleEventos Agregar(ActividadCasos actividad_casos)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                TblDetalleEventos actividad_caso = null;
+                ActividadCasos new_actividad_casos = new ActividadCasos();
+
+                if (actividad_casos.Error != null)
+                    return new_actividad_casos.Convertir(actividad_casos);
+
+                // valida los datos de la actividad del caso
+                actividad_casos = Validar(actividad_casos);
+
+                if (actividad_casos != null)
+                {
+                    // convertir el objeto a base de datos
+                    actividad_caso = new_actividad_casos.Convertir(actividad_casos);
+
+                    // inserta la actividad del caso en la base de datos
+                    this.Add(actividad_caso);
+                }
+
+                return actividad_caso;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de actividad casos 
+        /// </summary>
+        /// <param name="actividad_casos">actividad_casos</param>
+        /// <returns>Lista de actividad casos </returns>
+        public List<ActividadCasos> Agregar(List<ActividadCasos> actividad_casos)
+        {
+            try
+            {
+                List<ActividadCasos> actividades = new List<ActividadCasos>();
+                foreach (ActividadCasos item in actividad_casos)
+                {
+
+                    try
+                    {
+                        ActividadCasos actividad_caso = new ActividadCasos();
+                        // valida los datos de la actividad
+                        actividad_caso = Validar(item);
+
+                        // convertir el objeto a base de datos
+                        TblDetalleEventos actividad = actividad_caso.Convertir(actividad_caso);
+
+                        // inserta la actividad en la base de datos
+                        this.Add(actividad);
+        
+                        // actualiza los detalles del caso
+                        if (item.Fecha != null)
+                        {
+                            Ctrl_Casos _caso = new Ctrl_Casos(autenticacion);                         
+
+                            // actualiza la fecha de ultima actividad del caso
+                            _caso.ActualizarFechaUltimaActividad(item.Fecha, item.Evento);
+                        }
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
+                    }
+                }
+                return actividad_casos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de actividad de caso por codigo
+        /// </summary>
+        /// <param name="codigo_actividad">codigo_actividad</param>
+        /// <returns>Lista de actividad de caso por codigo</returns>
+        public List<TblDetalleEventos> ConsultarLista(string codigo_actividad)
+        {
+            try
+            {
+                int codigo = -1;
+                int.TryParse(codigo_actividad, out codigo);
+
+                var actividades = (from actividad in context.TblDetalleEventos
+                                  where (actividad.IntId == codigo || codigo_actividad.Equals("*"))
+                                  select actividad).ToList();
+
+                return actividades;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los Estados por Código del estado
@@ -335,6 +487,7 @@ namespace HGICtrlCrm
 
         #region Indicadores
         /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los indicadores de actividades
         /// </summary>
         /// <param name="fecha_inicial">fecha_inicial</param>
@@ -384,6 +537,60 @@ namespace HGICtrlCrm
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
+        }
+
+        #endregion
+
+        #region Validar
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida los datos del objeto ActividadCasos
+        /// </summary>
+        /// <param name="actividad">actividad</param>
+        /// <returns>ActividadCasos Validado</returns>
+        public ActividadCasos Validar(ActividadCasos actividad)
+        {
+            Ctrl_Casos _caso = new Ctrl_Casos(autenticacion);
+          
+            TblEventos evento = new TblEventos();
+            evento = _caso.ObtenerPorNumero(actividad.Evento.ToString()).FirstOrDefault();
+
+            Ctrl_NivelEvento _nivel = new Ctrl_NivelEvento(autenticacion);
+
+            // valida la existencia del caso
+            if (evento == null)
+                throw new ApplicationException(string.Format("El código del caso {0} no existe.", actividad.Evento));
+
+            //Valida que la fecha de inicio no sea nula
+            if (actividad.Fecha.Date == null)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Fecha inicial", "DateTime"));
+
+            //Valida que la fecha final no sea nula
+            if (actividad.FechaFinal == null)
+                throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "Fecha final", "DateTime"));
+
+            // valida que la fecha inicial sea menor a la fecha final
+            if (actividad.FechaFinal < actividad.Fecha)
+                throw new ApplicationException(string.Format("La fecha final {0} no puede ser menor a la fecha inicial.", actividad.FechaFinal));
+
+            //valida la existencia del código de la actividad 
+            Ctrl_Actividades _actividad = new Ctrl_Actividades(autenticacion);
+            TblActividades _actividades = _actividad.Consultar(actividad.Actividad);
+            if (_actividades == null)
+                throw new ApplicationException(string.Format("El código de la actividad {0} no existe.", actividad.Actividad)); 
+
+            //valida la existencia del detalle
+            Ctrl_DetalleEventos actividad_caso = new Ctrl_DetalleEventos(autenticacion);
+            TblDetalleEventos datos_actividad = actividad_caso.ConsultarLista(actividad.Id.ToString()).FirstOrDefault();
+
+            if (datos_actividad != null)
+                return null;
+
+            //asigna al usuario atendió el usuario autenticado
+            actividad.Atendio = autenticacion.App_Parametros.UsuarioNombre;
+            actividad.IdSeguridad = Guid.NewGuid();
+
+            return actividad;
         }
 
         #endregion

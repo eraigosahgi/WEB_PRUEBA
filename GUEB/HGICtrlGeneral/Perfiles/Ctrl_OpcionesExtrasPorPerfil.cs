@@ -231,12 +231,14 @@ namespace HGICtrlGeneral.Perfiles
         {
             try
             {
+                int valorTipo = (int)tipo;
+
                 var _permisopoperfil = (from permiso in context.TblOpcExtrasXPerfil
-                                       join usuarios_perfil in context.TblUsuariosXPerfil on permiso.Perfil equals usuarios_perfil.Perfil
-                                       where permiso.IntEmpresa == codigo_empresa
-                                       && usuarios_perfil.Usuario.Equals(codigo_usuarios)
-                                       && permiso.IntTipo == tipo.GetHashCode()
-                                       select permiso).ToList();
+                                        join usuarios_perfil in context.TblUsuariosXPerfil on permiso.Perfil equals usuarios_perfil.Perfil
+                                        where permiso.IntEmpresa == codigo_empresa
+                                        && usuarios_perfil.Usuario.Equals(codigo_usuarios)
+                                        && permiso.IntTipo == valorTipo
+                                        select permiso).ToList();
 
                 return _permisopoperfil;
             }

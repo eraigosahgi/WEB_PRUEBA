@@ -1,4 +1,6 @@
-﻿using HGICtrlNomina.Configuracion;
+﻿using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Localizacion;
+using HGICtrlNomina.Configuracion;
 using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
@@ -14,192 +16,258 @@ using System.Threading.Tasks;
 namespace HGICtrlNomina.Novedades
 {
 
-	public class Ctrl_NovedadesP : BaseObject<TblNovedadesP>
-	{
+    public class Ctrl_NovedadesP : BaseObject<TblNovedadesP>
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_NovedadesP(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_NovedadesP(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
-		#region Consultar
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblNovedadesP> ConsultarPorEmpleado(string empleado)
-		{
-			context.Configuration.LazyLoadingEnabled = false;
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblNovedadesP> ConsultarPorEmpleado(string empleado)
+        {
+            context.Configuration.LazyLoadingEnabled = false;
 
-			List<TblNovedadesP> lista_novedades = new List<TblNovedadesP>();
-
-
-			lista_novedades = (from item in context.TblNovedadesP.AsNoTracking()
-							   where item.StrEmpleado == empleado
-							   && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							   && item.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo
-							   && item.IntPeriodo == this.autenticacion.App_Parametros.UsuarioPeriodo
-							   select item).ToList();
-
-			return lista_novedades;
-		}
-
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblNovedadesP> ConsultarPorConcepto(string concepto)
-		{
-			context.Configuration.LazyLoadingEnabled = false;
-
-			List<TblNovedadesP> lista_novedades = new List<TblNovedadesP>();
+            List<TblNovedadesP> lista_novedades = new List<TblNovedadesP>();
 
 
-			lista_novedades = (from item in context.TblNovedadesP.AsNoTracking()
-							   where item.StrConcepto == concepto
-							   && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							   && item.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo
-							   && item.IntPeriodo == this.autenticacion.App_Parametros.UsuarioPeriodo
-							   select item).ToList();
+            lista_novedades = (from item in context.TblNovedadesP.AsNoTracking()
+                               where item.StrEmpleado == empleado
+                               && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo
+                               && item.IntPeriodo == this.autenticacion.App_Parametros.UsuarioPeriodo
+                               select item).ToList();
 
-			return lista_novedades;
-		}
+            return lista_novedades;
+        }
 
-		/// <summary>
-		/// Obtener una novedad en el periodo
-		/// </summary>
-		/// <param name="idseguridad">Id de Seguridad</param>
-		/// <returns>TblNovedadesP</returns>
-		public TblNovedadesP Consultar(Guid idseguridad)
-		{
-			context.Configuration.LazyLoadingEnabled = false;
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblNovedadesP> ConsultarPorConcepto(string concepto)
+        {
+            context.Configuration.LazyLoadingEnabled = false;
 
-			var novedad = (from item in context.TblNovedadesP.AsNoTracking()
-						   where item.IdSeguridad == idseguridad
-						   select item).FirstOrDefault();
-
-			return novedad;
-		}
-
-		#endregion
+            List<TblNovedadesP> lista_novedades = new List<TblNovedadesP>();
 
 
-		#region Insertar
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblNovedadesP Insertar(TblNovedadesP objeto)
-		{
-			TblNovedadesP objeto_retorno = null;
-			//objeto_retorno = Convertir(objeto);
+            lista_novedades = (from item in context.TblNovedadesP.AsNoTracking()
+                               where item.StrConcepto == concepto
+                               && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo
+                               && item.IntPeriodo == this.autenticacion.App_Parametros.UsuarioPeriodo
+                               select item).ToList();
+
+            return lista_novedades;
+        }
+
+        /// <summary>
+        /// Obtener una novedad en el periodo
+        /// </summary>
+        /// <param name="idseguridad">Id de Seguridad</param>
+        /// <returns>TblNovedadesP</returns>
+        public TblNovedadesP Consultar(Guid idseguridad)
+        {
+            context.Configuration.LazyLoadingEnabled = false;
+
+            var novedad = (from item in context.TblNovedadesP.AsNoTracking()
+                           where item.IdSeguridad == idseguridad
+                           select item).FirstOrDefault();
+
+            return novedad;
+        }
+
+        #endregion
 
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+        #region Insertar
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblNovedadesP Insertar(TblNovedadesP objeto)
+        {
+            TblNovedadesP objeto_retorno = null;
+            //objeto_retorno = Convertir(objeto);
+
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
                 objeto.DatFecha = new DateTime(1900, 1, 1, 0, 0, 0, 0);
                 objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-				objeto.IntAno = autenticacion.App_Parametros.UsuarioAnyo;
-				objeto.IntPeriodo = autenticacion.App_Parametros.UsuarioPeriodo;
-				objeto.IntNomina = 1;
-				objeto.StrCCosto = "0";
-				objeto.StrSubCCosto = "0";
-				objeto.StrSucursal = "0";
+                objeto.IntAno = autenticacion.App_Parametros.UsuarioAnyo;
+                objeto.IntPeriodo = autenticacion.App_Parametros.UsuarioPeriodo;
+                objeto.IntNomina = 1;
+                objeto.StrCCosto = "0";
+                objeto.StrSubCCosto = "0";
+                objeto.StrSucursal = "0";
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
-
-			return objeto_retorno;
-		}
-
-		#endregion
-
-
-		#region Actualizar
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <param name="codigo">código actual</param>
-		/// <returns>objeto</returns>
-		public TblNovedadesP Actualizar(TblNovedadesP objeto)
-		{
-			TblNovedadesP objeto_retorno = new TblNovedadesP();
-			//objeto_retorno = objeto;// Convertir(objeto);
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-				objeto_retorno = Consultar(objeto.IdSeguridad);
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
-
-
-				this.Delete(objeto_retorno);
-
-				objeto_retorno.StrConcepto = objeto.StrConcepto;
-				objeto_retorno.IntContrato = objeto.IntContrato;
-				objeto_retorno.IntDocumento = objeto.IntDocumento;
-				objeto_retorno.StrEmpleado = objeto.StrEmpleado;
-				objeto_retorno.IntValor = objeto.IntValor;
-				objeto_retorno.IntHoras = objeto.IntHoras;
-				objeto_retorno.DatFechaInicial = objeto.DatFechaInicial;
-				objeto_retorno.DatFechaFinal = objeto.DatFechaFinal;
-				objeto_retorno.StrObservaciones = objeto.StrObservaciones;
-
-				objeto_retorno = this.Add(objeto_retorno);
-
-			}
-			catch (Exception e)
-			{
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
-		}
+        }
 
-		#endregion Actualizar
+        #endregion
 
-		#region Eliminar
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblNovedadesP Eliminar(TblNovedadesP objeto)
-		{
-			TblNovedadesP objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+        #region Actualizar
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblNovedadesP Actualizar(TblNovedadesP objeto)
+        {
+            TblNovedadesP objeto_retorno = new TblNovedadesP();
+            //objeto_retorno = objeto;// Convertir(objeto);
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.IdSeguridad);
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+
+                this.Delete(objeto_retorno);
+
+                objeto_retorno.StrConcepto = objeto.StrConcepto;
+                objeto_retorno.IntContrato = objeto.IntContrato;
+                objeto_retorno.IntDocumento = objeto.IntDocumento;
+                objeto_retorno.StrEmpleado = objeto.StrEmpleado;
+                objeto_retorno.IntValor = objeto.IntValor;
+                objeto_retorno.IntHoras = objeto.IntHoras;
+                objeto_retorno.DatFechaInicial = objeto.DatFechaInicial;
+                objeto_retorno.DatFechaFinal = objeto.DatFechaFinal;
+                objeto_retorno.StrObservaciones = objeto.StrObservaciones;
+
+                objeto_retorno = this.Add(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
-		}
+        }
+
+        #endregion Actualizar
+
+        #region Eliminar
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblNovedadesP Eliminar(TblNovedadesP objeto)
+        {
+            TblNovedadesP objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
 
         #endregion Eliminar
 
         #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Inserta novedades del período en la base de datos
+        /// </summary>
+        /// <param name="novedades">datos de las novedades del período</param>
+        /// <returns>datos de las novedades del período creadas</returns>       
+        public List<Novedad> Agregar(List<Novedad> novedades)
+        {
+            try
+            {
+                foreach (var item in novedades)
+                {
+                    try
+                    {
+                        if (item.Empleado != null)
+                            item.CodigoEmpleado = item.Empleado.Codigo;
+
+                        if (item.Concepto != null)
+                            item.CodigoConcepto = item.Concepto.IdConcepto;
+
+                        TblNovedadesP novedades_grales = Agregar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return novedades;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public TblNovedadesP Agregar(Novedad novedad)
+        {
+            try
+            {
+                // valida si el objeto empleado viene con datos y asigna el código del mismo al objeto principal
+                if (novedad.Empleado != null && string.IsNullOrWhiteSpace(novedad.CodigoEmpleado))
+                    novedad.CodigoEmpleado = novedad.Empleado.Codigo;
+
+                // valida si el objeto concepto viene con datos y asigna el id del mismo al objeto principal
+                if (novedad.Concepto != null && string.IsNullOrWhiteSpace(novedad.CodigoConcepto))
+                    novedad.CodigoConcepto = novedad.Concepto.IdConcepto;
+
+                // valida los datos de la novedad del período
+                novedad = Validar(novedad, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblNovedadesP novedad_periodo = Convertir(novedad, true);
+
+                // inserta el registro en la base de datos
+                this.Add(novedad_periodo);
+
+                return novedad_periodo;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene las lista de las novedades del período de los empleados
@@ -223,15 +291,15 @@ namespace HGICtrlNomina.Novedades
                 short.TryParse(periodo, out id_periodo);
 
                 var novedades = (from novedad in context.TblNovedadesP
-                                where (novedad.IntAno == id_ano || ano.Equals("*"))
-                                && (novedad.IntPeriodo == id_periodo || periodo.Equals("*"))
-                                && (novedad.StrConcepto.Equals(concepto) || concepto.Equals("*"))
-                                && (novedad.StrEmpleado.Equals(empleado) || empleado.Equals("*"))
-                                && (novedad.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
-                                && (novedad.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
-                                && (novedad.StrSubCCosto.Equals(subcentro_costo) || subcentro_costo.Equals("*"))
-                                orderby novedad.StrEmpleado
-                                select novedad).ToList();
+                                 where (novedad.IntAno == id_ano || ano.Equals("*"))
+                                 && (novedad.IntPeriodo == id_periodo || periodo.Equals("*"))
+                                 && (novedad.StrConcepto.Equals(concepto) || concepto.Equals("*"))
+                                 && (novedad.StrEmpleado.Equals(empleado) || empleado.Equals("*"))
+                                 && (novedad.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                 && (novedad.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
+                                 && (novedad.StrSubCCosto.Equals(subcentro_costo) || subcentro_costo.Equals("*"))
+                                 orderby novedad.StrEmpleado
+                                 select novedad).ToList();
 
                 return novedades;
             }
@@ -240,6 +308,55 @@ namespace HGICtrlNomina.Novedades
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Validar la información de la novedad general
+        /// </summary>
+        /// <param name="novedad">datos de la novedad general</param>
+        /// <param name="operacion">indica el tipo de operación en base de datos</param>
+        public Novedad Validar(Novedad novedad, Crud operacion)
+        {
+            // valida el objeto recibido
+            if (novedad == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "novedad", "Novedad"));
+
+            // valida si el período esta abierto (0)
+            Ctrl_Calendario _calendario = new Ctrl_Calendario(autenticacion);
+
+            if (_calendario.PeriodoGuardado(autenticacion.App_Parametros.UsuarioCodigoEmpresa, novedad.Ano, novedad.Periodo, (short)ConexionDatosHGInet.HGInet.Version.ObtenerIdAplicacion("HGInet Nómina")))
+                throw new ApplicationException(string.Format("El período {0} de {1} se encuentra guardado; el registro no se creó.", novedad.Periodo, novedad.Ano));
+
+            // valida la existencia y estado del empleado
+            //Ctrl_Empleados _empleado = new Ctrl_Empleados(autenticacion);            
+            //_empleado.ValidarExistenciaEmpleados(new string[] { "StrIdEmpleado", "IntEstado" }, new object[] { novedad.CodigoEmpleado, 1 }, true);
+            Ctrl_Empleados _empleado = new Ctrl_Empleados(autenticacion);
+            _empleado.ValidarExistenciaEmpleados(novedad.CodigoEmpleado, novedad.Sucursal, novedad.CentroCosto, "1");
+
+            // valida la existencia del concepto
+            Ctrl_Conceptos _concepto = new Ctrl_Conceptos(autenticacion);
+            // _concepto.ValidarExistenciaConcepto<TblConceptosNom>(new string[] { "StrIdConcepto" }, new object[] { novedad.CodigoConcepto }, true);
+            _concepto.ValidarExistenciaConcepto(novedad.CodigoConcepto);
+
+            // valida la existencia del contrato del empleado            
+            // valida la existencia del documento de la novedad
+            // valida la existencia de la sucursal
+            Ctrl_Sucursales ctrl_Sucursales = new Ctrl_Sucursales(autenticacion);
+            ctrl_Sucursales.ValidarExistenciaSucursales(novedad.Sucursal);
+
+            // valida la existencia del centro de costo
+            Ctrl_CentrosCostos ctrl_CentrosCostos = new Ctrl_CentrosCostos(autenticacion);
+            ctrl_CentrosCostos.ValidarExistenciaCentroCosto(novedad.CentroCosto);
+
+            // valida la existencia del subcentro de costo
+            Ctrl_SubcentrosCostos ctrl_SubcentrosCostos = new Ctrl_SubcentrosCostos(autenticacion);
+            ctrl_SubcentrosCostos.ValidarExistenciaSubcentrosCostos(novedad.SubcentroCosto);
+
+            return novedad;
+        }
+
+        #endregion
 
         #region Convertir
         /// <summary>
