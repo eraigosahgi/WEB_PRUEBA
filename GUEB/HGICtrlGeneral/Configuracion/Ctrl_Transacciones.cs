@@ -681,6 +681,43 @@ namespace HGICtrlGeneral.Configuracion
                     //Parametros
                     objeto_retorno.IntTerceroRfcia = objeto.IntTerceroRfcia;
                     objeto_retorno.StrNombreTerceroRef = objeto.StrNombreTerceroRef;
+                    objeto_retorno.IntManReferencia2 = objeto.IntManReferencia2;
+                    objeto_retorno.StrTextoReferencia2 = objeto.StrTextoReferencia2;
+                    objeto_retorno.IntAlfaRef2 = objeto.IntAlfaRef2;
+                    objeto_retorno.IntManReferencia3 = objeto.IntManReferencia3;
+                    objeto_retorno.StrTextoReferencia3 = objeto.StrTextoReferencia3;
+                    objeto_retorno.IntAlfaRef3 = objeto.IntAlfaRef3;
+                    objeto_retorno.IntReferenciaDatosLote = objeto.IntReferenciaDatosLote;
+                    objeto_retorno.IntValParametro1 = objeto.IntValParametro1;
+                    objeto_retorno.StrValParametro1 = objeto.StrValParametro1;
+                    objeto_retorno.IntAplicaValParametro1 = objeto.IntAplicaValParametro1;
+                    objeto_retorno.IntPorValParametro1 = objeto.IntPorValParametro1;
+                    objeto_retorno.StrDescDianVal1 = objeto.StrDescDianVal1;
+                    objeto_retorno.IntPorOrigen1 = objeto.IntPorOrigen1;
+                    objeto_retorno.IntPorMaximo = objeto.IntPorMaximo;
+                    objeto_retorno.IntEditableValor1 = objeto.IntEditableValor1;
+                    objeto_retorno.IntEditableValor2 = objeto.IntEditableValor2;
+                    objeto_retorno.IntEditableValor3 = objeto.IntEditableValor3;
+                    objeto_retorno.IntEditableValor4 = objeto.IntEditableValor4;
+                    objeto_retorno.IntSumValaTotal = objeto.IntSumValaTotal;
+                    objeto_retorno.IntAfectaCosto = objeto.IntAfectaCosto;
+                    objeto_retorno.IntMuestraTexto1 = objeto.IntMuestraTexto1;
+                    objeto_retorno.IntDependenciaTerceroAux = objeto.IntDependenciaTerceroAux;
+                    objeto_retorno.StrTipoTerceroRef = objeto.StrTipoTerceroRef;
+                    objeto_retorno.IntSmartPdfAdjunto = objeto.IntSmartPdfAdjunto;
+                    objeto_retorno.IntValParametro2 = objeto.IntValParametro2;
+                    objeto_retorno.IntValParametro3 = objeto.IntValParametro3;
+                    objeto_retorno.IntValParametro4 = objeto.IntValParametro4;
+                    objeto_retorno.StrValParametro2 = objeto.StrValParametro2;
+                    objeto_retorno.StrValParametro3 = objeto.StrValParametro3;
+                    objeto_retorno.StrValParametro4 = objeto.StrValParametro4;
+                    objeto_retorno.IntAplicaValParametro2 = objeto.IntAplicaValParametro2;
+                    objeto_retorno.IntAplicaValParametro3 = objeto.IntAplicaValParametro3;
+                    objeto_retorno.IntAplicaValParametro4 = objeto.IntAplicaValParametro4;
+                    objeto_retorno.IntPorValParametro2 = objeto.IntPorValParametro2;
+                    objeto_retorno.IntPorValParametro3 = objeto.IntPorValParametro3;
+                    objeto_retorno.IntPorValParametro4 = objeto.IntPorValParametro4;
+                    objeto_retorno.StrDescDianVal2 = objeto.StrDescDianVal2;
 
                     //Defecto
                     objeto_retorno.StrTerceroAuxDef = objeto.StrTerceroAuxDef;
@@ -688,6 +725,12 @@ namespace HGICtrlGeneral.Configuracion
 
                     //pagos
                     objeto_retorno.IntBloqueaPagoNoTercero = objeto.IntBloqueaPagoNoTercero;
+                    objeto_retorno.IntMonedaPago = objeto.IntMonedaPago;
+                    objeto_retorno.IntManCartera = objeto.IntManCartera;
+                    //objeto_retorno.IntParametro1 = objeto.IntParametro1;
+                    objeto_retorno.IntEdadxFechaPago = objeto.IntEdadxFechaPago;
+                    objeto_retorno.IntGestionPagos = objeto.IntGestionPagos;
+                    objeto_retorno.StrTipoCarteraDiferencia = objeto.StrTipoCarteraDiferencia;
 
                     //Campos Formatos
                     objeto_retorno.StrNombreComercialAdd = objeto.StrNombreComercialAdd;
@@ -720,7 +763,7 @@ namespace HGICtrlGeneral.Configuracion
                 #region Documentos
                 objeto_retorno.IntDctoRef = objeto.IntDctoRef;
                 objeto_retorno.IntManMoneda = objeto.IntManMoneda;
-                objeto_retorno.IntParametro1 = objeto.IntParametro1;
+                //objeto_retorno.IntParametro1 = objeto.IntParametro1;
                 objeto_retorno.IntConceptoDocAdicional = objeto.IntConceptoDocAdicional;
                 objeto_retorno.IntForPagoDIAN = objeto.IntForPagoDIAN;
                 objeto_retorno.IntGratis = objeto.IntGratis;
