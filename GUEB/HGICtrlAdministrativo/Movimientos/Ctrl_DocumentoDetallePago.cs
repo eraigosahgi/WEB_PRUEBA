@@ -146,6 +146,70 @@ namespace HGICtrlAdministrativo.Movimientos
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza las formas de pago del documento.
+        /// </summary>
+        /// <param name="formas_pago">formas_pago</param>
+        /// <returns>Lista con las formas de pago actualizadas</returns>
+        public List<DocumentoDetallePago> Actualizar(List<DocumentoDetallePago> formas_pago)
+        {
+            try
+            {
+                foreach (var item in formas_pago)
+                {
+                    try
+                    {
+                        TblDocumentosPago tmp_detalle = Actualizar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return formas_pago;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza los detalles de documentos en la base de datos
+        /// </summary>
+        /// <param name="forma_pago">forma_pago</param>
+        /// <returns>Detalles de documentos actualizados</returns>
+        public TblDocumentosPago Actualizar(DocumentoDetallePago forma_pago)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                DocumentoDetallePago documento_detallePago = new DocumentoDetallePago();
+
+                if (forma_pago.Error != null)
+                    return documento_detallePago.Convertir(forma_pago);
+
+                // valida los datos de la forma de pago
+                forma_pago = Validar(forma_pago, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblDocumentosPago doc = documento_detallePago.Convertir(forma_pago);
+
+                // actualiza el documento en la base de datos
+                this.Edit(doc);
+
+                return doc;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Elimina las formas de pago del documento por transacción, numero documento y empresa.
         /// </summary>
         /// <param name="empresa">empresa</param>
@@ -257,7 +321,7 @@ namespace HGICtrlAdministrativo.Movimientos
             var existe = (from item in context.TblDocumentosPago
                           where item.IntEmpresa == codigo_empresa
                                 && (item.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
-                                && (item.IntDocumento == numero_Documento || numero_Documento.Equals("*"))
+                                && (item.IntDocumento == numero_Documento)
                                 && item.IntForPago == codigo_formapago
                                 && (item.StrDocref.Equals(documento_referencia) || documento_referencia.Equals("*"))
                           select item).FirstOrDefault();

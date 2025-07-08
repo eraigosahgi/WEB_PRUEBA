@@ -588,6 +588,40 @@ namespace HGICtrlCrm
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualizar las citas de agenda
+        /// </summary>
+        /// <param name="agendas">agendas</param>
+        /// <returns>Lista de las citas de la agenda actualizadas</returns>
+        public List<Agenda> Actualizar(List<Agenda> agendas)
+        {
+            try
+            {
+                List<Agenda> citas = new List<Agenda>();
+                foreach (Agenda item in agendas)
+                {
+                    Agenda agenda = new Agenda();
+                    // valida los datos de la agenda
+                    agenda = Validar(item, Crud.Actualizar);
+
+                    // convertir el objeto a base de datos
+                    TblCitas cita = agenda.Convertir(agenda);
+
+                    // actualiza la agenda en la base de datos
+                    this.Edit(cita);
+
+                    citas.Add(agenda.Convertir(cita));
+                }
+
+                return citas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene las Citas de Agenda Detalladas
         /// </summary>
         /// <param name="codigo_area">codigo_area</param>
@@ -1025,8 +1059,11 @@ namespace HGICtrlCrm
         {
             try
             {
+                int new_codigo_agenda = 0;
+                int.TryParse(codigo_agenda, out new_codigo_agenda);
+
                 var citas = (from cita in context.TblCitas
-                             where (cita.IdCita.Equals(codigo_agenda) || codigo_agenda.Equals("*"))
+                             where (cita.IdCita == new_codigo_agenda || codigo_agenda.Equals("*"))
                              select cita).ToList();
 
                 return citas;

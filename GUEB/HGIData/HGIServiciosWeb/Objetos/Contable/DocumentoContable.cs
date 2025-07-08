@@ -58,9 +58,7 @@ namespace HGIData.HGIServiciosWeb
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-
-
+        
         /// <summary>
         /// Convierte un objeto de servicios a objeto de base de datos
         /// </summary>

@@ -4677,7 +4677,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 TblDocumentos doc = ConvertirWS(documento);
 
                 // actualiza el documento en la base de datos
-                //this.Editar<TblDocumentos>(doc, new string[] { "IntEmpresa", "IntTransaccion", "IntDocumento" });
+                //this.Edit(doc);
                 this.context.SaveChanges();
                 return doc;
             }
@@ -4686,6 +4686,127 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza los documentos en la base de datos
+        /// </summary>
+        /// <param name="documentos">documentos</param>
+        /// <returns>Datos de los documentos actualizados</returns>      
+        public List<Documento> Actualizar(List<Documento> documentos)
+        {
+            try
+            {
+                foreach (var item in documentos)
+                {
+                    try
+                    {
+                        //valida si el documento ya se encuentra sincronizado a la dian.
+                        ValidarEstadoDian(item.Transaccion, item.Numero, item.Ano, item.Periodo);
+
+                        // actualiza el encabezado del documento
+                        TblDocumentos tmp_documento = Actualizar(item);
+
+                        // actualiza el número consecutivo del documento
+                        item.Numero = tmp_documento.IntDocumento;
+
+                        // actualiza los detalles del documento
+                        if (item.DocumentoDetalle != null && item.DocumentoDetalle.Any())
+                        {
+                            Ctrl_DocumentosDetalle ctrl_DocumentosDetalle = new Ctrl_DocumentosDetalle(autenticacion);                           
+
+                            // actualiza el número de los detalles
+                            item.DocumentoDetalle = ctrl_DocumentosDetalle.ActualizarNumeroDetalles(item.Numero, item.DocumentoDetalle);
+
+                            // actualiza los detalles del documento
+                            item.DocumentoDetalle = ctrl_DocumentosDetalle.Actualizar(item.DocumentoDetalle);
+                        }
+
+                        // actualiza las formas de pago del documento.
+                        if (item.FormaPago != null && item.FormaPago.Any())
+                        {
+                            // actualiza las formas de pago
+                            Ctrl_DocumentoDetallePago ctrl_DocumentoDetallePago = new Ctrl_DocumentoDetallePago(autenticacion);
+                            item.FormaPago = ctrl_DocumentoDetallePago.Actualizar(item.FormaPago);
+                        }
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+
+                        // agrega el error en los detalles del documento
+                        if (item.DocumentoDetalle != null && item.DocumentoDetalle.Any())
+                        {
+                            foreach (var itemDetalle in item.DocumentoDetalle)
+                            {
+                                itemDetalle.Error = error;
+                            }
+                        }
+                    }
+                }
+
+                return documentos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza el id de pago los documentos en el campo StrReferencia3 y el valor de pago en StrReferencia2 en la base de datos
+        /// </summary>
+        /// <param name="documentos">documentos</param>
+        /// <returns>Datos de los documentos actualizados</returns>
+        public List<Documento> ActualizarIdPago(List<Documento> documentos)
+        {
+            try
+            {
+                List<Documento> documentos_procesados = new List<Documento>();
+
+                foreach (var item in documentos)
+                {
+                    try
+                    {
+                        // obtiene los datos del documento actual
+                        Documento documento_actual = ConvertirWS(ObtenerDocumento(item.Transaccion, item.Numero.ToString()));
+
+                        // valida que el documento exista
+                        if (documento_actual != null)
+                        {
+                            //asigna el id de pago
+                            documento_actual.Referencia1 = item.Referencia1;
+
+                            // asigna el valor de pago en el campo StrReferencia2
+                            documento_actual.Referencia2 = item.Referencia2;
+
+                            // asigna el id de pago en el campo StrReferencia3
+                            documento_actual.Referencia3 = item.Referencia3;
+
+                            // actualiza el encabezado del documento
+                            TblDocumentos tmp_documento = Actualizar(documento_actual);
+
+                            documentos_procesados.Add(ConvertirWS(tmp_documento));
+                        }
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return documentos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -5924,6 +6045,7 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         #endregion
+
 
         #region Validaciones
         /// <summary>
@@ -7190,6 +7312,81 @@ namespace HGICtrlAdministrativo.Movimientos
             catch (Exception excepcion)
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+        #region Sincronizar
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Sincroniza los documentos 
+        /// </summary>
+        /// <param name="documentos_proceso">documentos_proceso</param>
+        /// <returns>Lista de documentos sincronizados</returns>
+        public List<TblDocumentos> Sincronizar(List<TblDocumentos> documentos_proceso)
+        {
+            try
+            {
+                foreach (TblDocumentos item in documentos_proceso)
+                {
+                    try
+                    {
+                        //TblDocumentos
+                        this.Add(item);
+
+                        //TblDetalleDocumentos
+                        if (item.TblDetalleDocumentos != null)
+                        {
+                            foreach (var item_detalle in item.TblDetalleDocumentos)
+                            {
+                                context.TblDetalleDocumentos.Add(item_detalle);
+                                context.SaveChanges();
+                            }
+                        }
+
+                        //TblDocumentosCuotas
+                        if (item.TblDocumentosCuotas != null)
+                        {
+                            foreach (var item_cuota in item.TblDocumentosCuotas)
+                            {
+                                context.TblDocumentosCuotas.Add(item_cuota);
+                                context.SaveChanges();
+                            }
+                        }
+
+                        //TblDocumentosPago
+                        if (item.TblDocumentosPago != null)
+                        {
+                            foreach (var item_pago in item.TblDocumentosPago)
+                            {
+                                context.TblDocumentosPago.Add(item_pago);
+                                context.SaveChanges();
+                            }
+                        }
+
+                        //TblDescuentoFin
+                        if (item.TblDescuentoFin != null)
+                        {
+                            foreach (var item_dto_fin in item.TblDescuentoFin)
+                            {
+                                context.TblDescuentoFin.Add(item_dto_fin);
+                                context.SaveChanges();
+                            }
+                        }
+                    }
+                    catch (Exception exception)
+                    {
+                        item.IntSincronizado = 0;
+                        item.StrMsjSincronizado = exception.Message;
+                    }
+                }
+
+                return documentos_proceso;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
 

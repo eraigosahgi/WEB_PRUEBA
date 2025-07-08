@@ -433,6 +433,46 @@ namespace HGICtrlCrm
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Insertar una actividad automatica en el caso que se esta actualizando
+        /// </summary>
+        /// <param name="caso">caso</param>
+        /// <returns>Actividad Automatica</returns>
+        public ActividadCasos AgregarActividadAutomatica(TblEventos caso)
+        {
+            ActividadCasos actividadAuto = new ActividadCasos();
+            try
+            {
+                Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(autenticacion);
+                TblEmpresas empresa = ctrl_Empresas.Consultar(Convert.ToInt16(autenticacion.App_Parametros.UsuarioCodigoEmpresa));
+
+                //Obtiene la información de la actividad
+                Ctrl_Actividades ctrl_Actividades = new Ctrl_Actividades(autenticacion);
+                TblActividades actividad = ctrl_Actividades.Consultar(empresa.TblActividadDef);
+
+                actividadAuto.Id = 0;
+                actividadAuto.Atendio = autenticacion.App_Parametros.UsuarioNombre;
+                actividadAuto.Detalle = actividad.StrDescripcion;
+                actividadAuto.EstadoEvento = (caso.IntEstado != null) ? caso.IntEstado : string.Empty;
+                actividadAuto.Evento = caso.IntIdEvento;
+                actividadAuto.Nivel = (caso.IntNivel.HasValue) ? caso.IntNivel.Value : (short)0;
+                actividadAuto.TipoEvento = caso.StrTipoEvento;
+                actividadAuto.Fecha = Cl_Fecha.GetFecha();
+                actividadAuto.Actividad = empresa.TblActividadDef;
+                actividadAuto.FechaFinal = Cl_Fecha.GetFecha();
+                actividadAuto.Empresa = empresa.IntIdEmpresa;
+                actividadAuto.Documento = caso.IntDocumento;
+                actividadAuto.Transaccion = caso.IntTransaccion;
+            }
+            catch (Exception excepcion)
+            {
+                Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                actividadAuto.Error = error;
+            }
+
+            return actividadAuto;
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -484,6 +524,56 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Genera la actividad del caso, y valida si debe generar una agenda
+        /// </summary>
+        /// <param name="datos_actividad">datos_actividad</param>
+        /// <param name="datos_agenda">datos_agenda</param>
+        /// <param name="tipo_actividad">tipo_actividad</param>
+        /// <returns>Lista de actividades del caso</returns>
+        public List<ActividadCasos> GestionarActividad(List<ActividadCasos> datos_actividad, Agenda datos_agenda, int tipo_actividad)
+        {
+            List<ActividadCasos> actividades_retorno = new List<ActividadCasos>();
+            try
+            {
+                foreach (var item in datos_actividad)
+                {
+                    //Agenda cita
+                    if (tipo_actividad == 2)
+                    {
+                        Ctrl_Citas clase_agenda = new Ctrl_Citas(autenticacion);                     
+
+                        List<Agenda> list_agenda = new List<Agenda>();
+                        datos_agenda.IdEvento = item.Evento;
+                        list_agenda.Add(datos_agenda);
+
+                        Agenda agenda_nueva = clase_agenda.Agregar(list_agenda).FirstOrDefault();
+
+                        item.IdCita = agenda_nueva.CodigoAgenda;
+                    }
+
+                    List<ActividadCasos> actividades = new List<ActividadCasos>();
+                    actividades.Add(item);
+
+                    ActividadCasos actividad_nueva = Agregar(item.Evento.ToString(), actividades).FirstOrDefault();
+
+                    if (actividad_nueva.Error != null)
+                    {
+                        throw new Exception(actividad_nueva.Error.Mensaje);
+                    }
+                    actividades_retorno.Add(actividad_nueva);
+
+                }
+                return actividades_retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         #region Indicadores
         /// <summary>

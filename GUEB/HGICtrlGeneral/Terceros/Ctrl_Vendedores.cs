@@ -218,23 +218,6 @@ namespace HGICtrlGeneral.Terceros
 
             return datos;
         }
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de vendedores o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Lista de TblVendedores</returns>
-        public List<TblVendedores> ConsultarCodigo(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
-
-            var datos = (from item in context.TblVendedores
-                         where (item.StrIdVendedor.Equals(codigo) || codigo.Equals("*"))
-                         select item).ToList();
-
-            return datos;
-        }
 
         /// <summary>
         /// Obtiene la lista de los Vendedores.
@@ -335,6 +318,63 @@ namespace HGICtrlGeneral.Terceros
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza los vendedores
+        /// </summary>
+        /// <param name="lista_vendedores">lista_vendedores</param>
+        /// <returns>Lista de vendedores actualizada</returns>
+        public List<Vendedor> Actualizar(List<Vendedor> lista_vendedores)
+        {
+            try
+            {
+                foreach (Vendedor item in lista_vendedores)
+                {
+                    try
+                    {
+                        Vendedor vendedor = new Vendedor();
+
+                        // valida los datos del vendedor
+                        vendedor = Validar(item, Crud.Actualizar);
+
+                        // convertir el objeto a base de datos
+                        TblVendedores tbl_vendedor = vendedor.Convertir(vendedor);
+
+                        // actualiza el vendedor en la base de datos
+                        this.Edit(tbl_vendedor);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return lista_vendedores;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de vendedores o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblVendedores</returns>
+        public List<TblVendedores> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblVendedores
+                         where (item.StrIdVendedor.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******

@@ -339,7 +339,7 @@ namespace HGICtrlNomina.Novedades
                 TblNovedadesG novedad_gral = Convertir(novedad, true);
 
                 //Ctrl_CalendarioNom ctrl_CalendarioNom = new Ctrl_CalendarioNom(autenticacion);
-                               
+
                 //novedad_gral.TblCalendarioNom = ctrl_CalendarioNom.Consultar(novedad_gral.IntAno, novedad_gral.IntPeriodo);
 
                 //if (novedad_gral.DatFechaInicial == DateTime.MinValue)
@@ -350,6 +350,76 @@ namespace HGICtrlNomina.Novedades
 
                 // inserta el registro en la base de datos
                 this.Add(novedad_gral);
+
+                return novedad_gral;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza las novedades generales en la base de datos
+        /// </summary>
+        /// <param name="novedades">novedades</param>
+        /// <returns>Lista de novedades generales</returns>
+        public List<Novedad> Actualizar(List<Novedad> novedades)
+        {
+            try
+            {
+                foreach (var item in novedades)
+                {
+                    try
+                    {
+                        TblNovedadesG novedades_grales = Actualizar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return novedades;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza la novedad general en la base de datos
+        /// </summary>
+        /// <param name="novedad">novedad</param>
+        /// <returns>Novedad general actualizadas</returns>
+        public TblNovedadesG Actualizar(Novedad novedad)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                if (novedad.Error != null)
+                    return Convertir(novedad, false);
+
+                // valida si el objeto empleado viene con datos y asigna el código del mismo al objeto principal
+                if (novedad.Empleado != null && string.IsNullOrWhiteSpace(novedad.CodigoEmpleado))
+                    novedad.CodigoEmpleado = novedad.Empleado.Codigo;
+
+                // valida si el objeto concepto viene con datos y asigna el id del mismo al objeto principal
+                if (novedad.Concepto != null)
+                    novedad.CodigoConcepto = novedad.Concepto.IdConcepto;
+
+                // valida los datos de la novedad general
+                novedad = Validar(novedad, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblNovedadesG novedad_gral = Convertir(novedad, false);
+
+                // actualiza la novedad general en la base de datos
+                //this.Edit(novedad_gral);
 
                 return novedad_gral;
             }
@@ -421,7 +491,7 @@ namespace HGICtrlNomina.Novedades
 
             // valida la existencia y estado del empleado
             Ctrl_Empleados _empleado = new Ctrl_Empleados(autenticacion);
-            _empleado.ValidarExistenciaEmpleados(novedad.CodigoEmpleado, novedad.Sucursal, novedad.CentroCosto, "1");
+            _empleado.ValidarExistenciaEmpleado(novedad.CodigoEmpleado, 1);
 
             // valida la existencia del concepto
             Ctrl_Conceptos _concepto = new Ctrl_Conceptos(autenticacion);

@@ -674,6 +674,70 @@ namespace HGICtrlGeneral.Terceros
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza los terceros en la base de datos
+        /// </summary>
+        /// <param name="terceros">terceros</param>
+        /// <returns>Lista de terceros actualizados</returns>
+        public List<Tercero> Actualizar(List<Tercero> terceros)
+        {
+            try
+            {
+                foreach (var item in terceros)
+                {
+                    try
+                    {
+                        // actualiza el encabezado del documento
+                        TblTerceros tmp_tercero = Actualizar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return terceros;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza el tercero en la base de datos
+        /// </summary>
+        /// <param name="tercero">tercero</param>
+        /// <returns>Tercero actualizado</returns>
+        public TblTerceros Actualizar(Tercero tercero)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                if (tercero.Error != null)
+                    return ConvertirWS(tercero, false);
+
+                // valida los datos del tercero
+                tercero = Validar(tercero, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblTerceros ter = ConvertirWS(tercero, false);
+
+                // actualiza el tercero en la base de datos
+                this.Edit(ter);
+
+                return ter;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene el Parametro2 por codigo
         /// </summary>
         /// <param name="codigo_tercero">codigo_tercero</param>

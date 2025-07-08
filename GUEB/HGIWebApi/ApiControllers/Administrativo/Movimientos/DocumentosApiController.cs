@@ -2708,6 +2708,202 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         }
 
         [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/DocumentosDetallePago/Actualizar")]
+        public HttpResponseMessage Actualizar(List<DocumentoDetallePago> forma_pago)
+        {
+            try
+            {
+                if (forma_pago == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (forma_pago.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+                
+                Ctrl_DocumentoDetallePago ctrl_DocumentoDetallePago = new Ctrl_DocumentoDetallePago(auth);
+                List<DocumentoDetallePago> documentos_procesados = ctrl_DocumentoDetallePago.Actualizar(forma_pago);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Documentos/Actualizar")]
+        public HttpResponseMessage Actualizar(List<Documento> documentos)
+        {
+            try
+            {
+                if (documentos == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(auth);
+                List<Documento> documentos_procesados = ctrl_Documentos.Actualizar(documentos);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Documentos/ActualizarDetalle")]
+        public HttpResponseMessage ActualizarDetalle(List<DocumentoDetalle> documentos_detalle)
+        {
+            try
+            {
+                var datos = JsonConvert.SerializeObject(documentos_detalle);
+
+                if (documentos_detalle == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_detalle.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                // actualiza el Detalle del documento
+                Ctrl_DocumentosDetalle ctrl_DocumentoDetalle = new Ctrl_DocumentosDetalle(auth);
+                List<DocumentoDetalle> documentos_detalle_procesados = ctrl_DocumentoDetalle.ActualizarDetalle(documentos_detalle);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_detalle_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Documentos/ActualizarIdPago")]
+        public HttpResponseMessage ActualizarIdPago(List<Documento> documentos)
+        {
+            try
+            {
+                if (documentos == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(auth);
+                List<Documento> documentos_procesados = ctrl_Documentos.ActualizarIdPago(documentos);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("Api/Documentos/EliminarDetallePorId")]
+        public HttpResponseMessage EliminarDetallePorId(int id)
+        {
+            try
+            {
+                if (id < 0)
+                    throw new ArgumentException(string.Format("La Empresa es obligatoria."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Eliminar, User);
+
+                Ctrl_DocumentosDetalle ctrl_DocumentoDetalle = new Ctrl_DocumentosDetalle(auth);
+                bool documentos_detalle_procesados = ctrl_DocumentoDetalle.EliminarPorId(id);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_detalle_procesados);
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.eliminacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("Api/DocumentosDetallePago/Eliminar")]
+        public HttpResponseMessage Eliminar(string codigo_transaccion, int numero_documento, int forma_pago, string documento_referencia)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_transaccion))
+                    throw new Exception("El Código de la Transacción es obligatorio.");
+                if (numero_documento < 0)
+                    throw new Exception("El Número de Documento es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Eliminar, User);
+
+                Ctrl_DocumentosPago ctrl_DocumentosPago = new Ctrl_DocumentosPago(auth);
+                List<TblDocumentosPago> documentos_procesados = ctrl_DocumentosPago.Eliminar(codigo_transaccion, numero_documento, forma_pago, documento_referencia);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.eliminacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/Documentos/Sincronizar")]
+        public HttpResponseMessage Sincronizar(List<TblDocumentos> lista_documentos)
+        {
+            try
+            {
+                if (lista_documentos == null)
+                    throw new ArgumentException("La petición es obligatoria.");
+                if (lista_documentos.Count() == 0)
+                    throw new ArgumentException("La petición es obligatoria.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(auth);
+                List<TblDocumentos> documentos_sincronizados = ctrl_Documentos.Sincronizar(lista_documentos);
+
+                object response = documentos_sincronizados.Select(item => new
+                {
+                    item.IntEmpresa,
+                    item.IntTransaccion,
+                    item.IntDocumento,
+                    item.IntAno,
+                    item.IntPeriodo,
+                    item.IntSincronizado,
+                    item.StrMsjSincronizado
+                });
+
+                return Request.CreateResponse(HttpStatusCode.OK, response);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        
+        [JwtAuthentication]
         [HttpGet]
         [Route("Api/Documentos/Obtener")]
         public HttpResponseMessage Obtener(string codigo_transaccion, string numero_documento, string codigo_tercero, string codigo_vendedor, string codigo_local, DateTime fecha_inicial, DateTime fecha_final)

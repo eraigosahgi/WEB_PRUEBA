@@ -528,6 +528,58 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/DocumentosContables/Actualizar")]
+        public HttpResponseMessage Actualizar(List<DocumentoContable> documentos_contables)
+        {
+            try
+            {
+                if (documentos_contables == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_contables.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_ConDocumentos ctrl_ConDocumentos = new Ctrl_ConDocumentos(auth);
+                List<DocumentoContable> lista_documentos = ctrl_ConDocumentos.Actualizar(documentos_contables);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_documentos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/DocumentosContables/ActualizarDetalle")]
+        public HttpResponseMessage ActualizarDetalle(List<DocumentoContableDetalle> documentos_contables_detalle)
+        {
+            try
+            {
+                if (documentos_contables_detalle == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_contables_detalle.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_ConDocumentosDetalle ctrl_ConDocumentosDetalle = new Ctrl_ConDocumentosDetalle(auth);
+                List<DocumentoContableDetalle> lista_documentos = ctrl_ConDocumentosDetalle.Actualizar(documentos_contables_detalle);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_documentos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/DocumentosContables/Obtener")]
@@ -547,14 +599,12 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
                     throw new Exception("Fecha Final de consulta inválida.");
                 if (fecha_inicial > fecha_final)
                     throw new Exception("La Fecha Inicial debe ser menor que la fecha final.");
-
-
+                
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_ConDocumentos ctrl_ConDocumentos = new Ctrl_ConDocumentos(auth);
                 List<TblConDocumentos> datos = ctrl_ConDocumentos.ConsultarDocumentoContable(empresa, comprobante, documento, fecha_inicial, fecha_final);
-
-
+                
                 DocumentoContable doc_contable = new DocumentoContable();
                 List<HGIData.HGIServiciosWeb.DocumentoContable> resultado = (from item in datos select doc_contable.Convertir(item)).ToList();
 

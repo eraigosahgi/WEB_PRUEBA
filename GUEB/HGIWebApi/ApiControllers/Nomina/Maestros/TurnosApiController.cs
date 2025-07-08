@@ -351,11 +351,68 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                 List<CambioTurno> lista_registros = ctrl_Turnos.Agregar(cambios_turno);
 
                 return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
-
             }
             catch (Exception excepcion)
             {
                 Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/AdmonTurno/Actualizar")]
+        public HttpResponseMessage Actualizar(List<CambioTurno> cambios_turno)
+        {
+            try
+            {
+                if (cambios_turno == null)
+                    throw new ArgumentException("La petición se encuentra vacía.");
+                if (cambios_turno.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_AdmonTurno ctrl_AdmonTurno = new Ctrl_AdmonTurno(auth);
+                List<CambioTurno> lista_registros = ctrl_AdmonTurno.Actualizar(cambios_turno);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("Api/AdmonTurno/Eliminar")]
+        public HttpResponseMessage Eliminar(DateTime fecha, int codigo_turno, string codigo_caja, string dispensador, string codigo_producto)
+        {
+            try
+            {
+                if (fecha == null)
+                    throw new Exception("La Fecha es obligatoria.");
+                if (codigo_turno == null)
+                    throw new Exception("El Código del Turno es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_caja))
+                    throw new Exception("El Código de la Caja es obligatorio.");
+                if (string.IsNullOrWhiteSpace(dispensador))
+                    throw new Exception("El Dispensador es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_producto))
+                    throw new Exception("El Código del Producto es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Eliminar, User);
+
+                Ctrl_AdmonTurno ctrl_AdmonTurno = new Ctrl_AdmonTurno(auth);
+                bool documentos_detalle_procesados = ctrl_AdmonTurno.Eliminar(fecha, codigo_turno, codigo_caja, dispensador, codigo_producto);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_detalle_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.eliminacion);
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }

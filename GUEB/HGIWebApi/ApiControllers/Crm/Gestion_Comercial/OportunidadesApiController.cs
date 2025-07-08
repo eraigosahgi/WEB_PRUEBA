@@ -474,7 +474,84 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-        
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Oportunidades/EditarInfoBase")]
+        public HttpResponseMessage EditarInfoBase(Oportunidades datos_actualizacion)
+        {
+            try
+            {
+                if (datos_actualizacion == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+                Oportunidades oportunidad = ctrl_Oportunidades.Actualizar(datos_actualizacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, oportunidad);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Oportunidades/Actualizar")]
+        public HttpResponseMessage Actualizar(List<Oportunidades> oportunidades)
+        {
+            try
+            {
+                if (oportunidades == null)
+                    throw new ArgumentException(string.Format("No se encontraron datos."));
+                if (oportunidades.Count() == 0)
+                    throw new ArgumentException(string.Format("No se encontraron datos."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                // actualizar las citas
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+                List<Oportunidades> _oportunidades = ctrl_Oportunidades.Actualizar(oportunidades);
+
+                return Request.CreateResponse(HttpStatusCode.OK, _oportunidades);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Oportunidades/ActualizarDetalle")]
+        public HttpResponseMessage ActualizarDetalle(List<Agenda> cita_agenda)
+        {
+            try
+            {
+                if (cita_agenda == null)
+                    throw new ArgumentException(string.Format("No se encontraron datos."));
+                if (cita_agenda.Count() == 0)
+                    throw new ArgumentException(string.Format("No se encontraron datos."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+                
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
+                List<Agenda> citas_agenda = ctrl_Citas.Actualizar(cita_agenda);
+
+                return Request.CreateResponse(HttpStatusCode.OK, citas_agenda);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Oportunidades/Obtener")]

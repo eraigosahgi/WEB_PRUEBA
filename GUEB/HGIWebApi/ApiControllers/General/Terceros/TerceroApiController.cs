@@ -1001,8 +1001,7 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
-
-
+                
                 //Guardamos registro
                 TblTerceros tercero = _tercero.Actualizar(TblTercero);
 
@@ -1666,6 +1665,32 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Terceros/ActualizarWS")]
+        public HttpResponseMessage Actualizar(List<Tercero> terceros)
+        {
+            try
+            {
+                if (terceros == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (terceros.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                // actualiza los terceros
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<Tercero> documentos_procesados = ctrl_Terceros.Actualizar(terceros);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
 
         [JwtAuthentication]
         [HttpGet]
@@ -1698,7 +1723,6 @@ namespace HGIWebApi.ApiControllers
                 List<TblTerceros> datos = ctrl_Terceros.ObtenerCodigoTercero(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor);
 
                 Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
-
                 List<HGIData.HGIServiciosWeb.Tercero> resultado = (from item in datos select ctrl_Terceros.ConvertirWS(item, true, "*", codigo_vendedor, "*", ctrl_Vendedores.ObtenerVendedor(codigo_vendedor))).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

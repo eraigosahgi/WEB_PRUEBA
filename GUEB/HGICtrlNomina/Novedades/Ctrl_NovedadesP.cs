@@ -239,6 +239,12 @@ namespace HGICtrlNomina.Novedades
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega las novedades a la tabla
+        /// </summary>
+        /// <param name="novedad">novedad</param>
+        /// <returns>Novedades agregadas en la tabla</returns>
         public TblNovedadesP Agregar(Novedad novedad)
         {
             try
@@ -268,6 +274,82 @@ namespace HGICtrlNomina.Novedades
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza las novedades del período en la base de datos
+        /// </summary>
+        /// <param name="novedades">novedades</param>
+        /// <returns>Lista novedades del período actualizadas</returns>
+        public List<Novedad> Actualizar(List<Novedad> novedades)
+        {
+            try
+            {
+                foreach (var item in novedades)
+                {
+                    try
+                    {
+                        if (item.Empleado != null)
+                            item.CodigoEmpleado = item.Empleado.Codigo;
+
+                        if (item.Concepto != null)
+                            item.CodigoConcepto = item.Concepto.IdConcepto;
+
+                        TblNovedadesP novedades_grales = Actualizar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return novedades;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza la novedad del período en la base de datos
+        /// </summary>
+        /// <param name="novedad"></param>
+        /// <returns>Novedad del período actualizada</returns>
+        public TblNovedadesP Actualizar(Novedad novedad)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                if (novedad.Error != null)
+                    return Convertir(novedad, false);
+
+                // valida si el objeto empleado viene con datos y asigna el código del mismo al objeto principal
+                if (novedad.Empleado != null && string.IsNullOrWhiteSpace(novedad.CodigoEmpleado))
+                    novedad.CodigoEmpleado = novedad.Empleado.Codigo;
+
+                // valida si el objeto concepto viene con datos y asigna el id del mismo al objeto principal
+                if (novedad.Concepto != null && string.IsNullOrWhiteSpace(novedad.CodigoConcepto))
+                    novedad.CodigoConcepto = novedad.Concepto.IdConcepto;
+
+                // valida los datos de la novedad del período
+                novedad = Validar(novedad, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblNovedadesP novedad_periodo = Convertir(novedad, false);
+
+                // actualiza la novedad del período en la base de datos
+                //this.Edit(novedad_periodo);
+
+                return novedad_periodo;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene las lista de las novedades del período de los empleados
@@ -332,7 +414,7 @@ namespace HGICtrlNomina.Novedades
             //Ctrl_Empleados _empleado = new Ctrl_Empleados(autenticacion);            
             //_empleado.ValidarExistenciaEmpleados(new string[] { "StrIdEmpleado", "IntEstado" }, new object[] { novedad.CodigoEmpleado, 1 }, true);
             Ctrl_Empleados _empleado = new Ctrl_Empleados(autenticacion);
-            _empleado.ValidarExistenciaEmpleados(novedad.CodigoEmpleado, novedad.Sucursal, novedad.CentroCosto, "1");
+            _empleado.ValidarExistenciaEmpleado(novedad.CodigoEmpleado, 1);
 
             // valida la existencia del concepto
             Ctrl_Conceptos _concepto = new Ctrl_Conceptos(autenticacion);

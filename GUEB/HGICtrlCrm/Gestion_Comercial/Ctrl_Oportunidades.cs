@@ -338,6 +338,107 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza la información base
+        /// </summary>
+        /// <param name="datos_actualizacion">datos_actualizacion</param>
+        /// <returns>Datos actualizados</returns>
+        public Oportunidades Actualizar(Oportunidades datos_actualizacion)
+        {
+            Oportunidades obj_oportunidad = new Oportunidades();
+            try
+            {
+                obj_oportunidad = ObtenerOportunidades(datos_actualizacion.CodigoOportunidad);
+
+                if (obj_oportunidad != null)
+                {
+                    Oportunidades new_oportunidades = new Oportunidades();
+
+                    obj_oportunidad.Nombre = datos_actualizacion.Nombre;
+                    obj_oportunidad.Telefono = datos_actualizacion.Telefono;
+                    obj_oportunidad.Email = datos_actualizacion.Email;
+
+                    obj_oportunidad = Validar(obj_oportunidad, Crud.Actualizar);
+
+                    // convertir el objeto a base de datos
+                    TblOportunidades tbl_oportunidad = new_oportunidades.Convertir(obj_oportunidad);
+
+                    // actualiza la oportunidad en la base de datos
+                    this.Edit(tbl_oportunidad);
+                }
+
+                return obj_oportunidad;
+            }
+            catch (Exception excepcion)
+            {
+                Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                obj_oportunidad.Error = error;
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.actualizacion);
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualizar las oportunidades
+        /// </summary>
+        /// <param name="oportunidades"></param>
+        /// <returns>Lista de oportunidades actualizadas</returns>      
+        public List<Oportunidades> Actualizar(List<Oportunidades> oportunidades)
+        {
+            try
+            {
+                List<Oportunidades> _oportunidades = new List<Oportunidades>();
+
+                foreach (var item in oportunidades)
+                {
+                    try
+                    {
+                        Oportunidades oportunidad = new Oportunidades();
+                        // valida los datos de la oportunidad
+                        oportunidad = Validar(item, Crud.Actualizar);
+
+                        // convertir el objeto a base de datos
+                        TblOportunidades _oportunidad = oportunidad.Convertir(oportunidad);
+
+                        // actualiza la oportunidad en la base de datos
+                        this.Edit(_oportunidad);
+
+                        _oportunidades.Add(oportunidad.Convertir(_oportunidad));
+
+                        // actualiza los detalles de la oportunidad
+                        if (item.Actividades != null && item.Actividades.Any())
+                        {
+                            Ctrl_Citas ctrl_Citas = new Ctrl_Citas(autenticacion);
+
+                            // actualiza los detalles de la oportunidad
+                            item.Actividades = ctrl_Citas.Actualizar(item.Actividades);
+                        }
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
+                        // agrega el error en los detalles de la oportunidad
+                        if (item.Actividades != null && item.Actividades.Any())
+                        {
+                            foreach (var itemDetalle in item.Actividades)
+                            {
+                                itemDetalle.Error = error;
+                            }
+                        }
+                    }
+                }
+                return oportunidades;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
         
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -356,7 +457,6 @@ namespace HGICtrlCrm
         /// <param name="parametro2">parametro2</param>
         /// <param name="actividad_comercia">Actividad Comercial</param>
         /// <returns>Lista de tipo TblOportunidades</returns>
-
         public List<TblOportunidades> ConsultarLista(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
             string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
             string codigo_resultado, string parametro1, string parametro2, string actividad_comercial)
@@ -728,8 +828,7 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de Oportunidades por Código
@@ -918,8 +1017,7 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-
+        
         #region Indicadores
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -1116,9 +1214,9 @@ namespace HGICtrlCrm
 
             else if (operador == Crud.Insertar)
             {
-                TblOportunidades oportunidadExistente = Consultar(oportunidad.CodigoOportunidad);
+                TblOportunidades oportunidad_existente = Consultar(oportunidad.CodigoOportunidad);
 
-                if (oportunidadExistente != null)
+                if (oportunidad_existente != null)
                     throw new ApplicationException($"El código de la oportunidad {oportunidad.CodigoOportunidad} ya existe.");
 
                 oportunidad.IdSeguridad = Guid.NewGuid();
@@ -1126,61 +1224,61 @@ namespace HGICtrlCrm
             }
 
             // Cargo
-            Ctrl_Cargos ctrlCargo = new Ctrl_Cargos(autenticacion);
-            TblCargos cargo = ctrlCargo.Consultar(oportunidad.Cargo);
+            Ctrl_Cargos ctrl_Cargo = new Ctrl_Cargos(autenticacion);
+            TblCargos cargo = ctrl_Cargo.Consultar(oportunidad.Cargo);
             if (cargo == null)
                 throw new ApplicationException($"El código del cargo {oportunidad.Cargo} no existe.");
 
             // Proveedor actual
-            Ctrl_Competidores ctrlCompetidor = new Ctrl_Competidores(autenticacion);
-            TblCompetidores proveedorActual = ctrlCompetidor.Consultar(oportunidad.ProveedorActual);
+            Ctrl_Competidores ctrl_Competidor = new Ctrl_Competidores(autenticacion);
+            TblCompetidores proveedorActual = ctrl_Competidor.Consultar(oportunidad.ProveedorActual);
             if (proveedorActual == null)
                 throw new ApplicationException($"El código del proveedor actual {oportunidad.ProveedorActual} no existe.");
 
             // Proveedor competidor
-            TblCompetidores proveedorCompetidor = ctrlCompetidor.Consultar(oportunidad.ProveedorCompetidor);
-            if (proveedorCompetidor == null)
+            TblCompetidores proveedor_competidor = ctrl_Competidor.Consultar(oportunidad.ProveedorCompetidor);
+            if (proveedor_competidor == null)
                 throw new ApplicationException($"El código del proveedor competidor {oportunidad.ProveedorCompetidor} no existe.");
 
             // Vendedor
-            Ctrl_Vendedores ctrlVendedor = new Ctrl_Vendedores(autenticacion);
-            TblVendedores vendedor = ctrlVendedor.Consultar(oportunidad.CodigoVendedor);
+            Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(autenticacion);
+            TblVendedores vendedor = ctrl_Vendedores.Consultar(oportunidad.CodigoVendedor);
             if (vendedor == null)
                 throw new ApplicationException($"El código del vendedor {oportunidad.CodigoVendedor} no existe.");
 
             // Fuente
-            Ctrl_Fuentes ctrlFuente = new Ctrl_Fuentes(autenticacion);
-            TblFuentes fuente = ctrlFuente.Consultar(oportunidad.CodigoFuente);
+            Ctrl_Fuentes ctrl_Fuentes = new Ctrl_Fuentes(autenticacion);
+            TblFuentes fuente = ctrl_Fuentes.Consultar(oportunidad.CodigoFuente);
             if (fuente == null)
                 throw new ApplicationException($"El código de la fuente {oportunidad.CodigoFuente} no existe.");
 
             // Parámetro 1
-            Ctrl_Parametro1Terceros ctrlParam1 = new Ctrl_Parametro1Terceros(autenticacion);
-            TblTerParametro1 param1 = ctrlParam1.Consultar(oportunidad.Parametro1);
+            Ctrl_Parametro1Terceros ctrl_Param1 = new Ctrl_Parametro1Terceros(autenticacion);
+            TblTerParametro1 param1 = ctrl_Param1.Consultar(oportunidad.Parametro1);
             if (param1 == null)
                 throw new ApplicationException($"El código del parámetro 1 {oportunidad.Parametro1} no existe.");
 
             // Parámetro 2
-            Ctrl_Parametro2Terceros ctrlParam2 = new Ctrl_Parametro2Terceros(autenticacion);
-            TblTerParametro2 param2 = ctrlParam2.Consultar(oportunidad.Parametro2);
+            Ctrl_Parametro2Terceros ctrl_Param2 = new Ctrl_Parametro2Terceros(autenticacion);
+            TblTerParametro2 param2 = ctrl_Param2.Consultar(oportunidad.Parametro2);
             if (param2 == null)
                 throw new ApplicationException($"El código del parámetro 2 {oportunidad.Parametro2} no existe.");
 
             // Causa
-            Ctrl_Causas ctrlCausa = new Ctrl_Causas(autenticacion);
-            TblCausas causa = ctrlCausa.Consultar(oportunidad.CodigoCausa);
+            Ctrl_Causas ctrl_Causas = new Ctrl_Causas(autenticacion);
+            TblCausas causa = ctrl_Causas.Consultar(oportunidad.CodigoCausa);
             if (causa == null)
                 throw new ApplicationException($"El código de la causa {oportunidad.CodigoCausa} no existe.");
 
             // Resultado
-            Ctrl_Resultados ctrlResultado = new Ctrl_Resultados(autenticacion);
-            TblResultados resultado = ctrlResultado.Consultar(oportunidad.Resultado);
+            Ctrl_Resultados ctrl_Resultados = new Ctrl_Resultados(autenticacion);
+            TblResultados resultado = ctrl_Resultados.Consultar(oportunidad.Resultado);
             if (resultado == null)
                 throw new ApplicationException($"El código del resultado {oportunidad.Resultado} no existe.");
 
             // Estado
-            Ctrl_Estados ctrlEstado = new Ctrl_Estados(autenticacion);
-            TblEstado estado = ctrlEstado.Consultar(oportunidad.CodigoEstado);
+            Ctrl_Estados ctrl_Estados = new Ctrl_Estados(autenticacion);
+            TblEstado estado = ctrl_Estados.Consultar(oportunidad.CodigoEstado);
             if (estado == null)
                 throw new ApplicationException($"El código del estado {oportunidad.CodigoEstado} no existe.");
 
@@ -1188,13 +1286,12 @@ namespace HGICtrlCrm
             oportunidad.Empresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
             // Tercero
-            Ctrl_Terceros ctrlTercero = new Ctrl_Terceros(autenticacion);
-            TblTerceros tercero = ctrlTercero.Consultar(oportunidad.CodigoTercero);
+            Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
+            TblTerceros tercero = ctrl_Terceros.Consultar(oportunidad.CodigoTercero);
             if (tercero == null)
                 throw new ApplicationException($"El código del tercero {oportunidad.CodigoTercero} no existe.");
 
             return oportunidad;
-
         }
 
         #endregion

@@ -1362,8 +1362,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 // convertir el objeto a base de datos
                 TblDetalleDocumentos detalle_documento = documento_detalle.Convertir(detalle);
 
-                // inserta el detalle documento en la base de datos
-                var flag_datos = detalle_documento;
+                // inserta el detalle documento en la base de datos               
                 this.Add(detalle_documento);
 
                 return detalle_documento;
@@ -1475,6 +1474,156 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
 
                 return detalles_nuevos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza el número del documento en los detalles
+        /// </summary>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="detalle_documento">detalle_documento</param>
+        /// <returns>Datos de los detalles de documentos</returns>
+        public List<DocumentoDetalle> ActualizarNumeroDetalles(int numero_documento, List<DocumentoDetalle> detalle_documento)
+        {
+            try
+            {
+                foreach (var item in detalle_documento)
+                {
+                    try
+                    {
+                        if (numero_documento < 0)
+                            throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "numero_documento", numero_documento));
+                        else if (numero_documento > 0 && item.Documento == 0)
+                            item.Documento = numero_documento;
+                        else if (numero_documento > 0 && item.Documento != numero_documento)
+                            throw new ApplicationException("El número del documento en el detalle no corresponde al mismo del encabezado.");
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.VALIDACION, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return detalle_documento;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
+        /// <summary>
+        /// Elimina el detalle y genera un nuevo registro
+        /// </summary>
+        /// <param name="detalles">detalles</param>
+        /// <returns></returns>
+        public List<DocumentoDetalle> ActualizarDetalle(List<DocumentoDetalle> detalles)
+        {
+            try
+            {
+                Ctrl_Documentos clase_documento = new Ctrl_Documentos(autenticacion);
+                
+                foreach (var item in detalles)
+                {
+                    try
+                    {
+                        TblDocumentos datos_documento = clase_documento.ObtenerDocumento(item.Empresa, item.Transaccion, item.Documento);
+
+                        if (datos_documento != null)
+                        {
+                            //valida si el documento ya se encuentra sincronizado a la dian.
+                            clase_documento.ValidarEstadoDian(datos_documento.IntTransaccion, datos_documento.IntDocumento, datos_documento.IntAno, datos_documento.IntPeriodo);
+                        }
+
+                        //Elimina el detalle por ID
+                        bool respuesta_detalle = EliminarPorId(item.Id);
+
+                        if (respuesta_detalle)
+                        {
+                            //Agrega nuevamente el detalle del documento con un nuevo ID
+                            TblDetalleDocumentos detalle = Agregar(item);
+                            item.Id = detalle.IntId;
+                        }
+
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return detalles;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza los detalles de documentos en la base de datos
+        /// </summary>
+        /// <param name="detalles">detalles</param>
+        /// <returns>Datos de los detalles de documentos creados</returns>
+        public List<DocumentoDetalle> Actualizar(List<DocumentoDetalle> detalles)
+        {
+            try
+            {
+                foreach (var item in detalles)
+                {
+                    try
+                    {
+                        TblDetalleDocumentos tmp_detalle = Actualizar(item);
+
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return detalles;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza un detalle de documento en la base de datos
+        /// </summary>
+        /// <param name="detalle">detalle</param>
+        /// <returns>Datos del detalle documento creado</returns>
+        public TblDetalleDocumentos Actualizar(DocumentoDetalle detalle)
+        {
+            try
+            {   // valida que el objeto no contenga error
+                DocumentoDetalle document_detalle = new DocumentoDetalle();
+
+                if (detalle.Error != null)
+                    return document_detalle.Convertir(detalle);
+
+                // valida los datos del detalle documento
+                detalle = Validar(detalle, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblDetalleDocumentos detalle_documento = document_detalle.Convertir(detalle);
+
+                // actualiza el detalle del documento en la base de datos
+                //this.Edit(detalle_documento);
+
+                return detalle_documento;
             }
             catch (Exception excepcion)
             {

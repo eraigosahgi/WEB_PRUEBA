@@ -65,7 +65,7 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
         public TblSeguimientoGps Crear(SeguimientoGps seguimiento)
         {
             try
-            {  
+            {
                 SeguimientoGps clase_gps = new SeguimientoGps();
 
                 //Valida que el objeto no contenga error
@@ -88,7 +88,78 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Elimina el seguimiento
+        /// </summary>
+        /// <param name="numero_seguimiento">numero_seguimiento</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="transaccion">transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="nit_tercero">nit_tercero</param>
+        /// <param name="fecha_inicio">fecha_inicio</param>
+        /// <param name="fecha_fin">fecha_fin</param>
+        /// <returns>lista_seguimiento</returns>
+        public List<SeguimientoGps> Eliminar(string numero_seguimiento, string usuario, string transaccion, string numero_documento, string nit_tercero, DateTime fecha_inicio, DateTime fecha_fin)
+        {
+            try
+            {
+                int id_seguimiento = 0;
+                int.TryParse(numero_seguimiento, out id_seguimiento);
+
+                int id_documento = 0;
+                int.TryParse(numero_documento, out id_documento);
+
+                if (!string.IsNullOrWhiteSpace(numero_documento) && !numero_documento.Equals("0"))
+                {
+                    if (transaccion.Equals("*") || transaccion.Equals("0") || string.IsNullOrWhiteSpace(transaccion))
+                        throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "Transaccion", transaccion));
+                }
+
+                List<SeguimientoGps> lista_seguimiento = new List<SeguimientoGps>();
+
+                var _seguimiento = (from seguimiento in context.TblSeguimientoGps
+                                    join documento in context.TblDocumentos on seguimiento.IntDocumento equals documento.IntDocumento
+                                    where (seguimiento.StrUsuario.Equals(usuario) || usuario.Equals("*"))
+                                       && (seguimiento.IntTransaccion.Equals(transaccion) || transaccion.Equals("*"))
+                                       && (seguimiento.IntDocumento.Equals(numero_documento) || numero_documento.Equals("*"))
+                                       && (documento.StrTercero.Equals(nit_tercero) || nit_tercero.Equals("*"))
+                                       && (seguimiento.DatFechaHora >= fecha_inicio && seguimiento.DatFechaHora <= fecha_fin)
+                                       && (seguimiento.IntIdentificador == id_seguimiento || numero_seguimiento.Equals("*"))
+                                    select seguimiento).Distinct();
+
+                if (_seguimiento.Any())
+                {
+                    foreach (var item in _seguimiento)
+                    {
+                        SeguimientoGps obj = new SeguimientoGps();
+                        obj = Convertir(item);
+                        try
+                        {
+                            this.Delete(item);
+                        }
+                        catch (Exception excepcion)
+                        {
+                            Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                            obj.Error = error;
+                            throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                        }
+                        finally
+                        {
+                            lista_seguimiento.Add(obj);
+                        }
+                    }
+                }
+
+                return lista_seguimiento;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de tablas TblSeguimientoGps con los datos
@@ -332,7 +403,7 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
 
             ValidarDatosCero(seguimientoGps);//valida que el objeto no tenga datos 0
 
-            Ctrl_Usuarios _usuario = new Ctrl_Usuarios(autenticacion); 
+            Ctrl_Usuarios _usuario = new Ctrl_Usuarios(autenticacion);
             TblUsuarios tbl_usuario = _usuario.ObtenerUsuario(seguimientoGps.Usuario);
 
             if (tbl_usuario == null)

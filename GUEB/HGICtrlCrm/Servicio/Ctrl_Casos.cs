@@ -389,6 +389,185 @@ namespace HGICtrlCrm.Servicio
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza los casos
+        /// </summary>
+        /// <param name="casos">casos</param>
+        /// <returns>Lista de casos actulizados</returns>
+        public List<Casos> Actualizar(List<Casos> casos)
+        {
+            try
+            {
+                List<Casos> _casos = new List<Casos>();
+                ActividadCasos actividadAuto = null;
+
+                foreach (var item in casos)
+                {
+                    try
+                    {
+                        Casos caso_evento = new Casos();
+                        Ctrl_DetalleEventos ctrl_DetalleEventos = new Ctrl_DetalleEventos(autenticacion);
+
+                        // valida los datos del caso
+                        caso_evento = Validar(item, Crud.Actualizar);
+
+                        // obtener el caso actual para agregar actividad automática
+                        TblEventos caso_actual = ObtenerPorNumero(caso_evento.Codigo.ToString()).FirstOrDefault();
+
+                        if (caso_actual != null)
+                        {
+                            // convertir el objeto a base de datos
+                            TblEventos caso_eventos = caso_evento.Convertir(caso_evento);
+
+                            // actualiza el caso en la base de datos
+                            this.Edit(caso_eventos);
+
+                            _casos.Add(caso_evento.Convertir(caso_eventos));
+
+                            // validar caso actual para agregar actividad automática												
+                            // se debe crear la actividad automática debido que el caso fué actualizado
+                            if (!caso_actual.Equals(caso_eventos))
+                            {   
+                                actividadAuto = ctrl_DetalleEventos.AgregarActividadAutomatica(caso_eventos);
+                            }
+                        }
+                        else
+                            throw new ApplicationException(string.Format("El caso {0} no fue encontrado.", item.Codigo));
+
+                        // agrega la actividad automática
+                        if (actividadAuto != null)
+                        {
+                            //Valida si el caso va hacer atendido por primera vez
+                            if (item.DetalleCaso == null)
+                                item.DetalleCaso = new List<ActividadCasos>();
+
+                            item.DetalleCaso.Add(actividadAuto);
+                        }
+
+                        // actualiza los detalles del caso
+                        if (item.DetalleCaso != null && item.DetalleCaso.Any())
+                        {      
+                            // agrega las citas del caso
+                            item.DetalleCaso = ctrl_DetalleEventos.Agregar(item.Codigo.ToString(), item.DetalleCaso);
+                        }
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
+                        // agrega el error en los detalles del caso
+                        if (item.DetalleCaso != null && item.DetalleCaso.Any())
+                        {
+                            foreach (var itemDetalle in item.DetalleCaso)
+                            {
+                                itemDetalle.Error = error;
+                            }
+                        }
+                    }
+                }
+
+                return casos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+		/// Edita el caso y genera la actividad manual (ingresada por el cliente) o automatica (actalización del caso)
+        /// </summary>
+        /// <param name="datos_caso">datos_caso</param>
+        /// <param name="datos_agenda">datos_agenda</param>
+        /// <param name="tipo_actividad">tipo_actividad</param>
+        /// <returns>Caso con actividad</returns>
+        public Casos ActualizarConActividad(Casos datos_caso, Agenda datos_agenda, int tipo_actividad = 1)
+        {
+            try
+            {
+                Casos caso_retorno = new Casos();
+                ActividadCasos actividad_auto = new ActividadCasos();
+                Ctrl_DetalleEventos ctrl_DetalleEventos = new Ctrl_DetalleEventos(autenticacion);
+
+                if (datos_caso != null)
+                {
+                    try
+                    {
+                        Casos caso_evento = new Casos();
+                        // valida los datos del caso
+                        caso_evento = Validar(datos_caso, Crud.Actualizar);
+
+                        // obtener el caso actual para agregar actividad automática
+                        TblEventos caso_actual = ObtenerPorNumero(caso_evento.Codigo.ToString()).FirstOrDefault();
+
+                        if (caso_actual != null)
+                        {
+                            // convertir el objeto a base de datos
+                            TblEventos caso_eventos = caso_evento.Convertir(caso_evento);
+
+                            // actualiza el caso en la base de datos
+                            this.Edit(caso_eventos);
+
+                            caso_retorno = caso_evento.Convertir(caso_eventos);                           
+
+                            // validar caso actual para agregar actividad automática	
+                            if ((datos_caso.DetalleCaso == null || datos_caso.DetalleCaso.Count == 0) && tipo_actividad != 3)
+                            {
+                                actividad_auto = ctrl_DetalleEventos.AgregarActividadAutomatica(caso_eventos);
+
+                                if (actividad_auto != null)
+                                {
+                                    datos_caso.DetalleCaso = new List<ActividadCasos>();
+                                    datos_caso.DetalleCaso.Add(actividad_auto);
+                                }
+                            }
+
+                            // actualiza los detalles del caso
+                            if (datos_caso.DetalleCaso != null && datos_caso.DetalleCaso.Any())
+                            {
+                                try
+                                {
+                                    // agrega las citas del caso
+                                    datos_caso.DetalleCaso = ctrl_DetalleEventos.GestionarActividad(datos_caso.DetalleCaso, datos_agenda, tipo_actividad);
+                                }
+                                catch (Exception excepcion)
+                                {
+                                    Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                                    caso_retorno.Error = error;
+                                }
+                            }
+                        }
+                        else
+                            throw new ApplicationException(string.Format("El caso {0} no fue encontrado.", datos_caso.Codigo));
+
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        caso_retorno.Error = error;
+                        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
+                        // agrega el error en los detalles del caso
+                        if (caso_retorno.DetalleCaso != null && caso_retorno.DetalleCaso.Any())
+                        {
+                            foreach (var itemDetalle in caso_retorno.DetalleCaso)
+                            {
+                                itemDetalle.Error = error;
+                            }
+                        }
+                    }
+                }
+
+                return caso_retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los Casos de los Terceros
         /// </summary>
         /// <param name="nit_tercero">nit_tercero</param>

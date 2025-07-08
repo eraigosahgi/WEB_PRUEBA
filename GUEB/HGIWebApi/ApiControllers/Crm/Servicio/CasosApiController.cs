@@ -21,6 +21,7 @@ using HGICtrlGeneral.Terceros;
 using Newtonsoft.Json;
 using HGICtrlGeneral.Configuracion;
 using HGIData.HGIServiciosWeb;
+using HGIData.HGIServiciosWeb.Objetos.CRM;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -937,6 +938,56 @@ namespace HGIWebApi.ApiControllers
         }
 
         [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Casos/Editar")]
+        public HttpResponseMessage Editar(List<Casos> datos_registros)
+        {
+            try
+            {
+                if (datos_registros == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (datos_registros.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_Casos ctrl_Casos = new Ctrl_Casos(auth);
+                List<Casos> lista_registros = ctrl_Casos.Actualizar(datos_registros);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Casos/EditarCompleto")]
+        public HttpResponseMessage EditarCompleto(CasoSmart datos_registro)
+        {
+            try
+            {
+                if (datos_registro == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_Casos ctrl_Casos = new Ctrl_Casos(auth);
+                Casos caso_edicion = ctrl_Casos.ActualizarConActividad(datos_registro.DatosCaso, datos_registro.DatosAgenda, datos_registro.TipoActividad);
+
+                return Request.CreateResponse(HttpStatusCode.OK, caso_edicion);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
         [HttpGet]
         [Route("Api/ReferenciasCasos/Obtener")]
         public HttpResponseMessage Obtener(string codigo_referencia, string codigo_marca, string codigo_linea)
@@ -1119,7 +1170,6 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
-
                 if (string.IsNullOrWhiteSpace(numero_caso))
                     throw new Exception("El Número del Caso es obligatorio.");
                 if (string.IsNullOrWhiteSpace(codigo_tercero))
@@ -1165,8 +1215,7 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-
-
+        
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Casos/ObtenerPorNumero")]

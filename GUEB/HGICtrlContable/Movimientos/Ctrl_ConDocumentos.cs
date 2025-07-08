@@ -441,7 +441,95 @@ namespace HGICtrlContable.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualizar los documentos contables en la base de datos
+        /// </summary>
+        /// <param name="documentos_contables">documentos_contables</param>
+        /// <returns>Datos del documentos contables creados</returns>       
+        public List<DocumentoContable> Actualizar(List<DocumentoContable> documentos_contables)
+        {
+            try
+            {
+                foreach (var item in documentos_contables)
+                {
+                    try
+                    {
+                        // actualiza el encabezado del documento contable
+                        TblConDocumentos tmp_documento_contable = Actualizar(item);
 
+                        // actualiza el número consecutivo del documento contable
+                        item.Documento = tmp_documento_contable.IntDocumento;
+
+                        // actualiza los detalles del documento contable
+                        if (item.ComprobanteDetalle != null && item.ComprobanteDetalle.Any())
+                        {
+                            Ctrl_ConDocumentosDetalle ctrl_ConDocumentosDetalle = new Ctrl_ConDocumentosDetalle(autenticacion);                 
+
+                            // actualiza el número de los detalles
+                            item.ComprobanteDetalle = ctrl_ConDocumentosDetalle.ActualizarNumeroDetalles(item.Documento, item.ComprobanteDetalle);
+
+                            // actualiza los detalles del documento contable
+                            item.ComprobanteDetalle = ctrl_ConDocumentosDetalle.Actualizar(item.ComprobanteDetalle);
+                        }
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+
+                        // agrega el error en los detalles del documento contable
+                        if (item.ComprobanteDetalle != null && item.ComprobanteDetalle.Any())
+                        {
+                            foreach (var itemDetalle in item.ComprobanteDetalle)
+                            {
+                                itemDetalle.Error = error;
+                            }
+                        }
+                    }
+                }
+
+                return documentos_contables;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualizar el documento contable en la base de datos
+        /// </summary>
+        /// <param name="documento">datos del documento contable</param>
+        /// <returns>datos del documento contable creado</returns>
+        public TblConDocumentos Actualizar(DocumentoContable documento)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                DocumentoContable documentos_contable = new DocumentoContable();
+
+                if (documento.Error != null)
+                    return documentos_contable.ConvertirWS(documento, false);
+
+                // valida los datos del documento contable
+                documento = Validar(documento, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblConDocumentos documento_contable = documentos_contable.ConvertirWS(documento, true);
+
+                // actualiza el documento en la base de datos
+                this.Edit(documento_contable);
+
+                return documento_contable;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los documentos contables por empresa, comprobante, documento y fecha inicial y final

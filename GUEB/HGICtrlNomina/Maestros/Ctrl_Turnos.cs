@@ -267,7 +267,7 @@ namespace HGICtrlNomina.Maestros
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
+  
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de turnos por código 
@@ -366,7 +366,7 @@ namespace HGICtrlNomina.Maestros
         /// <param name="datos">datos</param>
         /// <param name="operacion">operacion</param>
         /// <returns>Validación cambio turno</returns>
-        private CambioTurno Validar(CambioTurno datos, Crud operacion)
+        public CambioTurno Validar(CambioTurno datos, Crud operacion)
         {
             try
             {

@@ -95,6 +95,7 @@
     <Compile Include="Configuracion\Ctrl_LiqConceptos.cs" />
     <Compile Include="Configuracion\Ctrl_NoLiquidablesNom.cs" />
     <Compile Include="Herramientas\Administracion\Ctrl_ParametrosAno.cs" />
+    <Compile Include="Maestros\Ctrl_AdmonTurno.cs" />
     <Compile Include="Maestros\Ctrl_EmpleadosContratos.cs" />
     <Compile Include="Maestros\Ctrl_Empleados.cs" />
     <Compile Include="Maestros\Ctrl_Netos.cs" />

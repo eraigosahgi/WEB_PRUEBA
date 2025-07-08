@@ -242,7 +242,7 @@ namespace HGICtrlGeneral.Localizacion
         public bool ValidarExistenciaSucursales(string sucursales)
         {
             if (string.IsNullOrEmpty(sucursales))
-                throw new ApplicationException("No se encontró el código del tercero.");
+                throw new ApplicationException("No se encontró la Sucursal.");
 
             var sucursales_validado = Consultar(sucursales);
 

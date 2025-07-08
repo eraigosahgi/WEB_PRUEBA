@@ -81,8 +81,7 @@ namespace HGICtrlContable.Movimientos
 
             return objeto_retorno;
         }
-
-
+        
         /// <summary>
         /// Eliminar
         /// </summary>
@@ -143,8 +142,7 @@ namespace HGICtrlContable.Movimientos
             Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
 
             TblEmpresas datos_empresa = controlador_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
-
-
+            
             //Se agregan los detalles al documento real
             foreach (var item in datos)
             {
@@ -400,9 +398,7 @@ namespace HGICtrlContable.Movimientos
             return documento;
 
         }
-
-
-
+        
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
@@ -417,8 +413,7 @@ namespace HGICtrlContable.Movimientos
 
             return datos;
         }
-
-
+        
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
@@ -539,6 +534,69 @@ namespace HGICtrlContable.Movimientos
                 }
 
                 return detalles_contables;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza los detalles de documentos contables en la base de datos
+        /// </summary>
+        /// <param name="detalles_contables">detalles_contables</param>
+        /// <returns>Datos de los detalles de documentos contables creados</returns>       
+        public List<DocumentoContableDetalle> Actualizar(List<DocumentoContableDetalle> detalles_contables)
+        {
+            try
+            {
+                foreach (var item in detalles_contables)
+                {
+                    try
+                    {
+                        TblConDetalleDocumentos tmp_detalle_contable = Actualizar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return detalles_contables;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualizar un detalle de documento contable en la base de datos
+        /// </summary>
+        /// <param name="detalle">datos del detalle documento contable</param>
+        /// <returns>datos del detalle documento contable creado</returns>       
+        public TblConDetalleDocumentos Actualizar(DocumentoContableDetalle detalle)
+        {
+            try
+            {   // valida que el objeto no contenga error
+                DocumentoContableDetalle documento_con_detalle = new DocumentoContableDetalle();
+
+                if (detalle.Error != null)
+                    return documento_con_detalle.Convertir(detalle);
+
+                // valida los datos del detalle documento contable
+                detalle = Validar(detalle, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblConDetalleDocumentos detalle_documento_contable = documento_con_detalle.Convertir(detalle);
+
+                // actualiza el documento en la base de datos
+                //this.Edit(detalle_documento_contable);
+                
+                return detalle_documento_contable;
             }
             catch (Exception excepcion)
             {

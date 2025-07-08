@@ -522,6 +522,32 @@ namespace HGIWebApi.ApiControllers
         }
 
         [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Vendedores/Actualizar")]
+        public HttpResponseMessage Actualizar(List<Vendedor> lista_vendedores)
+        {
+            try
+            {
+                if (lista_vendedores == null)
+                    throw new ArgumentException("La petición se encuentra vacía.");
+                if (lista_vendedores.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
+                List<Vendedor> vendedores_nuevos = ctrl_Vendedores.Actualizar(lista_vendedores);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_vendedores);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        
+        [JwtAuthentication]
         [HttpGet]
         [Route("Api/Vendedores/Obtener")]
         public HttpResponseMessage Obtener(string codigo_vendedor)

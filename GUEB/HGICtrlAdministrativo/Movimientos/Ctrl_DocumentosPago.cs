@@ -637,6 +637,48 @@ namespace HGICtrlAdministrativo.Movimientos
         #endregion Eliminar
 
         #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Elimina las formas de pago del documento por transacción, numero documento y empresa.
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="forma_pago">forma_pago</param>
+        /// <param name="documento_referencia">documento_referencia</param>
+        /// <returns></returns>
+        public List<TblDocumentosPago> Eliminar(string codigo_transaccion, int numero_documento, int forma_pago, string documento_referencia)
+        {
+            try
+            {
+                List<TblDocumentosPago> obj = ObtenerDocEliminar(numero_documento.ToString(), codigo_transaccion).Where(datos => datos.IntForPago == forma_pago && datos.StrDocref.Equals(documento_referencia)).ToList();
+
+                if (obj != null)
+                {
+                    foreach (TblDocumentosPago item in obj)
+                    {
+                        try
+                        {
+                            this.Delete(item);
+                        }
+                        catch
+                        {
+                            continue;
+                        }
+                    }
+                }
+                else
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "la forma de pago del documento", numero_documento));
+
+                // obtiene nuevamente la información
+                obj = ObtenerDocEliminar(numero_documento.ToString(), codigo_transaccion);
+
+                return obj;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         #region Actualizar 
         public TblDocPagos Actualizar(DocumentoPagos documento)
@@ -703,6 +745,35 @@ namespace HGICtrlAdministrativo.Movimientos
         #endregion
 
         #region Obtener
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los documento para eliminar
+        /// </summary>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <returns>Lista de documentos para eliminar</returns>
+        public List<TblDocumentosPago> ObtenerDocEliminar(string numero_documento, string codigo_transaccion)
+        {
+            try
+            {
+                int numero_doc = -1;
+                int.TryParse(numero_documento, out numero_doc);
+
+                var lista_documentos = (from documento in context.TblDocumentosPago
+                                        where (documento.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                        && (documento.IntDocumento == numero_doc || numero_documento.Equals("*"))
+                                        && (documento.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                        select documento).ToList();
+
+                return lista_documentos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         public TblDocPagos Obtener(int codigo_empresa, string codigo_transaccion, int documento)
         {
             try
@@ -1098,7 +1169,7 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         #endregion
-
+        
         public DocumentoPagos Validar(DocumentoPagos documento, Crud operacion)
         {
             // valida objeto recibido

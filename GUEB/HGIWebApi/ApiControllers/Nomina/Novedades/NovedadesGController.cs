@@ -46,6 +46,33 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
         }
 
         [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Novedades/ActualizarNovedadesGenerales")]
+        public HttpResponseMessage ActualizarNovedadesGenerales(List<Novedad> novedades)
+        {
+            try
+            {
+                if (novedades == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (novedades.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_NovedadesG ctrl_NovedadesG = new Ctrl_NovedadesG(auth);
+                List<Novedad> novedad_periodo_procesadas = ctrl_NovedadesG.Actualizar(novedades);
+
+                return Request.CreateResponse(HttpStatusCode.OK, novedad_periodo_procesadas);
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
         [HttpGet]
         [Route("Api/Novedades/ObtenerNovedadesGenerales")]
         public HttpResponseMessage ObtenerNovedadesGenerales(string ano, string periodo, string concepto, string empleado, string sucursal, string centro_costo, string subcentro_costo)

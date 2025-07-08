@@ -614,7 +614,33 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-        
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Agenda/Actualizar")]
+        public HttpResponseMessage Actualizar(List<Agenda> agendas)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                if (agendas == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (agendas.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
+                var _agendas = ctrl_Citas.Actualizar(agendas);
+
+                return Request.CreateResponse(HttpStatusCode.OK, _agendas);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Agenda/Obtener")]
@@ -641,8 +667,8 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
                 List<TblCitas> datos = ctrl_Citas.ObtenerTodo(codigo_area, usuario, codigo_tercero, codigo_estado, codigo_actividad, codigo_oportunidad);
 
-                Agenda quotes = new Agenda();
-                List<HGIData.HGIServiciosWeb.Agenda> resultado = (from item in datos select quotes.Convertir(item)).ToList();
+                Agenda appointment = new Agenda();
+                List<HGIData.HGIServiciosWeb.Agenda> resultado = (from item in datos select appointment.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -704,8 +730,8 @@ namespace HGIWebApi.ApiControllers
                         break;
                 }
 
-                Agenda quotes = new Agenda();
-                List<HGIData.HGIServiciosWeb.Agenda> resultado = (from item in agendas select quotes.Convertir(item)).ToList();
+                Agenda appointment = new Agenda();
+                List<HGIData.HGIServiciosWeb.Agenda> resultado = (from item in agendas select appointment.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -768,10 +794,6 @@ namespace HGIWebApi.ApiControllers
                      codigo_oportunidad, fechaInicial, fechaFinal);
                         break;
                 }
-
-                //Agenda quotes = new Agenda();
-                //List<HGIData.HGIServiciosWeb.Agenda> resultado = (from item in agendas select quotes.Convertir(item)).ToList();
-
                 return Request.CreateResponse(HttpStatusCode.OK, Resultado);
             }
             catch (Exception excepcion)

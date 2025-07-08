@@ -143,6 +143,7 @@
     <Compile Include="HGIServiciosWeb\Objetos\CRM\Casos.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\CasosBase.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\CasosDetallada.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\CRM\CasoSmart.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\Causa.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\Competidores.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\ContratoTercero.cs" />

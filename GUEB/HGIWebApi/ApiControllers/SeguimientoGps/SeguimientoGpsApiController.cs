@@ -11,7 +11,6 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-using HGIData.HGIServiciosWeb; 
 
 namespace HGIWebApi.ApiControllers.SeguimientoGps
 {
@@ -43,6 +42,30 @@ namespace HGIWebApi.ApiControllers.SeguimientoGps
             catch (Exception excepcion)
             {
                 Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("Api/SeguimientoGps/Eliminar")]
+        public HttpResponseMessage Eliminar(string numero_seguimiento, string usuario, string transaccion, string numero_documento, string nit_tercero, DateTime fecha_inicio, DateTime fecha_fin)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(usuario))
+                    throw new Exception("El Código de usuario de búsqueda es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_SeguimientoGps ctrl_SeguimientoGps = new Ctrl_SeguimientoGps(auth);
+                List<HGIData.HGIServiciosWeb.SeguimientoGps> lista_seguimientos = ctrl_SeguimientoGps.Eliminar(numero_seguimiento, usuario, transaccion, numero_documento, nit_tercero, fecha_inicio, fecha_fin);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_seguimientos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
