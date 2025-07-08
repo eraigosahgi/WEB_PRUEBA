@@ -180,6 +180,12 @@ namespace HGICtrlAdministrativo.Ecommerce
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el encabezado del pago por id del registro.
+        /// </summary>
+        /// <param name="id_seguridad_registro">id_seguridad_registro</param>
+        /// <returns>Encabezado del pago por id del registro</returns>
         public TblEncabezadoPagosE ObtenerIdRegistro(Guid id_seguridad_registro)
         {
             try
@@ -196,6 +202,15 @@ namespace HGICtrlAdministrativo.Ecommerce
             }
         }
 
+        /// <summary>
+        ///  ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los pagos pendientes por verificar en la base de datos.
+		/// si encuentra pagos, los verifica en la plataforma de servicios,
+		/// si ya fueron verificados (estado 0 ó 1) los actualiza, sino los añade a la lista de retorno.
+        /// </summary>
+        /// <param name="identificacion_tercero">identificacion_tercero</param>
+        /// <param name="incluir_todos">incluir_todos</param>
+        /// <returns></returns>
         public List<TblPasarelaPagosPI> ObtenerPendientes(string identificacion_tercero, bool incluir_todos = false)
         {
             try
@@ -254,6 +269,13 @@ namespace HGICtrlAdministrativo.Ecommerce
         #endregion
 
         #region Actualizar
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Construye los datos del encabezado del pago para actualizar el registro en la base de datos.
+        /// </summary>
+        /// <param name="id_seguridad_registro">id_seguridad_registro</param>
+        /// <param name="datos_pago">datos_pago</param>
+        /// <returns></returns>
         public TblEncabezadoPagosE ActualizarRegistroEncabezado(Guid id_seguridad_registro, TblPasarelaPagosPI datos_pago)
         {
             try
@@ -359,6 +381,12 @@ namespace HGICtrlAdministrativo.Ecommerce
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza los datos del encabezado del pago en la base de datos.
+        /// </summary>
+        /// <param name="item">item</param>
+        /// <returns>Datos del encabezado actualizados</returns>
         public TblEncabezadoPagosE ActualizarEncabezado(TblEncabezadoPagosE item)
         {
             TblEncabezadoPagosE datos_retorno = null;
@@ -567,6 +595,13 @@ namespace HGICtrlAdministrativo.Ecommerce
         }
         #endregion
 
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Verificación del pago.
+        /// </summary>
+        /// <param name="id_registro">id_registro</param>
+        /// <returns>Pago verificado</returns>
         public TblPasarelaPagosPI VerificarPagoApi(Guid id_registro)
         {
             try

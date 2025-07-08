@@ -2733,31 +2733,31 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
         }
 
-        [JwtAuthentication]
-        [HttpPut]
-        [Route("Api/Documentos/Actualizar")]
-        public HttpResponseMessage Actualizar(List<Documento> documentos)
-        {
-            try
-            {
-                if (documentos == null)
-                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
-                if (documentos.Count() == 0)
-                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+        //[JwtAuthentication]
+        //[HttpPut]
+        //[Route("Api/Documentos/Actualizar")]
+        //public HttpResponseMessage Actualizar(List<Documento> documentos)
+        //{
+        //    try
+        //    {
+        //        if (documentos == null)
+        //            throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+        //        if (documentos.Count() == 0)
+        //            throw new ArgumentException(string.Format("La petición se encuentra vacía."));
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+        //        ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
 
-                Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(auth);
-                List<Documento> documentos_procesados = ctrl_Documentos.Actualizar(documentos);
+        //        Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(auth);
+        //        List<Documento> documentos_procesados = ctrl_Documentos.Actualizar(documentos);
 
-                return Request.CreateResponse(HttpStatusCode.OK, documentos_procesados);
-            }
-            catch (Exception excepcion)
-            {
-                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
-            }
-        }
+        //        return Request.CreateResponse(HttpStatusCode.OK, documentos_procesados);
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+        //    }
+        //}
 
         [JwtAuthentication]
         [HttpPut]

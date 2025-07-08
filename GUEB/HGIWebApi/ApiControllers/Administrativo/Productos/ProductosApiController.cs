@@ -1541,32 +1541,33 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             }
         }
 
-        [JwtAuthentication]
-        [HttpPut]
-        [Route("Api/Productos/ActualizarWS")]
-        public HttpResponseMessage Actualizar(List<HGIData.HGIServiciosWeb.Producto> lista_datos)
-        {
-            try
-            {
-                if (lista_datos == null)
-                    throw new ArgumentException("La petición se encuentra vacía.");
-                if (lista_datos.Count() == 0)
-                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+        //[JwtAuthentication]
+        //[HttpPut]
+        //[Route("Api/Productos/Actualizar")]
+        //public HttpResponseMessage Actualizar(List<HGIData.HGIServiciosWeb.Producto> lista_datos)
+        //{
+        //    try
+        //    {
+        //        if (lista_datos == null)
+        //            throw new ArgumentException("La petición se encuentra vacía.");
+        //        if (lista_datos.Count() == 0)
+        //            throw new ArgumentException(string.Format("La petición se encuentra vacía."));
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+        //        ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
 
-                Ctrl_Productos ctrl_Productos = new Ctrl_Productos(auth);
-                List<HGIData.HGIServiciosWeb.Producto> lista_registros = ctrl_Productos.ActualizarWs(lista_datos);
+        //        Ctrl_Productos ctrl_Productos = new Ctrl_Productos(auth);
+        //        List<HGIData.HGIServiciosWeb.Producto> lista_registros = ctrl_Productos.ActualizarWs(lista_datos);
 
-                return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
+        //        return Request.CreateResponse(HttpStatusCode.OK, lista_registros);
 
-            }
-            catch (Exception excepcion)
-            {
-                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
-            }
-        }
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+        //    }
+        //}
+
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Productos/Obtener")]
