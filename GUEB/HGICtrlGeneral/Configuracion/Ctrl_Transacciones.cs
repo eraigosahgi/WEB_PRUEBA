@@ -520,7 +520,6 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntRevCartera = objeto.IntRevCartera;
                     objeto_retorno.StrConceptoPago = objeto.StrConceptoPago;
                     objeto_retorno.IntOrigenConceptoPago = objeto.IntOrigenConceptoPago;
-                    objeto_retorno.IntDocRefF9 = objeto.IntDocRefF9;
 
                     //Defecto
                     objeto_retorno.StrTerceroDef = objeto.StrTerceroDef;
@@ -731,6 +730,9 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntEdadxFechaPago = objeto.IntEdadxFechaPago;
                     objeto_retorno.IntGestionPagos = objeto.IntGestionPagos;
                     objeto_retorno.StrTipoCarteraDiferencia = objeto.StrTipoCarteraDiferencia;
+                    objeto_retorno.IntDocRefF9 = objeto.IntDocRefF9;
+                    objeto_retorno.IntFormaPagoCap = objeto.IntFormaPagoCap;
+                    objeto_retorno.IntTipoReciboAux = objeto.IntTipoReciboAux;
 
                     //Campos Formatos
                     objeto_retorno.StrNombreComercialAdd = objeto.StrNombreComercialAdd;
