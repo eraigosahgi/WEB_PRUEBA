@@ -32,5 +32,8 @@ namespace HGIData.Modelo
         public string StrBodega { get; set; }
         public decimal IntCantidad { get; set; }
         public decimal IntValor { get; set; }
+        public int IntIdOferta { get; set; }
+    
+        public virtual TblOfertas TblOfertas { get; set; }
     }
 }

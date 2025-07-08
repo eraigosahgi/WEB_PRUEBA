@@ -1064,6 +1064,9 @@
     <Compile Include="Modelo\TblNovedadesTurnoP.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblOfertas.cs">
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblOpcExtrasXPerfil.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>

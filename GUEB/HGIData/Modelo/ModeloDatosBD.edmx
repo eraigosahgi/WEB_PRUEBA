@@ -4898,6 +4898,21 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrObservaciones" Type="varchar" MaxLength="250" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
+        <EntityType Name="TblOfertas">
+          <Key>
+            <PropertyRef Name="IntIdOferta" />
+          </Key>
+          <Property Name="IntIdOferta" Type="int" Nullable="false" />
+          <Property Name="StrNombre" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="StrObservaciones" Type="varchar(max)" />
+          <Property Name="DatFechaI" Type="datetime" Nullable="false" />
+          <Property Name="DatFechaF" Type="datetime" Nullable="false" />
+          <Property Name="IntDescuento" Type="numeric" Precision="17" Scale="5" />
+          <Property Name="StrDescuento" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntCantidad" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
         <EntityType Name="TblOpcExtrasXPerfil">
           <Key>
             <PropertyRef Name="IntEmpresa" />
@@ -12820,6 +12835,18 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblPromocion_TblOfertas">
+          <End Role="TblOfertas" Type="Self.TblOfertas" Multiplicity="1" />
+          <End Role="TblPromocion" Type="Self.TblPromocion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblOfertas">
+              <PropertyRef Name="IntIdOferta" />
+            </Principal>
+            <Dependent Role="TblPromocion">
+              <PropertyRef Name="IntIdOferta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblRangosPrecio_TblProductos">
           <End Role="TblProductos" Type="Self.TblProductos" Multiplicity="1" />
           <End Role="TblRangosPrecio" Type="Self.TblRangosPrecio" Multiplicity="*" />
@@ -13848,6 +13875,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySet Name="TblNovedadesP" EntityType="Self.TblNovedadesP" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblNovedadesTurnoG" EntityType="Self.TblNovedadesTurnoG" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblNovedadesTurnoP" EntityType="Self.TblNovedadesTurnoP" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblOfertas" EntityType="Self.TblOfertas" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblOpcExtrasXPerfil" EntityType="Self.TblOpcExtrasXPerfil" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblOpcExtrasXUsuario" EntityType="Self.TblOpcExtrasXUsuario" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblOpciones" EntityType="Self.TblOpciones" Schema="dbo" store:Type="Tables" />
@@ -15307,6 +15335,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <AssociationSet Name="FK_TblProfesiones_TblEducacion" Association="Self.FK_TblProfesiones_TblEducacion">
             <End Role="TblEducacion" EntitySet="TblEducacion" />
             <End Role="TblProfesiones" EntitySet="TblProfesiones" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblPromocion_TblOfertas" Association="Self.FK_TblPromocion_TblOfertas">
+            <End Role="TblOfertas" EntitySet="TblOfertas" />
+            <End Role="TblPromocion" EntitySet="TblPromocion" />
           </AssociationSet>
           <AssociationSet Name="FK_TblRangosPrecio_TblProductos" Association="Self.FK_TblRangosPrecio_TblProductos">
             <End Role="TblProductos" EntitySet="TblProductos" />
@@ -17298,6 +17330,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySet Name="TblPromocion" EntityType="ModelBD.TblPromocion" />
           <EntitySet Name="QrySaldosInv" EntityType="ModelBD.QrySaldosInv" />
           <EntitySet Name="TblBalanzaCOM" EntityType="ModelBD.TblBalanzaCOM" />
+          <EntitySet Name="TblOfertas" EntityType="ModelBD.TblOfertas" />
+          <AssociationSet Name="FK_TblPromocion_TblOfertas" Association="ModelBD.FK_TblPromocion_TblOfertas">
+            <End Role="TblOfertas" EntitySet="TblOfertas" />
+            <End Role="TblPromocion" EntitySet="TblPromocion" />
+          </AssociationSet>
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -31519,6 +31556,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IntCantidad" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntIdOferta" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="TblOfertas" Relationship="ModelBD.FK_TblPromocion_TblOfertas" FromRole="TblPromocion" ToRole="TblOfertas" />
         </EntityType>
         <EntityType Name="QrySaldosInv">
           <Key>
@@ -31556,6 +31594,34 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="StrUsuario" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="IntPeso" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
+        <EntityType Name="TblOfertas">
+          <Key>
+            <PropertyRef Name="IntIdOferta" />
+          </Key>
+          <Property Name="IntIdOferta" Type="Int32" Nullable="false" />
+          <Property Name="StrNombre" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrObservaciones" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DatFechaI" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DatFechaF" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IntDescuento" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="StrDescuento" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCantidad" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblPromocion" Relationship="ModelBD.FK_TblPromocion_TblOfertas" FromRole="TblOfertas" ToRole="TblPromocion" />
+        </EntityType>
+        <Association Name="FK_TblPromocion_TblOfertas">
+          <End Type="ModelBD.TblOfertas" Role="TblOfertas" Multiplicity="1" />
+          <End Type="ModelBD.TblPromocion" Role="TblPromocion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblOfertas">
+              <PropertyRef Name="IntIdOferta" />
+            </Principal>
+            <Dependent Role="TblPromocion">
+              <PropertyRef Name="IntIdOferta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -40787,6 +40853,22 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
                 <ScalarProperty Name="IntPeso" ColumnName="IntPeso" />
                 <ScalarProperty Name="StrUsuario" ColumnName="StrUsuario" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblOfertas">
+            <EntityTypeMapping TypeName="ModelBD.TblOfertas">
+              <MappingFragment StoreEntitySet="TblOfertas">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
+                <ScalarProperty Name="IntCantidad" ColumnName="IntCantidad" />
+                <ScalarProperty Name="StrDescuento" ColumnName="StrDescuento" />
+                <ScalarProperty Name="IntDescuento" ColumnName="IntDescuento" />
+                <ScalarProperty Name="DatFechaF" ColumnName="DatFechaF" />
+                <ScalarProperty Name="DatFechaI" ColumnName="DatFechaI" />
+                <ScalarProperty Name="StrObservaciones" ColumnName="StrObservaciones" />
+                <ScalarProperty Name="StrNombre" ColumnName="StrNombre" />
+                <ScalarProperty Name="IntIdOferta" ColumnName="IntIdOferta" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
