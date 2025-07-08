@@ -3030,6 +3030,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntReliquidaxBodega" Type="bit" Nullable="false" />
           <Property Name="IntPagReporteI" Type="int" Nullable="false" />
           <Property Name="IntPagReporteF" Type="int" Nullable="false" />
+          <Property Name="IntSoloProdConSaldo" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -6043,6 +6044,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
         <EntityType Name="TblPrestaciones">
           <Key>
             <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="IntContratoNominaE" />
           </Key>
           <Property Name="StrEmpleado" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntCesantiasDiasBase" Type="numeric" Precision="17" Scale="5" Nullable="false" />
@@ -6053,6 +6055,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntVacacionesDias" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntVacacionesValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntContratoNominaE" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPrestacionesNominaE">
           <Key>
@@ -6060,6 +6063,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
             <PropertyRef Name="IntAno" />
             <PropertyRef Name="IntMes" />
             <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="IntContratoNominaE" />
           </Key>
           <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
           <Property Name="IntAno" Type="int" Nullable="false" />
@@ -6076,6 +6080,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntPrimaValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntSalario" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntContratoNominaE" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPrestamos">
           <Key>
@@ -6490,6 +6495,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrBodega" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntCantidad" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntIdOferta" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblProvTecnologico">
           <Key>
@@ -7400,6 +7406,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntImpuestoSaludable" Type="smallint" Nullable="false" />
           <Property Name="IntImpuesto33" Type="smallint" Nullable="false" />
           <Property Name="IntTipoContrato" Type="smallint" Nullable="false" />
+          <Property Name="IntCalculaPuntos" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTercerosXEmpresa">
           <Key>
@@ -9231,16 +9238,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryCarteraVencida' no tiene defin
           <Property Name="IntEdadDoc" Type="int" />
           <Property Name="IntCupo" Type="bigint" />
         </EntityType>
-        <!--Errores durante la generación:
-advertencia 6013: La tabla o vista 'QA_Hgi.dbo.QryPlanContableNDNIIF' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
-        <EntityType Name="QryPlanContableNDNIIF">
-          <Property Name="Cuenta" Type="varchar" MaxLength="50" />
-        </EntityType>-->
-        <!--Errores durante la generación:
-advertencia 6013: La tabla o vista 'QA_Hgi.dbo.QryPlanContableNDPCGA' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
-        <EntityType Name="QryPlanContableNDPCGA">
-          <Property Name="Cuenta" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QrySaldoPedidos">
@@ -23115,6 +23112,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
         <EntityType Name="TblPrestaciones">
           <Key>
             <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="IntContratoNominaE" />
           </Key>
           <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntCesantiasDiasBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
@@ -23125,6 +23123,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IntVacacionesDias" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntVacacionesValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntContratoNominaE" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPrestacionesNominaE">
           <Key>
@@ -23132,6 +23131,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             <PropertyRef Name="IntAno" />
             <PropertyRef Name="IntMes" />
             <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="IntContratoNominaE" />
           </Key>
           <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
           <Property Name="IntAno" Type="Int32" Nullable="false" />
@@ -23148,6 +23148,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IntPrimaValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntSalario" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntContratoNominaE" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPrestamos">
           <Key>
@@ -24562,6 +24563,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <NavigationProperty Name="TblTerParametro5" Relationship="ModelBD.FK_TblTerceros_TblTerParametro5" FromRole="TblTerceros" ToRole="TblTerParametro5" />
           <NavigationProperty Name="TblTiposTercero" Relationship="ModelBD.FK_TblTerceros_TblTiposTercero" FromRole="TblTerceros" ToRole="TblTiposTercero" />
           <NavigationProperty Name="TblVinculados" Relationship="ModelBD.FK_TblVinculados_TblTerceros" FromRole="TblTerceros" ToRole="TblVinculados" />
+          <Property Name="IntCalculaPuntos" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTercerosXEmpresa">
           <Key>
@@ -31203,6 +31205,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IntReliquidaxBodega" Type="Boolean" Nullable="false" />
           <Property Name="IntPagReporteI" Type="Int32" Nullable="false" />
           <Property Name="IntPagReporteF" Type="Int32" Nullable="false" />
+          <Property Name="IntSoloProdConSaldo" Type="Int16" Nullable="false" />
         </EntityType>
         <Association Name="FK_TblEmpresasCamposFormato_TblEmpresas">
           <End Type="ModelBD.TblEmpresas" Role="TblEmpresas" Multiplicity="1" />
@@ -31505,6 +31508,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="StrBodega" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntCantidad" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntIdOferta" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="QrySaldosInv">
           <Key>
@@ -36875,6 +36879,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblPrestaciones">
             <EntityTypeMapping TypeName="ModelBD.TblPrestaciones">
               <MappingFragment StoreEntitySet="TblPrestaciones">
+                <ScalarProperty Name="IntContratoNominaE" ColumnName="IntContratoNominaE" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntVacacionesValor" ColumnName="IntVacacionesValor" />
                 <ScalarProperty Name="IntVacacionesDias" ColumnName="IntVacacionesDias" />
@@ -36890,6 +36895,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblPrestacionesNominaE">
             <EntityTypeMapping TypeName="ModelBD.TblPrestacionesNominaE">
               <MappingFragment StoreEntitySet="TblPrestacionesNominaE">
+                <ScalarProperty Name="IntContratoNominaE" ColumnName="IntContratoNominaE" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntSalario" ColumnName="IntSalario" />
                 <ScalarProperty Name="IntPrimaValor" ColumnName="IntPrimaValor" />
@@ -38040,6 +38046,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblTerceros">
             <EntityTypeMapping TypeName="ModelBD.TblTerceros">
               <MappingFragment StoreEntitySet="TblTerceros">
+                <ScalarProperty Name="IntCalculaPuntos" ColumnName="IntCalculaPuntos" />
                 <ScalarProperty Name="IntTipoContrato" ColumnName="IntTipoContrato" />
                 <ScalarProperty Name="IntImpuesto33" ColumnName="IntImpuesto33" />
                 <ScalarProperty Name="IntImpuestoSaludable" ColumnName="IntImpuestoSaludable" />
@@ -39941,6 +39948,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="ModelBD.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="IntSoloProdConSaldo" ColumnName="IntSoloProdConSaldo" />
                 <ScalarProperty Name="IntPagReporteF" ColumnName="IntPagReporteF" />
                 <ScalarProperty Name="IntPagReporteI" ColumnName="IntPagReporteI" />
                 <ScalarProperty Name="IntReliquidaxBodega" ColumnName="IntReliquidaxBodega" />
@@ -40712,6 +40720,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblPromocion">
             <EntityTypeMapping TypeName="ModelBD.TblPromocion">
               <MappingFragment StoreEntitySet="TblPromocion">
+                <ScalarProperty Name="IntIdOferta" ColumnName="IntIdOferta" />
                 <ScalarProperty Name="IntValor" ColumnName="IntValor" />
                 <ScalarProperty Name="IntCantidad" ColumnName="IntCantidad" />
                 <ScalarProperty Name="StrBodega" ColumnName="StrBodega" />

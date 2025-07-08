@@ -150,6 +150,7 @@ namespace HGIData.Modelo
         public short IntImpuestoSaludable { get; set; }
         public short IntImpuesto33 { get; set; }
         public short IntTipoContrato { get; set; }
+        public short IntCalculaPuntos { get; set; }
     
         public virtual TblActividadEco TblActividadEco { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

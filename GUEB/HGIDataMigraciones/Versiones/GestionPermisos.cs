@@ -492,6 +492,13 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(1, "10822", "Quorum", "PHQuorum", "Ppal", 3, "Consulta de Quorom", "1082", 1, 0);
 				script += GestionPermisoBD(1, "10823", "Votaciones", "PHVotaciones", "Ppal", 3, "Votaciones", "1082", 1, 1);
 
+				//EDS
+				script += GestionPermisoBD(1, "109", "EDS", "EDS", "Ppal", 3, "EDS", "1", 0, 0);
+				script += GestionPermisoBD(1, "1091", "Maestros", "EDSMaestros", "Maestros", 3, "Maestros", "109", 0, 0);
+				script += GestionPermisoBD(1, "10911", "Turnos", "ATurnos", "Turnos", 3, "Turnos", "1091", 1, 0);
+				script += GestionPermisoBD(1, "10912", "Cajas", "ACaja", "Cajas", 3, "Cajas", "1091", 1, 0);
+				script += GestionPermisoBD(1, "1092", "Utilidades", "EDSUtilidades", "Utilidades", 3, "Utilidades", "109", 0, 0);
+
 				//Otras Aplicaciones
 				script += GestionPermisoBD(1, "199", "Otras Aplicaciones", "UOtrasAP", "Ppal", 1, "", "1", 0, 0);
 				script += GestionPermisoBD(1, "1991", "Maestros", "UMOtrasAp", "Ppal", 1, "Maestros otras aplicaciones", "199", 0, 0);

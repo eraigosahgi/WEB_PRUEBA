@@ -816,6 +816,19 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, string.Empty, "20252104", conexion_sql, Version, false);
 			}
 
+			//Version 2025.3 (20253100)
+			if (Version < 20253100)
+			{
+				string sql = Version20253100.GetScript_20253100(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20253100", conexion_sql, Version);
+
+				//Insertar todas las opciones por perfil (activa las del perfil administrador)
+				ProcesosGenerales.PermisosXPerfilMasivo(auth);
+
+				//Insertar todas las opciones por usuario
+				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+			}
+
 		}
 
 		/// <summary>

@@ -29,5 +29,6 @@ namespace HGIData.Modelo
         public decimal IntPrimaValor { get; set; }
         public decimal IntSalario { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public int IntContratoNominaE { get; set; }
     }
 }
