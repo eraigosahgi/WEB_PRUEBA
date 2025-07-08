@@ -386,6 +386,14 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntCoef" Type="numeric" Precision="17" Scale="8" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
+        <EntityType Name="TblBalanzaCOM">
+          <Key>
+            <PropertyRef Name="StrUsuario" />
+          </Key>
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrUsuario" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="IntPeso" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+        </EntityType>
         <EntityType Name="TblBalanzaRegistros">
           <Key>
             <PropertyRef Name="IntRegistro" />
@@ -13628,6 +13636,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySet Name="TblAreas" EntityType="Self.TblAreas" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblAsambleas" EntityType="Self.TblAsambleas" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblAsambleasDetalle" EntityType="Self.TblAsambleasDetalle" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblBalanzaCOM" EntityType="Self.TblBalanzaCOM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblBalanzaRegistros" EntityType="Self.TblBalanzaRegistros" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblBancos" EntityType="Self.TblBancos" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblBarrios" EntityType="Self.TblBarrios" Schema="dbo" store:Type="Tables" />
@@ -17288,6 +17297,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySet Name="QrySaldosPuntos" EntityType="ModelBD.QrySaldosPuntos" />
           <EntitySet Name="TblPromocion" EntityType="ModelBD.TblPromocion" />
           <EntitySet Name="QrySaldosInv" EntityType="ModelBD.QrySaldosInv" />
+          <EntitySet Name="TblBalanzaCOM" EntityType="ModelBD.TblBalanzaCOM" />
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -31538,6 +31548,14 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IntValorFinal" Type="Decimal" Precision="38" Scale="5" />
           <Property Name="IntValorTotalFinal" Type="Decimal" Precision="38" Scale="6" />
         </EntityType>
+        <EntityType Name="TblBalanzaCOM">
+          <Key>
+            <PropertyRef Name="StrUsuario" />
+          </Key>
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrUsuario" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IntPeso" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -40760,6 +40778,15 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblBalanzaCOM">
+            <EntityTypeMapping TypeName="ModelBD.TblBalanzaCOM">
+              <MappingFragment StoreEntitySet="TblBalanzaCOM">
+                <ScalarProperty Name="IntPeso" ColumnName="IntPeso" />
+                <ScalarProperty Name="StrUsuario" ColumnName="StrUsuario" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

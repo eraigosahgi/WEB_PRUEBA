@@ -773,6 +773,7 @@
         <EntityTypeShape EntityType="ModelBD.QrySaldosPuntos" Width="1.5" PointX="7.375" PointY="6.75" />
         <EntityTypeShape EntityType="ModelBD.TblPromocion" Width="1.5" PointX="57.25" PointY="33.75" />
         <EntityTypeShape EntityType="ModelBD.QrySaldosInv" Width="1.5" PointX="9.375" PointY="0.75" />
+        <EntityTypeShape EntityType="ModelBD.TblBalanzaCOM" Width="1.5" PointX="9.375" PointY="5.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
