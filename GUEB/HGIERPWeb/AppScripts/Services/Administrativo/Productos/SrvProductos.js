@@ -230,7 +230,18 @@
 
     //Obtener valor unitario
     this.ObtenerValorUnitario = function (bodega, tercero, vinculado, producto, lote, talla, color, cantidad, fecha, transaccion) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarValorUnitario?bodega=' + bodega + '&tercero=' + tercero + '&vinculado=' + vinculado + '&producto=' + producto + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&cantidad=' + cantidad + '&fecha=' + fecha + '&transaccion=' + transaccion).then(function (response) {
+    	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarValorUnitario?bodega=' + bodega + '&tercero=' + tercero + '&vinculado=' + vinculado + '&producto=' + producto + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&cantidad=' + cantidad + '&fecha=' + fecha + '&transaccion=' + transaccion).then(function (response) {
+    		return response.data;
+    		imagen_de_carga = true;
+    	}, function (response) {
+    		imagen_de_carga = true;
+    		ErrorGeneral(response.data);
+    		return $q.reject(response.data);
+    	});
+    }
+
+	this.ObtenerPorcentajeDescuento = function (tercero, vinculado, producto, transaccion, descuento_doc, descuento_detalle, bodega) {
+    	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPorcentajeDescuento?tercero=' + tercero + '&vinculado=' + vinculado + '&producto=' + producto + '&transaccion=' + transaccion + '&descuento_doc=' + descuento_doc + '&descuento_detalle=' + descuento_detalle + '&bodega=' + bodega).then(function (response) {
             return response.data;
             imagen_de_carga = true;
         }, function (response) {
@@ -239,4 +250,17 @@
             return $q.reject(response.data);
         });
     }
+
+		this.ValidaDescuentoMaximo = function (valida_descuento, porcentaje, tercero, producto, lote, transaccion) {
+    	return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarValidaDescuentoMaximo?valida_descuento=' + valida_descuento + '&porcentaje=' + porcentaje + '&tercero=' + tercero + '&producto=' + producto + '&lote=' + lote + '&transaccion=' + transaccion).then(function (response) {
+            return response.data;
+            imagen_de_carga = true;
+        }, function (response) {
+            imagen_de_carga = true;
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
 });

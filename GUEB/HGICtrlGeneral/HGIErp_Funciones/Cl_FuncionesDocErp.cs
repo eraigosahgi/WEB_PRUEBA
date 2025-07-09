@@ -638,12 +638,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		}
 
-		public bool ValidaDescuentoMaximo(byte GbytValidaDescuento, double PPorcentaje, string PTercero, string PProducto, string PLote, string PTransaccion)
+		public bool ValidaDescuentoMaximo(short GbytValidaDescuento, double PPorcentaje, string PTercero, string PProducto, string PLote, string PTransaccion)
 		{
 			try
 			{
 				bool Resultado = false;
 				double DescuentoMaximo;
+
 				if (GbytValidaDescuento == 0)
 					return true;
 				if (PProducto == "0")
