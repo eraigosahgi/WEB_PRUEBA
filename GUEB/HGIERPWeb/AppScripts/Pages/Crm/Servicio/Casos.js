@@ -1234,7 +1234,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         const store = e.component.getDataSource().store();
                         store.totalCount().done(function (totalCount) {
                             if (selectedKeys.length === totalCount) {
-                                e.component.option("value", "*");
+                                e.component.option("value", []);
                             } else {
                                 e.component.option("value", selectedKeys);
                             }
@@ -1362,7 +1362,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         const store = e.component.getDataSource().store();
                         store.totalCount().done(function (totalCount) {
                             if (selectedKeys.length === totalCount) {
-                                e.component.option("value", "*");
+                                e.component.option("value", []);
                             } else {
                                 e.component.option("value", selectedKeys);
                             }
@@ -1490,7 +1490,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         const store = e.component.getDataSource().store();
                         store.totalCount().done(function (totalCount) {
                             if (selectedKeys.length === totalCount) {
-                                e.component.option("value", "*");
+                                e.component.option("value", []);
                             } else {
                                 e.component.option("value", selectedKeys);
                             }
@@ -1618,7 +1618,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         const store = e.component.getDataSource().store();
                         store.totalCount().done(function (totalCount) {
                             if (selectedKeys.length === totalCount) {
-                                e.component.option("value", "*");
+                                e.component.option("value", []);
                             } else {
                                 e.component.option("value", selectedKeys);
                             }
@@ -1746,7 +1746,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         const store = e.component.getDataSource().store();
                         store.totalCount().done(function (totalCount) {
                             if (selectedKeys.length === totalCount) {
-                                e.component.option("value", "*");
+                                e.component.option("value", []);
                             } else {
                                 e.component.option("value", selectedKeys);
                             }
@@ -1874,7 +1874,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         const store = e.component.getDataSource().store();
                         store.totalCount().done(function (totalCount) {
                             if (selectedKeys.length === totalCount) {
-                                e.component.option("value", "*");
+                                e.component.option("value", []);
                             } else {
                                 e.component.option("value", selectedKeys);
                             }
