@@ -32,6 +32,15 @@ app.service('SrvPromocion', function ($http, $location, $q) {
         });
     }
 
+    this.ObtenerDetalle = function (id_oferta) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Promocion/ConsultarDetalle?id_oferta=' + id_oferta).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Insertar
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Promocion/Insertar/', data: datos, method: 'Post' }).then(function (response) {

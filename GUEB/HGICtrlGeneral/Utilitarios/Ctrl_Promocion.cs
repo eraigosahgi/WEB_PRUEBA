@@ -3,8 +3,10 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -48,6 +50,115 @@ namespace HGICtrlGeneral
             }
 
             return objeto_retorno;
+        }
+
+        public void Insertar(List<TblPromocion> objeto)
+        {
+            try
+            {
+                var promocion = objeto[0];
+
+                List<string> lineas = JsonConvert.DeserializeObject<List<string>>(promocion.StrLinea);
+                List<string> grupos = JsonConvert.DeserializeObject<List<string>>(promocion.StrGrupo);
+                List<string> productos = JsonConvert.DeserializeObject<List<string>>(promocion.StrProducto);
+                List<string> terceros = JsonConvert.DeserializeObject<List<string>>(promocion.StrTercero);
+                List<string> tipostercero = JsonConvert.DeserializeObject<List<string>>(promocion.IntTipoTercero);
+                List<string> clases = JsonConvert.DeserializeObject<List<string>>(promocion.StrClase);
+                List<string> tipos = JsonConvert.DeserializeObject<List<string>>(promocion.StrTipo);
+                List<string> parametro1 = JsonConvert.DeserializeObject<List<string>>(promocion.StrPParametro1);
+                List<string> bodegas = JsonConvert.DeserializeObject<List<string>>(promocion.StrBodega);
+
+                var combinaciones = GenerarCombinaciones(lineas, grupos, productos, terceros, tipostercero, clases, tipos, parametro1, bodegas);
+
+                foreach (var combo in combinaciones)
+                {
+                    var nuevaPromo = new TblPromocion
+                    {
+                        DatFechaI = promocion.DatFechaI,
+                        DatFechaF = promocion.DatFechaF,
+                        StrLinea = combo["StrLinea"],
+                        StrGrupo = combo["StrGrupo"],
+                        StrProducto = combo["StrProducto"],
+                        IntPrecio = promocion.IntPrecio,
+                        IntLista = promocion.IntLista,
+                        IntDescuento = promocion.IntDescuento,
+                        StrDescuento = promocion.StrDescuento,
+                        StrTercero = combo["StrTercero"],
+                        IntTipoTercero = combo["IntTipoTercero"],
+                        StrClase = combo["StrClase"],
+                        StrTipo = combo["StrTipo"],
+                        StrPParametro1 = combo["StrPParametro1"],
+                        StrBodega = combo["StrBodega"],
+                        IntCantidad = promocion.IntCantidad,
+                        IntValor = promocion.IntValor,
+                        IntIdOferta = promocion.IntIdOferta,
+                    };
+
+                    this.Insertar(nuevaPromo);
+                }
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        public static List<Dictionary<string, string>> GenerarCombinaciones(List<string> lineas, List<string> grupos, List<string> productos, List<string> terceros, List<string> tipostercero, List<string> clases, List<string> tipos, List<string> parametro1, List<string> bodegas)
+        {
+            var resultado = new List<Dictionary<string, string>>();
+
+            var lineasFinal = lineas.Count > 0 ? lineas : new List<string> { "*" };
+            var gruposFinal = grupos.Count > 0 ? grupos : new List<string> { "*" };
+            var productosFinal = productos.Count > 0 ? productos : new List<string> { "*" };
+            var tercerosFinal = terceros.Count > 0 ? terceros : new List<string> { "*" };
+            var tiposterceroFinal = tipostercero.Count > 0 ? tipostercero : new List<string> { "*" };
+            var clasesFinal = clases.Count > 0 ? clases : new List<string> { "*" };
+            var tiposFinal = tipos.Count > 0 ? tipos : new List<string> { "*" };
+            var parametro1Final = parametro1.Count > 0 ? parametro1 : new List<string> { "*" };
+            var bodegasFinal = bodegas.Count > 0 ? bodegas : new List<string> { "*" };
+
+            foreach (var linea in lineasFinal)
+            {
+                foreach (var grupo in gruposFinal)
+                {
+                    foreach (var producto in productosFinal)
+                    {
+                        foreach (var tercero in tercerosFinal)
+                        {
+                            foreach (var tipotercero in tiposterceroFinal)
+                            {
+                                foreach (var clase in clasesFinal)
+                                {
+                                    foreach (var tipo in tiposFinal)
+                                    {
+                                        foreach (var param1 in parametro1Final)
+                                        {
+                                            foreach (var bodega in bodegasFinal)
+                                            {
+                                                resultado.Add(new Dictionary<string, string>
+                                        {
+                                            { "StrLinea", linea },
+                                            { "StrGrupo", grupo },
+                                            { "StrProducto", producto },
+                                            { "StrTercero", tercero },
+                                            { "IntTipoTercero", tipotercero },
+                                            { "StrClase", clase },
+                                            { "StrTipo", tipo },
+                                            { "StrPParametro1", param1 },
+                                            { "StrBodega", bodega }
+                                        });
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            return resultado;
         }
         #endregion
 
@@ -148,6 +259,22 @@ namespace HGICtrlGeneral
             }
 
             return objeto_retorno;
+        }
+
+        public void EliminarAll(int id_oferta)
+        {
+            try
+            {
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+                string Strsql = "DELETE FROM TblPromocion WHERE IntIdOferta = " + id_oferta;
+
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
         }
         #endregion
 

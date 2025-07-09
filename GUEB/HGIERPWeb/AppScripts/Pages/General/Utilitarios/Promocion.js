@@ -236,7 +236,6 @@ app.controller('ConsultaPromocionController', function ConsultaPromocionControll
                                 $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
                                     elementAttr: { title: "Ver" },
                                     onClick: function () {
-                                        PromocionIrAGestion();
                                         $rootScope.editarPromocion(options.data, true);
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
@@ -245,8 +244,7 @@ app.controller('ConsultaPromocionController', function ConsultaPromocionControll
                             .append(
                                 $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + EditarPromocion + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                     elementAttr: { title: "Editar" },
-                                    onClick: function () {
-                                        PromocionIrAGestion();
+                                    onClick: function () {                                      
                                         $rootScope.editarPromocion(options.data);
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
@@ -376,9 +374,9 @@ app.controller('GestionPromocionController', function GestionPromocionController
         Datos_Promocion_StrLinea,
         Datos_Promocion_StrGrupo,
         Datos_Promocion_StrProducto,
-        Datos_Promocion_IntPrecio,
-        Datos_Promocion_IntLista,
-        Datos_Promocion_IntDescuento,
+        Datos_Promocion_IntPrecio = 0,
+        Datos_Promocion_IntLista = 0,
+        Datos_Promocion_IntDescuento = 0,
         Datos_Promocion_StrDescuento,
         Datos_Promocion_StrTercero,
         Datos_Promocion_IntTipoTercero,
@@ -386,8 +384,8 @@ app.controller('GestionPromocionController', function GestionPromocionController
         Datos_Promocion_StrTipo,
         Datos_Promocion_StrPParametro1,
         Datos_Promocion_StrBodega,
-        Datos_Promocion_IntCantidad,
-        Datos_Promocion_IntValor,
+        Datos_Promocion_IntCantidad = 0,
+        Datos_Promocion_IntValor = 0,
 
 
         Proceso = "Nuevo";
@@ -549,7 +547,7 @@ app.controller('GestionPromocionController', function GestionPromocionController
                     const store = e.component.getDataSource().store();
                     store.totalCount().done(function (totalCount) {
                         if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
+                            e.component.option("value", []);
                         } else {
                             e.component.option("value", selectedKeys);
                         }
@@ -676,7 +674,7 @@ app.controller('GestionPromocionController', function GestionPromocionController
                     const store = e.component.getDataSource().store();
                     store.totalCount().done(function (totalCount) {
                         if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
+                            e.component.option("value", []);
                         } else {
                             e.component.option("value", selectedKeys);
                         }
@@ -803,7 +801,7 @@ app.controller('GestionPromocionController', function GestionPromocionController
                     const store = e.component.getDataSource().store();
                     store.totalCount().done(function (totalCount) {
                         if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
+                            e.component.option("value", []);
                         } else {
                             e.component.option("value", selectedKeys);
                         }
@@ -930,7 +928,7 @@ app.controller('GestionPromocionController', function GestionPromocionController
                     const store = e.component.getDataSource().store();
                     store.totalCount().done(function (totalCount) {
                         if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
+                            e.component.option("value", []);
                         } else {
                             e.component.option("value", selectedKeys);
                         }
@@ -1058,7 +1056,7 @@ app.controller('GestionPromocionController', function GestionPromocionController
                     const store = e.component.getDataSource().store();
                     store.totalCount().done(function (totalCount) {
                         if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
+                            e.component.option("value", []);
                         } else {
                             e.component.option("value", selectedKeys);
                         }
@@ -1185,7 +1183,7 @@ app.controller('GestionPromocionController', function GestionPromocionController
                     const store = e.component.getDataSource().store();
                     store.totalCount().done(function (totalCount) {
                         if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
+                            e.component.option("value", []);
                         } else {
                             e.component.option("value", selectedKeys);
                         }
@@ -1312,7 +1310,7 @@ app.controller('GestionPromocionController', function GestionPromocionController
                     const store = e.component.getDataSource().store();
                     store.totalCount().done(function (totalCount) {
                         if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
+                            e.component.option("value", []);
                         } else {
                             e.component.option("value", selectedKeys);
                         }
@@ -1346,131 +1344,19 @@ app.controller('GestionPromocionController', function GestionPromocionController
         }
     });
 
-    $("#txtPromocion_StrDescuento").dxDropDownBox({
-        dataSource: {
-            store: DevExpress.data.AspNet.createStore({
-                key: 'StrIdDescuento',
-                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Descuentos/ConsultarNew?valida_permiso=false',
-                loadParams: { select: "[ 'StrIdDescuento','StrDescripcion']" },
-                onBeforeSend: function (method, ajaxOptions) {
-                    ajaxOptions.data.sort = '[{"selector":"StrIdDescuento","desc":false}]';
-                    ajaxOptions.headers = {
-                        "Authorization": "Bearer " + sessionStorage.getItem("Token")
-                    };
-                },
-            }),
-            paginate: true,
-            pageSize: 20
+    CargarListaLookupC('/api/Descuentos/ConsultarNew?valida_permiso=false', "txtPromocion_StrDescuento", "", "StrIdDescuento", "StrDescripcion");
+    $("#txtPromocion_StrDescuento").dxLookup({
+        label: "Descuento",
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
         },
-        label: "Descuentos",
-        valueExpr: "StrIdDescuento",
+        searchEnabled: true,
         displayExpr: "StrDescripcion",
-        //value: Datos_Promocion_StrProducto,
-        showClearButton: false,
-        deferRendering: false,
-        fieldTemplate: function (selectedItems, fieldElement) {
-            const value = this.option("value");
-            let texto = "";
-
-            if (!value || value.length === 0 || value == "*") {
-                texto = "Todos";
-            } else if (value.length === 1) {
-                const store = this.getDataSource().store();
-                const id = value[0];
-                store.byKey(id).done(function (item) {
-                    texto = item.StrDescripcion;
-                    fieldElement.empty();
-                    return $("<div>")
-                        .addClass("dx-texteditor-input")
-                        .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
-                        .text(texto)
-                        .appendTo(fieldElement);
-                });
-            } else {
-                texto = "Algunos";
-            }
-
-            return $("<div>")
-                .addClass("dx-texteditor-input")
-                .css({ "padding-left": "6px", "height": "100%", "display": "flex", "align-items": "center" })
-                .text(texto);
+        valueExpr: "StrIdDescuento",
+        onValueChanged: function (data) {
+            Datos_Promocion_StrDescuento = data.value;
         },
-        contentTemplate: function (e) {
-            const $content = $("<div>").css({
-                display: "flex",
-                flexDirection: "column",
-                height: "100%"
-            });
-
-            const $list = $("<div>").dxList({
-                dataSource: e.component.getDataSource(),
-                searchEnabled: true,
-                searchExpr: ["StrIdDescuento", "StrDescripcion"],
-                searchMode: "contains",
-                selectionMode: "multiple",
-                showSelectionControls: true,
-                selectedItemKeys: e.component.option("value"),
-                pageLoadMode: "scrollBottom",
-                applyValueMode: 'useButtons',
-                height: "100%",
-                onSelectionChanged: function (args) {
-                    e._selectedKeys = args.component.option("selectedItemKeys");
-                },
-                itemTemplate: function (datos) {
-                    return `${datos.StrIdDescuento} - ${datos.StrDescripcion}`;
-                }
-            });
-
-            const $botones = $("<div>").css({
-                display: "flex",
-                justifyContent: "center",
-                gap: "10px",
-                padding: "10px",
-                borderTop: "1px solid #ddd"
-            });
-
-            const $btnAceptar = $("<div>").dxButton({
-                text: "Aceptar",
-                type: "normal",
-                stylingMode: "contained",
-                width: 100,
-                onClick: function () {
-                    const selectedKeys = e._selectedKeys ? e._selectedKeys : [];
-                    const store = e.component.getDataSource().store();
-                    store.totalCount().done(function (totalCount) {
-                        if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
-                        } else {
-                            e.component.option("value", selectedKeys);
-                        }
-
-                        e.component.close();
-                    });
-                }
-            });
-
-            const $btnTodos = $("<div>").dxButton({
-                text: "Todos",
-                type: "normal",
-                stylingMode: "contained",
-                width: 100,
-                onClick: function () {
-                    e.component.option("value", []);
-                    const list = $list.dxList("instance");
-                    list.unselectAll();
-                    e._selectedKeys = [];
-                    e.component.close();
-                }
-            });
-
-            $botones.append($btnAceptar).append($btnTodos);
-
-            $content.append($list).append($botones);
-            return $content;
-        },
-        onValueChanged: function (e) {
-            Datos_Promocion_StrDescuento = e.value;
-        }
     });
 
     $('#txtPromocion_IntDescuento').dxNumberBox({
@@ -1584,7 +1470,7 @@ app.controller('GestionPromocionController', function GestionPromocionController
                     const store = e.component.getDataSource().store();
                     store.totalCount().done(function (totalCount) {
                         if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
+                            e.component.option("value", []);
                         } else {
                             e.component.option("value", selectedKeys);
                         }
@@ -1711,7 +1597,7 @@ app.controller('GestionPromocionController', function GestionPromocionController
                     const store = e.component.getDataSource().store();
                     store.totalCount().done(function (totalCount) {
                         if (selectedKeys.length === totalCount) {
-                            e.component.option("value", "*");
+                            e.component.option("value", []);
                         } else {
                             e.component.option("value", selectedKeys);
                         }
@@ -1833,12 +1719,34 @@ app.controller('GestionPromocionController', function GestionPromocionController
 
     // Botón Guardar
     $("#BtnGuardarPromocion").dxButton({
-        tabIndex: codpermiso_Promocion + '17',
+        tabIndex: codpermiso_Promocion + '03',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionPromocion,
         onClick: function (e) {
+            $("#txtPromocion_IntIdOferta").dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionPromocion,
+                validationRules: [
+                    {
+                        type: "required",
+                        message: "Código requerido."
+                    }]
+            });
+
+            $("#txtPromocion_StrNombre").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionPromocion,
+                validationRules: [
+                    {
+                        type: "required",
+                        message: "Descripción requerido."
+                    }, {
+                        type: "stringLength",
+                        max: 200,
+                        min: 1,
+                        message: "Descripción no puede ser mayor a 200 caracteres."
+                    }]
+            });
 
             $('#txtPromocion_DatFechaI').dxDateBox({}).dxValidator({
                 validationGroup: ValidarGestionPromocion,
@@ -1873,46 +1781,47 @@ app.controller('GestionPromocionController', function GestionPromocionController
         if (Proceso == "Nuevo") {
 
             var ObjPromocion = ({
+                IntIdOferta: Datos_Promocion_IntIdOferta,
+                StrNombre: Datos_Promocion_StrNombre,
                 DatFechaI: Datos_Promocion_DatFechaI,
                 DatFechaF: Datos_Promocion_DatFechaF,
-                StrLinea: Datos_Promocion_StrLinea,
-                StrGrupo: Datos_Promocion_StrGrupo,
-                StrProducto: Datos_Promocion_StrProducto,
-                IntPrecio: Datos_Promocion_IntPrecio,
-                IntLista: Datos_Promocion_IntLista,
                 IntDescuento: Datos_Promocion_IntDescuento,
                 StrDescuento: Datos_Promocion_StrDescuento,
-                StrTercero: Datos_Promocion_StrTercero,
-                IntTipoTercero: Datos_Promocion_IntTipoTercero,
-                StrClase: Datos_Promocion_StrClase,
-                StrTipo: Datos_Promocion_StrTipo,
-                StrPParametro1: Datos_Promocion_StrPParametro1,
-                StrBodega: Datos_Promocion_StrBodega,
                 IntCantidad: Datos_Promocion_IntCantidad,
                 IntValor: Datos_Promocion_IntValor,
-
+                TblPromocion: [{
+                    DatFechaI: Datos_Promocion_DatFechaI,
+                    DatFechaF: Datos_Promocion_DatFechaF,
+                    StrLinea: JSON.stringify(Datos_Promocion_StrLinea),
+                    StrGrupo: JSON.stringify(Datos_Promocion_StrGrupo) ,
+                    StrProducto: JSON.stringify(Datos_Promocion_StrProducto) ,
+                    IntDescuento: Datos_Promocion_IntDescuento,
+                    StrDescuento: Datos_Promocion_StrDescuento,
+                    StrTercero: JSON.stringify(Datos_Promocion_StrTercero) ,
+                    IntTipoTercero: JSON.stringify(Datos_Promocion_IntTipoTercero),
+                    StrClase: JSON.stringify(Datos_Promocion_StrClase) ,
+                    StrTipo: JSON.stringify(Datos_Promocion_StrTipo) ,
+                    StrPParametro1: JSON.stringify(Datos_Promocion_StrPParametro1) ,
+                    StrBodega: JSON.stringify(Datos_Promocion_StrBodega) ,
+                    IntPrecio: Datos_Promocion_IntPrecio,
+                    IntCantidad: Datos_Promocion_IntCantidad,
+                    IntValor: Datos_Promocion_IntValor,
+                    IntLista: Datos_Promocion_IntLista,
+                    IntIdOferta: Datos_Promocion_IntIdOferta,
+                }]
             });
+
             SrvOfertas.Guardar(ObjPromocion).then(function (data) {
                 data = data.Datos;
                 var NuevaPromocion = [{
+                    IntIdOferta: data.IntIdOferta,
+                    StrNombre: data.StrNombre,
                     DatFechaI: data.DatFechaI,
                     DatFechaF: data.DatFechaF,
-                    StrLinea: data.StrLinea,
-                    StrGrupo: data.StrGrupo,
-                    StrProducto: data.StrProducto,
-                    IntPrecio: data.IntPrecio,
-                    IntLista: data.IntLista,
                     IntDescuento: data.IntDescuento,
                     StrDescuento: data.StrDescuento,
-                    StrTercero: data.StrTercero,
-                    IntTipoTercero: data.IntTipoTercero,
-                    StrClase: data.StrClase,
-                    StrTipo: data.StrTipo,
-                    StrPParametro1: data.StrPParametro1,
-                    StrBodega: data.StrBodega,
                     IntCantidad: data.IntCantidad,
                     IntValor: data.IntValor,
-                    IdSeguridad: data.IdSeguridad
                 }];
 
                 CodigoPromocionGlobal = data.IdSeguridad;
@@ -1931,47 +1840,47 @@ app.controller('GestionPromocionController', function GestionPromocionController
         if (Proceso == "Editar") {
 
             var ObjPromocion = ({
+                IntIdOferta: Datos_Promocion_IntIdOferta,
+                StrNombre: Datos_Promocion_StrNombre,
                 DatFechaI: Datos_Promocion_DatFechaI,
                 DatFechaF: Datos_Promocion_DatFechaF,
-                StrLinea: Datos_Promocion_StrLinea,
-                StrGrupo: Datos_Promocion_StrGrupo,
-                StrProducto: Datos_Promocion_StrProducto,
-                IntPrecio: Datos_Promocion_IntPrecio,
-                IntLista: Datos_Promocion_IntLista,
                 IntDescuento: Datos_Promocion_IntDescuento,
                 StrDescuento: Datos_Promocion_StrDescuento,
-                StrTercero: Datos_Promocion_StrTercero,
-                IntTipoTercero: Datos_Promocion_IntTipoTercero,
-                StrClase: Datos_Promocion_StrClase,
-                StrTipo: Datos_Promocion_StrTipo,
-                StrPParametro1: Datos_Promocion_StrPParametro1,
-                StrBodega: Datos_Promocion_StrBodega,
                 IntCantidad: Datos_Promocion_IntCantidad,
                 IntValor: Datos_Promocion_IntValor,
-                IdSeguridad: CodigoPromocionGlobal
+                TblPromocion: [{
+                    DatFechaI: Datos_Promocion_DatFechaI,
+                    DatFechaF: Datos_Promocion_DatFechaF,
+                    StrLinea: JSON.stringify(Datos_Promocion_StrLinea),
+                    StrGrupo: JSON.stringify(Datos_Promocion_StrGrupo),
+                    StrProducto: JSON.stringify(Datos_Promocion_StrProducto),
+                    IntDescuento: Datos_Promocion_IntDescuento,
+                    StrDescuento: Datos_Promocion_StrDescuento,
+                    StrTercero: JSON.stringify(Datos_Promocion_StrTercero),
+                    IntTipoTercero: JSON.stringify(Datos_Promocion_IntTipoTercero),
+                    StrClase: JSON.stringify(Datos_Promocion_StrClase),
+                    StrTipo: JSON.stringify(Datos_Promocion_StrTipo),
+                    StrPParametro1: JSON.stringify(Datos_Promocion_StrPParametro1),
+                    StrBodega: JSON.stringify(Datos_Promocion_StrBodega),
+                    IntPrecio: Datos_Promocion_IntPrecio,
+                    IntCantidad: Datos_Promocion_IntCantidad,
+                    IntValor: Datos_Promocion_IntValor,
+                    IntLista: Datos_Promocion_IntLista,
+                    IntIdOferta: Datos_Promocion_IntIdOferta,
+                }]
             });
 
             SrvOfertas.Editar(ObjPromocion).then(function (data) {
                 data = data.Datos;
                 var PromocionActualizada = {
+                    IntIdOferta: data.IntIdOferta,
+                    StrNombre: data.StrNombre,
                     DatFechaI: data.DatFechaI,
                     DatFechaF: data.DatFechaF,
-                    StrLinea: data.StrLinea,
-                    StrGrupo: data.StrGrupo,
-                    StrProducto: data.StrProducto,
-                    IntPrecio: data.IntPrecio,
-                    IntLista: data.IntLista,
                     IntDescuento: data.IntDescuento,
                     StrDescuento: data.StrDescuento,
-                    StrTercero: data.StrTercero,
-                    IntTipoTercero: data.IntTipoTercero,
-                    StrClase: data.StrClase,
-                    StrTipo: data.StrTipo,
-                    StrPParametro1: data.StrPParametro1,
-                    StrBodega: data.StrBodega,
                     IntCantidad: data.IntCantidad,
                     IntValor: data.IntValor,
-
                 };
 
                 //Si solo cambio datos de la Promocion, entonces solo hacemos update
@@ -2014,40 +1923,45 @@ app.controller('GestionPromocionController', function GestionPromocionController
 
     //Editar
     $rootScope.editarPromocion = function (data, solo_ver) {
-        //Se agrega este proceso para validar si el usuario le dio ver o editar
-        if (solo_ver == undefined) {
-            solo_ver = false;
-        }
+        SrvPromocion.ObtenerDetalle(data.IntIdOferta).then(function (resp) {
+            PromocionIrAGestion();
 
-        CodigoPromocionGlobal = data.IdSeguridad;
-        Set_Promocion_IntIdOferta(data.IntIdOferta, true);
-        Set_Promocion_StrNombre(data.StrNombre, solo_ver);
-        Set_Promocion_DatFechaI(data.DatFechaI, solo_ver);
-        Set_Promocion_DatFechaF(data.DatFechaF, solo_ver);
-        Set_Promocion_StrLinea(data.StrLinea, solo_ver);
-        Set_Promocion_StrGrupo(data.StrGrupo, solo_ver);
-        Set_Promocion_StrProducto(data.StrProducto, solo_ver);
-        Set_Promocion_IntDescuento(data.IntDescuento, solo_ver);
-        Set_Promocion_StrDescuento(data.StrDescuento, solo_ver);
-        Set_Promocion_StrTercero(data.StrTercero, solo_ver);
-        Set_Promocion_IntTipoTercero(data.IntTipoTercero, solo_ver);
-        Set_Promocion_StrClase(data.StrClase, solo_ver);
-        Set_Promocion_StrTipo(data.StrTipo, solo_ver);
-        Set_Promocion_StrPParametro1(data.StrPParametro1, solo_ver);
-        Set_Promocion_StrBodega(data.StrBodega, solo_ver);
-        Set_Promocion_IntCantidad(data.IntCantidad, solo_ver);
-        Set_Promocion_IntValor(data.IntValor, solo_ver);
+            if (solo_ver == undefined) {
+                solo_ver = false;
+            }
 
-        Proceso = "Editar";
+            CodigoPromocionGlobal = data.IdSeguridad;
+            Set_Promocion_IntIdOferta(data.IntIdOferta, true);
+            Set_Promocion_StrNombre(data.StrNombre, solo_ver);
+            Set_Promocion_DatFechaI(data.DatFechaI, solo_ver);
+            Set_Promocion_DatFechaF(data.DatFechaF, solo_ver);
+            Set_Promocion_IntDescuento(data.IntDescuento, solo_ver);
+            Set_Promocion_StrDescuento(data.StrDescuento, solo_ver);
+            Set_Promocion_IntCantidad(data.IntCantidad, solo_ver);
+            Set_Promocion_IntValor(data.IntValor, solo_ver);
+            Set_Promocion_StrBodega(resp.StrBodega, solo_ver);
+            Set_Promocion_StrLinea(resp.StrLinea, solo_ver);
+            Set_Promocion_StrGrupo(resp.StrGrupo, solo_ver);
+            Set_Promocion_StrProducto(resp.StrProducto, solo_ver);
+            Set_Promocion_StrTercero(resp.StrTercero, solo_ver);
+            Set_Promocion_IntTipoTercero(resp.IntTipoTercero, solo_ver);
+            Set_Promocion_StrClase(resp.StrClase, solo_ver);
+            Set_Promocion_StrTipo(resp.StrTipo, solo_ver);
+            Set_Promocion_StrPParametro1(resp.StrPParametro1, solo_ver);
 
-        setTimeout(function () {
-            $("#txtPromocion_StrNombre").dxTextBox("instance").focus();
-        }, 500);
+            Proceso = "Editar";
+
+            setTimeout(function () {
+                $("#txtPromocion_StrNombre").dxTextBox("instance").focus();
+            }, 500);
 
 
-        $("#BtnGuardarPromocion").dxButton({
-            visible: !solo_ver //Se agrega este proceso para validar si el usuario le dio ver o editar
-        });
+            $("#BtnGuardarPromocion").dxButton({
+                visible: !solo_ver //Se agrega este proceso para validar si el usuario le dio ver o editar
+            });
+
+        })
+       
 
     }
 
@@ -2057,17 +1971,17 @@ app.controller('GestionPromocionController', function GestionPromocionController
         Set_Promocion_StrNombre('', false);
         Set_Promocion_DatFechaI('', false);
         Set_Promocion_DatFechaF('', false);
-        Set_Promocion_StrLinea('*', false);
-        Set_Promocion_StrGrupo('*', false);
-        Set_Promocion_StrProducto('*', false);
+        Set_Promocion_StrLinea([], false);
+        Set_Promocion_StrGrupo([], false);
+        Set_Promocion_StrProducto([], false);
         Set_Promocion_IntDescuento(0, false);
-        Set_Promocion_StrDescuento('*', false);
-        Set_Promocion_StrTercero('*', false);
-        Set_Promocion_IntTipoTercero('*', false);
-        Set_Promocion_StrClase('*', false);
-        Set_Promocion_StrTipo('*', false);
-        Set_Promocion_StrPParametro1('*', false);
-        Set_Promocion_StrBodega('*', false);
+        Set_Promocion_StrDescuento('', false);
+        Set_Promocion_StrTercero([], false);
+        Set_Promocion_IntTipoTercero([], false);
+        Set_Promocion_StrClase([], false);
+        Set_Promocion_StrTipo([], false);
+        Set_Promocion_StrPParametro1([], false);
+        Set_Promocion_StrBodega([], false);
         Set_Promocion_IntCantidad(0, false);
         Set_Promocion_IntValor(0, false);
 
@@ -2109,14 +2023,50 @@ function Set_Promocion_DatFechaF(DatFechaF_Promocion, deshabilitado) {
 
 function Set_Promocion_StrLinea(StrLinea_Promocion, deshabilitado) {
     $('#txtPromocion_StrLinea').dxDropDownBox({ value: StrLinea_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+
+    const $popupContent = $('#txtPromocion_StrLinea').dxDropDownBox("instance").content();
+    const $listElement = $popupContent.find(".dx-list");
+    const listInstance = $listElement.dxList("instance");
+
+    if (listInstance) {
+        if (StrLinea_Promocion == "*" || StrLinea_Promocion == undefined || StrLinea_Promocion == null || StrLinea_Promocion == []) {
+            listInstance.option("selectedItemKeys", []);
+        } else {
+            listInstance.option("selectedItemKeys", StrLinea_Promocion);
+        }
+    }
 }
 
 function Set_Promocion_StrGrupo(StrGrupo_Promocion, deshabilitado) {
     $('#txtPromocion_StrGrupo').dxDropDownBox({ value: StrGrupo_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+
+    const $popupContent = $('#txtPromocion_StrGrupo').dxDropDownBox("instance").content();
+    const $listElement = $popupContent.find(".dx-list");
+    const listInstance = $listElement.dxList("instance");
+
+    if (listInstance) {
+        if (StrGrupo_Promocion == "*" || StrGrupo_Promocion == undefined || StrGrupo_Promocion == null || StrGrupo_Promocion == []) {
+            listInstance.option("selectedItemKeys", []);
+        } else {
+            listInstance.option("selectedItemKeys", StrGrupo_Promocion);
+        }
+    }
 }
 
 function Set_Promocion_StrProducto(StrProducto_Promocion, deshabilitado) {
     $('#txtPromocion_StrProducto').dxDropDownBox({ value: StrProducto_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+
+    const $popupContent = $('#txtPromocion_StrProducto').dxDropDownBox("instance").content();
+    const $listElement = $popupContent.find(".dx-list");
+    const listInstance = $listElement.dxList("instance");
+
+    if (listInstance) {
+        if (StrProducto_Promocion == "*" || StrProducto_Promocion == undefined || StrProducto_Promocion == null || StrProducto_Promocion == []) {
+            listInstance.option("selectedItemKeys", []);
+        } else {
+            listInstance.option("selectedItemKeys", StrProducto_Promocion);
+        }
+    }
 }
 
 function Set_Promocion_IntDescuento(IntDescuento_Promocion, deshabilitado) {
@@ -2124,31 +2074,103 @@ function Set_Promocion_IntDescuento(IntDescuento_Promocion, deshabilitado) {
 }
 
 function Set_Promocion_StrDescuento(StrDescuento_Promocion, deshabilitado) {
-    $('#txtPromocion_StrDescuento').dxDropDownBox({ value: StrDescuento_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtPromocion_StrDescuento').dxLookup({ value: StrDescuento_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Promocion_StrTercero(StrTercero_Promocion, deshabilitado) {
     $('#txtPromocion_StrTercero').dxDropDownBox({ value: StrTercero_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+
+    const $popupContent = $('#txtPromocion_StrTercero').dxDropDownBox("instance").content();
+    const $listElement = $popupContent.find(".dx-list");
+    const listInstance = $listElement.dxList("instance");
+
+    if (listInstance) {
+        if (StrTercero_Promocion == "*" || StrTercero_Promocion == undefined || StrTercero_Promocion == null || StrTercero_Promocion == []) {
+            listInstance.option("selectedItemKeys", []);
+        } else {
+            listInstance.option("selectedItemKeys", StrTercero_Promocion);
+        }
+    }
 }
 
 function Set_Promocion_IntTipoTercero(IntTipoTercero_Promocion, deshabilitado) {
     $('#txtPromocion_IntTipoTercero').dxDropDownBox({ value: IntTipoTercero_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+
+    const $popupContent = $('#txtPromocion_IntTipoTercero').dxDropDownBox("instance").content();
+    const $listElement = $popupContent.find(".dx-list");
+    const listInstance = $listElement.dxList("instance");
+
+    if (listInstance) {
+        if (IntTipoTercero_Promocion == "*" || IntTipoTercero_Promocion == undefined || IntTipoTercero_Promocion == null || IntTipoTercero_Promocion == []) {
+            listInstance.option("selectedItemKeys", []);
+        } else {
+            listInstance.option("selectedItemKeys", IntTipoTercero_Promocion);
+        }
+    }
 }
 
 function Set_Promocion_StrClase(StrClase_Promocion, deshabilitado) {
     $('#txtPromocion_StrClase').dxDropDownBox({ value: StrClase_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+
+    const $popupContent = $('#txtPromocion_StrClase').dxDropDownBox("instance").content();
+    const $listElement = $popupContent.find(".dx-list");
+    const listInstance = $listElement.dxList("instance");
+
+    if (listInstance) {
+        if (StrClase_Promocion == "*" || StrClase_Promocion == undefined || StrClase_Promocion == null || StrClase_Promocion == []) {
+            listInstance.option("selectedItemKeys", []);
+        } else {
+            listInstance.option("selectedItemKeys", StrClase_Promocion);
+        }
+    }
 }
 
 function Set_Promocion_StrTipo(StrTipo_Promocion, deshabilitado) {
     $('#txtPromocion_StrTipo').dxDropDownBox({ value: StrTipo_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+
+    const $popupContent = $('#txtPromocion_StrTipo').dxDropDownBox("instance").content();
+    const $listElement = $popupContent.find(".dx-list");
+    const listInstance = $listElement.dxList("instance");
+
+    if (listInstance) {
+        if (StrTipo_Promocion == "*" || StrTipo_Promocion == undefined || StrTipo_Promocion == null || StrTipo_Promocion == []) {
+            listInstance.option("selectedItemKeys", []);
+        } else {
+            listInstance.option("selectedItemKeys", StrTipo_Promocion);
+        }
+    }
 }
 
 function Set_Promocion_StrPParametro1(StrPParametro1_Promocion, deshabilitado) {
     $('#txtPromocion_StrPParametro1').dxDropDownBox({ value: StrPParametro1_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+
+    const $popupContent = $('#txtPromocion_StrPParametro1').dxDropDownBox("instance").content();
+    const $listElement = $popupContent.find(".dx-list");
+    const listInstance = $listElement.dxList("instance");
+
+    if (listInstance) {
+        if (StrPParametro1_Promocion == "*" || StrPParametro1_Promocion == undefined || StrPParametro1_Promocion == null || StrPParametro1_Promocion == []) {
+            listInstance.option("selectedItemKeys", []);
+        } else {
+            listInstance.option("selectedItemKeys", StrPParametro1_Promocion);
+        }
+    }
 }
 
 function Set_Promocion_StrBodega(StrBodega_Promocion, deshabilitado) {
     $('#txtPromocion_StrBodega').dxDropDownBox({ value: StrBodega_Promocion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+
+    const $popupContent = $('#txtPromocion_StrBodega').dxDropDownBox("instance").content();
+    const $listElement = $popupContent.find(".dx-list");
+    const listInstance = $listElement.dxList("instance");
+
+    if (listInstance) {
+        if (StrBodega_Promocion == "*" || StrBodega_Promocion == undefined || StrBodega_Promocion == null || StrBodega_Promocion == []) {
+            listInstance.option("selectedItemKeys", []);
+        } else {
+            listInstance.option("selectedItemKeys", StrBodega_Promocion);
+        }
+    }
 }
 
 function Set_Promocion_IntCantidad(IntCantidad_Promocion, deshabilitado) {

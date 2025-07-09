@@ -19,7 +19,6 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
-
 namespace HGIWebApi.ApiControllers
 {
     [Route("api/Ofertas/{action}")]
@@ -59,11 +58,17 @@ namespace HGIWebApi.ApiControllers
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-                Ctrl_Ofertas _ctrl = new Ctrl_Ofertas(auth);
+                Ctrl_Ofertas _ctrl_oferta = new Ctrl_Ofertas(auth);
+                Ctrl_Promocion _ctrl_promo = new Ctrl_Promocion(auth);
 
+                List<TblPromocion> promociones = Objeto.TblPromocion.ToList();
+
+                Objeto.TblPromocion = null;
 
                 //Guardamos registro
-                TblOfertas tabla = _ctrl.Insertar(Objeto);
+                TblOfertas tabla = _ctrl_oferta.Insertar(Objeto);
+
+                _ctrl_promo.Insertar(promociones);
 
                 //Generamos respuesta de la petición
                 var resultado = new
@@ -96,9 +101,18 @@ namespace HGIWebApi.ApiControllers
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-                Ctrl_Ofertas _ctrl = new Ctrl_Ofertas(auth);
+                Ctrl_Ofertas _ctrl_oferta = new Ctrl_Ofertas(auth);
+                Ctrl_Promocion _ctrl_promo = new Ctrl_Promocion(auth);
 
-                TblOfertas tabla = _ctrl.Actualizar(Objeto);
+                List<TblPromocion> promociones = Objeto.TblPromocion.ToList();
+
+                Objeto.TblPromocion = null;
+
+                TblOfertas tabla = _ctrl_oferta.Actualizar(Objeto);
+
+                _ctrl_promo.EliminarAll(Objeto.IntIdOferta);
+
+                _ctrl_promo.Insertar(promociones);
 
                 var resultado = new
                 {
@@ -132,10 +146,14 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_Ofertas _ctrl = new Ctrl_Ofertas(auth);
+                Ctrl_Promocion _ctrl_promo = new Ctrl_Promocion(auth);
+
 
                 TblOfertas tabla = _ctrl.Consultar(codigo_ctrl);
 
                 tabla = _ctrl.Eliminar(tabla);
+
+                _ctrl_promo.EliminarAll(codigo_ctrl);
 
                 var resultado = new
                 {
