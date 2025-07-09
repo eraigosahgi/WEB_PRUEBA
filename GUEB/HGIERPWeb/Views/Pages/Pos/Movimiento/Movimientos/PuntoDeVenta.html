@@ -1,6 +1,6 @@
 ﻿<style>
     #PuntoDeVenta_GridProductosConsulta {
-        max-height: calc(100vh - 700px);
+        max-height: calc(100vh - 390px);
         overflow-y: auto;
         min-height: 150px;
     }
@@ -189,6 +189,44 @@
     .modaal-wrapper.modaal-iframe .modaal-container {
         height: 600px;
     }
+
+
+    /* NNUUEEVVOO */
+
+    .footer-fijo {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        border-top: 1px solid #ccc;
+        padding: 10px 20px;
+        z-index: 9999;
+    }
+    /*#PuntoDeVenta_FooterDocumento {
+        margin-bottom: 120px;*/ /* para evitar que lo cubra el footer fijo */
+    /*}*/
+    html, body, #PuntoDeVentaController {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .dx-multiview-item-content, .dx-tabpanel {
+        height: 96% !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #gridProductosContainer {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 30px; /* espacio para el footer */
+    }
+
+    .columna-valor-azul {
+        background-color: #337ab7 !important; /* Azul claro */
+        color: white;
+    }
 </style>
 <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/Modaal/0.4.4/css/modaal.min.css" />
 
@@ -297,7 +335,7 @@
 
                 <div class="col-md-10 text-right">
                     <!--<div id="PuntoDeVenta_BtnXML"></div>
-            <div id="PuntoDeVenta_BtnPDF"></div>-->
+                    <div id="PuntoDeVenta_BtnPDF"></div>-->
                     <div id="PuntoDeVenta_BtnEntrarFullPantalla"></div>
                     <div id="PuntoDeVenta_BtnSalirFullPantalla"></div>
                     <div id="PuntoDeVenta_BtnNuevoDocumento"></div>
@@ -382,10 +420,9 @@
                         <label id="lblPuntoDeVenta_existencia" style="display: none; margin-top: 5px;">Existencia</label>
                     </div>
 
-                    <hr style="margin-top: -4px; margin-bottom: 11px;">
-
+                    <!--<hr style="margin-top: -4px; margin-bottom: 11px;">-->
                     <!-- Totales -->
-                    <div class="row">
+                    <div class="row" style="display: none;">
                         <div class="col-lg-3">
                             <div class="dx-field">
                                 <div id="PuntoDeVenta_Observaciones" style="height: 113px;"></div>
@@ -423,11 +460,9 @@
                         </div>
                     </div>
                     <!--/ Totales -->
-
-                    <hr style=" margin-top: -4px; margin-bottom: 5px;">
-
+                    <!--<hr style=" margin-top: -4px; margin-bottom: 5px;">-->
                     <!-- Botones footer -->
-                    <div class="row">
+                    <div class="row footer-fijo">
                         <div class="col-lg-4">
                             <div>
                                 <label style="margin-top: 5px;"><strong>Estado DIAN:</strong></label>

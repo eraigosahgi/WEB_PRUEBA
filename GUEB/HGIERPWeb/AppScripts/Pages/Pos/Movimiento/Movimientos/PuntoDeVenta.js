@@ -1590,6 +1590,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     }
                 });
             },
+            onCellPrepared: function (e) {
+                if (e.rowType === "data" && e.column.dataField === "IntValorTotal") {
+                    e.cellElement.addClass("columna-valor-azul");
+                }
+            },
             allowColumnResizing: false,
             columns: [
                 //Consecutivo
@@ -3207,6 +3212,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 store: AlmacenDocumentos,
                 reshapeOnPush: true
             },
+            onCellPrepared: function (e) {
+                if (e.rowType === "data" && e.column.dataField === "IntValorTotal") {
+                    e.cellElement.addClass("columna-valor-azul");
+                }
+            },
             keyExpr: 'IdSeguridad',
             height: 'auto',
             rowAlternationEnabled: true,
@@ -3412,6 +3422,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     width: "12%",
                     allowFiltering: false,
                     allowSorting: false,
+                    cellClass: "columna-valor-azul",
                     disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
                     format: {
                         type: "fixedPoint",
@@ -3638,6 +3649,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         displayFormat: "$ {0}",
                         cssClass: "DifenciaPagoDocumentos",
                         customizeText: function (data) {
+                            var montoTexto = FormatoHgi.monto(data.value, ptro_gen_valor_decimales_d);
+
+                            // Reemplazar puntos de miles y convertir coma decimal a punto
+                            var montoLimpio = montoTexto.replace(/\./g, '').replace(',', '.');
+
+                            // Convertir a número
+                            var total_IntTotal = parseFloat(montoLimpio);
+                            $("#PuntoDeVenta_Total").dxNumberBox({ value: total_IntTotal });
+
                             return FormatoHgi.monto(data.value, ptro_gen_valor_decimales_d);
                         }
                     },
@@ -6329,8 +6349,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 ConsultarDetalleProductos_PuntoVenta(data);
                 //665347
+                imagen_de_carga = false;
                 //LlenarEncabezado_Documento_PuntoVenta(data);
-                llenarSoloTotales_PuntoVenta(data);
+                SrvDocumentos.TotalizarDocumento(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
+                    llenarSoloTotales_PuntoVenta(data);
+                });
 
             }, function (response) {
                 bandera_vr_unitario_pv = false;

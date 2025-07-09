@@ -123,8 +123,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 TblDocumentos documento = _documento.ConsultarPorCodigo(TblDocumentosDetalle.IntTransaccion, TblDocumentosDetalle.IntDocumento);
 
                 //Proceso que hace ERP
-                _documento.TotalesDocumento(ref documento);
-
+                if (CodigoOpcion != "26") // Si es distinto de POS, que haga TotalesDocumento
+                {
+                    _documento.TotalesDocumento(ref documento);
+                }
                 var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
                 var resultado = Convertir(documento, habilitar_documento, auth);
@@ -737,7 +739,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.DatFecha2,
                     det.IntDocRefD,
                     det.StrDescripcion1,
-                    IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento                    
+                    IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
                 });
 
                 //Respuesta exitosa

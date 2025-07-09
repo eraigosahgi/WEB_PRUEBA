@@ -195,19 +195,18 @@ namespace HGICtrlGeneral.Terceros
             //context.Configuration.LazyLoadingEnabled = false;
             if (string.IsNullOrEmpty(identificacion))
                 throw new ApplicationException("No se encontró el código.");
-
-            Guid Id_seguridad = new Guid();
-            try
-            {
-                Id_seguridad = new Guid(identificacion);
-            }
-            catch (Exception)
-            {
-            }
-
+            
             var datos = (from item in context.TblTerceros
-                         where item.StrIdTercero.Equals(identificacion) ||
-                               item.IdSeguridad == Id_seguridad
+                         where item.StrIdTercero.Equals(identificacion) 
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        public TblTerceros Consultar(Guid identificacion)
+        {            
+            var datos = (from item in context.TblTerceros
+                         where item.IdSeguridad == identificacion
                          select item).FirstOrDefault();
 
             return datos;
@@ -395,7 +394,7 @@ namespace HGICtrlGeneral.Terceros
                     throw new ApplicationException("No se encontraron datos.");
 
 
-                objeto_retorno = Consultar(objeto.IdSeguridad.ToString());
+                objeto_retorno = Consultar(objeto.IdSeguridad);
 
                 //objeto = Convertir(objeto);
 

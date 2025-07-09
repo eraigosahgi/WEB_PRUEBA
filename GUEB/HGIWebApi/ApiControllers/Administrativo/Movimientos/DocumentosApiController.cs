@@ -105,7 +105,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         }
-        
+
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -192,7 +192,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         }
-        
+
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -230,7 +230,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         }
-        
+
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -291,10 +291,74 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/TotalizarDocumento")]
+        public HttpResponseMessage TotalizarDocumento(Guid id_seguridad)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
+
+                if (documento == null)
+                    throw new ApplicationException("Documento no encontrado");
+
+                var calcular = true;
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docFe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
+                TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
+
+
+                if (documento_fe != null && documento_fe.IntProceso.Equals(94))
+                {
+                    if (calcular == true)
+                    {
+                        calcular = false;
+                    }
+                }
+                else if (documento_fe != null && documento_fe.IntEstado == 300)
+                {
+                    calcular = false;
+                    calcular = false;
+                }
+                else
+                {
+                    if (calcular == false)
+                    {
+                        calcular = false;
+                    }
+                }
+
+
+                if (calcular)
+                {
+                    Ctrl_Documentos Ctrl = new Ctrl_Documentos(auth);
+                    Ctrl.RecalcularValores(documento);
+                    documento = _documento.ConsultarPorCodigo(id_seguridad);
+                    var resultado = Convertir(documento, "", auth,true);
+                    return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, "");
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
 
         }
-        
+
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -487,7 +551,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
         }
-        
+
         [JwtAuthentication]
         [HttpPut]
         [Route("api/Documentos/Actualizar")]
@@ -585,7 +649,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
         }
-        
+
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/Documentos/Eliminar")]
@@ -615,7 +679,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
         }
-        
+
         /// <summary>
         /// Convertir la respuesta de documentos
         /// </summary>
@@ -1216,7 +1280,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
-        
+
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Documentos/ObtenerDocTempSinDetalle")]
@@ -2720,7 +2784,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     throw new ArgumentException(string.Format("La petición se encuentra vacía."));
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
-                
+
                 Ctrl_DocumentoDetallePago ctrl_DocumentoDetallePago = new Ctrl_DocumentoDetallePago(auth);
                 List<DocumentoDetallePago> documentos_procesados = ctrl_DocumentoDetallePago.Actualizar(forma_pago);
 
@@ -2902,7 +2966,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-        
+
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Documentos/Obtener")]
@@ -2931,7 +2995,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(auth);
                 List<TblDocumentos> documentos = ctrl_Documentos.Obtener(codigo_transaccion, numero_documento, codigo_tercero, codigo_vendedor, codigo_local, fecha_inicial, fecha_final);
-              
+
                 List<Documento> Datos = (from documento in documentos select ctrl_Documentos.ConvertirWS(documento)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, Datos);
@@ -2957,7 +3021,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(auth);
                 List<TblDocumentos> documentos = ctrl_Documentos.ObtenerPorIdPago(id_pago);
-                                
+
                 var Datos = (from documento in documentos select ctrl_Documentos.ConvertirWS(documento)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, Datos);
