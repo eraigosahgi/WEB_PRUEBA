@@ -187,7 +187,8 @@ namespace HGICtrlGeneral
                 StrProducto = g.Select(x => x.StrProducto.ToString()).Distinct(),
                 StrClase = g.Select(x => x.StrClase.ToString()).Distinct(),
                 StrTipo = g.Select(x => x.StrTipo.ToString()).Distinct(),
-                StrPParametro1 = g.Select(x => x.StrPParametro1.ToString()).Distinct()                
+                StrPParametro1 = g.Select(x => x.StrPParametro1.ToString()).Distinct(),
+                IntTipoTercero = g.Select(x => x.IntTipoTercero.ToString()).Distinct()
             })
             .FirstOrDefault();
 
@@ -201,6 +202,7 @@ namespace HGICtrlGeneral
                 StrClase = promociones.StrClase.All(x => x == "*") ? new List<string>() : promociones.StrClase.Where(x => x != "*").ToList(),
                 StrTipo = promociones.StrTipo.All(x => x == "*") ? new List<string>() : promociones.StrTipo.Where(x => x != "*").ToList(),
                 StrPParametro1 = promociones.StrPParametro1.All(x => x == "*") ? new List<string>() : promociones.StrPParametro1.Where(x => x != "*").ToList(),
+                IntTipoTercero = promociones.IntTipoTercero.All(x => x == "*") ? new List<string>() : promociones.IntTipoTercero.Where(x => x != "*").ToList()
             };
 
             return resultado;
