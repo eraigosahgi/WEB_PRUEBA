@@ -290,9 +290,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 										}
 									case 3:
 										{
-                                            return ctrl_erp.GetProductoPrecioXLote(PstrProducto, PstrLote, PstrTalla, PstrColor);
+											return ctrl_erp.GetProductoPrecioXLote(PstrProducto, PstrLote, PstrTalla, PstrColor);
 
-                                        }
+										}
 								}
 
 								break;
@@ -638,6 +638,34 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		}
 
+		public bool ValidaDescuentoMaximo(byte GbytValidaDescuento, double PPorcentaje, string PTercero, string PProducto, string PLote, string PTransaccion)
+		{
+			try
+			{
+				bool Resultado = false;
+				double DescuentoMaximo;
+				if (GbytValidaDescuento == 0)
+					return true;
+				if (PProducto == "0")
+					return true;
+				if (PPorcentaje > 1)
+					return false;
+
+				Cl_FuncionesBDErp cl_funciones_bd = new Cl_FuncionesBDErp(autenticacion);
+				DescuentoMaximo = cl_funciones_bd.GetProductoDescuentoMaximo(PTransaccion, PProducto, PLote);
+
+				if (DescuentoMaximo == 0)
+					return true;
+
+				if (DescuentoMaximo >= PPorcentaje)
+					return true;
+				return false;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
 
 		//public bool CreaDetalleDocumentos(string PTransaccion, long PDocumento, string PProducto, string PStrUnidad, string PLote, string PTalla, string PColor, string PstrDocRefD, string PstrTercero1, decimal PintCantidad, double PintCantidadInv, double PintPrecio1, decimal PstrSerie, decimal PstrSerie1, decimal PstrSerie2, decimal PstrSerie3, decimal PintFactor, DateTime PDatFecha1, DateTime PDatFecha2, string PstrBodega, bool PDescuentoTercero, double PDescuentoU, double PPorDescuento, string PStrDependencia, string PVendedor, string PSucursal, string PCCosto, string PSubCCosto, byte PTipo, double PintValorCosto, string PDescripcion1, bool PActualizaPrecio0, byte PMensaje, ref string PmensajeRet, bool PPedido = false, bool PGratis = false, double PValorBaseImpuesto = 0, double IntValRteFuente = 0, string StrUbicacion = "0", bool ConvierteFE = false, double PintValorMoneda = 1, bool SoloRecalcula = false, string IdSeguridadDet = null, double ValorTotal = 0, double ValorImpuesto2 = 0, short IvaIncluidoDoc = 0)

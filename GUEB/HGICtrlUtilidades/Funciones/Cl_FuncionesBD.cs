@@ -115,7 +115,6 @@ namespace HGICtrlUtilidades.Funciones
 			{
 				throw new ApplicationException(ex.Message, ex.InnerException);
 			}
-			cmd = null/* TODO Change to default(_) if this is not a reference type */;
 		}
 
 		public static void GeneraSaldosXBanco(int PintAno, int PintPeriodo, string PstrBanco, string ServidorSQL, string BaseDatosSql, int ModoAut, string UsrSql, string PwdSql, int IdAplicativo, string Usuario, int EmpresaActual, string conexion_sql = "")
