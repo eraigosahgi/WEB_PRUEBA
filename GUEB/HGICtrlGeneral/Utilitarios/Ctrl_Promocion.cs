@@ -166,6 +166,30 @@ namespace HGICtrlGeneral
 
 
         /// <summary>
+        /// Retorna la lista de Ofertas en listas para la nueva vista del erp web
+        /// </summary>
+        /// <param name="id_oferta"></param>
+        /// <returns></returns>
+        public object ConsultarDetalle(int id_oferta)
+        {
+            var resultado = context.TblPromocion
+                 .Where(p => p.IntIdOferta == id_oferta)
+                 .GroupBy(p => p.IntIdOferta)
+                 .Select(g => new
+                 {
+                     IntIdOferta = g.Key,
+                     StrBodega = g.Select(x => x.StrBodega).Distinct().ToList(),
+                     StrTercero = g.Select(x => x.StrTercero).Distinct().ToList(),
+                     IntLista = g.Select(x => x.IntLista.ToString()).Distinct().ToList(),
+                     IntValor = g.Select(x => x.IntValor.ToString()).Distinct().ToList(),                     
+                 })
+                 .FirstOrDefault();
+
+            return resultado;
+        }
+
+
+        /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>
         /// <param name="loadOptions"></param>

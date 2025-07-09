@@ -220,6 +220,33 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
+        public HttpResponseMessage ConsultarDetalle(int id_oferta)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Promocion _ctrl = new Ctrl_Promocion(auth);
+
+                var datos = _ctrl.ConsultarDetalle(id_oferta);                
+              
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
