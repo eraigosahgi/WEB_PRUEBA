@@ -71,7 +71,7 @@ namespace HGICtrlGeneral.Localizacion
         /// Obtener lista Bodegas
         /// </summary>
         /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool bodegas_activas = true)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool bodegas_activas = true, bool todos = false)
         {
             try
             {
@@ -97,6 +97,23 @@ namespace HGICtrlGeneral.Localizacion
                 try
                 {
                     resultado = DataSourceLoader.Load(context.TblBodegas, loadOptions);
+
+                    if (todos)
+                    {
+                        var todosItem = new
+                        {
+                            IntIdBodega = "*",
+                            StrBodega = "Todos",
+                            IdSeguridad = Guid.NewGuid(),
+                        };
+
+                        var bodegasList = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
+                        bodegasList.Insert(0, todosItem);
+
+                        resultado.data = bodegasList;
+                        resultado.totalCount = bodegasList.Count;
+
+                    }
 
                     return resultado;
                 }

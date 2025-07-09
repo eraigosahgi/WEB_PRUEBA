@@ -160,7 +160,7 @@ namespace HGICtrlAdministrativo.Productos
         /// </summary>
         /// <param name="loadOptions"></param>
         /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool todos = false)
         {
             try
             {
@@ -169,6 +169,25 @@ namespace HGICtrlAdministrativo.Productos
                 try
                 {
                     resultado = DataSourceLoader.Load(context.TblProdParametro1, loadOptions);
+
+
+                    if (todos)
+                    {
+                        var todosItem = new
+                        {
+                            StrIdPParametro1 = "*",
+                            StrDescripcion = "Todos",
+                            IdSeguridad = Guid.NewGuid(),
+                        };
+
+                        var prodparam1List = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
+                        prodparam1List.Insert(0, todosItem);
+
+                        resultado.data = prodparam1List;
+                        resultado.totalCount = prodparam1List.Count;
+
+                    }
+
                     return resultado;
                 }
                 catch (Exception ex)

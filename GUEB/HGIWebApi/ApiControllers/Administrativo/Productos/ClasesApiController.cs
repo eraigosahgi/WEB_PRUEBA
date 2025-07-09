@@ -387,7 +387,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Clases/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool causacion = false)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool causacion = false, bool todos = false)
         {
             try
             {
@@ -398,7 +398,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_ProductosClase _productoClase = new Ctrl_ProductosClase(auth);
 
-                var resultado = _productoClase.Obtener(loadOptions, causacion);
+                var resultado = _productoClase.Obtener(loadOptions, causacion, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -411,18 +411,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Clases/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool causacion = false)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool valida_permiso = false, bool causacion = false, bool todos = false)
         {
             try
             {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_ProductosClase _productoClase = new Ctrl_ProductosClase(auth);
 
-                var resultado = _productoClase.Obtener(loadOptions, causacion);
+                var resultado = _productoClase.Obtener(loadOptions, causacion, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

@@ -1,0 +1,216 @@
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
+using HGIData.ControllerSql;
+using HGIData.Modelo;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+
+namespace HGICtrlGeneral
+{
+    public class Ctrl_Promocion : BaseObject<TblPromocion>
+    {
+
+        #region Constructores 
+
+        public Ctrl_Promocion(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+        #endregion
+
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo registro en TblPromocion
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblPromocion Insertar(TblPromocion objeto)
+        {
+            TblPromocion objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblPromocion
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblPromocion Actualizar(TblPromocion objeto)
+        {
+            string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            TblPromocion objeto_retorno;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.IdSeguridad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                objeto_retorno.DatFechaI = objeto.DatFechaI;
+                objeto_retorno.DatFechaF = objeto.DatFechaF;
+                objeto_retorno.StrLinea = objeto.StrLinea;
+                objeto_retorno.StrGrupo = objeto.StrGrupo;
+                objeto_retorno.StrProducto = objeto.StrProducto;
+                objeto_retorno.IntPrecio = objeto.IntPrecio;
+                objeto_retorno.IntLista = objeto.IntLista;
+                objeto_retorno.IntDescuento = objeto.IntDescuento;
+                objeto_retorno.StrDescuento = objeto.StrDescuento;
+                objeto_retorno.StrTercero = objeto.StrTercero;
+                objeto_retorno.IntTipoTercero = objeto.IntTipoTercero;
+                objeto_retorno.StrClase = objeto.StrClase;
+                objeto_retorno.StrTipo = objeto.StrTipo;
+                objeto_retorno.StrPParametro1 = objeto.StrPParametro1;
+                objeto_retorno.StrBodega = objeto.StrBodega;
+                objeto_retorno.IntCantidad = objeto.IntCantidad;
+                objeto_retorno.IntValor = objeto.IntValor;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
+                string sql_script = $@"
+                UPDATE TblPromocion SET
+                    DatFechaI = '{objeto_retorno.DatFechaI.ToString("yyyy-MM-dd HH:mm:ss")}',
+                    DatFechaF = '{objeto_retorno.DatFechaF.ToString("yyyy-MM-dd HH:mm:ss")}',
+                    StrLinea = '{objeto_retorno.StrLinea}',
+                    StrGrupo = '{objeto_retorno.StrGrupo}',
+                    StrProducto = '{objeto_retorno.StrProducto}',
+                    IntPrecio = {(objeto_retorno.IntPrecio ?? 0)},
+                    IntLista = {(objeto_retorno.IntLista ?? 0)},
+                    IntDescuento = {(objeto_retorno.IntDescuento.HasValue ? objeto_retorno.IntDescuento.Value.ToString(CultureInfo.InvariantCulture) : "null")},
+                    StrDescuento = '{objeto_retorno.StrDescuento}',
+                    StrTercero = '{objeto_retorno.StrTercero}',
+                    IntTipoTercero = '{objeto_retorno.IntTipoTercero}',
+                    StrClase = '{objeto_retorno.StrClase}',
+                    StrTipo = '{objeto_retorno.StrTipo}',
+                    StrPParametro1 = '{objeto_retorno.StrPParametro1}',
+                    StrBodega = '{objeto_retorno.StrBodega}',
+                    IntCantidad = {objeto_retorno.IntCantidad.ToString(CultureInfo.InvariantCulture)},
+                    IntValor = {objeto_retorno.IntValor.ToString(CultureInfo.InvariantCulture)}
+                WHERE IdSeguridad = '{objeto_retorno.IdSeguridad}'";
+
+                HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_script, 1, conexion_sql);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Elimina un registro en TblPromocion
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblPromocion Eliminar(TblPromocion objeto)
+        {
+            TblPromocion objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblPromocion> Consultar()
+        {
+            var datos = (from item in context.TblPromocion
+                         select item).ToList();
+
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblPromocion, loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene datos por cÃ³digo
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblPromocion Consultar(Guid codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontro el codigo.");
+
+            var datos = (from item in context.TblPromocion
+                         where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        #endregion
+
+    }
+}
+

@@ -191,7 +191,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Bodegas/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool todos = false)
         {
             try
             {
@@ -202,7 +202,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
                 Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
 
-                var resultado = _bodega.Obtener(loadOptions, true);
+                var resultado = _bodega.Obtener(loadOptions, true, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -216,7 +216,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Bodegas/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false, bool todos = false)
         {
             try
             {
@@ -227,7 +227,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
                 Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
 
-                var resultado = _bodega.Obtener(loadOptions, true);
+                var resultado = _bodega.Obtener(loadOptions, true, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

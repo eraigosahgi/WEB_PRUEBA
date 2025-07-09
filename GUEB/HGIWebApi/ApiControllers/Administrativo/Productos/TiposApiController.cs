@@ -344,7 +344,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		[JwtAuthentication]
         [HttpGet]
         [Route("api/Tipos/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool todos = false)
         {
             try
             {
@@ -355,7 +355,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_ProductosTipos _productoTipo = new Ctrl_ProductosTipos(auth);
 
-                var resultado = _productoTipo.Obtener(loadOptions);
+                var resultado = _productoTipo.Obtener(loadOptions, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -368,7 +368,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Tipos/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false, bool todos = false)
         {
             try
             {
@@ -379,7 +379,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_ProductosTipos _productoTipo = new Ctrl_ProductosTipos(auth);
 
-                var resultado = _productoTipo.Obtener(loadOptions);
+                var resultado = _productoTipo.Obtener(loadOptions, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

@@ -146,7 +146,7 @@ namespace HGICtrlGeneral.Terceros
         /// Obtiene la lista de los tipos de terceros.
         /// </summary>
         /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool todos = false)
         {
             try
             {
@@ -155,6 +155,23 @@ namespace HGICtrlGeneral.Terceros
                 try
                 {
                     resultado = DataSourceLoader.Load(context.TblTiposTercero, loadOptions);
+
+                    if (todos)
+                    {
+                        var todosItem = new
+                        {
+                            IntIdTipoTercero = "*",
+                            StrDescripcion = "Todos",
+                            IdSeguridad = Guid.NewGuid(),
+                        };
+
+                        var tiposterList = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
+                        tiposterList.Insert(0, todosItem);
+
+                        resultado.data = tiposterList;
+                        resultado.totalCount = tiposterList.Count;
+
+                    }
 
                     return resultado;
                 }

@@ -74,7 +74,7 @@ namespace HGICtrlGeneral.Terceros
             }
         }
 
-        public LoadResult ObtenerGrid(DataSourceLoadOptions loadOptions)
+        public LoadResult ObtenerGrid(DataSourceLoadOptions loadOptions, bool todos = false)
         {
             try
             {
@@ -83,6 +83,23 @@ namespace HGICtrlGeneral.Terceros
                 try
                 {
                     resultado = DataSourceLoader.Load(context.TblTerceros, loadOptions);
+
+                    if (todos)
+                    {
+                        var todosItem = new
+                        {
+                            StrIdTercero = "*",
+                            StrNombre = "Todos",
+                            IdSeguridad = Guid.NewGuid(),
+                        };
+
+                        var tercerosList = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
+                        tercerosList.Insert(0, todosItem);
+
+                        resultado.data = tercerosList;
+                        resultado.totalCount = tercerosList.Count;
+
+                    }
 
                     return resultado;
                 }

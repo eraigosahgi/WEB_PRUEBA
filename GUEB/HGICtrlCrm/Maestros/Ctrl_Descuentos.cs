@@ -137,7 +137,7 @@ namespace HGICtrlCrm.Maestros
         /// Obtiene lista de Tarifas IVA para el control de DevExpress.
         /// </summary>
         /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool todos = false)
         {
             try
             {
@@ -146,6 +146,23 @@ namespace HGICtrlCrm.Maestros
                 try
                 {
                     resultado = DataSourceLoader.Load(context.TblDescuentos, loadOptions);
+
+                    if (todos)
+                    {
+                        var todosItem = new
+                        {
+                            StrIdDescuento = "*",
+                            StrDescripcion = "Todos",
+                            IdSeguridad = Guid.NewGuid(),
+                        };
+
+                        var descuentosList = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
+                        descuentosList.Insert(0, todosItem);
+
+                        resultado.data = descuentosList;
+                        resultado.totalCount = descuentosList.Count;
+
+                    }
 
                     return resultado;
                 }

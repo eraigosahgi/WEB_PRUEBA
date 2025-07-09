@@ -25,6 +25,7 @@
     <UseGlobalApplicationHostFile />
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -511,7 +512,9 @@
     <Compile Include="ApiControllers\General\Usuarios\OpcionesExtrasPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosTemporalesApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\ActivarDocumentosApiController.cs" />
+    <Compile Include="ApiControllers\General\Utilitarios\OfertasApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\ParametrizacionPuntosApiController.cs" />
+    <Compile Include="ApiControllers\General\Utilitarios\PromocionApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\UtilidadesGeneralesApiController.cs" />
     <Compile Include="ApiControllers\Herramientas\Interfaz\InterfazContableApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\CentrosCostosApiController.cs" />
@@ -818,9 +821,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61079/</IISUrl>
-          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
-          <IISAppRootUrl>http://localhost:61079/</IISAppRootUrl>
+          <IISUrl>http://localhost:60660/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -1167,7 +1167,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 const value = this.option("value");
                 let texto = "";
 
-                if (!value || value.length === 0) {
+                if (!value || value.length === 0 || value == "*") {
                     texto = "Todos";
                 } else if (value.length === 1) {
                     const store = this.getDataSource().store();
@@ -1230,8 +1230,17 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     stylingMode: "contained",
                     width: 100,
                     onClick: function () {
-                        e.component.option("value", e._selectedKeys || []);
-                        e.component.close();
+                        const selectedKeys = e._selectedKeys ? e._selectedKeys : [];
+                        const store = e.component.getDataSource().store();
+                        store.totalCount().done(function (totalCount) {
+                            if (selectedKeys.length === totalCount) {
+                                e.component.option("value", "*");
+                            } else {
+                                e.component.option("value", selectedKeys);
+                            }
+
+                            e.component.close();
+                        });
                     }
                 });
 
@@ -1286,7 +1295,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 const value = this.option("value");
                 let texto = "";
 
-                if (!value || value.length === 0) {
+                if (!value || value.length === 0 || value == "*") {
                     texto = "Todos";
                 } else if (value.length === 1) {
                     const store = this.getDataSource().store();
@@ -1349,8 +1358,17 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     stylingMode: "contained",
                     width: 100,
                     onClick: function () {
-                        e.component.option("value", e._selectedKeys || []);
-                        e.component.close();
+                        const selectedKeys = e._selectedKeys ? e._selectedKeys : [];
+                        const store = e.component.getDataSource().store();
+                        store.totalCount().done(function (totalCount) {
+                            if (selectedKeys.length === totalCount) {
+                                e.component.option("value", "*");
+                            } else {
+                                e.component.option("value", selectedKeys);
+                            }
+
+                            e.component.close();
+                        });
                     }
                 });
 
@@ -1405,7 +1423,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 const value = this.option("value");
                 let texto = "";
 
-                if (!value || value.length === 0) {
+                if (!value || value.length === 0 || value == "*") {
                     texto = "Todos";
                 } else if (value.length === 1) {
                     const store = this.getDataSource().store();
@@ -1468,8 +1486,17 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     stylingMode: "contained",
                     width: 100,
                     onClick: function () {
-                        e.component.option("value", e._selectedKeys || []);
-                        e.component.close();
+                        const selectedKeys = e._selectedKeys ? e._selectedKeys : [];
+                        const store = e.component.getDataSource().store();
+                        store.totalCount().done(function (totalCount) {
+                            if (selectedKeys.length === totalCount) {
+                                e.component.option("value", "*");
+                            } else {
+                                e.component.option("value", selectedKeys);
+                            }
+
+                            e.component.close();
+                        });
                     }
                 });
 
@@ -1524,7 +1551,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 const value = this.option("value");
                 let texto = "";
 
-                if (!value || value.length === 0) {
+                if (!value || value.length === 0 || value == "*") {
                     texto = "Todos";
                 } else if (value.length === 1) {
                     const store = this.getDataSource().store();
@@ -1587,8 +1614,17 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     stylingMode: "contained",
                     width: 100,
                     onClick: function () {
-                        e.component.option("value", e._selectedKeys || []);
-                        e.component.close();
+                        const selectedKeys = e._selectedKeys ? e._selectedKeys : [];
+                        const store = e.component.getDataSource().store();
+                        store.totalCount().done(function (totalCount) {
+                            if (selectedKeys.length === totalCount) {
+                                e.component.option("value", "*");
+                            } else {
+                                e.component.option("value", selectedKeys);
+                            }
+
+                            e.component.close();
+                        });
                     }
                 });
 
@@ -1643,7 +1679,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 const value = this.option("value");
                 let texto = "";
 
-                if (!value || value.length === 0) {
+                if (!value || value.length === 0 || value == "*") {
                     texto = "Todos";
                 } else if (value.length === 1) {
                     const store = this.getDataSource().store();
@@ -1706,8 +1742,17 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     stylingMode: "contained",
                     width: 100,
                     onClick: function () {
-                        e.component.option("value", e._selectedKeys || []);
-                        e.component.close();
+                        const selectedKeys = e._selectedKeys ? e._selectedKeys : [];
+                        const store = e.component.getDataSource().store();
+                        store.totalCount().done(function (totalCount) {
+                            if (selectedKeys.length === totalCount) {
+                                e.component.option("value", "*");
+                            } else {
+                                e.component.option("value", selectedKeys);
+                            }
+
+                            e.component.close();
+                        });
                     }
                 });
 
@@ -1762,7 +1807,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 const value = this.option("value");
                 let texto = "";
 
-                if (!value || value.length === 0) {
+                if (!value || value.length === 0 || value == "*") {
                     texto = "Todos";
                 } else if (value.length === 1) {
                     const store = this.getDataSource().store();
@@ -1825,8 +1870,17 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     stylingMode: "contained",
                     width: 100,
                     onClick: function () {
-                        e.component.option("value", e._selectedKeys || []);
-                        e.component.close();
+                        const selectedKeys = e._selectedKeys ? e._selectedKeys : [];
+                        const store = e.component.getDataSource().store();
+                        store.totalCount().done(function (totalCount) {
+                            if (selectedKeys.length === totalCount) {
+                                e.component.option("value", "*");
+                            } else {
+                                e.component.option("value", selectedKeys);
+                            }
+
+                            e.component.close();
+                        });
                     }
                 });
 

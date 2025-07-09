@@ -189,14 +189,14 @@ namespace HGIWebApi.ApiControllers.Crm
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool todos = false)
         {
             try
             {
                 ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Descuentos _objeto = new Ctrl_Descuentos(auth);
-                var resultado = _objeto.Obtener(loadOptions);
+                var resultado = _objeto.Obtener(loadOptions, todos);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)
@@ -208,14 +208,14 @@ namespace HGIWebApi.ApiControllers.Crm
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false, bool todos = false)
         {
             try
             {
                 ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Descuentos _objeto = new Ctrl_Descuentos(auth);
-                var resultado = _objeto.Obtener(loadOptions);
+                var resultado = _objeto.Obtener(loadOptions, todos);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)

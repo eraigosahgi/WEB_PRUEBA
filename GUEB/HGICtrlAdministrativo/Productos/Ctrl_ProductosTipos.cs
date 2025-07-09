@@ -122,7 +122,7 @@ namespace HGICtrlAdministrativo.Productos
 
 		#region Consultar
 
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool todos = false)
 		{
 			try
 			{
@@ -132,7 +132,24 @@ namespace HGICtrlAdministrativo.Productos
 				{
 					resultado = DataSourceLoader.Load(context.TblTipos, loadOptions);
 
-					return resultado;
+                    if (todos)
+                    {
+                        var todosItem = new
+                        {
+                            StrIdTipo = "*",
+                            StrDescripcion = "Todos",
+                            IdSeguridad = Guid.NewGuid(),
+                        };
+
+                        var tiposList = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
+                        tiposList.Insert(0, todosItem);
+
+                        resultado.data = tiposList;
+                        resultado.totalCount = tiposList.Count;
+
+                    }
+
+                    return resultado;
 				}
 				catch (Exception ex)
 				{

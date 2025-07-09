@@ -191,7 +191,7 @@ namespace HGICtrlAdministrativo.Productos
         /// Obtener lista Clases
         /// </summary>
         /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool causacion = false)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool causacion = false, bool todos = false)
         {
             try
             {
@@ -206,6 +206,23 @@ namespace HGICtrlAdministrativo.Productos
                     else
                     {
                         resultado = DataSourceLoader.Load(context.TblClases, loadOptions);
+
+                        if (todos && loadOptions.Skip == 0)
+                        {
+                            var todosItem = new
+                            {
+                                StrIdClase = "*",
+                                StrDescripcion = "Todos",
+                                IdSeguridad = Guid.NewGuid(),
+                            };
+
+                            var clasesList = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
+                            clasesList.Insert(0, todosItem);
+
+                            resultado.data = clasesList;
+                            resultado.totalCount = clasesList.Count;
+
+                        }
                     }
 
                     return resultado;

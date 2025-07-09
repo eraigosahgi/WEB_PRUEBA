@@ -174,7 +174,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Terceros/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false, bool todos = false)
         {
             try
             {
@@ -185,7 +185,7 @@ namespace HGIWebApi.ApiControllers
 
                 HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
 
-                var resultado = _tercero.ObtenerGrid(loadOptions);
+                var resultado = _tercero.ObtenerGrid(loadOptions, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

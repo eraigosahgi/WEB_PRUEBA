@@ -1,0 +1,42 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card" ng-app="app" ng-controller="ConsultaPromocionController">
+
+            <div id="PnlGridPromocion">
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-md-4 col-lg-3">
+                            <label class="font-weight-semibold">Tipo Consulta:</label>
+                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                            <div style="display: flex; flex-wrap: wrap; justify-content: space-between">
+                                <div class="editor_personalizado" id="Promocion_TipoConsulta"></div>
+                                <div class="editor_personalizado" id="Promocion_Vigentes" style="margin-top: -5px"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-lg-3" id="Promocion_FiltrosFechas" style="display: none;">
+                            <div style="display: flex; flex-wrap: nowrap;">
+                                <div class="editor_personalizado" id="Promocion_FiltroFechaI" style="margin-right: 5px"></div>
+                                <div class="editor_personalizado" id="Promocion_FiltroFechaF"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-lg-3 mb-2">
+                            <div id="Promocion_BtnConsultar"></div>
+                        </div>
+
+                    </div>
+
+                    <hr style="margin-bottom: 5px; margin-top: 0px" />
+
+                    <div id="gridPromocion"></div>
+                </div>
+            </div>
+
+            <div id="PnlGestionPromocion" style="display:none">
+                <div data-ng-include="'/Views/Pages/General/Utilitarios/PromocionGestion.html'"></div>
+            </div>
+        </div>
+    </div>
+</div>

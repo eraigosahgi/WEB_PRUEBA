@@ -788,7 +788,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool todos = false)
         {
             try
             {
@@ -797,7 +797,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Productos ctrl_productos = new Ctrl_Productos(auth);
-                var resultado = ctrl_productos.Obtener(loadOptions);
+                var resultado = ctrl_productos.Obtener(loadOptions, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -814,16 +814,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false, bool todos = false)
         {
             try
             {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Productos ctrl_productos = new Ctrl_Productos(auth);
-                var resultado = ctrl_productos.Obtener(loadOptions);
+                var resultado = ctrl_productos.Obtener(loadOptions, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

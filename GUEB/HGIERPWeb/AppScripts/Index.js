@@ -572,6 +572,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "ParametrizacionPuntos":
 				PageInfo = { templateUrl: "../Pages/General/Utilitarios/ParametrizacionPuntos.html", tituloPagina: "Parametrización Puntos", rutaPagina: "ParametrizacionPuntos" };
 				break;
+			case "GestionOfertas":
+				PageInfo = { templateUrl: "../Pages/General/Utilitarios/PromocionConsulta.html", tituloPagina: "Ofertas", rutaPagina: "GestionOfertas" };
+				break;
 
 				/*TRANSACCIONES*/
 			case "Transacciones":

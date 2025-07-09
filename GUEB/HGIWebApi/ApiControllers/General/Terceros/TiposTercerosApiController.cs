@@ -112,7 +112,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/TiposTerceros/ConsultarNew")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool todos = false)
         {
             try
             {
@@ -123,7 +123,7 @@ namespace HGIWebApi.ApiControllers
 
                 HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
-                var resultado = _objeto.Obtener(loadOptions);
+                var resultado = _objeto.Obtener(loadOptions, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -140,17 +140,17 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/TiposTerceros/ConsultarNew")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool valida_permiso = false, bool todos = false)
         {
             try
             {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
-                var resultado = _objeto.Obtener(loadOptions);
+                var resultado = _objeto.Obtener(loadOptions, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
