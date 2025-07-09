@@ -172,18 +172,36 @@ namespace HGICtrlGeneral
         /// <returns></returns>
         public object ConsultarDetalle(int id_oferta)
         {
-            var resultado = context.TblPromocion
-                 .Where(p => p.IntIdOferta == id_oferta)
-                 .GroupBy(p => p.IntIdOferta)
-                 .Select(g => new
-                 {
-                     IntIdOferta = g.Key,
-                     StrBodega = g.Select(x => x.StrBodega).Distinct().ToList(),
-                     StrTercero = g.Select(x => x.StrTercero).Distinct().ToList(),
-                     IntLista = g.Select(x => x.IntLista.ToString()).Distinct().ToList(),
-                     IntValor = g.Select(x => x.IntValor.ToString()).Distinct().ToList(),                     
-                 })
-                 .FirstOrDefault();
+
+            var promociones = context.TblPromocion
+            .Where(p => p.IntIdOferta == id_oferta)
+            .GroupBy(p => p.IntIdOferta)
+            .Select(g => new
+            {
+                IntIdOferta = g.Key,
+                StrBodega = g.Select(x => x.StrBodega.ToString()).Distinct(),
+                StrTercero = g.Select(x => x.StrTercero).Distinct(),
+                StrLinea = g.Select(x => x.StrLinea.ToString()).Distinct(),
+                StrGrupo = g.Select(x => x.StrGrupo.ToString()).Distinct(),
+
+                StrProducto = g.Select(x => x.StrProducto.ToString()).Distinct(),
+                StrClase = g.Select(x => x.StrClase.ToString()).Distinct(),
+                StrTipo = g.Select(x => x.StrTipo.ToString()).Distinct(),
+                StrPParametro1 = g.Select(x => x.StrPParametro1.ToString()).Distinct()                
+            })
+            .FirstOrDefault();
+
+            var resultado = new
+            {
+                StrTercero = promociones.StrTercero.All(x => x == "*") ? new List<string>() : promociones.StrTercero.Where(x => x != "*").ToList(),
+                StrBodega = promociones.StrBodega.All(x => x == "*") ? new List<string>() : promociones.StrBodega.Where(x => x != "*").ToList(),
+                StrLinea = promociones.StrLinea.All(x => x == "*") ? new List<string>() : promociones.StrLinea.Where(x => x != "*").ToList(),
+                StrGrupo = promociones.StrGrupo.All(x => x == "*") ? new List<string>() : promociones.StrGrupo.Where(x => x != "*").ToList(),
+                StrProducto = promociones.StrProducto.All(x => x == "*") ? new List<string>() : promociones.StrProducto.Where(x => x != "*").ToList(),
+                StrClase = promociones.StrClase.All(x => x == "*") ? new List<string>() : promociones.StrClase.Where(x => x != "*").ToList(),
+                StrTipo = promociones.StrTipo.All(x => x == "*") ? new List<string>() : promociones.StrTipo.Where(x => x != "*").ToList(),
+                StrPParametro1 = promociones.StrPParametro1.All(x => x == "*") ? new List<string>() : promociones.StrPParametro1.Where(x => x != "*").ToList(),
+            };
 
             return resultado;
         }
