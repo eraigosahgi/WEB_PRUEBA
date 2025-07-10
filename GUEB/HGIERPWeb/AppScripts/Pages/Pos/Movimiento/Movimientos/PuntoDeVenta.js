@@ -4285,25 +4285,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 	$("#PuntoDeVenta_BtnDetalleTotales").dxButton({
 		icon: "fa fa-eye",
-		text: "Ver Detalles",
+		text: "Ver Totales",
 		onClick: function (e) {
 			abrirModal("PuntoDeVenta_modal_detalle_totales_documento");
+			document.querySelector('#PuntoDeVenta_modal_detalle_totales_documento .modal-dialog').style.marginRight = '0px';
 		}
 	});
 
-
-	$("#Btn_Detalle_Totales_Guardar").dxButton({
-		icon: "check",
-		text: "Guardar",
-		type: "success",
-		onClick: function (e) {
-
-		}
-	});
 
 	$("#Btn_Detalle_Totales_Cerrar").dxButton({
 		icon: "close",
-		text: "Cancelar",
+		text: "Cerrar",
 		type: "danger",
 		onClick: function (e) {
 			cerrarModal('PuntoDeVenta_modal_detalle_totales_documento');
