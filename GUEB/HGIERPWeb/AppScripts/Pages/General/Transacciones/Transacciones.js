@@ -331,6 +331,7 @@ Datos_Fecha4 = "0",
 Datos_Parametros_TerceroRefCia = 0,
 Datos_TextoNombre = "",
 Datos_Parametros_StrTipoTerceroRef = "",
+//Datos_Parametros_StrCampania = "",
 //Datos_Parametros_AdjuntaFormatoPDF = 0,
 
 //Pagos
@@ -380,6 +381,10 @@ Datos_Transaccion_SubCCostoDef = "",
 Datos_Transaccion_TransaccionDef = "",
 Datos_Transaccion_FPagoDef = "",
 Datos_Transaccion_CboCptoDocAdicional = "",
+
+//Movil
+Datos_Transaccion_StrTextoFormatoMovil = "",
+Datos_tr_IntPosicionTextoFormatoMovil = 0,
 
 //Campos Formatos
 Datos_Tercero_StrNombreComercialAdd = "",
@@ -958,6 +963,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntTerceroRfcia: datos.IntTerceroRfcia,
             StrNombreTerceroRef: datos.StrNombreTerceroRef,
             StrTipoTerceroRef: datos.StrTipoTerceroRef,
+            //StrCampania: datos.StrCampania,
             IntSmartPdfAdjunto: datos.IntSmartPdfAdjunto,
 
             //Pagos
@@ -978,7 +984,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntAccion: datos.IntAccion,
             IntRevCartera: datos.IntRevCartera,
             StrConceptoPago: datos.StrConceptoPago,
-            StrTipoCarteraDiferencia: datos.StrTipoCarteraDiferencia,
+            //StrTipoCarteraDiferencia: datos.StrTipoCarteraDiferencia,
             IntOrigenConceptoPago: datos.IntOrigenConceptoPago,
             IntDocRefF9: datos.IntDocRefF9,
             StrPagoAbr: datos.StrPagoAbr,
@@ -1002,6 +1008,10 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             StrTransaccionDef: datos.StrTransaccionDef,
             StrFormaDePagoDef: datos.StrFormaDePagoDef,
             StrConceptoDocAdicionalDef: datos.StrConceptoDocAdicionalDef,
+
+            //Movil
+            StrTextoFormatoMovil: datos.StrTextoFormatoMovil,
+            IntPosicionTextoFormatoMovil: datos.IntPosicionTextoFormatoMovil,
 
             //Campos Formatos
             StrNombreComercialAdd: datos.StrNombreComercialAdd,
@@ -6076,6 +6086,22 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
+    //CargarListaLookup("/api/CorreosCampania/ObtenerLista?valida_permiso=false", "TxtTransaccion_Parametros_StrCampania", "", "StrIdCampania", "StrDescripcion");
+    //$("#TxtTransaccion_Parametros_StrCampania").dxLookup({
+    //    label: "**Campaña**",
+    //    placeholder: '',
+    //    dropDownOptions: {
+    //        hideOnOutsideClick: true,
+    //        showTitle: true,
+    //    },
+    //    displayExpr: "StrDescripcion",
+    //    valueExpr: "StrIdCampania",
+    //    searchEnabled: true,
+    //    onValueChanged: function (e) {
+    //        Datos_Parametros_StrCampania = e.value;
+    //    },
+    //});
+
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Tipo Tercero",
         Nombre: 'TipoTercero',
@@ -6314,10 +6340,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Pagos_ReversaCartera = (data.value) ? 1 : 0;
             if (data.value) {
                 $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: false });
-                $("#TxtTransaccion_Parametros_StrTipoCarteraDiferencia").dxLookup({ disabled: false });
+                //$("#TxtTransaccion_Parametros_StrTipoCarteraDiferencia").dxLookup({ disabled: false });
             } else {
                 $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: true });
-                $("#TxtTransaccion_Parametros_StrTipoCarteraDiferencia").dxLookup({ disabled: true });
+                //$("#TxtTransaccion_Parametros_StrTipoCarteraDiferencia").dxLookup({ disabled: true });
             }
 
         },
@@ -6729,6 +6755,25 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             var index = $("#TxtTransaccion_CboCptoDocAdicional").dxLookup("instance").option().tabIndex;
             envia_foco_al_siguiente_campo(Number(index));
         }
+    });
+
+    $("#TxtTransaccion_Movil_StrTextoFormatoMovil").dxTextArea({
+        label: "**Texto Impresión**",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Transaccion_StrTextoFormatoMovil = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_IntPosicionTextoFormatoMovil").dxRadioGroup({
+        tabIndex: 1015,
+        items: datos_IntPosicionTextoFormatoMovil,
+        layout: "vertical",
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
+        onValueChanged: function (data) {
+            Datos_tr_IntPosicionTextoFormatoMovil = data.value;
+        },
     });
 
     // Tipo Cartera Defecto
@@ -7248,6 +7293,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntTerceroRfcia: Datos_Parametros_TerceroRefCia,
                 StrNombreTerceroRef: Datos_TextoNombre,
                 StrTipoTerceroRef: Datos_Parametros_StrTipoTerceroRef,
+                //StrCampania: Datos_Parametros_StrCampania,
                 ////StrTipoTerceroRef: txt_hgi_TipoTercero,
                 //IntSmartPdfAdjunto: Datos_Parametros_AdjuntaFormatoPDF,
 
@@ -7299,6 +7345,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrTransaccionDef: Datos_Transaccion_TransaccionDef,
                 StrFormaDePagoDef: Datos_Transaccion_FPagoDef,
                 StrConceptoDocAdicionalDef: Datos_Transaccion_CboCptoDocAdicional,
+
+                //Movil
+                StrTextoFormatoMovil: Datos_Transaccion_StrTextoFormatoMovil,
+                IntPosicionTextoFormatoMovil: Datos_tr_IntPosicionTextoFormatoMovil,
 
                 //Campos Formatos
                 StrNombreComercialAdd: Datos_Tercero_StrNombreComercialAdd,
@@ -7646,6 +7696,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntTerceroRfcia: Datos_Parametros_TerceroRefCia,
                 StrNombreTerceroRef: Datos_TextoNombre,
                 StrTipoTerceroRef: Datos_Parametros_StrTipoTerceroRef,
+                //StrCampania: Datos_Parametros_StrCampania,
                 ////StrTipoTerceroRef: txt_hgi_TipoTercero,
                 //IntSmartPdfAdjunto: Datos_Parametros_AdjuntaFormatoPDF,
 
@@ -7697,6 +7748,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrTransaccionDef: Datos_Transaccion_TransaccionDef,
                 StrFormaDePagoDef: Datos_Transaccion_FPagoDef,
                 StrConceptoDocAdicionalDef: Datos_Transaccion_CboCptoDocAdicional,
+
+                //Movil
+                StrTextoFormatoMovil: Datos_Transaccion_StrTextoFormatoMovil,
+                IntPosicionTextoFormatoMovil: Datos_tr_IntPosicionTextoFormatoMovil,
 
                 //Campos Formatos
                 StrNombreComercialAdd: Datos_Tercero_StrNombreComercialAdd,
@@ -8149,6 +8204,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_TerceroRefCia").dxCheckBox({ value: data.IntTerceroRfcia, disabled: solo_ver });
         $("#TxtTransaccion_TextoNombre").dxTextBox({ value: data.StrNombreTerceroRef, disabled: (data.IntTerceroRfcia == 1) ? solo_ver : true });
         $("#TxtTransaccion_Parametros_StrTipoTerceroRef").dxLookup({ value: (data.StrTipoTerceroRef == 0) ? "0" : data.StrTipoTerceroRef, disabled: (data.IntTerceroRfcia == 1) ? solo_ver : true });
+        //$("#TxtTransaccion_Parametros_StrCampania").dxLookup({ value: (data.StrCampania == 0) ? "0" : data.StrCampania, disabled: solo_ver });
 
         //Defecto
         $("#TxtTransaccion_TerceroAuxDef").dxLookup({ value: (data.StrTerceroAuxDef == 0) ? "0" : data.StrTerceroAuxDef, disabled: solo_ver });
@@ -8233,6 +8289,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         //Defecto
         $("#TxtTransaccion_CboCptoDocAdicional").dxLookup({ value: (data.StrConceptoDocAdicionalDef == 0) ? "0" : data.StrConceptoDocAdicionalDef, disabled: solo_ver });
+
+        //Movil
+        $("#TxtTransaccion_Movil_StrTextoFormatoMovil").dxTextArea({ value: data.StrTextoFormatoMovil, disabled: solo_ver });
+        $("#TxtTransaccion_IntPosicionTextoFormatoMovil").dxRadioGroup({ value: datos_IntPosicionTextoFormatoMovil[SeleccionarItem(datos_IntPosicionTextoFormatoMovil, data.IntPosicionTextoFormatoMovil)].Codigo, disabled: solo_ver });
 
         $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxLookup({ value: data.IntOpcionEnvioDianPos, disabled: solo_ver });
 
@@ -8569,6 +8629,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_TerceroRefCia").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_TextoNombre").dxTextBox({ value: "", disabled: true });
         $("#TxtTransaccion_Parametros_StrTipoTerceroRef").dxLookup({ value: "0", disabled: false });
+        //$("#TxtTransaccion_Parametros_StrCampania").dxLookup({ value: "0", disabled: false });
         //$("#TxtTransaccion_Texto_Doc").dxSelectBox({ value: 0 });
         //$("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({ value: 0 });
 
@@ -8612,6 +8673,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_TransaccionDef").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_FPagoDef").dxLookup({ value: 0, disabled: false });
         $("#TxtTransaccion_CboCptoDocAdicional").dxLookup({ value: "0", disabled: false });
+
+        //Movil
+        $("#TxtTransaccion_Movil_StrTextoFormatoMovil").dxTextArea({ value: "", disabled: false });
+        $("#TxtTransaccion_IntPosicionTextoFormatoMovil").dxRadioGroup({ value: datos_IntPosicionTextoFormatoMovil[0].Codigo, disabled: false });
 
         //Campos Formatos
         $("#TxtTransaccion_CamposFormatos_StrNombreComercialAdd").dxTextBox({ value: "", disabled: false });
@@ -9553,6 +9618,11 @@ var datos_parametros_IntAplicaValParametro = [
     { ID: 99, Descripcion: "AIU" },
 ];
 
+var datos_IntPosicionTextoFormatoMovil = [
+{ Codigo: 0, Descripcion: 'Encabezado', },
+{ Codigo: 1, Descripcion: 'Pie de página', },
+]
+
 var AjusteValor = [
     {
         Codigo: 0,
@@ -9667,6 +9737,9 @@ function CambiarTab(Tab, $rootScope) {
 
     $("#tabs_documento_Pagos").removeClass("active");
     $("#tabs_transaccion_content_Pagos").removeClass("active");
+
+    $("#tabs_documento_Movil").removeClass("active");
+    $("#tabs_transaccion_content_Movil").removeClass("active");
 
     $("#tabs_documento_CamposFormatos").removeClass("active");
     $("#tabs_transaccion_content_CamposFormatos").removeClass("active");

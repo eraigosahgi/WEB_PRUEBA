@@ -401,7 +401,6 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntTerceroRfcia,
 							transaccion.StrTipoTerceroRef,
 							transaccion.StrNombreTerceroRef,
-							transaccion.StrCampania,
 							transaccion.IntSmartPdfAdjunto,
 							transaccion.IntAplicaValParametro1,
 							transaccion.IntAplicaValParametro2,
@@ -478,8 +477,12 @@ namespace HGIWebApi.ApiControllers
 							transaccion.StrFormaDePagoDef,
 							transaccion.StrConceptoDocAdicionalDef,
 
+                            //MOVIL
+                            transaccion.StrTextoFormatoMovil,
+                            transaccion.IntPosicionTextoFormatoMovil,
+
                             //
-							transaccion.IntBaseReteFteXTercero,
+                            transaccion.IntBaseReteFteXTercero,
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
 
@@ -504,9 +507,10 @@ namespace HGIWebApi.ApiControllers
 					{
 						Codigo = d.IntIdTransaccion,
 						Descripcion = d.StrDescripcion,
-						VendedorUsuario = d.IntVendedorUsuario
+						VendedorUsuario = d.IntVendedorUsuario,
+                        CorreosCampania = d.StrCampania,
 
-					});
+                    });
 
 				}
 
@@ -1384,8 +1388,12 @@ namespace HGIWebApi.ApiControllers
 						transaccion.StrFormaDePagoDef,
 						transaccion.StrConceptoDocAdicionalDef,
 
-						//
-						transaccion.IntBaseReteFteXTercero,
+                        //MOVIL
+                        transaccion.StrTextoFormatoMovil,
+                        transaccion.IntPosicionTextoFormatoMovil,
+
+                        //
+                        transaccion.IntBaseReteFteXTercero,
 						transaccion.IntBaseReteIvaXTercero,
 						transaccion.IntBaseReteCreeAIU,
 
@@ -2125,7 +2133,8 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntTerceroRfcia,
 							transaccion.StrTipoTerceroRef,
 							transaccion.StrNombreTerceroRef,
-							transaccion.IntSmartPdfAdjunto,
+                            transaccion.StrCampania,
+                            transaccion.IntSmartPdfAdjunto,
 							transaccion.IntAplicaValParametro1,
 							transaccion.IntAplicaValParametro2,
 							transaccion.IntAplicaValParametro3,
@@ -2201,8 +2210,12 @@ namespace HGIWebApi.ApiControllers
 							transaccion.StrFormaDePagoDef,
 							transaccion.StrConceptoDocAdicionalDef,
 
-							//
-							transaccion.IntBaseReteFteXTercero,
+                            //MOVIL
+                            transaccion.StrTextoFormatoMovil,
+                            transaccion.IntPosicionTextoFormatoMovil,
+
+                            //
+                            transaccion.IntBaseReteFteXTercero,
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
 
@@ -2554,7 +2567,8 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntTerceroRfcia,
 							transaccion.StrTipoTerceroRef,
 							transaccion.StrNombreTerceroRef,
-							transaccion.IntSmartPdfAdjunto,
+                            transaccion.StrCampania,
+                            transaccion.IntSmartPdfAdjunto,
 							transaccion.IntAplicaValParametro1,
 							transaccion.IntAplicaValParametro2,
 							transaccion.IntAplicaValParametro3,
@@ -2628,8 +2642,12 @@ namespace HGIWebApi.ApiControllers
 							transaccion.StrFormaDePagoDef,
 							transaccion.StrConceptoDocAdicionalDef,
 
-							//
-							transaccion.IntBaseReteFteXTercero,
+                            //MOVIL
+                            transaccion.StrTextoFormatoMovil,
+                            transaccion.IntPosicionTextoFormatoMovil,
+
+                            //
+                            transaccion.IntBaseReteFteXTercero,
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
 
@@ -2978,7 +2996,8 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntTerceroRfcia,
 							transaccion.StrTipoTerceroRef,
 							transaccion.StrNombreTerceroRef,
-							transaccion.IntSmartPdfAdjunto,
+                            transaccion.StrCampania,
+                            transaccion.IntSmartPdfAdjunto,
 							transaccion.IntAplicaValParametro1,
 							transaccion.IntAplicaValParametro2,
 							transaccion.IntAplicaValParametro3,
@@ -3054,8 +3073,12 @@ namespace HGIWebApi.ApiControllers
 							transaccion.StrFormaDePagoDef,
 							transaccion.StrConceptoDocAdicionalDef,
 
-							//
-							transaccion.IntBaseReteFteXTercero,
+                            //MOVIL
+                            transaccion.StrTextoFormatoMovil,
+                            transaccion.IntPosicionTextoFormatoMovil,
+
+                            //
+                            transaccion.IntBaseReteFteXTercero,
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
 

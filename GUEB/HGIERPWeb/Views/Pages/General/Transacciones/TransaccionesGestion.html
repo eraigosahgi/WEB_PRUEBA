@@ -37,6 +37,7 @@
                             <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_transaccion_content_Pagos" id="tabs_documento_Pagos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cash mr-2"></i> Pagos</a></li>
                             <li class="nav-item"><a href="!#tabs_transaccion_content_Impuestos" id="tabs_documento_Impuestos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coin-dollar mr-2"></i> Impuestos</a></li>
                             <li class="nav-item"><a href="!#tabs_transaccion_content_Defecto" id="tabs_documento_Defecto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Defecto</a></li>
+                            <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_transaccion_content_Movil" id="tabs_documento_Movil" class="nav-link border-right-0" data-toggle="tab"><i class="icon-mobile mr-2"></i> Movil</a></li>
                             <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_transaccion_content_CamposFormatos" id="tabs_documento_CamposFormatos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-spreadsheet mr-2"></i> Campos Formatos</a></li>
                             <!--<li class="nav-item"><a href="!#tabs_transaccion_content_Opciones" id="tabs_documento_Opciones" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cogs mr-2"></i> Opciones</a></li>-->
                         </ul>
@@ -1384,6 +1385,11 @@
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="TxtTransaccion_Parametros_StrTipoTerceroRef"></div>
                                         </div>
+
+                                        <!--<div class="dx-field" ng-show="Edicion>1">
+                                            <div class="editor_personalizado" id="TxtTransaccion_Parametros_StrCampania"></div>
+                                        </div>-->
+
                                         <div class="mb-3 mt-1" id="TxtTransaccion_Parametros_IntSmartPdfAdjunto"></div>
                                     </div>
 
@@ -1713,6 +1719,27 @@
                                         </div>-->
                                     </div>
                                 </div>
+                            </div>
+
+                            <!-- Pestaña Movil -->
+                            <div class="tab-pane p-0" id="tabs_transaccion_content_Movil">
+
+                                <div class="row">
+
+                                    <div class="col-md-4">
+                                        <div style="height:100px; margin-bottom: 10px; width: auto;" id="TxtTransaccion_Movil_StrTextoFormatoMovil"></div>                                      
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="font-weight-semibold">**Posición Texto Impresión**</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                        <div id="TxtTransaccion_IntPosicionTextoFormatoMovil"></div>
+                                    </div>
+                                    <div class="col-md-4">                                        
+
+                                    </div>
+
+                                </div>
+
                             </div>
 
                             <!-- Pestaña Formatos POS -->

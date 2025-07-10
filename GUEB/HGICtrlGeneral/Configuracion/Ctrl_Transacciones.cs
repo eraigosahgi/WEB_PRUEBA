@@ -703,6 +703,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntMuestraTexto1 = objeto.IntMuestraTexto1;
                     objeto_retorno.IntDependenciaTerceroAux = objeto.IntDependenciaTerceroAux;
                     objeto_retorno.StrTipoTerceroRef = objeto.StrTipoTerceroRef;
+                    objeto_retorno.StrCampania = objeto.StrCampania;
                     objeto_retorno.IntSmartPdfAdjunto = objeto.IntSmartPdfAdjunto;
                     objeto_retorno.IntValParametro2 = objeto.IntValParametro2;
                     objeto_retorno.IntValParametro3 = objeto.IntValParametro3;
@@ -721,6 +722,10 @@ namespace HGICtrlGeneral.Configuracion
                     //Defecto
                     objeto_retorno.StrTerceroAuxDef = objeto.StrTerceroAuxDef;
                     objeto_retorno.StrClaseDef = objeto.StrClaseDef;
+
+                    //Movil
+                    objeto_retorno.StrTextoFormatoMovil = objeto.StrTextoFormatoMovil;
+                    objeto_retorno.IntPosicionTextoFormatoMovil = objeto.IntPosicionTextoFormatoMovil;
 
                     //pagos
                     objeto_retorno.IntBloqueaPagoNoTercero = objeto.IntBloqueaPagoNoTercero;
