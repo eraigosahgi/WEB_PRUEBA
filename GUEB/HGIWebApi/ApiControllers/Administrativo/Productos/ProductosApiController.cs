@@ -1228,11 +1228,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 				Cl_FuncionesDocErp _ctrl = new Cl_FuncionesDocErp(auth);
 
-				bool valida_descuento_max = _ctrl.ValidaDescuentoMaximo(valida_descuento, porcentaje, tercero, producto, lote, transaccion);
+                double descuento_max = 0;
+                bool valida_descuento_max = _ctrl.ValidaDescuentoMaximo(valida_descuento, porcentaje, tercero, producto, lote, transaccion, ref descuento_max);
 
 				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, valida_descuento_max);
-			}
+				return Request.CreateResponse(HttpStatusCode.OK, new
+                {
+                    es_valido = valida_descuento_max,
+                    descuento_maximo = descuento_max
+                });
+            }
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder

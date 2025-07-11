@@ -272,6 +272,9 @@ var Datos_Tercero_Codigo_PV,
 var GrupoValidarTerceroPV = "GrupoValidarTerceroPV";
 var bandera_obtiene_detalle = true;
 
+
+var valor_descuento_max = 0;
+
 // Controlador de gestión de Punto de venta
 app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales, SrvFormasPago, SrvMovimientosCaja, SrvOpcionesPorUsuario, SrvDenominaciones, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvListaGenerica) {
 
@@ -2368,7 +2371,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 }
                             },
                             onFocusIn: function (data) {
-                                if (options.data.IdSeguridad == "") {
+                                if (options.data.IdSeguridad == "" && $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').val() != "") {
                                     if (configuracion_transaccion_puntoventa.det_asume_cantidad == 1 && prod_maneja_peso_pv == false) {
                                         envia_foco_al_siguiente_campo_new(data.event.target.tabIndex);
 
@@ -2654,39 +2657,84 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 precision: ptro_gen_porcentaje_decimales
                             },
                             onValueChanged: function (data) {
-                                detalle = options.data;
-                                detalle.IntPorDescuento = data.component._parsedValue;
-                                options.value = data.component._parsedValue;
-                                Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+                                if (configuracion_transaccion_puntoventa.det_valida_descmax) {
+                                    if (valor_descuento_max >= data.value) {
+                                        detalle = options.data;
+                                        detalle.IntPorDescuento = data.component._parsedValue;
+                                        options.value = data.component._parsedValue;
+                                        Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+                                    }
+                                    else {
+                                        DevExpress.ui.notify("Descuento sobrepasa el descuento máximo.", 'error', 3000);
+                                    }
+                                } else {
+                                    detalle = options.data;
+                                    detalle.IntPorDescuento = data.component._parsedValue;
+                                    options.value = data.component._parsedValue;
+                                    Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+                                }
                             },
-                            onFocusOut: function (data) {                               
+                            onFocusOut: function (data) {
                                 if (configuracion_transaccion_puntoventa.det_capturar_pordesc) {
                                     detalle.IntValorDescuento = detalle.IntPorDescuento * detalle.IntValorUnitario;
                                     $("#txtPuntoDeVenta_Detalle_VrDes_1").dxNumberBox({ value: detalle.IntValorDescuento });
-
                                 }
                             },
                             onKeyDown: function (data) {
                                 if (data.event.key == "Enter") {
-                                    //% descuento
-                                    if ((!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo) && (!configuracion_transaccion_puntoventa.det_capturar_valordesc)) {
-                                        if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-                                            setTimeout(function () {
-                                                detalle = options.data;
-                                                detalle.IntPorDescuento = data.component._parsedValue;
-                                                GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
-                                                $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-                                            }, 10);
 
-                                        } else {
-                                            setTimeout(function () {
-                                                var datos = $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1));
-                                                if (datos[0].accessKey == "si") {
+                                    let val = $('#txtPuntoDeVenta_Detalle_Porcentaje_Des_cursor_1').val().replace('%', '').replace(/\s/g, '').replace(',', '.');
+
+                                    var descuento = parseFloat(val) / 100;
+
+                                    if (configuracion_transaccion_puntoventa.det_valida_descmax) {
+                                        if (valor_descuento_max >= descuento) {
+                                            //% descuento
+                                            if ((!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo) && (!configuracion_transaccion_puntoventa.det_capturar_valordesc)) {
+                                                if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+                                                    setTimeout(function () {
+                                                        detalle = options.data;
+                                                        detalle.IntPorDescuento = data.component._parsedValue;
+                                                        GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
+                                                        $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+                                                    }, 10);
+
+                                                } else {
+                                                    setTimeout(function () {
+                                                        var datos = $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1));
+                                                        if (datos[0].accessKey == "si") {
+                                                            detalle = options.data;
+                                                            detalle.IntPorDescuento = data.component._parsedValue;
+                                                            ActualizarDocumentoDetalle_PuntoVenta(detalle, (options.row.rowIndex + 1));
+                                                        }
+                                                    }, 10);
+                                                }
+                                            }
+                                        }
+                                        else {
+                                            DevExpress.ui.notify("Descuento sobrepasa el descuento máximo.", 'error', 3000);
+                                            data.event.preventDefault();
+                                        }
+                                    } else {
+                                        if ((!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo) && (!configuracion_transaccion_puntoventa.det_capturar_valordesc)) {
+                                            if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+                                                setTimeout(function () {
                                                     detalle = options.data;
                                                     detalle.IntPorDescuento = data.component._parsedValue;
-                                                    ActualizarDocumentoDetalle_PuntoVenta(detalle, (options.row.rowIndex + 1));
-                                                }
-                                            }, 10);
+                                                    GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
+                                                    $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+                                                }, 10);
+
+                                            } else {
+                                                setTimeout(function () {
+                                                    var datos = $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1));
+                                                    if (datos[0].accessKey == "si") {
+                                                        detalle = options.data;
+                                                        detalle.IntPorDescuento = data.component._parsedValue;
+                                                        ActualizarDocumentoDetalle_PuntoVenta(detalle, (options.row.rowIndex + 1));
+                                                    }
+                                                }, 10);
+                                            }
                                         }
                                     }
                                 }
@@ -2731,37 +2779,83 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 precision: ptro_gen_valor_decimales_d
                             },
                             onValueChanged: function (data) {
-                                detalle = options.data;
-                                detalle.IntValorDescuento = data.component._parsedValue;
-                                options.value = data.component._parsedValue;
-                                Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+                                if (configuracion_transaccion_puntoventa.det_valida_descmax) {
+                                    if ((detalle.IntValorUnitario * valor_descuento_max) >= data.value) {
+                                        detalle = options.data;
+                                        detalle.IntValorDescuento = data.component._parsedValue;
+                                        options.value = data.component._parsedValue;
+                                        Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+                                    }
+                                    else {
+                                        DevExpress.ui.notify("Descuento sobrepasa el descuento máximo.", 'error', 3000);
+                                    }
+                                } else {
+                                    detalle = options.data;
+                                    detalle.IntValorDescuento = data.component._parsedValue;
+                                    options.value = data.component._parsedValue;
+                                    Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+                                }
                             },
                             onFocusOut: function (data) {
-                                if (configuracion_transaccion_puntoventa.det_capturar_pordesc) {                                  
+                                if (configuracion_transaccion_puntoventa.det_capturar_pordesc) {
                                     detalle.IntPorDescuento = (detalle.IntValorDescuento / detalle.IntValorUnitario);
                                     $("#txtPuntoDeVenta_Detalle_Porcentaje_Des_1").dxNumberBox({ value: detalle.IntPorDescuento });
                                 }
                             },
                             onKeyDown: function (data) {
                                 if (data.event.key == "Enter") {
-                                    if ((!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo)) {
-                                        if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-                                            setTimeout(function () {
-                                                detalle = options.data;
-                                                detalle.IntValorDescuento = data.component._parsedValue;
 
-                                                GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
-                                                $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-                                            }, 10);
-                                        } else {
-                                            setTimeout(function () {
-                                                var datos = $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1));
-                                                if (datos[0].accessKey == "si") {
+                                    let val = $('#txtPuntoDeVenta_Detalle_VrDes_cursor_1').val().replace(/\./g, '').replace(',', '.') 
+
+                                    var valor_descuento = parseFloat(val);
+
+                                    if (configuracion_transaccion_puntoventa.det_valida_descmax) {
+                                        if ((detalle.IntValorUnitario * valor_descuento_max) >= valor_descuento) {
+                                            if ((!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo)) {
+                                                if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+                                                    setTimeout(function () {
+                                                        detalle = options.data;
+                                                        detalle.IntValorDescuento = data.component._parsedValue;
+
+                                                        GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
+                                                        $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+                                                    }, 10);
+                                                } else {
+                                                    setTimeout(function () {
+                                                        var datos = $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1));
+                                                        if (datos[0].accessKey == "si") {
+                                                            detalle = options.data;
+                                                            detalle.IntValorDescuento = data.component._parsedValue;
+                                                            ActualizarDocumentoDetalle_PuntoVenta(detalle, (options.row.rowIndex + 1));
+                                                        }
+                                                    }, 10);
+                                                }
+                                            }
+                                        }
+                                        else {
+                                            DevExpress.ui.notify("Descuento sobrepasa el descuento máximo.", 'error', 3000);
+                                            data.event.preventDefault();
+                                        }
+                                    } else {
+                                        if ((!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo)) {
+                                            if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+                                                setTimeout(function () {
                                                     detalle = options.data;
                                                     detalle.IntValorDescuento = data.component._parsedValue;
-                                                    ActualizarDocumentoDetalle_PuntoVenta(detalle, (options.row.rowIndex + 1));
-                                                }
-                                            }, 10);
+
+                                                    GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
+                                                    $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+                                                }, 10);
+                                            } else {
+                                                setTimeout(function () {
+                                                    var datos = $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1));
+                                                    if (datos[0].accessKey == "si") {
+                                                        detalle = options.data;
+                                                        detalle.IntValorDescuento = data.component._parsedValue;
+                                                        ActualizarDocumentoDetalle_PuntoVenta(detalle, (options.row.rowIndex + 1));
+                                                    }
+                                                }, 10);
+                                            }
                                         }
                                     }
                                 }
@@ -3794,6 +3888,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         detalle.StrSucursal = "0";
         detalle.StrCCosto = "0";
         detalle.StrSubCCosto = "0";
+
+        valor_descuento_max = 0;
 
         //Ocultar Botón
         $("#txtPuntoDeVenta_Detalle_Boton_1").hide();
@@ -6361,6 +6457,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (detalle.StrProducto == "" || detalle.StrProducto == undefined) {
             DevExpress.ui.notify("Debe seleccionar el producto", 'error', 3000);
             return false;
+        }
+
+        if (configuracion_transaccion_puntoventa.det_mostrar_valordesc && configuracion_transaccion_puntoventa.det_valida_descmax) {
+            let val_pordes = $('#txtPuntoDeVenta_Detalle_Porcentaje_Des_cursor_1').val().replace('%', '').replace(/\s/g, '').replace(',', '.');
+            let val_des = $('#txtPuntoDeVenta_Detalle_VrDes_cursor_1').val().replace(/\./g, '').replace(',', '.')
+
+            var por_descuento = parseFloat(val_pordes) / 100;
+            var valor_descuento = parseFloat(val_des);
+
+            if ((valor_descuento_max < por_descuento) || ((valor_descuento_max * detalle.IntValorUnitario) < valor_descuento)) { 
+                DevExpress.ui.notify("Descuento sobrepasa el descuento máximo.", 'error', 3000);
+                return false;
+            }
         }
 
         if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
@@ -10939,10 +11048,13 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                         });
 
                         if (configuracion_transaccion_puntoventa.det_mostrar_valordesc) {
+                            imagen_de_carga = false;
                             SrvProductos.ObtenerPorcentajeDescuento(txt_hgi_PuntoDeVenta_Tercero, "0", Codigo.codigo_producto, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntodeVenta_Descuento, 0, txt_hgi_PuntoDeVenta_Bodega).then(function (resp) {
-                                if (configuracion_transaccion_puntoventa.det_valdida_descmax) {
-                                    SrvProductos.ValidaDescuentoMaximo(1, resp, txt_hgi_PuntoDeVenta_Tercero, Codigo.codigo_producto, "0", txt_hgi_PuntoDeVenta_Transaccion).then(function (valido) {
-                                        if (valido) {
+                                if (configuracion_transaccion_puntoventa.det_valida_descmax) {
+                                    imagen_de_carga = false;
+                                    SrvProductos.ValidaDescuentoMaximo(1, resp, txt_hgi_PuntoDeVenta_Tercero, Codigo.codigo_producto, "0", txt_hgi_PuntoDeVenta_Transaccion).then(function (resp_max) {
+                                        valor_descuento_max = resp_max.descuento_maximo
+                                        if (resp_max.es_valido) {
                                             $("#txtPuntoDeVenta_Detalle_Porcentaje_Des_1").dxNumberBox({ value: resp });
                                             detalle.IntPorDescuento = resp;
                                         } else {
@@ -10956,7 +11068,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                                     detalle.IntPorDescuento = resp;
                                 }
                             });
-                        } 
+                        }
 
                     }
 
@@ -11048,8 +11160,13 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                 if (item == "" || item.codigo_producto == "" || item.codigo_producto == null) {
                     $('#txtPuntoDeVenta_Detalle_Descripcion_1').text("");
                     $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus();
-                    DevExpress.ui.notify("Producto No Existe.", 'error', 3000);
                     $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').val("")
+
+                    $("#txtPuntoDeVenta_Detalle_Boton_1").hide();
+                    $("#txtPuntoDeVenta_Detalle_Boton_1").dxButton({ accessKey: "no" });
+
+                    DevExpress.ui.notify("Producto No Existe.", 'error', 3000);
+
                     return false;
                 } else {
                     cant_busquedas += 1;
@@ -11276,10 +11393,14 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
                 });
 
                 if (configuracion_transaccion_puntoventa.det_mostrar_valordesc) {
+                    imagen_de_carga = false;
                     SrvProductos.ObtenerPorcentajeDescuento(txt_hgi_PuntoDeVenta_Tercero, "0", codigo_producto, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntodeVenta_Descuento, 0, txt_hgi_PuntoDeVenta_Bodega).then(function (resp) {
-                        if (configuracion_transaccion_puntoventa.det_valdida_descmax) {
-                            SrvProductos.ValidaDescuentoMaximo(1, resp, txt_hgi_PuntoDeVenta_Tercero, codigo_producto, codigo_lote, txt_hgi_PuntoDeVenta_Transaccion).then(function (valido) {
-                                if (valido) {
+                        if (configuracion_transaccion_puntoventa.det_valida_descmax) {
+                            imagen_de_carga = false;
+                            SrvProductos.ValidaDescuentoMaximo(1, resp, txt_hgi_PuntoDeVenta_Tercero, codigo_producto, codigo_lote, txt_hgi_PuntoDeVenta_Transaccion).then(function (resp_max) {
+                                valor_descuento_max = resp_max.descuento_maximo
+
+                                if (resp_max.es_valido) {
                                     $("#txtPuntoDeVenta_Detalle_Porcentaje_Des_1").dxNumberBox({ value: resp });
                                     detalle.IntPorDescuento = resp;
                                 } else {
@@ -11293,7 +11414,7 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
                             detalle.IntPorDescuento = resp;
                         }
                     });
-                } 
+                }
 
                 break;
             }
@@ -11344,10 +11465,14 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
                     });
 
                     if (configuracion_transaccion_puntoventa.det_mostrar_valordesc) {
+                        imagen_de_carga = false;
                         SrvProductos.ObtenerPorcentajeDescuento(txt_hgi_PuntoDeVenta_Tercero, "0", codigo_producto, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntodeVenta_Descuento, 0, txt_hgi_PuntoDeVenta_Bodega).then(function (resp) {
-                            if (configuracion_transaccion_puntoventa.det_valdida_descmax) {
-                                SrvProductos.ValidaDescuentoMaximo(1, resp, txt_hgi_PuntoDeVenta_Tercero, codigo_producto, Codigo, txt_hgi_PuntoDeVenta_Transaccion).then(function (valido) {
-                                    if (valido) {
+                            if (configuracion_transaccion_puntoventa.det_valida_descmax) {
+                                imagen_de_carga = false;
+                                SrvProductos.ValidaDescuentoMaximo(1, resp, txt_hgi_PuntoDeVenta_Tercero, codigo_producto, Codigo, txt_hgi_PuntoDeVenta_Transaccion).then(function (resp_max) {
+                                    valor_descuento_max = resp_max.descuento_maximo
+
+                                    if (resp_max.es_valido) {
                                         $("#txtPuntoDeVenta_Detalle_Porcentaje_Des_1").dxNumberBox({ value: resp });
                                         detalle.IntPorDescuento = resp;
                                     } else {
@@ -11361,7 +11486,7 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
                                 detalle.IntPorDescuento = resp;
                             }
                         });
-                    } 
+                    }
                 }
             });
         }
@@ -13703,6 +13828,16 @@ function PuntoDeVenta_IrElegirCaja() {
 /**
  * FullScreen
  */
+
+function ajustarAlturaGridPorModoPantalla() {
+    const estaEnPantallaCompleta = !!document.fullscreenElement;
+
+    const porcentajeVH = estaEnPantallaCompleta ? 80 : 40;
+    const alturaCalculada = window.innerHeight * (porcentajeVH / 100);
+
+    $('#PuntoDeVenta_GridProductosConsulta .dx-datagrid-rowsview').css('max-height', `${alturaCalculada}px`);
+}
+
 function abrirPantallaCompleta(elementoHtml) {
     // Ocultar topbar
     $("#divpanelmaster").hide();
@@ -13724,6 +13859,8 @@ function abrirPantallaCompleta(elementoHtml) {
     } else if (elementoHtml.msRequestFullscreen) { /* IE11 */
         elementoHtml.msRequestFullscreen();
     }
+
+    ajustarAlturaGridPorModoPantalla()
 }
 
 function salirPantallaCompleta() {
@@ -13753,6 +13890,8 @@ function salirPantallaCompleta() {
     } catch (e) {
 
     }
+
+    ajustarAlturaGridPorModoPantalla()
 }
 
 document.addEventListener('keyup', e => {
@@ -13784,12 +13923,17 @@ function toggleFullScreenMode() {
 
         // Ocultar botón Salir pantalla completa
         $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
+
+        ajustarAlturaGridPorModoPantalla()
+
     } else if (document.exitFullscreen) {
         //document.exitFullscreen();
 
         return;
     }
 }
+
+window.addEventListener('resize', ajustarAlturaGridPorModoPantalla);
 
 document.addEventListener("fullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("webkitfullscreenchange", toggleFullScreenMode, false);

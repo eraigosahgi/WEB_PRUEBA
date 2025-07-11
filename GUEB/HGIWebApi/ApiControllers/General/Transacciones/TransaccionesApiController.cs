@@ -1629,7 +1629,7 @@ namespace HGIWebApi.ApiControllers
 					det_capturar_valordesc = (transaccion.IntCapturaDescuento == 1) ? true : false,
 					//Permite ingresar un porcentaje de descuento en el detalle que afecta los demas calculos de la linea - por defecto 0
 					det_capturar_pordesc = (transaccion.IntCapPorDescuento == 1) ? true : false,
-					det_valdida_descmax = (transaccion.IntValidaPorDescuento == 1) ? true : false,
+					det_valida_descmax = (transaccion.IntValidaPorDescuento == 1) ? true : false,
 					det_mostrar_vrimpuesto1 = (transaccion.IntManImpuesto1 == 1) ? true : false,
 					det_mostrar_vrimpuesto2 = (transaccion.IntManImpuesto2 == 1) ? true : false,
 					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
