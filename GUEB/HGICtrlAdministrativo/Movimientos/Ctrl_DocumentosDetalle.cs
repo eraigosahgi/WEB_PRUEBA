@@ -103,7 +103,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     try
                     {
-                    objeto_retorno = this.Add(objeto);
+                        objeto_retorno = this.Add(objeto);
                     }
                     catch (Exception exec)
                     {
@@ -252,7 +252,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             //        }
                             //    }
                             //}
-                                    }
+                        }
                         catch (Exception)
                         {
                             objeto.StrSerie = "1";
@@ -266,7 +266,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         {
                             objeto.StrSerie = Convert.ToString(numero_mas_alto + 1);
                         }
-                }
+                    }
                     else
                     {
                         if (string.IsNullOrWhiteSpace(detalle.StrSerie))
@@ -311,9 +311,15 @@ namespace HGICtrlAdministrativo.Movimientos
                     Cl_FuncionesDocErp _ctrl = new Cl_FuncionesDocErp(autenticacion);
 
                     decimal precio = _ctrl.ProductoVrUnitario(detalle.IntBodega, documento.StrTercero, detalle.StrVinculado, detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntCantidad, DateTime.Now, detalle.IntTransaccion);
-
                     objeto.IntValorUnitario = precio;
-            }
+
+                    if (transaccion.IntDescuento == 1)
+                    {
+                        Cl_FuncionesBDErp _ctrl_bd = new Cl_FuncionesBDErp(autenticacion);
+                        decimal porcentaje_descuento = _ctrl_bd.GetPorcentajeDescuentoAplicar(documento.StrTercero, detalle.StrVinculado, detalle.StrProducto, detalle.IntTransaccion, documento.IntPorDescuento, detalle.IntPorDescuento, detalle.IntBodega);
+                        objeto.IntPorDescuento = porcentaje_descuento;
+                    }
+                }
 
             }
             catch (Exception e)
@@ -519,7 +525,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     StrVendedor = '{objeto_bd.StrVendedor}',
                     IntTipo = {objeto_bd.IntTipo},
                     IntImpresion = {objeto_bd.IntImpresion},
-                    IntGratis = { ((objeto_bd.IntGratis) ? 1 : 0)},
+                    IntGratis = {((objeto_bd.IntGratis) ? 1 : 0)},
                     IntVlrBaseImpto = {objeto_bd.IntVlrBaseImpto.ToString(CultureInfo.InvariantCulture)},
                     IntBienCubierto = {objeto_bd.IntBienCubierto},
                     StrUbicacion = '{objeto_bd.StrUbicacion}',
@@ -1517,7 +1523,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// Elimina el detalle y genera un nuevo registro
         /// </summary>
@@ -1528,7 +1534,7 @@ namespace HGICtrlAdministrativo.Movimientos
             try
             {
                 Ctrl_Documentos clase_documento = new Ctrl_Documentos(autenticacion);
-                
+
                 foreach (var item in detalles)
                 {
                     try
@@ -1566,7 +1572,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Actualiza los detalles de documentos en la base de datos
@@ -1743,7 +1749,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los documentos por Código Empresa, Código Transacción y Documento
@@ -1811,12 +1817,12 @@ namespace HGICtrlAdministrativo.Movimientos
                 short tipoTransaccion = 1;
 
                 List<TblDetalleDocumentos> _informe = (from doc in context.TblDetalleDocumentos
-                                                      where doc.IntTransaccion.Equals(codigo_transaccion)
-                                                      && doc.IntDocumento == numero_documento
-                                                      && doc.IntEmpresa == empresa
-                                                      && doc.TblDocumentos.TblTransacciones.IntCausacion == tipoTransaccion
-                                                      orderby doc.IntTransaccion
-                                                      select doc).ToList();
+                                                       where doc.IntTransaccion.Equals(codigo_transaccion)
+                                                       && doc.IntDocumento == numero_documento
+                                                       && doc.IntEmpresa == empresa
+                                                       && doc.TblDocumentos.TblTransacciones.IntCausacion == tipoTransaccion
+                                                       orderby doc.IntTransaccion
+                                                       select doc).ToList();
 
                 return _informe;
             }

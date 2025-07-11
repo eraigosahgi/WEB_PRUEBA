@@ -1532,57 +1532,57 @@ namespace HGIWebApi.ApiControllers
 				TblDocumentos ultimoDocumento = _documento.ConsultarPorCodigoDoc(codigo_transaccion, consecutivo);
 
                 var resultado = new
-                {
-                    /**
+				{
+					/**
                      * Pestaña GENERAL
                      */
-                    // Sección Control
-                    bloquea_fecha = (transaccion.IntBloqueoFecha == 1) ? true : false,
-                    controla_fecha = (transaccion.IntContFecha == 1) ? true : false,
-                    fecha_ultimo_documento = (ultimoDocumento != null) ? ultimoDocumento.DatFecha : DateTime.Now,
-                    crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc,
+					// Sección Control
+					bloquea_fecha = (transaccion.IntBloqueoFecha == 1) ? true : false,
+					controla_fecha = (transaccion.IntContFecha == 1) ? true : false,
+					fecha_ultimo_documento = (ultimoDocumento != null) ? ultimoDocumento.DatFecha : DateTime.Now,
+					crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc,
 
-                    // Sección Opción de impresión
-                    IntOpcionImpresion = transaccion.IntOpcionImpresion,
+					// Sección Opción de impresión
+					IntOpcionImpresion = transaccion.IntOpcionImpresion,
 
-                    //habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
-                    codigo_transaccion = true,
-                    //retorna el ultimo consecutivo de la transaccion selecciona y permite mostrarlo en el formulario
-                    ultimo_consecutivo = consecutivo,
-                    maneja_consecutivo = (transaccion.IntManConsecutivo == 1) ? true : false,
-                    //habilita la opcion en el encabezado para ingresar o consultar el tercero a usar - debe ser asi por defecto
-                    codigo_tercero = true,
-                    //depende del resultado indica si el DocRef del encabezado esta permitido para ingresar informacion solo numerica
-                    documento_referencia = (transaccion.IntDctoRef == 1) ? true : false,
+					//habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
+					codigo_transaccion = true,
+					//retorna el ultimo consecutivo de la transaccion selecciona y permite mostrarlo en el formulario
+					ultimo_consecutivo = consecutivo,
+					maneja_consecutivo = (transaccion.IntManConsecutivo == 1) ? true : false,
+					//habilita la opcion en el encabezado para ingresar o consultar el tercero a usar - debe ser asi por defecto
+					codigo_tercero = true,
+					//depende del resultado indica si el DocRef del encabezado esta permitido para ingresar informacion solo numerica
+					documento_referencia = (transaccion.IntDctoRef == 1) ? true : false,
 
-                    //impuestos_incluidos = (transaccion.IntIvaIncluido == 1) ? true : false,
+					//impuestos_incluidos = (transaccion.IntIvaIncluido == 1) ? true : false,
 
-                    //habilita el campo referencia1 en el encabezado y permite el ingreso de información numerica o alfanumerica según el campo IntAlfaRef1
-                    encabezado_referencia1_maneja = (transaccion.IntManReferencia1 == 1) ? true : false,
-                    //indica si el campo referencia1 permite valores numericos o alfanumericos
-                    encabezado_referencia1_alfa = (transaccion.IntAlfaRef1 == 1) ? true : false,
-                    //titulo del campo referencia1 en el encabezado
-                    encabezado_referencia1_texto = transaccion.StrTextoReferencia1,
+					//habilita el campo referencia1 en el encabezado y permite el ingreso de información numerica o alfanumerica según el campo IntAlfaRef1
+					encabezado_referencia1_maneja = (transaccion.IntManReferencia1 == 1) ? true : false,
+					//indica si el campo referencia1 permite valores numericos o alfanumericos
+					encabezado_referencia1_alfa = (transaccion.IntAlfaRef1 == 1) ? true : false,
+					//titulo del campo referencia1 en el encabezado
+					encabezado_referencia1_texto = transaccion.StrTextoReferencia1,
 
-                    //habilita los campos de sucursal, centro y sub centro de costo
-                    encabezado_maneja_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSucursal == 1) ? true : false,
-                    encabezado_maneja_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCCosto == 1) ? true : false,
-                    encabezado_maneja_Subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSubCCosto == 1) ? true : false,
-                    //Clase
-                    encabezado_maneja_clase = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManClase == 1) ? true : false,
+					//habilita los campos de sucursal, centro y sub centro de costo
+					encabezado_maneja_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSucursal == 1) ? true : false,
+					encabezado_maneja_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCCosto == 1) ? true : false,
+					encabezado_maneja_Subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSubCCosto == 1) ? true : false,
+					//Clase
+					encabezado_maneja_clase = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManClase == 1) ? true : false,
 
-                    //Dependencia
-                    encabezado_maneja_dependencia = (auth.App_Edicion_Codigo <= 1) ? false : (transaccion.IntVinculado == 1) ? true : false,
+					//Dependencia
+					encabezado_maneja_dependencia = (auth.App_Edicion_Codigo <= 1) ? false : (transaccion.IntVinculado == 1) ? true : false,
 
-                    //habilita el vendedor en el documento
-                    encabezado_maneja_Vendedor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedor == 1) ? true : false,
+					//habilita el vendedor en el documento
+					encabezado_maneja_Vendedor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedor == 1) ? true : false,
 
-                    //habilita el vendedor en el documento
-                    encabezado_maneja_VendedorUsuario = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedorUsuario == 1) ? true : false,
+					//habilita el vendedor en el documento
+					encabezado_maneja_VendedorUsuario = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedorUsuario == 1) ? true : false,
 
-                    ObservacionTercero = transaccion.IntObservacionTercero,
-                    //Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
-                    codigo_transaccion_aux = (transaccion.IntRevCartera == 1) || (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4 || transaccion.IntTipoDocumentoElectronico == 8 || transaccion.IntTipoDocumentoElectronico == 9 || transaccion.IntTipoDocumentoElectronico == 11) ? true : false,
+					ObservacionTercero = transaccion.IntObservacionTercero,
+					//Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
+					codigo_transaccion_aux = (transaccion.IntRevCartera == 1) || (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4 || transaccion.IntTipoDocumentoElectronico == 8 || transaccion.IntTipoDocumentoElectronico == 9 || transaccion.IntTipoDocumentoElectronico == 11) ? true : false,
 
 					//Habilita Transaccion referencia
 					transaccion_referencia = (transaccion.IntRevCartera == 1) ? true : false,
@@ -1629,6 +1629,7 @@ namespace HGIWebApi.ApiControllers
 					det_capturar_valordesc = (transaccion.IntCapturaDescuento == 1) ? true : false,
 					//Permite ingresar un porcentaje de descuento en el detalle que afecta los demas calculos de la linea - por defecto 0
 					det_capturar_pordesc = (transaccion.IntCapPorDescuento == 1) ? true : false,
+					det_valdida_descmax = (transaccion.IntValidaPorDescuento == 1) ? true : false,
 					det_mostrar_vrimpuesto1 = (transaccion.IntManImpuesto1 == 1) ? true : false,
 					det_mostrar_vrimpuesto2 = (transaccion.IntManImpuesto2 == 1) ? true : false,
 					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,

@@ -3211,7 +3211,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			try
 			{
-				AplicacionDes = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoAplicacion", autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+				AplicacionDes = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoAplicacion", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
 				Descuento = HallaPorcentajeDescuentoAplicar(PstrTercero, PVinculado, PstrProducto, PstrTansaccion, PPorDescuentoDoc, PPorDescuentoDet, PBodega);
 
 				int j;
@@ -3598,7 +3598,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 							{
 								DescuentoMax = GetLoteCampoDouble(PStrLote, PStrProducto, "intDescuentoMax");
 								if (DescuentoMax > 0)
-									break;
+                                    return DescuentoMax; 
 								break;
 							}
 
@@ -3607,7 +3607,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 								StrLinea = GetProductoCampoString(PStrProducto, "StrLinea");
 								DescuentoMax = GetLineaCampoDouble(StrLinea, "intDescuentoMax");
 								if (DescuentoMax > 0)
-									break;
+                                    return DescuentoMax; 
 								break;
 							}
 
@@ -3616,7 +3616,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 								StrGrupo = GetProductoCampoString(PStrProducto, "StrGrupo");
 								DescuentoMax = GetGrupoCampoDouble(StrGrupo, "intDescuentoMax");
 								if (DescuentoMax > 0)
-									break;
+                                    return DescuentoMax; 
 								break;
 							}
 
@@ -3624,21 +3624,21 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 							{
 								DescuentoMax = GetProductoCampoDouble(PStrProducto, "intDescuentoMax");
 								if (DescuentoMax > 0)
-									break;
+                                    return DescuentoMax; 
 								break;
 							}
 
 						default:
 							{
 								DescuentoMax = 0;
-								break;
+                                return DescuentoMax;
 							}
 					}
-				}
+                }
+                return DescuentoMax;
 
-				return DescuentoMax;
-			}
-			catch (Exception ex)
+            }
+            catch (Exception ex)
 			{
 				return 0;
 			}
