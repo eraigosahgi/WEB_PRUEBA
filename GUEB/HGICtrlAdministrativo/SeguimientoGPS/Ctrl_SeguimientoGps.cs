@@ -123,11 +123,11 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
                                     join documento in context.TblDocumentos on seguimiento.IntDocumento equals documento.IntDocumento
                                     where (seguimiento.StrUsuario.Equals(usuario) || usuario.Equals("*"))
                                        && (seguimiento.IntTransaccion.Equals(transaccion) || transaccion.Equals("*"))
-                                       && (seguimiento.IntDocumento.Equals(numero_documento) || numero_documento.Equals("*"))
+                                       && (seguimiento.IntDocumento == id_documento || numero_documento.Equals("*"))
                                        && (documento.StrTercero.Equals(nit_tercero) || nit_tercero.Equals("*"))
                                        && (seguimiento.DatFechaHora >= fecha_inicio && seguimiento.DatFechaHora <= fecha_fin)
                                        && (seguimiento.IntIdentificador == id_seguimiento || numero_seguimiento.Equals("*"))
-                                    select seguimiento).Distinct();
+                                    select seguimiento).ToList().Distinct();
 
                 if (_seguimiento.Any())
                 {
@@ -137,9 +137,10 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
                         obj = Convertir(item);
                         try
                         {
-                            this.Delete(item);
+                            context.TblSeguimientoGps.Remove(item);
+                            context.SaveChanges();         
                         }
-                        catch (Exception excepcion)
+                            catch (Exception excepcion)
                         {
                             Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
                             obj.Error = error;
@@ -214,6 +215,45 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
         #endregion
 
         #region Convertir HGI Servicios web 
+
+        /// <summary>
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="objeto_bd">objeto_bd</param>
+        /// <returns>SeguimientoGps</returns>
+        public SeguimientoGps ConvertirWS(TblSeguimientoGps objeto_bd)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd", "TblSeguimientoGps"));
+
+                SeguimientoGps retorno = new SeguimientoGps();
+                retorno.Identificador = objeto_bd.IntIdentificador;
+                retorno.Id = objeto_bd.IntIdMovil;
+                retorno.Fecha = objeto_bd.DatFechaHora;
+                retorno.Accion = objeto_bd.IntAccion;
+                retorno.Usuario = objeto_bd.StrUsuario;
+                retorno.Transaccion = objeto_bd.IntTransaccion;
+                retorno.Documento = objeto_bd.IntDocumento;
+                retorno.Latitud = objeto_bd.StrLatitud;
+                retorno.Longitud = objeto_bd.StrLongitud;
+                retorno.Precision = objeto_bd.StrPrecision;
+                retorno.Altura = objeto_bd.StrAltura;
+                retorno.Velocidad = objeto_bd.StrVelocidad;
+                retorno.Curso = objeto_bd.StrCurso;
+                retorno.Observaciones = objeto_bd.StrObservaciones;
+                retorno.DeviceId = objeto_bd.StrDeviceId;
+                retorno.Imei = objeto_bd.StrImei;
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         /// <summary>
         /// Convierte un objeto de base de datos a objeto de servicios
         /// </summary>

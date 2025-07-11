@@ -181,7 +181,7 @@ namespace HGICtrlAdministrativo.Productos
                 throw new ApplicationException("No se encontró el código.");
 
             var datos = (from item in context.TblClases
-                         where item.StrIdClase.Equals(codigo)
+                         where (item.StrIdClase.Equals(codigo) || codigo.Equals("*"))
                          select item).FirstOrDefault();
 
             return datos;

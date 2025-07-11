@@ -132,7 +132,14 @@ namespace HGICtrlGeneral.Contable
         }
 
         #region Servicios web
-        public TblPlanContableNIIF ObtenerCuentaNIIF(string codigo)
+        /// <summary>
+        ///  ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la cuenta NIIF con el código y el estado
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <param name="estado">estado</param>
+        /// <returns>Cuenta NIIF con el código y el estado</returns>
+        public TblPlanContableNIIF ObtenerCuentaNIIF(string codigo, short estado)
         {
             try
             {

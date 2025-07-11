@@ -182,7 +182,6 @@ namespace HGICtrlNomina.Novedades
         #endregion Eliminar
 
         #region Convertir
-
         /// <summary>
         /// Convierte un objeto de base de datos a objeto de servicios
         /// </summary>
@@ -336,17 +335,7 @@ namespace HGICtrlNomina.Novedades
                 novedad = Validar(novedad, Crud.Insertar);
 
                 // convertir el objeto a base de datos
-                TblNovedadesG novedad_gral = Convertir(novedad, true);
-
-                //Ctrl_CalendarioNom ctrl_CalendarioNom = new Ctrl_CalendarioNom(autenticacion);
-
-                //novedad_gral.TblCalendarioNom = ctrl_CalendarioNom.Consultar(novedad_gral.IntAno, novedad_gral.IntPeriodo);
-
-                //if (novedad_gral.DatFechaInicial == DateTime.MinValue)
-                //    novedad_gral.DatFechaInicial = novedad_gral.DatFecha;
-
-                //if (novedad_gral.DatFechaFinal == DateTime.MinValue)
-                //    novedad_gral.DatFechaFinal = DateTime.Now.AddDays(5);
+                TblNovedadesG novedad_gral = ConvertirWS(novedad, true);
 
                 // inserta el registro en la base de datos
                 this.Add(novedad_gral);
@@ -416,10 +405,10 @@ namespace HGICtrlNomina.Novedades
                 novedad = Validar(novedad, Crud.Actualizar);
 
                 // convertir el objeto a base de datos
-                TblNovedadesG novedad_gral = Convertir(novedad, false);
+                TblNovedadesG novedad_gral = ConvertirWS(novedad, false);
 
                 // actualiza la novedad general en la base de datos
-                //this.Edit(novedad_gral);
+                this.Edit(novedad_gral);
 
                 return novedad_gral;
             }
@@ -512,6 +501,75 @@ namespace HGICtrlNomina.Novedades
             ctrl_SubcentrosCostos.ValidarExistenciaSubcentrosCostos(novedad.SubcentroCosto);
 
             return novedad;
+        }
+
+        #endregion
+
+        #region Convertir Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Convierte el objeto con sus diferentes tablas en el mismo contexto
+        /// para evitar el error An entity object cannot be referenced by multiple instances of IEntityChangeTracker.
+        /// </summary>
+        /// <param name="novedad">novedad</param>
+        /// <param name="objeto_completo">objeto_completo</param>
+        /// <returns>Datos agregados en la tabla</returns>
+        public TblNovedadesG ConvertirWS(Novedad novedad, bool objeto_completo = false)
+        {
+            if (novedad == null)
+                throw new ArgumentException("La novedad es obligatoria.");
+
+            short empresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+            // Consultar entidades relacionadas usando el contexto actual
+            var empleado = this.context.TblEmpleados
+                .FirstOrDefault(e => e.StrIdEmpleado == novedad.CodigoEmpleado);
+
+            var concepto = this.context.TblConceptosNom
+                .FirstOrDefault(c => c.StrIdConcepto == novedad.CodigoConcepto);
+
+            var calendario = this.context.TblCalendarioNom
+                .FirstOrDefault(c =>
+                    c.IntAno == novedad.Ano &&
+                    c.IntPeriodo == novedad.Periodo &&
+                    c.IntEmpresa == empresa);
+
+            // Hacer Attach si existen
+            if (empleado != null) this.context.Set<TblEmpleados>().Attach(empleado);
+            if (concepto != null) this.context.Set<TblConceptosNom>().Attach(concepto);
+            if (calendario != null) this.context.Set<TblCalendarioNom>().Attach(calendario);
+
+            // Crear la entidad
+            var entidad = new TblNovedadesG
+            {
+                IntEmpresa = empresa,
+                IntAno = novedad.Ano,
+                IntPeriodo = novedad.Periodo,
+                StrEmpleado = novedad.CodigoEmpleado,
+                IntContrato = novedad.Contrato,
+                StrConcepto = novedad.CodigoConcepto,
+                IntDocumento = novedad.Documento,
+                DatFecha = novedad.Fecha,
+                DatFechaInicial = calendario?.DatFechaInicial ?? novedad.Fecha,
+                DatFechaFinal = calendario?.DatFechaFinal ?? novedad.Fecha.AddDays(5),
+                StrSucursal = novedad.Sucursal,
+                StrCCosto = novedad.CentroCosto,
+                StrSubCCosto = novedad.SubcentroCosto,
+                IntHorasW = novedad.HorasW,
+                IntHoras = novedad.Horas,
+                IntValor = novedad.Valor,
+                IntAcu = novedad.Acumula,
+                IntOrigen = novedad.Origen,
+                StrObservaciones = novedad.Observaciones,
+                IntProceso = 0,
+                IdSeguridad = Guid.NewGuid(),
+
+                TblEmpleados = objeto_completo ? empleado : null,
+                TblConceptosNom = objeto_completo ? concepto : null,
+                TblCalendarioNom = objeto_completo ? calendario : null
+            };
+
+            return entidad;
         }
 
         #endregion

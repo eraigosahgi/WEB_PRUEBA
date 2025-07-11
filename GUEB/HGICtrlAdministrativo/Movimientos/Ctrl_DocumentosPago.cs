@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using FworkHgi;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.ImpuestosUnidades;
@@ -681,6 +682,12 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         #region Actualizar 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Actualiza el documento de pago en la base de datos
+        /// </summary>
+        /// <param name="documento">documento</param>
+        /// <returns>Datos del documento de pago actualizado</returns>
         public TblDocPagos Actualizar(DocumentoPagos documento)
         {
             try
@@ -701,39 +708,44 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (string.IsNullOrWhiteSpace(documento_pago.StrVendedor))
                 {
                     Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(autenticacion);
-                    TblEmpresas datos_empresa = ctrl_Empresas.ConsultarEmpresa();
+                    TblEmpresas datos_empresa = ctrl_Empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
                     if (datos_empresa != null)
                         documento_pago.StrVendedor = datos_empresa.StrVendedorDocEcommerce;
                     else
                         documento_pago.StrVendedor = "0";
                 }
-                var existente = context.TblDocPagos
-                          .AsNoTracking()
-                          .FirstOrDefault(d =>
-                              d.IntEmpresa == documento_pago.IntEmpresa &&
-                              d.IntTipoRecibo == documento_pago.IntTipoRecibo &&
-                              d.IntRecibo == documento_pago.IntRecibo);
 
-                if (existente == null)
-                {
-                    context.TblDocPagos.Add(documento_pago);
-                }
-                else
-                {
-                    context.TblDocPagos.Attach(documento_pago);
-                    var entry = context.Entry(documento_pago);
-
-                    entry.CurrentValues.SetValues(documento_pago);
-                    entry.Property(p => p.IntEmpresa).IsModified = false;
-                    entry.Property(p => p.IntTipoRecibo).IsModified = false;
-                    entry.Property(p => p.IntRecibo).IsModified = false;
-                }
-
+                // actualiza el documento de pago en la base de datos
+                context.TblDocPagos.Add(documento_pago);
                 context.SaveChanges();
 
-                //this.Editar<TblDocPagos>(documento_pago, new string[] { "IntEmpresa", "IntTipoRecibo", "IntRecibo" });
+                //Si no graba con esto que hay arriba toca con esto
+                //var existente = context.TblDocPagos
+                //          .AsNoTracking()
+                //          .FirstOrDefault(d =>
+                //              d.IntEmpresa == documento_pago.IntEmpresa &&
+                //              d.IntTipoRecibo == documento_pago.IntTipoRecibo &&
+                //              d.IntRecibo == documento_pago.IntRecibo);
 
+                //if (existente == null)
+                //{
+                //    context.TblDocPagos.Add(documento_pago);
+                //}
+                //else
+                //{
+                //    context.TblDocPagos.Attach(documento_pago);
+                //    var entry = context.Entry(documento_pago);
+
+                //    entry.CurrentValues.SetValues(documento_pago);
+                //    entry.Property(p => p.IntEmpresa).IsModified = false;
+                //    entry.Property(p => p.IntTipoRecibo).IsModified = false;
+                //    //    entry.Property(p => p.IntRecibo).IsModified = false;
+                //}
+
+                //    context.SaveChanges();
+
+                //this.Editar<TblDocPagos>(documento_pago, new string[] { "IntEmpresa", "IntTipoRecibo", "IntRecibo" });
 
                 return documento_pago;
             }
@@ -745,6 +757,21 @@ namespace HGICtrlAdministrativo.Movimientos
         #endregion
 
         #region Obtener
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el ID de seguridad
+        /// </summary>
+        /// <param name="id_seguridad">id_seguridad</param>
+        /// <returns>ID de seguridad</returns>
+        public TblDocPagos ConsultarId(Guid id_seguridad)
+        {
+            var datos = (from item in context.TblDocPagos
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IdSeguridad == id_seguridad
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -774,6 +801,14 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene los documentos de pagos
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="documento">documento</param>
+        /// <returns>Documento de pago</returns>
         public TblDocPagos Obtener(int codigo_empresa, string codigo_transaccion, int documento)
         {
             try
@@ -793,6 +828,13 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las formas de pago de los documentos.
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>Lista de las formas de pago de los documentos.</returns>
         public List<TblDocumentosPago> Obtener(string codigo_transaccion, string numero_documento)
         {
             try
@@ -814,6 +856,12 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene un documento por id de seguridad.
+        /// </summary>
+        /// <param name="id_seguridad">id_seguridad</param>
+        /// <returns>TblDocPagos con documento por id de seguridad.</returns>
         public TblDocPagos ObtenerIdSeguridad(Guid id_seguridad)
         {
             try
@@ -836,6 +884,13 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Obtiene el próximo consecutivo del documento de pago
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <returns>Próximo consecutivo del documento de pago</returns>
         public int ObtenerConsecutivo(int codigo_empresa, string codigo_transaccion)
         {
             try
@@ -857,6 +912,14 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los documentos de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>lista de los documentos de pago</returns>
         public List<TblDocPagos> ObtenerDocumentosPago(short empresa, string codigo_transaccion, int numero_documento)
         {
             try
@@ -878,6 +941,12 @@ namespace HGICtrlAdministrativo.Movimientos
         #endregion
 
         #region Agregar
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de las formas de pago de los documentos.
+        /// </summary>
+        /// <param name="forma_pago">forma_pago</param>
+        /// <returns>Lista de documento detalle pago</returns>
         public List<DocumentoDetallePago> Agregar(List<DocumentoDetallePago> forma_pago)
         {
             try
@@ -904,10 +973,20 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Agrega el documento de pago en la base de datos
+        /// </summary>
+        /// <param name="documento">documento</param>
+        /// <param name="transaccion">transaccion</param>
+        /// <returns>Documento de pago agregado</returns>
         public TblDocPagos Agregar(DocumentoPagos documento, TblTransacciones transaccion = null)
         {
             try
             {
+                HGICtrlGeneral.Cl_VariablesGlobales.MostrarBarraEstado = false;
+                ObjVariablesGlobales obj_variables_globales = null;
+
                 Validaciones(documento);
 
                 // agrega el encabezado del documento de pago
@@ -918,7 +997,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     Ctrl_Empresas clase_empresa = new Ctrl_Empresas(autenticacion);
 
-                    TblEmpresas datos_empresa = clase_empresa.ConsultarEmpresa();
+                    TblEmpresas datos_empresa = clase_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
                     if (datos_empresa != null)
                         pago.StrVendedor = datos_empresa.StrVendedorDocEcommerce;
@@ -938,7 +1017,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
 
                 //// agrega encabezado pago
-                //Respuesta respuesta_encabezado = Cl_FuncionesGenerales.GrabarPago(ref pago, ref transaccion, true, true, null, null, ref obj_variables_globales);
+                //     Respuesta respuesta_encabezado = Cl_FuncionesGenerales.GrabarPago(ref pago, ref transaccion, true, true, null, null, ref obj_variables_globales);
 
                 //ValidarRespuestas clase_validaciones = new ValidarRespuestas();
                 //bool carga_excepcion = clase_validaciones.ValidarRespuesta(respuesta_encabezado.IdRespuesta);
@@ -957,6 +1036,12 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Agrega la forma de pago del documento.
+        /// </summary>
+        /// <param name="forma_pago">forma_pago</param>
+        /// <returns>Item agregado</returns>
         public TblDocumentosPago AgregarItem(DocumentoDetallePago forma_pago)
         {
             DocumentoDetallePago doc_detalle_pago = new DocumentoDetallePago();
@@ -972,14 +1057,8 @@ namespace HGICtrlAdministrativo.Movimientos
                 // convertir el objeto a base de datos
                 TblDocumentosPago registro = doc_detalle_pago.Convertir(forma_pago);
 
-                //Ctrl_Compania ctrl_Compania = new Ctrl_Compania(autenticacion);
-                //TblParametrosCia datos_compañia = ctrl_Compania.Consultar();
-
                 // inserta  la forma de pago del documento en la base de datos
-                Insertar(registro);
-                //context.TblDocumentosPago.Insertar(registro);
-                //context.SubmitChanges();
-
+                this.Add(registro);
 
                 //Actualiza el valor de pago en el documento.
                 List<TblDocumentosPago> pagos_doc = Obtener(forma_pago.CodigoTransaccion, forma_pago.NumeroDocumento.ToString());
@@ -997,7 +1076,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 documento.IntPago = vlr_pago_doc;
 
-                //context.SubmitChanges();
+                context.SaveChanges();
 
                 return registro;
             }
@@ -1007,17 +1086,21 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega la lista de los documentos de pagos en la base de datos
+        /// </summary>
+        /// <param name="documentos_pagos">documentos_pagos</param>
+        /// <returns>Lista de los documentos de pagosa agregados</returns>
         public List<DocumentoPagos> AgregarDocumento(List<DocumentoPagos> documentos_pagos)
         {
             DocumentoPagos _pago = new DocumentoPagos();
             List<DocumentoPagos> docs_retorno = new List<DocumentoPagos>();
             try
             {
-                // establece la configuración regional
-                // LibreriaGlobalHGInet.Formato.ConfiguracionRegional.Predeterminar();
-
                 TblTransacciones transaccion = new TblTransacciones { IntIdTransaccion = "" };
-                // ObjVariablesGlobales obj_variables_globales = null;
+                ObjVariablesGlobales obj_variables_globales = null;
+
                 foreach (var item in documentos_pagos)
                 {
                     bool agrego_documento = false;
@@ -1028,16 +1111,13 @@ namespace HGICtrlAdministrativo.Movimientos
 
                         TblDocPagos tmp_pago = null;
 
-                        //// genera el id de seguridad si no lo envían
-                        //if (item.IdSeguridad == null || item.IdSeguridad == Guid.Empty)
-                        //    item.IdSeguridad = Guid.NewGuid();
-                        //else
-                        //{
-                        //    tmp_pago = Obtener<TblDocPagos>("IdSeguridad", item.IdSeguridad);
-
-                        //    if (tmp_pago != null)
-                        //        tmp_pago.GenericDetach<TblDocPagos>();
-                        //}
+                        // genera el id de seguridad si no lo envían
+                        if (item.IdSeguridad == null || item.IdSeguridad == Guid.Empty)
+                            item.IdSeguridad = Guid.NewGuid();
+                        else
+                        {
+                            tmp_pago = ConsultarId(item.IdSeguridad);
+                        }
 
                         //valida si el documento existe y lo agrega 
                         if (tmp_pago == null)
@@ -1169,7 +1249,14 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         #endregion
-        
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Validar la información del documento de pago
+        /// </summary>
+        /// <param name="documento">documento</param>
+        /// <param name="operacion">operacion</param>
+        /// <returns>Información de documento validada</returns>
         public DocumentoPagos Validar(DocumentoPagos documento, Crud operacion)
         {
             // valida objeto recibido
@@ -1257,10 +1344,19 @@ namespace HGICtrlAdministrativo.Movimientos
             return documento;
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Ejecuta el procedimiento para procesar el pago desde el ERP
+        /// </summary>
+        /// <param name="pago">pago</param>
+        /// <param name="transaccion">transaccion</param>
+        /// <returns>Datos del pago</returns>
         public TblDocPagos ProcesarPago(TblDocPagos pago, TblTransacciones transaccion = null)
         {
             try
             {
+                ObjVariablesGlobales obj_variables_globales = null;
+
                 // valida si la transacción es nula la obtiene
                 if (transaccion == null)
                 {
@@ -1268,6 +1364,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     transaccion = ctrl_Transacciones.Consultar(pago.IntTipoRecibo);
                 }
 
+                //Reparar lo de las tablas 444
                 //// procesa pago
                 //Respuesta respuesta_proceso = Cl_FuncionesGenerales.GrabarPago(ref pago, ref transaccion, false, true, null, null, ref obj_variables_globales);
 
@@ -1283,6 +1380,11 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Elimina los detalles y el encabezado del documento pago si ocurre una excepción durante el registro.
+        /// </summary>
+        /// <param name="documento">documento</param>
         public void RollBackDocumentoPago(DocumentoPagos documento)
         {
             try
@@ -1321,6 +1423,12 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la cantidad de caracteres
+        /// </summary>
+        /// <param name="documento"></param>
+        /// <returns>Validación de caracteres</returns>
         public DocumentoPagos Validaciones(DocumentoPagos documento)
         {
             try
@@ -1341,6 +1449,14 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Elimina los documentos de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>TblDocPagos</returns>
         public TblDocPagos Eliminar(short empresa, string codigo_transaccion, int numero_documento)
         {
             try

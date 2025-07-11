@@ -1209,6 +1209,11 @@ namespace HGICtrlGeneral
 
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene los parámetros generales de la pestaña General de la empresa
+        /// </summary>
+        /// <returns>parametros_general</returns>
         public General ObtenerParametrosGeneral()
         {
             try

@@ -1525,6 +1525,7 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Elimina el detalle y genera un nuevo registro
         /// </summary>
         /// <param name="detalles">detalles</param>

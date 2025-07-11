@@ -40,6 +40,11 @@ namespace HGICtrlGeneral
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene todos los datos del objeto indicado desde la base de datos
+        /// </summary>
+        /// <returns></returns>
         public TblParametrosCia Consultar()
         {
             try

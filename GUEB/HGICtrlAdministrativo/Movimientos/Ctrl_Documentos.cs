@@ -4701,8 +4701,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 TblDocumentos doc = ConvertirWS(documento);
 
                 // actualiza el documento en la base de datos
-                //this.Edit(doc);
-                this.context.SaveChanges();
+                this.Edit(doc);
                 return doc;
             }
             catch (Exception excepcion)

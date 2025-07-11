@@ -133,13 +133,19 @@ namespace HGICtrlGeneral.Contable
         }
 
         #region Servicios web
-        public TblPlanContablePCGA ObtenerCuentaPCGA(string codigo)
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene la Cuenta PCGA
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>CuentaPCGA</returns>
+        public TblPlanContablePCGA ObtenerCuentaPCGA(string codigo, short estado)
         {
             try
             {
                 TblPlanContablePCGA cuenta = (from pcga in context.TblPlanContablePCGA
                                               where (pcga.StrIdCuenta.Equals(codigo) || codigo.Equals("*"))
-                                              && pcga.IntEstado == 1
+                                              && pcga.IntEstado == estado
                                               select pcga).FirstOrDefault();
 
                 return cuenta;
@@ -175,6 +181,12 @@ namespace HGICtrlGeneral.Contable
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Valida que la cuenta PCGA sea de nivel detalle
+        /// </summary>
+        /// <param name="numero_cuenta">numero_cuenta</param>
+        /// <returns>Cuenta PCGA validada</returns>
         public bool ValidarNivelDetalle(string numero_cuenta)
         {
             try
@@ -186,7 +198,7 @@ namespace HGICtrlGeneral.Contable
                 else if (numero_cuenta.Length == 1)
                     return false;
 
-                var cuenta = from pcga in this.context.TblPlanContablePCGA // cambie la query por la tabla revisar
+                var cuenta = from pcga in this.context.TblPlanContablePCGA // cambie la vista por QryPlanContableNDPCGA la tabla para poder seguir editando
                              where pcga.StrIdCuenta.Equals(numero_cuenta)
                              select pcga;
 
@@ -200,8 +212,8 @@ namespace HGICtrlGeneral.Contable
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-
+        
         #endregion
+
     }
 }

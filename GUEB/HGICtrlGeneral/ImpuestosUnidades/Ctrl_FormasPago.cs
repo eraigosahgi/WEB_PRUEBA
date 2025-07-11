@@ -297,6 +297,15 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 throw new ApplicationException("La Forma de Pago no existe.");
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Elimina las formas de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="registro">registro</param>
+        /// <returns>TblForPagos</returns>
         public TblForPagos EliminarFormaPago(short empresa, string codigo_transaccion, int numero_documento, string registro)
         {
             try
@@ -359,6 +368,13 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             return objeto_retorno;
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Actualiza la lista de número del documento pago en los movimientos bancarios
+        /// </summary>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="detalle_mov_bco">detalle_mov_bco</param>
+        /// <returns>Lista número del documento pago en los movimientos bancarios validada</returns>
         public List<PagoForma> ActualizarNumeroMovimientos(int numero_documento, List<PagoForma> detalle_mov_bco)
         {
             try
@@ -390,6 +406,12 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Insertar la lista de los documentos de movimientos bancarios en la base de datos
+        /// </summary>
+        /// <param name="detalles_movimiento_bancario">detalles_movimiento_bancario</param>
+        /// <returns>Lista de los documentos de movimientos bancarios</returns>
         public List<PagoForma> Agregar(List<PagoForma> detalles_movimiento_bancario)
         {
             try
@@ -424,6 +446,12 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Agrega un documento de movimiento bancario en la base de datos
+        /// </summary>
+        /// <param name="movimiento_bancario">movimiento_bancario</param>
+        /// <returns>Documento de movimiento bancario</returns>
         public TblForPagos Agregar(PagoForma movimiento_bancario)
         {
             try
@@ -435,13 +463,13 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                     return pago_formas.Convertir(movimiento_bancario);
 
                 // valida los datos del movimiento bancario
-                movimiento_bancario = ValidarExistenciaMovBancario(movimiento_bancario, Crud.Insertar);
+                movimiento_bancario = Validar(movimiento_bancario, Crud.Insertar);
 
                 // convertir el objeto a base de datos
                 TblForPagos detalle_documento_pago = pago_formas.Convertir(movimiento_bancario);
 
                 // inserta el documento en la base de datos               
-                InsertarDocumento(detalle_documento_pago); //revisar
+                context.TblForPagos.Add(detalle_documento_pago);
                 context.SaveChanges();
 
                 return detalle_documento_pago;
@@ -452,7 +480,14 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             }
         }
 
-        public PagoForma ValidarExistenciaMovBancario(PagoForma detalle_mov_bco, Crud operacion)
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Valida los datos del objeto
+        /// </summary>
+        /// <param name="detalle_mov_bco">detalle_mov_bco</param>
+        /// <param name="operacion">operacion</param>
+        /// <returns>Objeto validado</returns>
+        public PagoForma Validar(PagoForma detalle_mov_bco, Crud operacion)
         {
             // validar objeto recibido
             if (detalle_mov_bco == null)
@@ -512,6 +547,11 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             return detalle_mov_bco;
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Valida los datos que no pueden estar con valor cero
+        /// </summary>
+        /// <param name="documento_mvo_bco"></param>
         public void ValidarDatosCero(PagoForma documento_mvo_bco)
         {
             if (documento_mvo_bco.FormaPago.Equals("0"))
@@ -519,7 +559,15 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             if (documento_mvo_bco.Banco.Equals("0"))
                 throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "banco", documento_mvo_bco.Banco));
         }
-
+        
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene los documentos de pagos
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="documento">documento</param>
+        /// <returns></returns>
         public TblDocPagos Obtener(int codigo_empresa, string codigo_transaccion, int documento)
         {
             try
@@ -539,6 +587,14 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los deralles del documento de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>Lista de los deralles del documento de pago</returns>
         public List<TblForPagos> ObtenerFormasPago(short empresa, string codigo_transaccion, int numero_documento)
         {
             try
@@ -556,7 +612,16 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene las formas de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="registro">registro</param>
+        /// <returns>Formas de pago</returns>
         public TblForPagos Consultar(short empresa, string codigo_transaccion, int numero_documento, int registro)
         {
             try
@@ -577,25 +642,6 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
-        }
-        
-        public TblForPagos InsertarDocumento(TblForPagos objeto)
-        {
-            TblForPagos objeto_retorno = null;
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                objeto_retorno = context.TblForPagos.Add(objeto);
-            }
-            catch (Exception e)
-            {
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
-
-            return objeto_retorno;
         }
         
         #endregion

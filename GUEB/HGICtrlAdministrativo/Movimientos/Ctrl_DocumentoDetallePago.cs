@@ -75,8 +75,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 // inserta  la forma de pago del documento en la base de datos
                 this.Add(registro);
-      
-                
+                     
                 //Actualiza el valor de pago en el documento.
                 List<TblDocumentosPago> pagos_doc = Obtener(forma_pago.CodigoTransaccion, forma_pago.NumeroDocumento.ToString());
                 decimal vlr_pago_doc = 0;
@@ -315,7 +314,17 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
         #endregion
-        
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene la forma de pago detallada
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_Documento">numero_Documento</param>
+        /// <param name="codigo_formapago">codigo_formapago</param>
+        /// <param name="documento_referencia">documento_referencia</param>
+        /// <returns>Forma de pago detallada</returns>
         public TblDocumentosPago ConsultarFormaPagoDetalle(short codigo_empresa, string codigo_transaccion, int numero_Documento, short codigo_formapago, string documento_referencia)
         {
             var existe = (from item in context.TblDocumentosPago

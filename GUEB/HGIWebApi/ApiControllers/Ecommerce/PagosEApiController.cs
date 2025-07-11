@@ -34,6 +34,9 @@ namespace HGIWebApi.ApiControllers.Ecommerce
                 Ctrl_PagosE ctrl_PagosE = new Ctrl_PagosE(auth);
                 List<TblPasarelaPagosPI> datos = ctrl_PagosE.ObtenerPendientes(codigo_tercero);
 
+                //Cambie la vista por QryPlanContableNDPCGA la tabla para poder seguir editando esta en 
+                //bool ValidarNivelDetalle(string numero_cuenta), Ctrl_PlanContable_PCGA
+
                 return Request.CreateResponse(HttpStatusCode.OK, datos);
             }
 

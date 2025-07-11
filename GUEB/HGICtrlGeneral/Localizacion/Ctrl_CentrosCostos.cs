@@ -214,7 +214,13 @@ namespace HGICtrlGeneral.Localizacion
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// valida la existencia del centro de costo
+        /// </summary>
+        /// <param name="centro_costo"></param>
+        /// <returns></returns>
         public bool ValidarExistenciaCentroCosto(string centro_costo)
         {
             if (string.IsNullOrEmpty(centro_costo))

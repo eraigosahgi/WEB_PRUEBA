@@ -295,6 +295,16 @@ namespace HGICtrlAdministrativo.Movimientos
         #endregion
 
         #region Servicios web
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Elimina los detalles del documento de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="registro">registro</param>
+        /// <param name="retorna_alerta">retorna_alerta</param>
+        /// <returns>TblDetallePagos</returns>
         public TblDetallePagos EliminarDetalle(short empresa, string codigo_transaccion, int numero_documento, string registro, bool retorna_alerta = true)
         {
             try
@@ -318,8 +328,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     {
                         try
                         {
-                            Eliminar(item);
-                            context.SaveChanges();
+                            this.Delete(item);
                         }
                         catch (Exception excepcion)
                         {
@@ -340,6 +349,13 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza la lista del número del documento pago en los detalles
+        /// </summary>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="detalle_documento">detalle_documento</param>
+        /// <returns>Lista del número del documento pago en los detalles actualizada</returns>
         public List<PagoDetalle> ActualizarNumeroDetalles(int numero_documento, List<PagoDetalle> detalle_documento)
         {
             try
@@ -371,6 +387,12 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Agrega los detalles de la lista de documentos de pagos en la base de datos
+        /// </summary>
+        /// <param name="detalles_pagos">detalles_pagos</param>
+        /// <returns>Lista de documentos de pagos</returns>
         public List<PagoDetalle> Agregar(List<PagoDetalle> detalles_pagos)
         {
             try
@@ -413,24 +435,32 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         int id_registro = 1;
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Agrega un detalle de documento de pago en la base de datos
+        /// </summary>
+        /// <param name="detalle">detalle</param>
+        /// <returns>Detalle de documento de pago</returns>
         public TblDetallePagos Agregar(PagoDetalle detalle)
         {
             try
             {
-                PagoDetalle pago_detalle = new PagoDetalle();
                 // valida que el objeto no contenga error
+                PagoDetalle pago_detalle = new PagoDetalle();
+
                 if (detalle.Error != null)
                     return pago_detalle.Convertir(detalle);
 
                 // valida los datos del detalle documento de pago
                 detalle = Validar(detalle, Crud.Insertar);
                 id_registro++;
+
                 // convertir el objeto a base de datos
                 TblDetallePagos detalle_documento_pago = pago_detalle.Convertir(detalle);
 
                 // inserta el documento en la base de datos
-                Insertar(detalle_documento_pago); //revisar
-                context.SaveChanges();
+                this.Add(detalle_documento_pago);              
 
                 return detalle_documento_pago;
             }
@@ -440,6 +470,10 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// Completa el detalle del pago
+        /// </summary>
+        /// <param name="item">item</param>
         public void AutocompletarDetalles(PagoDetalle item)
         {
             try
@@ -454,7 +488,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     throw new ApplicationException(string.Format("No se encontró registrado el documento {0} - {1}, en cartera", item.TransaccionCartera, item.DocumentoCartera.ToString()));
 
                 Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(autenticacion);
-                TblEmpresas dat_empresa = ctrl_Empresas.ConsultarEmpresa();
+                TblEmpresas dat_empresa = ctrl_Empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
                 Ctrl_Transacciones ctrl_Transacciones = new Ctrl_Transacciones(autenticacion);
                 TblTransacciones dat_transaccion = ctrl_Transacciones.ConsultarTransaccion(item.Empresa, item.Transaccion);
@@ -516,6 +550,12 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// Valida los datos del objeto pago detalle
+        /// </summary>
+        /// <param name="detalle_documento">detalle_documento</param>
+        /// <param name="operacion">operacion</param>
+        /// <returns>Detalle documento pago</returns>
         public PagoDetalle Validar(PagoDetalle detalle_documento, Crud operacion)
         {
             // validar objeto recibido
@@ -567,7 +607,7 @@ namespace HGICtrlAdministrativo.Movimientos
             Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
 
             //valida la existencia y estado del tercero
-            TblTerceros tercero = ctrl_Terceros.Consultar(detalle_documento.Tercero);
+            TblTerceros tercero = ctrl_Terceros.ConsultarPorCodigo(detalle_documento.Tercero);
 
             if (tercero == null)
                 throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el tercero", detalle_documento.Tercero));
@@ -613,7 +653,7 @@ namespace HGICtrlAdministrativo.Movimientos
             // obtiene la cuenta PCGA con el código y el estado
             Ctrl_PlanContable_PCGA ctrl_PlanContable_PCGA = new Ctrl_PlanContable_PCGA(autenticacion);
             PlanContable plan_contable = new PlanContable();
-            TblPlanContablePCGA puc_pcga = ctrl_PlanContable_PCGA.ObtenerCuentaPCGA(detalle_documento.CuentaPCGA);
+            TblPlanContablePCGA puc_pcga = ctrl_PlanContable_PCGA.ObtenerCuentaPCGA(detalle_documento.CuentaPCGA, 1);
 
             // valida la existencia y estado de la cuenta contable PCGA
             if (puc_pcga == null)
@@ -625,7 +665,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
             // obtiene la cuenta NIIF con el código y el estado
             Ctrl_PlanContable_NIIF ctrl_PlanContable_NIIF = new Ctrl_PlanContable_NIIF(autenticacion);
-            TblPlanContableNIIF puc_niif = ctrl_PlanContable_NIIF.ObtenerCuentaNIIF(detalle_documento.CuentaNIIF);
+            TblPlanContableNIIF puc_niif = ctrl_PlanContable_NIIF.ObtenerCuentaNIIF(detalle_documento.CuentaNIIF, 1);
 
             // valida la existencia y estado de la cuenta contable NIIF
             if (puc_niif == null)
@@ -663,6 +703,15 @@ namespace HGICtrlAdministrativo.Movimientos
             return detalle_documento;
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene los detalles del pago por transacción, documento y registro
+        /// </summary>
+        /// <param name="empresa"></param>
+        /// <param name="codigo_transaccion"></param>
+        /// <param name="numero_documento"></param>
+        /// <param name="registro"></param>
+        /// <returns></returns>
         public TblDetallePagos Obtener(short empresa, string codigo_transaccion, int numero_documento, int registro)
         {
             try
@@ -684,6 +733,14 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los detalles del documento de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>Lista de los detalles del documento de pago</returns>
         public List<TblDetallePagos> ObtenerDetallesPago(short empresa, string codigo_transaccion, int numero_documento)
         {
             try
@@ -701,7 +758,17 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene el concepto del detalle según el origen de la transacción de pago
+        /// 0: clase - 1: tipo - 2: grupo
+        /// </summary>
+        /// <param name="origen">origen</param>
+        /// <param name="clase">clase</param>
+        /// <param name="tipo">tipo</param>
+        /// <param name="grupo">grupo</param>
+        /// <returns>Concepto del detalle según el origen de la transacción de pago</returns>
         public TblConceptosPago ConsultaConcepto(int origen, string clase, string tipo, string grupo)
         {
             string cod_concepto = null;

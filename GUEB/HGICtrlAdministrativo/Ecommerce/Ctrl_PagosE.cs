@@ -30,6 +30,13 @@ namespace HGICtrlAdministrativo.Ecommerce
         #region Servicios web
 
         #region Obtener
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los detalles asociados a un pago electrónico por id de registro del encabezado
+        /// </summary>
+        /// <param name="id_registro">id_registro</param>
+        /// <returns>lista de los detalles asociados a un pago electrónico por id de registro del encabezado</returns>
         public List<PagoElectronicoDocumentos> Obtener(Guid id_registro)
         {
             try
@@ -203,7 +210,7 @@ namespace HGICtrlAdministrativo.Ecommerce
         }
 
         /// <summary>
-        ///  ******* MÉTODO SERVICIOS WEB *******
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los pagos pendientes por verificar en la base de datos.
 		/// si encuentra pagos, los verifica en la plataforma de servicios,
 		/// si ya fueron verificados (estado 0 ó 1) los actualiza, sino los añade a la lista de retorno.
@@ -264,6 +271,21 @@ namespace HGICtrlAdministrativo.Ecommerce
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Id de registro
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Id de registro</returns>
+        public TblEncabezadoPagosE Consultar(Guid codigo)
+        {
+            var datos = (from item in context.TblEncabezadoPagosE
+                         where item.StrIdRegistro.Equals(codigo)
+                         select item).FirstOrDefault();
+
+            return datos;
         }
 
         #endregion
@@ -415,7 +437,6 @@ namespace HGICtrlAdministrativo.Ecommerce
                     datos.State = EntityState.Modified;
 
                     context.SaveChanges();
-                    //this.Editar<HGIData.Modelo.TblEncabezadoPagosE>(datos_actualizacion, new string[] { "StrIdRegistro" });
                 }
                 return datos_retorno;
 
@@ -429,6 +450,14 @@ namespace HGICtrlAdministrativo.Ecommerce
         #endregion
 
         #region Crear
+        /// <summary>
+        /// crea el documento de pago - TblDocPago
+        /// </summary>
+        /// <param name="respuesta">respuesta</param>
+        /// <param name="documentos_para_pago">documentos_para_pago</param>
+        /// <param name="codigo_banco">codigo_banco</param>
+        /// <param name="datos_transaccion">datos_transaccion</param>
+        /// <returns>Lista de documento de pago creados</returns>
         private List<DocumentoPagos> CrearDocumento(TblPasarelaPagosPI respuesta, List<PagoElectronicoDocumentos> documentos_para_pago, string codigo_banco, HGIData.Modelo.TblTransacciones datos_transaccion)
         {
             try
@@ -437,7 +466,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 
                 ////obtiene los parametros de la empresa
                 Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(autenticacion);
-                TblEmpresas datos_empresa = ctrl_Empresas.ConsultarEmpresa();
+                TblEmpresas datos_empresa = ctrl_Empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
                 DocumentoPagos encabezadoDoc = new DocumentoPagos();
 
                 encabezadoDoc.Ano = (short)Cl_Fecha.GetFecha().Year;
@@ -548,6 +577,14 @@ namespace HGICtrlAdministrativo.Ecommerce
             }
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Crea el pago del documento - TblDocumentosPago
+        /// </summary>
+        /// <param name="respuesta">respuesta</param>
+        /// <param name="documentos_para_pago">documentos_para_pago</param>
+        /// <param name="codigo_banco">codigo_banco</param>
+        /// <returns>Lista de documento detalle pago</returns>
         private List<DocumentoDetallePago> CrearPago(TblPasarelaPagosPI respuesta, List<PagoElectronicoDocumentos> documentos_para_pago, string codigo_banco)
         {
             try
@@ -555,7 +592,7 @@ namespace HGICtrlAdministrativo.Ecommerce
                 List<DocumentoDetallePago> documentos_pago = new List<DocumentoDetallePago>();
                 //obtiene los parametros de la empresa
                 Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(autenticacion);
-                TblEmpresas datos_empresa = ctrl_Empresas.ConsultarEmpresa();
+                TblEmpresas datos_empresa = ctrl_Empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
                 foreach (PagoElectronicoDocumentos item in documentos_para_pago)
                 {
@@ -595,7 +632,7 @@ namespace HGICtrlAdministrativo.Ecommerce
         }
         #endregion
 
-
+        #region Validaciones
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Verificación del pago.
@@ -646,15 +683,8 @@ namespace HGICtrlAdministrativo.Ecommerce
                 throw new ApplicationException(string.Format("{Error en la verificación del pago en la plataforma .0}", excepcion.Message), excepcion.InnerException);
             }
         }
-
-        public TblEncabezadoPagosE Consultar(Guid codigo)
-        {
-            var datos = (from item in context.TblEncabezadoPagosE
-                         where item.StrIdRegistro.Equals(codigo)
-                         select item).FirstOrDefault();
-
-            return datos;
-        }
+        
+        #endregion
 
         #endregion
 
