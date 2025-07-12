@@ -2,7 +2,27 @@
     #PuntoDeVenta_GridProductosConsulta {
         min-height: 56px !important;
         max-height: calc(100vh - 440px);
-        overflow-y: auto;
+        overflow-y: auto !important;
+    }
+
+    #PuntoDeVenta_GridProductosConsulta .dx-datagrid-rowsview {
+        overflow-y: auto !important;
+        max-height: calc(100vh - 440px);
+    }
+
+    #PuntoDeVenta_GridProductosConsulta > div > div.dx-datagrid-rowsview.dx-datagrid-nowrap.dx-scrollable.dx-visibility-change-handler.dx-scrollable-both.dx-scrollable-simulated.dx-last-row-border > div > div > div.dx-scrollable-content > div > table > tbody > tr.dx-row.dx-data-row.dx-row-lines.dx-column-lines {
+        border-bottom: 1px #dadada solid !important;
+    }
+
+    #PuntoDeVenta_GridProductosConsulta .dx-datagrid-total-footer > .dx-datagrid-content {
+        padding: 0px !important;
+    }
+
+    #PuntoDeVenta_GridProductosConsulta .dx-datagrid-total-footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+        background: white;
     }
 
     .detalle_caja_puntoVenta span {
@@ -125,14 +145,6 @@
         padding: 0;
     }
 
-    #PuntoDeVenta_GridProductosConsulta > div > div.dx-datagrid-rowsview.dx-datagrid-nowrap.dx-scrollable.dx-visibility-change-handler.dx-scrollable-both.dx-scrollable-simulated.dx-last-row-border > div > div > div.dx-scrollable-content > div > table > tbody > tr.dx-row.dx-data-row.dx-row-lines.dx-column-lines {
-        border-bottom: 1px #dadada solid !important;
-    }
-
-    #PuntoDeVenta_GridProductosConsulta .dx-datagrid-total-footer > .dx-datagrid-content {
-        padding: 0px !important;
-    }
-
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
         border: none;
@@ -220,12 +232,27 @@
     #gridProductosContainer {
         flex: 1;
         overflow-y: auto;
-        padding-bottom: 30px; /* espacio para el footer */
+        padding-bottom: 65px;
     }
 
-    .columna-valor-azul {
-        background-color: #337ab7 !important; /* Azul claro */
-        color: white;
+    @media (max-width: 768px) {
+        #gridProductosContainer {
+            padding-bottom: 130px;
+        }
+    }
+
+    /* Para pantallas medianas */
+    @media (min-width: 769px) and (max-width: 995px) {
+        #gridProductosContainer {
+            padding-bottom: 120px;
+        }
+    }
+
+    /* Para pantallas grandes */
+    @media (min-width: 996px) {
+        #gridProductosContainer {
+            padding-bottom: 65px;
+        }
     }
 
 </style>

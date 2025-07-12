@@ -2805,7 +2805,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             onKeyDown: function (data) {
                                 if (data.event.key == "Enter") {
 
-                                    let val = $('#txtPuntoDeVenta_Detalle_VrDes_cursor_1').val().replace(/\./g, '').replace(',', '.') 
+                                    let val = $('#txtPuntoDeVenta_Detalle_VrDes_cursor_1').val().replace(/\./g, '').replace(',', '.')
 
                                     var valor_descuento = parseFloat(val);
 
@@ -6466,7 +6466,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             var por_descuento = parseFloat(val_pordes) / 100;
             var valor_descuento = parseFloat(val_des);
 
-            if ((valor_descuento_max < por_descuento) || ((valor_descuento_max * detalle.IntValorUnitario) < valor_descuento)) { 
+            if ((valor_descuento_max < por_descuento) || ((valor_descuento_max * detalle.IntValorUnitario) < valor_descuento)) {
                 DevExpress.ui.notify("Descuento sobrepasa el descuento máximo.", 'error', 3000);
                 return false;
             }
@@ -13830,7 +13830,13 @@ function PuntoDeVenta_IrElegirCaja() {
  */
 
 function ajustarAlturaGridPorModoPantalla() {
-    const estaEnPantallaCompleta = !!document.fullscreenElement;
+    const alturaPantalla = screen.height;
+    const alturaVentana = window.innerHeight;
+    const diferencia = Math.abs(alturaPantalla - alturaVentana);
+
+    const estaEnPantallaCompleta = (
+        !!document.fullscreenElement || diferencia <= 5
+    );
 
     const porcentajeVH = estaEnPantallaCompleta ? 80 : 40;
     const alturaCalculada = window.innerHeight * (porcentajeVH / 100);
@@ -13845,10 +13851,10 @@ function abrirPantallaCompleta(elementoHtml) {
     // Ocultar menú de navegación
     $(".navbar.navbar-expand-md.navbar-light").hide();
 
-    //// Remover margin
-    //$("#PuntoDeVentaController").css("margin", "0");
+    // Mostrar botón Abrir pantalla completa
+    $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: false });
 
-    // Mostrar botón Salir pantalla completa
+    // Ocultar botón Salir pantalla completa
     $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: true });
 
     // Abrir pantalla completa
@@ -13860,7 +13866,7 @@ function abrirPantallaCompleta(elementoHtml) {
         elementoHtml.msRequestFullscreen();
     }
 
-    ajustarAlturaGridPorModoPantalla()
+    ajustarAlturaGridPorModoPantalla();
 }
 
 function salirPantallaCompleta() {
@@ -13870,8 +13876,8 @@ function salirPantallaCompleta() {
     // Mostrar menú de navegación
     $(".navbar.navbar-expand-md.navbar-light").show();
 
-    //// Agregar margin
-    //$("#PuntoDeVentaController").css("margin", "1.25rem");
+    // Mostrar botón Abrir pantalla completa
+    $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: true });
 
     // Ocultar botón Salir pantalla completa
     $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
@@ -13887,54 +13893,75 @@ function salirPantallaCompleta() {
         } else if (document.msExitFullscreen) { /* IE11 */
             document.msExitFullscreen();
         }
-    } catch (e) {
+    } catch (e) { }
 
-    }
-
-    ajustarAlturaGridPorModoPantalla()
+    ajustarAlturaGridPorModoPantalla();
 }
 
 document.addEventListener('keyup', e => {
-    // Obtener tecla presionada
     const teclaPresionada = e.key;
 
-    // Si presionaron la tecla Escape, salir del modo Pantalla completa en el POS
-    if (teclaPresionada == 'F11') {
+    if (teclaPresionada === 'F11') {
         toggleFullScreenMode();
     }
-},
-    false);
+}, false);
 
 function toggleFullScreenMode() {
+    ajustarAlturaGridPorModoPantalla();
+
     if (document.fullscreenElement == null) {
-        //document.documentElement.requestFullscreen();
-
-        // Mostrar topbar
         $("#divpanelmaster").show();
-
-        // Mostrar menú de navegación
         $(".navbar.navbar-expand-md.navbar-light").show();
-
-        //// Ocultar footer documento
-        //$("#PuntoDeVenta_FooterDocumento").hide();
-
-        // Mostrar botón Abrir pantalla completa
         $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: true });
-
-        // Ocultar botón Salir pantalla completa
         $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
-
-        ajustarAlturaGridPorModoPantalla()
-
-    } else if (document.exitFullscreen) {
-        //document.exitFullscreen();
-
+    } else {
         return;
     }
 }
 
-window.addEventListener('resize', ajustarAlturaGridPorModoPantalla);
-
 document.addEventListener("fullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("webkitfullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("mozfullscreenchange", toggleFullScreenMode, false);
+
+let estabaEnFullF11 = false;
+
+setInterval(() => {
+    const alturaPantalla = screen.height;
+    const alturaVentana = window.innerHeight;
+    const diferencia = Math.abs(alturaPantalla - alturaVentana);
+    const estaEnFullF11 = diferencia <= 5;
+
+    if (estaEnFullF11 && !estabaEnFullF11) {
+        aplicarModoPantallaCompletaVisual();
+    }
+
+    if (!estaEnFullF11 && estabaEnFullF11) {
+        quitarModoPantallaCompletaVisual();
+    }
+
+    estabaEnFullF11 = estaEnFullF11;
+}, 100);
+
+function aplicarModoPantallaCompletaVisual() {
+    $("#divpanelmaster").hide();
+    $(".navbar.navbar-expand-md.navbar-light").hide();
+
+    $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: false });
+    $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: true });
+
+    ajustarAlturaGridPorModoPantalla();
+}
+
+function quitarModoPantallaCompletaVisual() {
+    $("#divpanelmaster").show();
+    $(".navbar.navbar-expand-md.navbar-light").show();
+
+    $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: true });
+    $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
+
+    ajustarAlturaGridPorModoPantalla();
+}
+
+window.addEventListener('resize', () => {
+    ajustarAlturaGridPorModoPantalla();
+});
