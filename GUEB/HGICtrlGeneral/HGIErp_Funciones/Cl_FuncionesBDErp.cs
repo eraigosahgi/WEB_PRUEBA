@@ -92,11 +92,11 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
-				TblFacturaE TransaccionG = context.TblFacturaE.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntTransaccion.Equals(PStrTransaccion) && t.IntDocumento == PintDocumento).FirstOrDefault();
+				DataTable FacturaE = GetTabla("TblFacturaE", PStrTransaccion, PintDocumento);
 
-				if (TransaccionG != null)
+				if (FacturaE.Rows.Count != 0)
 				{
-					if (TransaccionG.IntProceso < 3 | TransaccionG.IntProceso == 92 | TransaccionG.IntProceso == 93)
+					if (Convert.ToInt32(FacturaE.Rows[0]["IntProceso"]) < 8 | Convert.ToInt32(FacturaE.Rows[0]["IntProceso"]) == 92 | Convert.ToInt32(FacturaE.Rows[0]["IntProceso"]) == 93)
 						return true;
 					else
 						return false;
@@ -123,20 +123,24 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 				if (IdAplicativo == 25)
 				{
-					TblCalendarioNom calendario = context.TblCalendarioNom.Where(x => x.IntEmpresa == EmpresaActual && x.IntAno == AgnoActual && x.IntPeriodo == PeriodoActual).FirstOrDefault();
-					if (calendario != null)
+					DataTable datos_calendario = new DataTable();
+					datos_calendario = GetTabla("TblCalendarioNom", string.Empty);
+
+					if (datos_calendario.Rows.Count > 0)
 					{
-						FechaInicial = calendario.DatFechaInicial.Value;
-						FechaFinal = calendario.DatFechaFinal.Value;
+						FechaInicial = Convert.ToDateTime(datos_calendario.Rows[0]["DatFechaInicial"]).Date;
+						FechaFinal = Convert.ToDateTime(datos_calendario.Rows[0]["DatFechaFinal"]).Date;
 					}
 				}
 				else
 				{
-					TblCalendarioAdm calendario = context.TblCalendarioAdm.Where(x => x.IntAno == AgnoActual && x.IntPeriodo == PeriodoActual).FirstOrDefault();
-					if (calendario != null)
+					DataTable datos_calendario = new DataTable();
+					datos_calendario = GetTabla("TblCalendarioAdm", string.Empty);
+
+					if (datos_calendario.Rows.Count > 0)
 					{
-						FechaInicial = calendario.DatFechaInicial.Value;
-						FechaFinal = calendario.DatFechaFinal.Value;
+						FechaInicial = Convert.ToDateTime(datos_calendario.Rows[0]["DatFechaInicial"]).Date;
+						FechaFinal = Convert.ToDateTime(datos_calendario.Rows[0]["DatFechaFinal"]).Date;
 					}
 				}
 
@@ -156,9 +160,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 					return true;
 				}
 			}
-			catch (Exception ex)
+			catch (Exception exception)
 			{
-				throw ex;
+				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
 
@@ -196,17 +200,19 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
-				var docref = (from item in context.TblDocumentos
-							  where item.IntTransaccion == PstrTransaccion
-							  && item.StrTercero == PstrTercero
-							  && item.IntDocRef == PintDocumentoRef
-							  && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							  && item.IntDocumento != PintDocumento
-							  select item.IntDocumento).FirstOrDefault();
+				string Strsql;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-				return docref;
+				Strsql = "select IntDocumento  from TblDocumentos" + Environment.NewLine;
+				Strsql += "Where inttransaccion = '" + PstrTransaccion + "'" + Environment.NewLine;
+				Strsql += "And StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
+				Strsql += "And intdocRef = '" + PintDocumentoRef + "'" + Environment.NewLine;
+				Strsql += "And intempresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+				Strsql += "And intdocumento <> " + PintDocumento + Environment.NewLine;
+
+				return Convert.ToInt64(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
 			}
-			catch (Exception)
+			catch (Exception ex)
 			{
 				return 0;
 			}
@@ -216,20 +222,25 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
-				// Variables
+				string Strsql;
 				int IntDias;
+				int ControlDias = 0;
 				int DiasGracia;
+				int DiasBloqueo = 0;
 				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
 				int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-				TblEmpresas info_empresa = context.TblEmpresas.Where(x => x.IntIdEmpresa == EmpresaActual).FirstOrDefault();
+				DiasGracia = GetTerceroCampoInteger(PTercero, "IntDiasGracia");
+				DataTable datos_empresa = new DataTable();
+				datos_empresa = GetTabla("TblEmpresas", autenticacion.App_Parametros.UsuarioCodigoEmpresa.ToString());
 
-				int ControlDias = info_empresa.IntControlDiasCartera;
-				int DiasBloqueo = info_empresa.IntDiasBloqueoCartera;
-
-				DiasGracia = context.TblTerceros.Where(x => x.StrIdTercero == PTercero).Select(x => x.IntDiasGracia ?? 0).FirstOrDefault();
-
+				if (datos_empresa.Rows.Count > 0)
+				{
+					ControlDias = Convert.ToInt32(datos_empresa.Rows[0]["IntControlDiasCartera"]);
+					DiasBloqueo = Convert.ToInt32(datos_empresa.Rows[0]["IntDiasBloqueoCartera"]);
+				}
 
 				if (ControlDias == 0)
 					return 0;
@@ -247,29 +258,34 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 				GestionVistas.QryCarteraVencida(auth, DiasBloqueo);
 
+				Strsql = "select IntEdadDoc as Dias" + Environment.NewLine;
+				Strsql += "from QryCarteravencida" + Environment.NewLine;
+				Strsql += "where IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "And IntAno = " + AgnoActual + Environment.NewLine;
+				Strsql += "And IntPeriodo = " + PeriodoActual + Environment.NewLine;
+				Strsql += "And StrTercero = '" + PTercero + "'" + Environment.NewLine;
+
 				try
 				{
-					IntDias = (from item in context.QryCarteraVencida
-							   where item.IntEmpresa == EmpresaActual
-							   && item.IntAno == AgnoActual
-							   && item.IntPeriodo == PeriodoActual
-							   && item.StrTercero == PTercero
-							   select item.IntEdadDoc ?? 0).FirstOrDefault();
-
+					IntDias = Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
 					IntDias = IntDias - DiasGracia - DiasBloqueo;
 				}
-				catch (Exception)
+				catch (Exception ex)
 				{
 					IntDias = 0;
 				}
 
-				return IntDias > 0 ? 1 : 0;
+				if (IntDias > 0)
+					return 1;
+				else
+					return 0;
 			}
 			catch (Exception exception)
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
+
 
 		private bool ValidarCampoTabla(int nrocolorigen, string tabla_afectar, string Condicion)
 		{
@@ -886,7 +902,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				GestionVistas.QrySaldosInvP(auth);
 
 				DataTable datos_empresa = new DataTable();
-				datos_empresa = GetTablaEmpresaAcual();
+				datos_empresa = GetTabla("TblEmpresas", autenticacion.App_Parametros.UsuarioCodigoEmpresa.ToString());
 
 				if (datos_empresa.Rows.Count > 0)
 				{
@@ -902,7 +918,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				catch (Exception ex)
 				{
 				}
-								
+
 				Strsql = " SELECT IntValorFinal" + Environment.NewLine;
 				Strsql += "From QrySaldosInvP" + usuario_vista + " as TblSaldosInv" + Environment.NewLine;
 				Strsql += "Where intempresa = " + EmpresaActual + Environment.NewLine;
@@ -1024,7 +1040,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				string Grupo = "";
 
 				DataTable datos_producto = new DataTable();
-				datos_producto = GetTablaProductos(PProducto);
+				datos_producto = GetTabla("TblProductos", PProducto);
 
 				if (datos_producto.Rows.Count > 0)
 				{
@@ -1206,7 +1222,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			catch (Exception ex)
 			{
 				throw new ApplicationException(ex.Message, ex.InnerException);
-			}	
+			}
 		}
 
 		public decimal GetProductoPrecioXLote(string PProducto, string PstrLote, string PstrTalla, string PstrColor)
@@ -1648,17 +1664,32 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public decimal GetCarteraDocumento(string PTransaccion, long PintDocumento)
 		{
+			string Strsql;
+			decimal Saldo = 0;
+			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+			int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+			int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
 			try
 			{
-				List<QryCartera> resultado = (from cartera in context.QryCartera
-											  where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-											  && cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
-											  && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
-											  && cartera.IntTransaccion.Equals(PTransaccion)
-											  && cartera.IntDocumento == PintDocumento
-											  select cartera).ToList();
+				Strsql = "select Sum(IntSaldoF) as Saldo" + Environment.NewLine;
+				Strsql += "from QryCartera as Tblcartera" + Environment.NewLine;
+				Strsql += "where TblCartera.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "And IntAno = " + AgnoActual + Environment.NewLine;
+				Strsql += "And IntPeriodo = " + PeriodoActual + Environment.NewLine;
+				Strsql += "And inttransaccion = '" + PTransaccion + "'" + Environment.NewLine;
+				Strsql += "And intdocumento = '" + PintDocumento + "'" + Environment.NewLine;
 
-				return resultado.Sum(x => x.IntSaldoF ?? 0);
+				try
+				{
+					Saldo = Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+				}
+				catch (Exception ex)
+				{
+					Saldo = 0;
+				}
+				return Saldo;
 			}
 			catch (Exception exception)
 			{
@@ -3307,7 +3338,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				short codigo_empresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
 				DataTable datos_transacciones = new DataTable();
-				datos_transacciones = GetTablaTransacciones(PstrTansaccion);
+				datos_transacciones = GetTabla("TblTransacciones", PstrTansaccion);
 
 				if (datos_transacciones.Rows.Count > 0)
 				{
@@ -3583,7 +3614,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			try
 			{
 				DataTable datos_transacciones = new DataTable();
-				datos_transacciones = GetTablaTransacciones(PstrTansaccion);
+				datos_transacciones = GetTabla("TblTransacciones", PstrTansaccion);
 
 				if (datos_transacciones.Rows.Count > 0)
 				{
@@ -3686,6 +3717,264 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			catch (Exception ex)
 			{
 				return 0;
+			}
+		}
+
+		public DataTable GetTabla(string PTabla, string PCodigo, int PDocumento = 0)
+		{
+			DataTable Dt = new DataTable();
+			string Strsql = "";
+			string[] CClave = new string[1];
+			string Val = "";
+
+			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+			int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+			int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+			int MesActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+			switch (PTabla)
+			{
+				case "TblDocumentos":
+				case "TblFacturaE":
+					{
+						Strsql = "Select * " + Environment.NewLine;
+						Strsql += " FROM " + PTabla + Environment.NewLine;
+						Strsql += "Where IntTransaccion= '" + PCodigo + "'" + Environment.NewLine;
+						Strsql += "And IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						Strsql += "And IntDocumento =" + PDocumento + Environment.NewLine;
+						break;
+					}
+
+				case "TblDocPagos":
+					{
+						Strsql = "Select * " + Environment.NewLine;
+						Strsql += " FROM " + PTabla + Environment.NewLine;
+						Strsql += "Where IntTipoRecibo= '" + PCodigo + "'" + Environment.NewLine;
+						Strsql += "And IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						Strsql += "And IntRecibo =" + PDocumento + Environment.NewLine;
+						break;
+					}
+
+				case "TblDocumentosAnexos":
+					{
+						Strsql = "Select * " + Environment.NewLine;
+						Strsql += " FROM " + PTabla + Environment.NewLine;
+						Strsql += "Where  IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						Strsql += "And IntTransaccion = '" + PCodigo + "'" + Environment.NewLine;
+						Strsql += "And IntDocumento =" + PDocumento + Environment.NewLine;
+						break;
+					}
+
+				case "TblParametrosContabilidadAdm":
+					{
+						Strsql = "Select * " + Environment.NewLine;
+						Strsql += " FROM " + PTabla + Environment.NewLine;
+						Strsql += "Where  IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						Strsql += "And IntTransaccion = '" + PCodigo + "'" + Environment.NewLine;
+						break;
+					}
+
+				case "TblNominaDian":
+					{
+						Strsql = "Select * " + Environment.NewLine;
+						Strsql += " FROM " + PTabla + Environment.NewLine;
+						Strsql += "Where  IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						Strsql += "And IntAno = " + AgnoActual + Environment.NewLine;
+						Strsql += "And IntMes = " + MesActual + Environment.NewLine;
+						// se quita ya que cuando no hay saldo de documentos no se tiene este dato
+						// Strsql += "And IdSeguridad = '" & PCodigo & "'" & vbCrLf
+						Strsql += "And StrDocumento =" + PDocumento + Environment.NewLine;
+						break;
+					}
+
+				case "TblNominaDianActuliza":
+					{
+						Strsql = "Select * " + Environment.NewLine;
+						Strsql += " FROM  TblNominaDian " + Environment.NewLine;
+						Strsql += "Where  IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						Strsql += "And IntAno = " + AgnoActual + Environment.NewLine;
+						Strsql += "And IntMes = " + MesActual + Environment.NewLine;
+						// se quita ya que cuando no hay saldo de documentos no se tiene este dato
+						Strsql += "And IdSeguridad = '" + PCodigo + "'" + Environment.NewLine;
+						break;
+					}
+
+				case "TblEmpleadosContratos":
+					{
+						Strsql = "Select * " + Environment.NewLine;
+						Strsql += " FROM " + PTabla + Environment.NewLine;
+						Strsql += "Where StrEmpleado = '" + PCodigo + "'" + Environment.NewLine;
+						Strsql += "And IntContrato =" + PDocumento + Environment.NewLine;
+						break;
+					}
+
+				case "TblExtensionesDian":
+					{
+						Strsql = "Select " + Environment.NewLine;
+						Strsql += "IntId as Id" + Environment.NewLine;
+						Strsql += ",IntEmpresa as Empresa" + Environment.NewLine;
+						Strsql += ", IntTransaccion as Transaccion" + Environment.NewLine;
+						Strsql += ", IntDocumento as Documento" + Environment.NewLine;
+						Strsql += ", StrCampo1" + Environment.NewLine;
+						Strsql += ", StrCampo2" + Environment.NewLine;
+						Strsql += ", StrCampo3" + Environment.NewLine;
+						Strsql += ", StrCampo4" + Environment.NewLine;
+						Strsql += ", StrCampo5" + Environment.NewLine;
+						Strsql += ", StrCampo6" + Environment.NewLine;
+						Strsql += ", StrCampo7" + Environment.NewLine;
+						Strsql += ", StrCampo8" + Environment.NewLine;
+						Strsql += ", StrCampo9" + Environment.NewLine;
+						Strsql += ", StrCampo10" + Environment.NewLine;
+						Strsql += ", StrCampo11" + Environment.NewLine;
+						Strsql += ", StrCampo12" + Environment.NewLine;
+						Strsql += ", StrCampo13" + Environment.NewLine;
+						Strsql += ", StrCampo14" + Environment.NewLine;
+						Strsql += ", StrCampo15" + Environment.NewLine;
+						Strsql += ", StrCampo18" + Environment.NewLine;
+						Strsql += ", StrCampo19" + Environment.NewLine;
+						Strsql += ", StrCampo20" + Environment.NewLine;
+						Strsql += ", StrCampo21" + Environment.NewLine;
+						Strsql += ", StrCampo16" + Environment.NewLine;
+						Strsql += ", StrCampo17" + Environment.NewLine;
+						Strsql += "FROM  TblExtensionesDian" + Environment.NewLine;
+
+						Strsql += " Where IntEmpresa = " + EmpresaActual;
+						Strsql += " And IntTransaccion  = '" + PCodigo + "'";
+						Strsql += " And IntDocumento  = " + PDocumento;
+						Strsql += " Order By IntId " + Environment.NewLine;
+						break;
+					}
+
+				case "TblParametrosContraseña":
+					{
+						Strsql = "Select * " + Environment.NewLine;
+						Strsql += "FROM TblParametrosContraseña" + Environment.NewLine;
+						break;
+					}
+
+				case "TblPlanContable":
+					{
+						if (PCodigo == "1")
+						{
+							Strsql = "Select * " + Environment.NewLine;
+							Strsql += " FROM TblPlanContablePCGA" + Environment.NewLine;
+							Strsql += "Where  IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						}
+						else
+						{
+							Strsql = "Select * " + Environment.NewLine;
+							Strsql += " FROM TblPlanContableNIIF" + Environment.NewLine;
+							Strsql += "Where  IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						}
+
+						break;
+					}
+
+				case "TblCalendarioAdm":
+					{
+						//Calendario actual del usuario autenticado
+						Strsql = "Select *" + Environment.NewLine;
+						Strsql += "FROM TblCalendarioAdm" + Environment.NewLine;
+						Strsql += "Where IntAno = " + AgnoActual + Environment.NewLine;
+						Strsql += "And IntPeriodo = " + PeriodoActual + Environment.NewLine;
+						break;
+					}
+
+				case "TblCalendarioNom":
+					{
+						//Calendario actual del usuario autenticado
+						Strsql = "Select *" + Environment.NewLine;
+						Strsql += "FROM TblCalendarioNom" + Environment.NewLine;
+						Strsql += "Where IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						Strsql += "And IntAno = " + AgnoActual + Environment.NewLine;
+						Strsql += "And IntPeriodo = " + PeriodoActual + Environment.NewLine;
+						break;
+					}
+
+				default:
+					{
+						Cl_FuncionesErp ctrl_funciones = new Cl_FuncionesErp(autenticacion);
+
+						string vacio = "";
+						int cero = 0;
+						ctrl_funciones.TablaCampo(ref PTabla, ref CClave, ref Val, ref vacio, ref cero);
+
+						Strsql = "Select * " + Environment.NewLine;
+						Strsql += " FROM " + PTabla + Environment.NewLine;
+						Strsql += "Where " + CClave[0] + "= '" + PCodigo + "'" + Environment.NewLine;
+						break;
+					}
+			}
+
+			switch (PTabla)
+			{
+				case "TblTransacciones":
+					{
+						Strsql += "And IntEmpresa =" + EmpresaActual + Environment.NewLine;
+						break;
+					}
+			}
+
+			Cl_EjecutarSQL cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+			Dt = cmd.SelectSqlDataSet(Strsql, "TB1", true).Tables["TB1"];
+
+			return Dt;
+		}
+
+		public int GetTerceroCampoInteger(string PTercero, string Pcampo)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Strsql = "select isnull(" + Pcampo + ",0) from tblTerceros where stridTercero = '" + PTercero + "'";
+			try
+			{
+				return Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+				//return 0;
+			}
+		}
+
+		public int GetRetencionIcaSucursalCampoInteger(string PStrRetencion, string PStrSucursal, string PCampo)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Strsql = "select " + PCampo + Environment.NewLine;
+			Strsql += "From TblRetencionIca" + Environment.NewLine;
+			Strsql += "Where StrActividadEco = '" + PStrRetencion + "'" + Environment.NewLine;
+			Strsql += "And StrSucursal = '" + PStrSucursal + "'" + Environment.NewLine;
+			try
+			{
+				return Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+				//return 0;
+			}
+		}
+
+		public decimal GetRetencionIcaSucursalCampoDouble(string PStrRetencion, string PStrSucursal, string PCampo)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Strsql = "select " + PCampo + Environment.NewLine;
+			Strsql += "From TblRetencionIca" + Environment.NewLine;
+			Strsql += "Where StrActividadEco = '" + PStrRetencion + "'" + Environment.NewLine;
+			Strsql += "And StrSucursal = '" + PStrSucursal + "'" + Environment.NewLine;
+			try
+			{
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+				//return 0;
 			}
 		}
 
@@ -5134,48 +5423,29 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		#region Calculo Rete Ica
 		public decimal GetRetenciondeIca(string PTransaccion, long PDocumento, decimal PIntBase, byte PTotalesManual, string PStrSucursal, string PStrTercero)
 		{
-			var tercero = (from item in context.TblTerceros
-						   where item.StrIdTercero == PStrTercero
-						   select item).FirstOrDefault();
+			string StrCodigoRet;
+			decimal RetenciondeIca = 0;
 
-			decimal RetenciondeIca = GetRetenciondeIcaSucursal(PTransaccion, PDocumento, PIntBase, PTotalesManual, PStrSucursal, tercero);
+			RetenciondeIca = GetRetenciondeIcaSucursal(PTransaccion, PDocumento, PIntBase, PTotalesManual, PStrSucursal, PStrTercero);
+
 			if (RetenciondeIca != 0)
-			{
 				return RetenciondeIca;
-			}
 
-			string StrCodigoRet = CodigoRetencionDocumento(PTransaccion, PDocumento, false);
+			StrCodigoRet = CodigoRetencionDocumento(PTransaccion, PDocumento, false);
+			RetenciondeIca = 0;
 
-			var refe_fte = (from item in context.TblRetencionFte
-							where item.IntIdRetencion == StrCodigoRet
-							select item).FirstOrDefault();
-
-			int intBaseIca = (refe_fte != null) ? refe_fte.IntBaseIca : 0;
-			decimal porcentajeIca = (refe_fte != null) ? refe_fte.IntPorcentajeIca : 0;
-
-			TblRetRegimen ret_regimen = (from item in context.TblRetRegimen
-										 where item.IntEmpresa.Equals(autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-										 && item.IntTransaccion == PTransaccion
-										 && item.IntTerceroReg == tercero.IntRegimen
-										 && item.IntTerceroResp07 == (tercero.IntResp07 == 1)
-										 && item.IntTerceroResp09 == (tercero.IntResp09 == 1)
-										 && item.IntTerceroGranC == (tercero.IntGranContribuyente == 1)
-										 && item.IntTerceroAutoR == (tercero.IntAutoRetenedor == 1)
-										 select item).FirstOrDefault();
-
-			bool? intRetIca = (ret_regimen != null) ? ret_regimen.IntRetIca : false;
-
-			bool haceRetencionIca = Convert.ToBoolean(tercero.IntRetenedorIca);
-
-			if ((PIntBase > intBaseIca || PTotalesManual == 2) && (intRetIca == true || PTotalesManual == 1) && haceRetencionIca)
+			if (PIntBase > GetRetencionFteCampoInteger(StrCodigoRet, "intbaseIca") | PTotalesManual == 2)
 			{
-				RetenciondeIca = PIntBase * porcentajeIca;
+				if ((GetRetRegimenCampoBoolean(PStrTercero, PTransaccion, "IntretIca") == true) | PTotalesManual == 1)
+				{
+					if (HaceRetencionIcaTercero(PStrTercero) == true)
+						RetenciondeIca = PIntBase * GetRetencionFteCampoDouble(StrCodigoRet, "IntPorcentajeIca");
+				}
 			}
-
 			return RetenciondeIca;
 		}
 
-		public decimal GetRetenciondeIcaSucursal(string PTransaccion, long PDocumento, decimal PIntBase, byte PTotalesManual, string PStrSucursal, TblTerceros tercero)
+		public decimal GetRetenciondeIcaSucursal1(string PTransaccion, long PDocumento, decimal PIntBase, byte PTotalesManual, string PStrSucursal, TblTerceros tercero)
 		{
 			// Obtener el valor de la actividad económica del tercero
 			string StrActividadEco = tercero.StrActividadEco;
@@ -5211,51 +5481,174 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			return RetenciondeIca;
 		}
 
+		public decimal GetRetenciondeIcaSucursal(string PTransaccion, long PDocumento, decimal PIntBase, byte PTotalesManual, string PStrSucursal, string PStrTercero)
+		{
+			decimal RetenciondeIca;
+			string StrActividadEco;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			StrActividadEco = Cl_FuncionesBD.GetTerceroCampoString(PStrTercero, "StrActividadEco", conexion_sql);
+
+			RetenciondeIca = 0;
+
+			if (PIntBase > GetRetencionIcaSucursalCampoInteger(StrActividadEco, PStrSucursal, "intbaseIca") || PTotalesManual == 2)
+			{
+				if ((GetRetRegimenCampoBoolean(PStrTercero, PTransaccion, "IntretIca") == true) | PTotalesManual == 1)
+				{
+					if (HaceRetencionIcaTercero(PStrTercero) == true)
+						RetenciondeIca = PIntBase * GetRetencionIcaSucursalCampoDouble(StrActividadEco, PStrSucursal, "IntPorcentajeIca");
+				}
+			}
+			return RetenciondeIca;
+		}
+
 		public string CodigoRetencionDocumento(string PTransaccion, long PDocumento, bool PPorBase)
 		{
-			string query = "";
+			string Strsql = "";
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+			if (Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "intCausacion", autenticacion.App_Parametros.NumeroEmpresasApp, conexion_sql) == 3)
+			{
+				Strsql = "SELECT TblRetencionFte.IntIdRetencion" + Environment.NewLine;
+				Strsql += "FROM TblRetencionFte" + Environment.NewLine;
+				Strsql += "INNER JOIN TblDetalleDocumentosGastos  ON TblRetencionFte.IntIdRetencion = TblDetalleDocumentosGastos.IntTRet" + Environment.NewLine;
+				Strsql += "Where TblDetalleDocumentosGastos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "And TblDetalleDocumentosGastos.IntTransaccion = '" + PTransaccion + "'" + Environment.NewLine;
+				Strsql += "And TblDetalleDocumentosGastos.IntDocumento = " + PDocumento + Environment.NewLine;
+				Strsql += "GROUP BY TblRetencionFte.IntIdRetencion" + Environment.NewLine;
+				if (PPorBase)
+					Strsql += "ORDER BY Max(TblRetencionFte.Intbase) " + Environment.NewLine;
+				else
+					Strsql += "ORDER BY Max(TblRetencionFte.IntPorcentaje) DESC" + Environment.NewLine;
+			}
+			else
+			{
+				Strsql = "SELECT TblRetencionFte.IntIdRetencion" + Environment.NewLine;
+				// Strsql += ", Max(TblRetencionFte.IntPorcentaje) AS MáxDeIntPorcentaje1" & vbCrLf
+				Strsql += "FROM TblRetencionFte" + Environment.NewLine;
+				// Strsql += "INNER JOIN (TblProductos INNER JOIN TblDetalleDocumentos  ON TblProductos.StrIdProducto = TblDetalleDocumentos.StrProducto) ON TblRetencionFte.IntIdRetencion = TblProductos.IntRetencion" & vbCrLf
+				Strsql += "INNER JOIN TblProductos ON TblRetencionFte.IntIdRetencion = TblProductos.IntRetencion" + Environment.NewLine;
+				Strsql += "INNER JOIN TblDetalleDocumentos  ON TblProductos.StrIdProducto = TblDetalleDocumentos.StrProducto" + Environment.NewLine;
+				Strsql += "Where TblDetalleDocumentos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "And TblDetalleDocumentos.IntTransaccion = '" + PTransaccion + "'" + Environment.NewLine;
+				Strsql += "And TblDetalleDocumentos.IntDocumento = " + PDocumento + Environment.NewLine;
+				Strsql += "GROUP BY TblRetencionFte.IntIdRetencion" + Environment.NewLine;
+				if (PPorBase)
+					Strsql += "ORDER BY Max(TblRetencionFte.Intbase) " + Environment.NewLine;
+				else
+					Strsql += "ORDER BY Max(TblRetencionFte.IntPorcentaje) DESC" + Environment.NewLine;
+			}
 
 			try
 			{
-
-				Ctrl_Transacciones _ctrl_trx = new Ctrl_Transacciones(autenticacion);
-
-				var trx = _ctrl_trx.Consultar(PTransaccion);
-
-				if (trx.IntCausacion == 3)
-				{
-					query = (from ret in context.TblRetencionFte
-							 join det in context.TblDetalleDocumentosGastos
-							 on ret.IntIdRetencion equals det.IntTRet
-							 where det.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							 && det.IntTransaccion == PTransaccion
-							 && det.IntDocumento == PDocumento
-							 group ret by ret.IntIdRetencion into g
-							 orderby PPorBase ? g.Max(x => x.IntBase) : g.Max(x => x.IntPorcentaje) descending
-							 select g.Key).FirstOrDefault();
-				}
-				else
-				{
-					query = (from ret in context.TblRetencionFte
-							 join prod in context.TblProductos
-							 on ret.IntIdRetencion equals prod.IntRetencion
-							 join det in context.TblDetalleDocumentos
-							 on prod.StrIdProducto equals det.StrProducto
-							 where det.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-							 && det.IntTransaccion == PTransaccion
-							 && det.IntDocumento == PDocumento
-							 group ret by ret.IntIdRetencion into g
-							 orderby PPorBase ? g.Max(x => x.IntBase) : g.Max(x => x.IntPorcentaje) descending
-							 select g.Key).FirstOrDefault();
-
-				}
-
-				return query?.ToString() ?? string.Empty;
-
+				return Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql).ToString();
 			}
-			catch (Exception ex)
+			catch (Exception exception)
 			{
-				throw new ApplicationException(ex.Message);
+				throw new ApplicationException(exception.Message, exception.InnerException);
+				//return 0;
+			}
+		}
+
+		public int GetRetencionFteCampoInteger(string PRetencion, string PCampo)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Strsql = "select " + PCampo + Environment.NewLine;
+			Strsql += "from tblretencionfte" + Environment.NewLine;
+			Strsql += "where intidretencion = '" + PRetencion + "'" + Environment.NewLine;
+			try
+			{
+				return Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+				//return 0;
+			}
+		}
+
+		public bool GetRetRegimenCampoBoolean(string PTercero, string PTransaccion, string PCampo)
+		{
+			try
+			{
+				byte PIntTerceroReg;
+				// Dim PIntTerceroRes05 As Byte
+				byte PIntTerceroRes07;
+				byte PIntTerceroRes09;
+				byte PIntTerceroGC;
+				byte PintTerceroAR;
+				string Strsql;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+				DataTable datos_tercero = new DataTable();
+				datos_tercero = GetTabla("TblTerceros", PTercero);
+
+				PIntTerceroReg = Convert.ToByte(datos_tercero.Rows[0]["IntRegimen"]);
+				PIntTerceroRes07 = Convert.ToByte(datos_tercero.Rows[0]["IntResp07"]);
+				PIntTerceroRes09 = Convert.ToByte(datos_tercero.Rows[0]["IntResp09"]);
+				PIntTerceroGC = Convert.ToByte(datos_tercero.Rows[0]["IntGranContribuyente"]);
+				PintTerceroAR = Convert.ToByte(datos_tercero.Rows[0]["IntAutoRetenedor"]);
+
+				Strsql = "select " + PCampo + Environment.NewLine;
+				Strsql += "From TblRetRegimen " + Environment.NewLine;
+				Strsql += "Where intempresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "And IntTransaccion = '" + PTransaccion + "'" + Environment.NewLine;
+				Strsql += "And IntTerceroReg = " + PIntTerceroReg + Environment.NewLine;
+				// Strsql += "And IntPersonaReg = " & PIntTipoPersonaReg & vbCrLf
+				// Strsql += "And IntTerceroResp05 = " & PIntTerceroRes05 & vbCrLf
+				Strsql += "And IntTerceroResp07 = " + PIntTerceroRes07 + Environment.NewLine;
+				Strsql += "And IntTerceroResp09 = " + PIntTerceroRes09 + Environment.NewLine;
+				Strsql += "And IntTerceroGranc = " + PIntTerceroGC + Environment.NewLine;
+				Strsql += "And IntTerceroAutoR = " + PintTerceroAR + Environment.NewLine;
+
+				return Convert.ToBoolean(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public bool HaceRetencionIcaTercero(string PstrTercero)
+		{
+			try
+			{
+				string Strsql;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				Strsql = "select IntRetenedorIca  from tblTerceros" + Environment.NewLine;
+				Strsql += "Where StrIdTercero = '" + PstrTercero + "'" + Environment.NewLine;
+
+				return Convert.ToBoolean(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetRetencionFteCampoDouble(string PStrRetencion, string PCampo)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Strsql = "select " + PCampo + Environment.NewLine;
+			Strsql += "from tblretencionfte" + Environment.NewLine;
+			Strsql += "where intidretencion = '" + PStrRetencion + "'" + Environment.NewLine;
+			try
+			{
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+				//return 0;
 			}
 		}
 
@@ -5617,7 +6010,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			Cl_EjecutarSQL cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
 
 			DataTable datos_producto = new DataTable();
-			datos_producto = GetTablaProductos(PProducto);
+			datos_producto = GetTabla("TblProductos", PProducto);
 
 			if (datos_producto.Rows.Count > 0)
 			{
@@ -5659,7 +6052,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
 			DataTable datos_producto = new DataTable();
-			datos_producto = GetTablaProductos(PProducto);
+			datos_producto = GetTabla("TblProductos", PProducto);
 
 			if (datos_producto.Rows.Count > 0)
 			{
@@ -5866,78 +6259,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			try
 			{
 				return Convert.ToBoolean(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
-			}
-			catch (Exception exception)
-			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
-			}
-		}
-
-		public DataTable GetTablaTransacciones(string StrTransaccion)
-		{
-			try
-			{
-				string Strsql;
-				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-
-				Strsql = "SELECT *" + Environment.NewLine;
-				Strsql += "FROM tblTransacciones" + Environment.NewLine;
-				Strsql += "Where IntIdTransaccion='" + StrTransaccion + "' AND IntEmpresa= " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
-
-				Cl_EjecutarSQL Cmd;
-				Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-				DataTable Lector = new DataTable();
-				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
-
-				return Lector;
-			}
-			catch (Exception exception)
-			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
-			}
-		}
-
-		public DataTable GetTablaEmpresaAcual()
-		{
-			try
-			{
-				string Strsql;
-				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-
-				Strsql = "SELECT *" + Environment.NewLine;
-				Strsql += "FROM TblEmpresas" + Environment.NewLine;
-				Strsql += "Where IntIdEmpresa= " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
-
-				Cl_EjecutarSQL Cmd;
-				Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-				DataTable Lector = new DataTable();
-				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
-
-				return Lector;
-			}
-			catch (Exception exception)
-			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
-			}
-		}
-
-		public DataTable GetTablaProductos(string StrProducto)
-		{
-			try
-			{
-				string Strsql;
-				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-
-				Strsql = "SELECT *" + Environment.NewLine;
-				Strsql += "FROM TblProductos" + Environment.NewLine;
-				Strsql += "Where StrIdProducto='" + StrProducto + "'" + Environment.NewLine;
-
-				Cl_EjecutarSQL Cmd;
-				Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-				DataTable Lector = new DataTable();
-				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
-
-				return Lector;
 			}
 			catch (Exception exception)
 			{

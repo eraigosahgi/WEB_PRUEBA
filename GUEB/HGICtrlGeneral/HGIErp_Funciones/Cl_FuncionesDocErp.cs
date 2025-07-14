@@ -259,7 +259,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 				DataTable datos_transacciones = new DataTable();
 				Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
-				datos_transacciones = ctrl_erp.GetTablaTransacciones(PTransaccion);
+				datos_transacciones = ctrl_erp.GetTabla("TblTransacciones", PTransaccion);
 
 				string PstrUnidad = ctrl_erp.GetProductoCampoString(PstrProducto, "StrUnidad");
 
