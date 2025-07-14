@@ -940,7 +940,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Productos/ConsultarCosto")]
-		public HttpResponseMessage ConsultarCosto(string producto, string bodega)
+		public HttpResponseMessage ConsultarCosto(string producto, string bodega, string lote = "0")
 		{
 			try
 			{
@@ -951,7 +951,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
 
-				var resultado = _controlador.ObtenerCostoProducto(producto, "0", bodega);
+				var resultado = _controlador.ObtenerCostoProducto(producto, lote, bodega);
 
 
 				//Respuesta exitosa

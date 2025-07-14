@@ -23,6 +23,7 @@ using HGIData.HGIServiciosWeb;
 using HGICtrlUtilidades.Recursos;
 using HGIData.HGIServiciosWeb.Objetos.Productos;
 using HGICtrlGeneral.Localizacion;
+using HGICtrlUtilidades.Enumerables.DatosFijos;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -289,13 +290,66 @@ namespace HGICtrlAdministrativo.Movimientos
                 //tiene Validacion no para happgi
                 //objeto.IntFactor = 1;
 
-                //objeto.IntValorCosto = 0;
-                objeto.IntValorUnitarioW = 0;
-                objeto.IntCostoAgregado = 0;
-                objeto.IntSaldoI = 0;
-                objeto.IntSaldoF = 0;
-                objeto.IntVUSaldoI = 0;
-                objeto.IntVUSaldoF = 0;
+                if (transaccion.IntTipoTransaccion == 20) //Si la transaccion es una salida llena los valores debe obtener los valores ya que no ejecuta proceso de inventario.
+                {
+                    if (!obtiene_detalle)
+                    {
+                        Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(autenticacion);
+
+                        try
+                        {
+                            objeto.IntValorCosto = _controlador.ObtenerCostoProducto(detalle.StrProducto, detalle.StrLote, detalle.IntBodega) * detalle.IntCantidad;
+                        }
+                        catch (Exception)
+                        {
+
+                        }
+                    }
+                    else
+                    {
+                        objeto.IntValorCosto = detalle.IntValorCosto;
+                    }                       
+
+                    decimal saldo = 0;
+                    Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+
+                    if (transaccion.IntLote == 1)
+                        try
+                        {
+                            saldo = ctrl_erp.GetInventarioSaldo(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntBodega, detalle.StrUbicacion, 1, 1, 1, true);
+                        }
+                        catch (Exception)
+                        {
+
+                        }
+                    else
+                        try
+                        {
+                            saldo = ctrl_erp.GetInventarioSaldo(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntBodega, detalle.StrUbicacion, 0, 1, 1, true);
+                        }
+                        catch (Exception)
+                        {
+
+                        }
+
+                    objeto.IntValorUnitarioW = 0;
+                    objeto.IntCostoAgregado = 0;
+                    objeto.IntSaldoI = 0;
+                    objeto.IntSaldoF = saldo - detalle.IntCantidad;
+                    objeto.IntVUSaldoI = 0;
+                    objeto.IntVUSaldoF = detalle.IntValorCosto / detalle.IntCantidad;
+                }
+                else
+                {
+                    //objeto.IntValorCosto = 0;
+                    objeto.IntValorUnitarioW = 0;
+                    objeto.IntCostoAgregado = 0;
+                    objeto.IntSaldoI = 0;
+                    objeto.IntSaldoF = 0;
+                    objeto.IntVUSaldoI = 0;
+                    objeto.IntVUSaldoF = 0;
+                }
+
                 objeto.StrCCosto = !string.IsNullOrWhiteSpace(detalle.StrCCosto) ? detalle.StrCCosto : "0";
                 objeto.StrSubCCosto = !string.IsNullOrWhiteSpace(detalle.StrSubCCosto) ? detalle.StrSubCCosto : "0";
                 objeto.StrSucursal = !string.IsNullOrWhiteSpace(detalle.StrSucursal) ? detalle.StrSucursal : "0";

@@ -259,6 +259,19 @@ namespace HGICtrlGeneral.Configuracion
             return datos;
         }
 
+        public short ConsultarTipo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblTransacciones
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                            && item.IntIdTransaccion.Equals(codigo)
+                         select item.IntTipoTransaccion).FirstOrDefault();
+
+            return datos;
+        }
+
         /// <summary>
         /// Obtiene la transacción según el comprobante
         /// </summary>

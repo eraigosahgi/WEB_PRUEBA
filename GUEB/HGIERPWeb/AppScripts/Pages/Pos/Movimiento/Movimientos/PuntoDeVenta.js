@@ -2676,7 +2676,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             },
                             onFocusOut: function (data) {
                                 if (configuracion_transaccion_puntoventa.det_capturar_pordesc) {
-                                    detalle.IntValorDescuento = detalle.IntPorDescuento * detalle.IntValorUnitario;
+                                    detalle.IntValorDescuento = (detalle.IntPorDescuento * detalle.IntValorUnitario) * detalle.IntCantidad;
                                     $("#txtPuntoDeVenta_Detalle_VrDes_1").dxNumberBox({ value: detalle.IntValorDescuento });
                                 }
                             },
@@ -2780,7 +2780,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             },
                             onValueChanged: function (data) {
                                 if (configuracion_transaccion_puntoventa.det_valida_descmax) {
-                                    if ((detalle.IntValorUnitario * valor_descuento_max) >= data.value) {
+                                    if ((detalle.IntValorUnitario * valor_descuento_max * detalle.IntCantidad) >= data.value) {
                                         detalle = options.data;
                                         detalle.IntValorDescuento = data.component._parsedValue;
                                         options.value = data.component._parsedValue;
@@ -2798,7 +2798,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             },
                             onFocusOut: function (data) {
                                 if (configuracion_transaccion_puntoventa.det_capturar_pordesc) {
-                                    detalle.IntPorDescuento = (detalle.IntValorDescuento / detalle.IntValorUnitario);
+                                    detalle.IntPorDescuento = (detalle.IntValorDescuento / detalle.IntValorUnitario) / detalle.IntCantidad;
                                     $("#txtPuntoDeVenta_Detalle_Porcentaje_Des_1").dxNumberBox({ value: detalle.IntPorDescuento });
                                 }
                             },
@@ -2810,7 +2810,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                     var valor_descuento = parseFloat(val);
 
                                     if (configuracion_transaccion_puntoventa.det_valida_descmax) {
-                                        if ((detalle.IntValorUnitario * valor_descuento_max) >= valor_descuento) {
+                                        if ((detalle.IntValorUnitario * valor_descuento_max * detalle.IntCantidad) >= valor_descuento) {
                                             if ((!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo)) {
                                                 if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
                                                     setTimeout(function () {
@@ -3860,7 +3860,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#txtPuntoDeVenta_Detalle_Sucursales_1").dxTextBox({ value: "0" }).dxValidator({ validationRules: [] });
         $("#txtPuntoDeVenta_Detalle_Ccosto_1").dxTextBox({ value: "0" }).dxValidator({ validationRules: [] });
         $("#txtPuntoDeVenta_Detalle_SubCcosto_1").dxTextBox({ value: "0" }).dxValidator({ validationRules: [] });
-
+        $("#txtPuntoDeVenta_Detalle_VrCosto_1").dxNumberBox({ value: 0 });
 
         detalle.IdSeguridad = "";
         detalle.StrProducto = "";
@@ -3888,6 +3888,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         detalle.StrSucursal = "0";
         detalle.StrCCosto = "0";
         detalle.StrSubCCosto = "0";
+        detalle.IntValorCosto = 0;
 
         valor_descuento_max = 0;
 
@@ -4399,7 +4400,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     $("#PuntoDeVenta_BtnDetalleTotales").dxButton({
         icon: "fa fa-eye",
-        text: "Ver Totales",
+        text: "Totales",
         onClick: function (e) {
             abrirModal("PuntoDeVenta_modal_detalle_totales_documento");
             document.querySelector('#PuntoDeVenta_modal_detalle_totales_documento .modal-dialog').style.marginRight = '0px';
@@ -4440,7 +4441,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     // Botón Abrir pantalla completa
     $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({
         icon: "fullscreen",
-        text: "Abrir pantalla completa",
+        //text: "Abrir pantalla completa",
         visible: false,
         //type: "default",
         onClick: function (e) {
@@ -4458,7 +4459,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     // Botón Salir pantalla completa
     $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({
         icon: "fullscreen",
-        text: "Salir de pantalla completa",
+        //text: "Salir de pantalla completa",
         visible: true,
         hit: 'Presione este botón o la tecla Esc para salir de la pantalla completa',
         //type: "default",
@@ -5292,7 +5293,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     $("#PuntoDeVenta_BtnPago").dxButton({
         disabled: true,
         accessKey: '+',
-        text: "PAGO",
+        text: "Pago",
         icon: "money",
         visible: false,
         onClick: function (e) {
@@ -6466,7 +6467,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             var por_descuento = parseFloat(val_pordes) / 100;
             var valor_descuento = parseFloat(val_des);
 
-            if ((valor_descuento_max < por_descuento) || ((valor_descuento_max * detalle.IntValorUnitario) < valor_descuento)) {
+            if ((valor_descuento_max < por_descuento) || ((valor_descuento_max * detalle.IntValorUnitario * detalle.IntCantidad) < valor_descuento)) {
                 DevExpress.ui.notify("Descuento sobrepasa el descuento máximo.", 'error', 3000);
                 return false;
             }
@@ -7461,23 +7462,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
 
-        if (configuracion_transaccion_puntoventa.det_capturar_costo || configuracion_transaccion_puntoventa.det_mostrar_costo || configuracion_transaccion_puntoventa.det_costo_precio_unitario) {
-            if (Producto != "") {
-                imagen_de_carga = false;
-                SrvProductos.ConsultarCosto(Producto, txt_hgi_PuntoDeVenta_Bodega).then(function (costo) {
-                    try {
-                        var cantidad_productos = $('#txtPuntoDeVenta_Detalle_Cantidad_' + index).dxNumberBox("instance").option().value;
+        if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
+            if (configuracion_transaccion_puntoventa.det_capturar_costo || configuracion_transaccion_puntoventa.det_mostrar_costo || configuracion_transaccion_puntoventa.det_costo_precio_unitario) {
+                if (Producto != "") {
+                    imagen_de_carga = false;
+                    SrvProductos.ConsultarCosto(Producto, txt_hgi_PuntoDeVenta_Bodega).then(function (costo) {
+                        try {
+                            var cantidad_productos = $('#txtPuntoDeVenta_Detalle_Cantidad_1').dxNumberBox("instance").option().value;
 
-                        if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
-                            $('#txtPuntoDeVenta_Detalle_VrCosto_' + index).dxNumberBox({ value: (costo * cantidad_productos) });
-                            if (configuracion_transaccion_puntoventa.det_costo_precio_unitario) {
-                                $('#txtPuntoDeVenta_Detalle_ValorUnitario_' + index).dxNumberBox({ value: costo });
+                            if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
+                                if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
+                                    $('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: (costo * cantidad_productos) });
+                                }
                             }
+                        } catch (e) {
+                            console.log("sendRequest: ", e);
                         }
-                    } catch (e) {
-                        console.log("sendRequest: ", e);
-                    }
-                });
+                    });
+                }
             }
         }
     }
@@ -13907,40 +13909,43 @@ document.addEventListener('keyup', e => {
 }, false);
 
 function toggleFullScreenMode() {
+    //if (document.fullscreenElement == null) {
+    //    $("#divpanelmaster").show();
+    //    $(".navbar.navbar-expand-md.navbar-light").show();
+    //    $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: true });
+    //    $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
+    //} else {
+    //    return;
+    //}
+
+    const alturaPantalla = screen.height;
+    const alturaVentana = window.innerHeight;
+    const diferencia = Math.abs(alturaPantalla - alturaVentana);
+
+    if (diferencia <= 100) {
+        aplicarModoPantallaCompletaVisual();
+    } else if (diferencia == 0) {
+
+        const panelVisible = $("#divpanelmaster").is(":visible");
+        const navbarVisible = $(".navbar.navbar-expand-md.navbar-light").is(":visible");
+
+        if (panelVisible && navbarVisible) {
+            aplicarModoPantallaCompletaVisual();
+        } else {
+            salirPantallaCompleta()
+        }
+
+    } else {
+        salirPantallaCompleta()
+    }
+
     ajustarAlturaGridPorModoPantalla();
 
-    if (document.fullscreenElement == null) {
-        $("#divpanelmaster").show();
-        $(".navbar.navbar-expand-md.navbar-light").show();
-        $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: true });
-        $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
-    } else {
-        return;
-    }
 }
 
 document.addEventListener("fullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("webkitfullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("mozfullscreenchange", toggleFullScreenMode, false);
-
-let estabaEnFullF11 = false;
-
-setInterval(() => {
-    const alturaPantalla = screen.height;
-    const alturaVentana = window.innerHeight;
-    const diferencia = Math.abs(alturaPantalla - alturaVentana);
-    const estaEnFullF11 = diferencia <= 5;
-
-    if (estaEnFullF11 && !estabaEnFullF11) {
-        aplicarModoPantallaCompletaVisual();
-    }
-
-    if (!estaEnFullF11 && estabaEnFullF11) {
-        quitarModoPantallaCompletaVisual();
-    }
-
-    estabaEnFullF11 = estaEnFullF11;
-}, 100);
 
 function aplicarModoPantallaCompletaVisual() {
     $("#divpanelmaster").hide();
