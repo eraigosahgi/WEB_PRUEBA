@@ -1218,7 +1218,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Productos/ConsultarValidaDescuentoMaximo")]
-		public HttpResponseMessage ConsultarValidaDescuentoMaximo(short valida_descuento, double porcentaje, string tercero, string producto, string lote, string transaccion)
+		public HttpResponseMessage ConsultarValidaDescuentoMaximo(short valida_descuento, decimal porcentaje, string tercero, string producto, string lote, string transaccion)
 		{
 			try
 			{
@@ -1228,7 +1228,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 				Cl_FuncionesDocErp _ctrl = new Cl_FuncionesDocErp(auth);
 
-                double descuento_max = 0;
+                decimal descuento_max = 0;
                 bool valida_descuento_max = _ctrl.ValidaDescuentoMaximo(valida_descuento, porcentaje, tercero, producto, lote, transaccion, ref descuento_max);
 
 				//Respuesta exitosa

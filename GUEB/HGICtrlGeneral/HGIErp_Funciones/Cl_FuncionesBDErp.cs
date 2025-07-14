@@ -773,29 +773,20 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			try
 			{
 				decimal Vcosto;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-				TblTransacciones Transaccion = context.TblTransacciones.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntIdTransaccion.Equals(PTransaccion)).FirstOrDefault();
-				TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
+				byte EnsambleRecalculaCosto = Cl_FuncionesBD.GetEmpresaCampoByte("IntEnsambleRecalculaCosto", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
+				short IntManEnsamble = Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntEnsambleRecalculaCosto", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
 
-				short EnsambleRecalculaCosto = datos_empresa.IntEnsambleRecalculaCosto;
-
-				if (Transaccion.IntManEnsamble == 1)
+				if (IntManEnsamble == 1)
 				{
-					TblEnsamble Ensamble = context.TblEnsamble.Where(t => t.StrProductoPPal.Equals(PTransaccion)).FirstOrDefault();
-
-					if (!Ensamble.StrProductoPPal.Equals("0") && EnsambleRecalculaCosto == 1 && !BolSubEnsamble)
-					{
+					if (TieneEnsambleProducto(PStrProducto) && EnsambleRecalculaCosto == 1 & BolSubEnsamble == false)
 						Vcosto = GetInventarioCostoEnsamble(PStrProducto, PStrLote, PStrBodega, PTransaccion);
-					}
 					else
-					{
 						Vcosto = GetInventarioCostoProducto(PStrProducto, PStrLote, PStrBodega);
-					}
 				}
 				else
-				{
 					Vcosto = GetInventarioCostoProducto(PStrProducto, PStrLote, PStrBodega);
-				}
 
 				return Vcosto;
 			}
@@ -807,6 +798,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public decimal GetInventarioCostoEnsamble(string PstrProducto, string PstrLote, string PstrBodega, string PTransaccion)
 		{
+			string Strsql;
 			string StrProducto;
 			string StrBodega;
 			decimal IntCostoTotal;
@@ -814,35 +806,55 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			decimal IntCosto;
 			short IntEnsambleXBodega;
 			decimal IntPorcentajeProduccion;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-			TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PstrProducto)).FirstOrDefault();
-			IntPorcentajeProduccion = 1 + Producto.IntPorcentajeProduccion;
+			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
-			TblTransacciones Transaccion = context.TblTransacciones.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntIdTransaccion.Equals(PTransaccion)).FirstOrDefault();
-			IntEnsambleXBodega = Transaccion.IntEnsamblexBodega;
+			IntPorcentajeProduccion = 1 + GetProductoCampoDecimal(PstrProducto, "IntPorcentajeProduccion");
 
-			List<TblEnsamble> Ensamble = context.TblEnsamble.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.StrProductoPPal.Equals(PstrProducto)).OrderBy(x => x.StrProductoSecundario).ToList();
+			IntEnsambleXBodega = Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntEnsamblexBodega", EmpresaActual, conexion_sql);
+			Strsql = "SELECT StrProductoSecundario as Producto" + Environment.NewLine;
+			Strsql += ",IntCantidad as Cantidad" + Environment.NewLine;
+			Strsql += ",StrBodega as Bodega" + Environment.NewLine;
+			Strsql += "FROM TblEnsamble " + Environment.NewLine;
+			Strsql += "WHERE IntEmpresa=" + EmpresaActual + Environment.NewLine;
+			Strsql += "And StrProductoPPal='" + PstrProducto + "'" + Environment.NewLine;
+			Strsql += "Order by StrProductoSecundario" + Environment.NewLine;
 
 			IntCostoTotal = 0;
 
-			foreach (var item in Ensamble)
+			DataTable Lector = new DataTable();
+			Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+			Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables["TB1"];
+
+			int J;
+			J = 0;
+
+			for (J = 0; J <= Lector.Rows.Count - 1; J++)
 			{
-				StrProducto = item.StrProductoPPal;
-				StrBodega = item.StrBodega;
-				IntCantidad = item.IntCantidad;
+				try
+				{
+					StrProducto = Lector.Rows[J]["Producto"].ToString();
+					StrBodega = Lector.Rows[J]["Bodega"].ToString();
+					IntCantidad = Convert.ToDecimal(Lector.Rows[J]["Cantidad"]);
 
-				if (IntEnsambleXBodega == 1)
-					PstrBodega = StrBodega;
+					if (IntEnsambleXBodega == 1)
+						PstrBodega = StrBodega;
 
-				if (StrProducto != PstrProducto)
-					IntCosto = GetInventarioCosto(StrProducto, PstrLote, PstrBodega, PTransaccion, true);
-				else
-					IntCosto = 0;
+					if (StrProducto != PstrProducto)
+						// IntCosto = GetInventarioCosto(StrProducto, "", "")
+						IntCosto = GetInventarioCosto(StrProducto, PstrLote, PstrBodega, PTransaccion, true);
+					else
+						IntCosto = 0;
 
-				IntCosto = IntCosto * IntPorcentajeProduccion;
-				IntCostoTotal = IntCostoTotal + (IntCantidad * IntCosto);
+					IntCosto = IntCosto * IntPorcentajeProduccion;
+
+					IntCostoTotal = IntCostoTotal + (IntCantidad * IntCosto);
+				}
+				catch (Exception ex)
+				{
+				}
 			}
-
 			return IntCostoTotal;
 		}
 
@@ -850,6 +862,15 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
+				string Strsql;
+				short IntCostoxLote = 0;
+				short IntCostoxBodega = 0;
+				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				string usuario_vista = autenticacion.App_Usuario;
+				int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+				int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
 				ObjAutenticacion auth = new ObjAutenticacion();
 				auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
 				auth.bd_servidor = autenticacion.BD_Servidor;
@@ -864,14 +885,14 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 				GestionVistas.QrySaldosInvP(auth);
 
-				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-				string usuario_vista = autenticacion.App_Usuario;
-				int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
-				int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+				DataTable datos_empresa = new DataTable();
+				datos_empresa = GetTablaEmpresaAcual();
 
-				TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == EmpresaActual).FirstOrDefault();
-				short IntCostoxLote = datos_empresa.IntCostoLote;
-				short IntCostoxBodega = datos_empresa.IntCostoBodega;
+				if (datos_empresa.Rows.Count > 0)
+				{
+					IntCostoxLote = Convert.ToInt16(datos_empresa.Rows[0]["IntCostoLote"]);
+					IntCostoxBodega = Convert.ToInt16(datos_empresa.Rows[0]["IntCostoBodega"]);
+				}
 
 				try
 				{
@@ -881,10 +902,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				catch (Exception ex)
 				{
 				}
-
-				Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
-
-				string Strsql = "SELECT * FROM QrySaldosInvP" + usuario_vista + " Where IntEmpresa=" + EmpresaActual + " and IntAno=" + AgnoActual + " and IntPeriodo=" + PeriodoActual + " and StrProducto='" + PStrProducto + "'";
+								
+				Strsql = " SELECT IntValorFinal" + Environment.NewLine;
+				Strsql += "From QrySaldosInvP" + usuario_vista + " as TblSaldosInv" + Environment.NewLine;
+				Strsql += "Where intempresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "AND intano = " + AgnoActual + Environment.NewLine;
+				Strsql += "And intperiodo = " + PeriodoActual + Environment.NewLine;
+				Strsql += "And StrProducto = '" + PStrProducto + "'" + Environment.NewLine;
 
 				if (PStrBodega != "" & IntCostoxBodega == 1)
 					Strsql += "And intbodega = '" + PStrBodega + "'" + Environment.NewLine;
@@ -892,17 +916,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				if (IntCostoxLote == 1)
 					Strsql += "And StrLote = '" + PStrLote + "'" + Environment.NewLine;
 
-				DataTable dt_saldosinv = new DataTable();
-				dt_saldosinv = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
-
-				decimal valor_final = 0;
-
-				if (dt_saldosinv.Rows.Count > 0)
-				{
-					valor_final = Convert.ToDecimal(dt_saldosinv.Rows[0]["IntValorFinal"]);
-				}
-
-				return valor_final;
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
 			}
 			catch (Exception exception)
 			{
@@ -939,38 +953,38 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public decimal GetProductoPrecio(string PStrBodega, string PstrTercero, string PstrProducto, int Lista, DateTime PdatFecha, string PVinculado)
 		{
-			decimal VPrecio, PListaPrecio;
-
-			TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
-
-			short EnsambleRecalculaPrecio = datos_empresa.IntEnsambleRecalculaPrecio;
-
-			if (Lista == 0)
-				Lista = Convert.ToInt32(GetListaPrecioProducto(PStrBodega, PstrTercero, PstrProducto, PVinculado));
-
-			PListaPrecio = Lista;
-
-			TblEnsamble Ensamble = context.TblEnsamble.Where(t => t.StrProductoPPal.Equals(PstrProducto)).FirstOrDefault();
-
-			// se valida si el producto tiene ensamble y recalcula el precio de venta
-			if (Ensamble != null & EnsambleRecalculaPrecio == 1)
-				VPrecio = GetProductoEnsamblePrecio(PstrProducto, Lista);
-			else
+			try
 			{
-				VPrecio = GetTerceroProductoCampo(1, PstrTercero, PstrProducto, PVinculado);
-				// valida si el precio es cero para consukltar el precio por bodega
-				if (VPrecio == 0)
-					VPrecio = GetPrecioXBodega(1, PstrTercero, PstrProducto, PStrBodega, Lista);
+				decimal VPrecio, PListaPrecio;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-				TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PstrProducto)).FirstOrDefault();
+				byte EnsambleRecalculaPrecio = Cl_FuncionesBD.GetEmpresaCampoByte("IntCapturaTotal", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
 
-				var propiedad = typeof(TblProductos).GetProperty($"IntPrecio{Lista}");
+				if (Lista == 0)
+					Lista = Convert.ToInt32(GetListaPrecioProducto(PStrBodega, PstrTercero, PstrProducto, PVinculado));
 
-				// si el precio es cero trae la lista de precio del producto
-				if (VPrecio == 0)
-					VPrecio = Convert.ToDecimal(propiedad.GetValue(Producto));
+				PListaPrecio = Lista;
+
+				// se valida si el producto tiene ensamble y recalcula el precio de venta
+				if (TieneEnsambleProducto(PstrProducto) & EnsambleRecalculaPrecio == 1)
+					VPrecio = GetProductoEnsamblePrecio(PstrProducto, Lista);
+				else
+				{
+					VPrecio = GetTerceroProductoCampo(1, PstrTercero, PstrProducto, PVinculado);
+					// valida si el precio es cero para consukltar el precio por bodega
+					if (VPrecio == 0)
+						VPrecio = GetPrecioXBodega(1, PstrTercero, PstrProducto, PStrBodega, Lista);
+
+					// si el precio es cero trae la lista de precio del producto
+					if (VPrecio == 0)
+						VPrecio = GetProductoPrecioProducto(PstrProducto, (short)Lista);
+				}
+				return VPrecio;
 			}
-			return VPrecio;
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
 		}
 
 		public decimal GetListaPrecioProducto(string PStrBodega, string PstrTercero, string PstrProducto, string PVinculado)
@@ -987,21 +1001,11 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			// consulta la lista de precios asociada a la bodega
 			if (Lista == 0)
-			{
-				TblBodegas bodega = context.TblBodegas.Where(t => t.IntIdBodega.Equals(PStrBodega)).FirstOrDefault();
-				Lista = (bodega.IntListaPrecio.HasValue) ? bodega.IntListaPrecio.Value : 1;
-			}
+				Lista = GetBodegaListaPrecio(PStrBodega);
 
 			// consulta la lista de precios asociada el tipo de tercero
 			if (Lista == 0)
-			{
-				var resultado = (from item in context.TblTiposTercero
-								 join tercero in context.TblTerceros on item.IntIdTipoTercero equals tercero.IntTipoTercero
-								 where tercero.StrIdTercero.Equals(PstrTercero)
-								 select item).FirstOrDefault();
-
-				Lista = Convert.ToInt32(resultado.IntPrecio);
-			}
+				Lista = GetTerceroListaPrecio(PstrTercero);
 
 			// si no encuentra ninguna lista toma la lista de precios 1
 			if (Lista == 0)
@@ -1019,8 +1023,14 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				string Linea = "";
 				string Grupo = "";
 
-				Linea = GetProductoCampoString(PProducto, "StrLinea");
-				Grupo = GetProductoCampoString(PProducto, "StrGrupo");
+				DataTable datos_producto = new DataTable();
+				datos_producto = GetTablaProductos(PProducto);
+
+				if (datos_producto.Rows.Count > 0)
+				{
+					Linea = datos_producto.Rows[0]["StrLinea"].ToString();
+					Grupo = datos_producto.Rows[0]["StrGrupo"].ToString();
+				}
 
 				string strsql = string.Empty;
 
@@ -1071,37 +1081,38 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public decimal GetPrecioXBodega(byte PTipo, string PStrTercero, string PStrProducto, string PstrBodega, int Lista = 0)
 		{
+			string Strsql = "";
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			switch (PTipo)
+			{
+				case 1:
+					{
+						Strsql = "select IntValorUnitario" + Environment.NewLine;
+						break;
+					}
+				case 2:
+					{
+						Strsql = "select IntListaPrecios " + Environment.NewLine;
+						break;
+					}
+			}
+
+			Strsql += "from TblPreciosXBodegas" + Environment.NewLine;
+			Strsql += "INNER JOIN TblTiposTercero ON  TblPreciosXBodegas.IntTipoTercero = TblTiposTercero.IntIdTipoTercero  " + Environment.NewLine;
+			Strsql += "INNER JOIN TblTerceros ON TblTiposTercero.IntIdTipoTercero = TblTerceros.IntTipoTercero  " + Environment.NewLine;
+			Strsql += "where IntBodega = '" + PstrBodega + "'" + Environment.NewLine;
+			Strsql += "And StrIdTercero = '" + PStrTercero + "'" + Environment.NewLine;
+
+			if (Lista != 0)
+				Strsql += "And IntListaPrecios = " + Lista + Environment.NewLine;
+
+			Strsql += "And (StrProducto = '" + PStrProducto + "'" + Environment.NewLine;
+			Strsql += "Or StrProducto = '*')" + Environment.NewLine;
+
 			try
 			{
-				decimal ValorCampo = 0;
-
-				var resultado = (from item in context.TblPreciosXBodegas
-								 join tipoTercero in context.TblTiposTercero on item.IntTipoTercero equals tipoTercero.IntIdTipoTercero
-								 join tercero in context.TblTerceros on tipoTercero.IntIdTipoTercero equals tercero.IntTipoTercero
-								 where item.IntBodega.Equals(PstrBodega)
-								 && tercero.StrIdTercero.Equals(PStrTercero)
-								 && (Lista == 0 || item.IntListaPrecios == Lista)
-								 && (item.StrProducto == PStrProducto || item.StrProducto == "*")
-								 select item).FirstOrDefault();
-
-				if (resultado != null)
-				{
-					switch (PTipo)
-					{
-						case 1:
-							{
-								ValorCampo = resultado.IntValorUnitario;
-								break;
-							}
-						case 2:
-							{
-								ValorCampo = resultado.IntListaPrecios;
-								break;
-							}
-					}
-				}
-
-				return ValorCampo;
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
 			}
 			catch (Exception exception)
 			{
@@ -1113,26 +1124,34 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
+				string Strsql;
+				DataTable Lector;
 				decimal PrTotal = 0;
-				decimal Cantidad;
-				decimal Precio;
+				decimal Cantidad = 0;
+				decimal Precio = 0;
 
-				var propiedad = typeof(TblProductos).GetProperty($"IntPrecio{PbytListaPrecio}");
+				Strsql = "SELECT TblProductos.StrIdProducto as Producto" + Environment.NewLine;
+				Strsql += ",TblEnsamble.IntCantidad as Cantidad" + Environment.NewLine;
+				Strsql += ",TblProductos.IntPrecio" + PbytListaPrecio + " as Precio " + Environment.NewLine;
+				Strsql += "FROM TblProductos INNER JOIN TblEnsamble ON TblProductos.StrIdProducto = TblEnsamble.StrProductoSecundario" + Environment.NewLine;
+				Strsql += "WHERE TblEnsamble.StrProductoPPal='" + PstrProducto + "'" + Environment.NewLine;
 
-				var resultado = (from item in context.TblProductos
-								 join ensamble in context.TblEnsamble on item.StrIdProducto equals ensamble.StrProductoSecundario
-								 where ensamble.StrProductoPPal.Equals(PstrProducto)
-								 select new
-								 {
-									 item.StrIdProducto,
-									 ensamble.IntCantidad,
-									 Precio = (decimal)propiedad.GetValue(item)
-								 }).ToList();
+				DataTable dt = new DataTable();
+				var Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+				dt = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables["TB1"];
 
-				Cantidad = Convert.ToDecimal(resultado.Sum(x => x.IntCantidad));
-				Precio = Convert.ToDecimal(resultado.Sum(x => x.Precio));
-				PrTotal = PrTotal + (Cantidad * Precio);
+				Lector = new DataTable();
+				Lector = Cmd.SelectSql(Strsql);
 
+				int J;
+				J = 0;
+
+				for (J = 0; J <= Lector.Rows.Count - 1; J++)
+				{
+					Cantidad = Convert.ToDecimal(Lector.Rows[J]["Cantidad"]);
+					Precio = Convert.ToDecimal(Lector.Rows[J]["Precio"]);
+					PrTotal = PrTotal + (Cantidad * Precio);
+				}
 				return PrTotal;
 			}
 			catch (Exception exception)
@@ -1143,22 +1162,35 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public decimal GetProductoPrecioXCantidad(string PProducto, decimal PintCantidad)
 		{
+			decimal Precio = 0;
+			string Strsql;
+
+			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
 			try
 			{
-				decimal Precio = 0;
+				Strsql = "Select IntCantidad As CantidadRango" + Environment.NewLine;
+				Strsql += ",IntValorUnitario As ValorUnitario" + Environment.NewLine;
+				Strsql += ",IntListaPrecios As Lista" + Environment.NewLine;
+				Strsql += "From TblRangosPrecio" + Environment.NewLine;
+				Strsql += "Where StrProducto = '" + PProducto + "'" + Environment.NewLine;
+				Strsql += "ORDER BY IntCantidad" + Environment.NewLine;
 
-				List<TblRangosPrecio> RangoPrecios = context.TblRangosPrecio.Where(t => t.StrProducto.Equals(PProducto)).OrderBy(x => x.IntCantidad).ToList();
+				DataTable dt = new DataTable();
+				var CMD = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+				dt = CMD.SelectSqlDataSet(Strsql, "TB1").Tables["TB1"];
 
-				foreach (TblRangosPrecio item in RangoPrecios)
+				for (int i = 0; i <= dt.Rows.Count - 1; i++)
 				{
-					if (PintCantidad <= item.IntCantidad)
+					// Se valida si la cantidad  es menor a la del rango , si es asi se busca el precio
+					if (PintCantidad <= Convert.ToDecimal(dt.Rows[i]["CantidadRango"]))
 					{
-						Precio = item.IntValorUnitario;
+						Precio = Convert.ToDecimal(dt.Rows[i]["ValorUnitario"]);
 
 						// si  no hay precio busca el precio segun la lista de precio
 						if (Precio == 0)
 						{
-							Precio = GetProductoPrecioProducto(PProducto, item.IntListaPrecios);
+							Precio = GetProductoPrecioProducto(PProducto, Convert.ToInt16(dt.Rows[i]["Lista"]));
 							if (Precio == 0)
 								Precio = GetProductoPrecioProducto(PProducto, 1);
 						}
@@ -1174,7 +1206,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			catch (Exception ex)
 			{
 				throw new ApplicationException(ex.Message, ex.InnerException);
-			}
+			}	
 		}
 
 		public decimal GetProductoPrecioXLote(string PProducto, string PstrLote, string PstrTalla, string PstrColor)
@@ -3145,7 +3177,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 		}
 
-		public double GetProductoCampoDouble(string PProducto, string PCampo)
+		public decimal GetProductoCampoDecimal(string PProducto, string PCampo)
 		{
 			string Strsql;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
@@ -3155,7 +3187,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			Strsql += "where StrIdProducto = '" + PProducto + "'" + Environment.NewLine;
 			try
 			{
-				return Convert.ToDouble(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
 			}
 			catch (Exception ex)
 			{
@@ -3260,25 +3292,32 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public decimal[] HallaPorcentajeDescuentoAplicar(string PstrTercero, string PVinculado, string PstrProducto, string PstrTansaccion, decimal PPorDescuentoDoc, decimal PPorDescuentoDet, string PBodega = "", decimal PListaPrecio = 0)
 		{
-			byte AplicacionDes;
-			byte Prioridad1;
-			byte Prioridad2;
-			byte Prioridad3;
+			byte AplicacionDes = 0;
+			byte Prioridad1 = 0;
+			byte Prioridad2 = 0;
+			byte Prioridad3 = 0;
 			int[] Prioridad = new int[0];
 			decimal[] Descuento = new decimal[0];
 			int Elementos;
-			int PlazoDsctoFin;
+			int PlazoDsctoFin = 0;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
 			try
 			{
 				short codigo_empresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
-				AplicacionDes = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoAplicacion", codigo_empresa, conexion_sql);
-				Prioridad1 = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoPrioridad1", codigo_empresa, conexion_sql);
-				Prioridad2 = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoPrioridad2", codigo_empresa, conexion_sql);
-				Prioridad3 = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoPrioridad3", codigo_empresa, conexion_sql);
-				PlazoDsctoFin = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntPlazoDesFinanciero", codigo_empresa, conexion_sql);
+				DataTable datos_transacciones = new DataTable();
+				datos_transacciones = GetTablaTransacciones(PstrTansaccion);
+
+				if (datos_transacciones.Rows.Count > 0)
+				{
+					AplicacionDes = Convert.ToByte(datos_transacciones.Rows[0]["IntDescuentoAplicacion"]);
+					Prioridad1 = Convert.ToByte(datos_transacciones.Rows[0]["IntDescuentoPrioridad1"]);
+					Prioridad2 = Convert.ToByte(datos_transacciones.Rows[0]["IntDescuentoPrioridad2"]);
+					Prioridad3 = Convert.ToByte(datos_transacciones.Rows[0]["IntDescuentoPrioridad3"]);
+					PlazoDsctoFin = Convert.ToByte(datos_transacciones.Rows[0]["IntPlazoDesFinanciero"]);
+				}
+
 				Elementos = -1;
 
 				if (Prioridad1 > 0)
@@ -3346,7 +3385,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 									if (PListaPrecio == 0)
 										PListaPrecio = Convert.ToInt32(GetListaPrecioProducto(PBodega, PstrTercero, PstrProducto, PVinculado));
 
-									Descuento[j] = Convert.ToDecimal(GetProductoCampoDouble(PstrProducto, "IntPorDesc" + PListaPrecio));
+									Descuento[j] = Convert.ToDecimal(GetProductoCampoDecimal(PstrProducto, "IntPorDesc" + PListaPrecio));
 								}
 								else
 									Descuento[j] = Convert.ToDecimal(GetProductoDescuento(PstrProducto, true, true));
@@ -3429,10 +3468,10 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 		}
 
-		public double GetProductoDescuento(string PStrProducto, bool PBGru, bool PBLin)
+		public decimal GetProductoDescuento(string PStrProducto, bool PBGru, bool PBLin)
 		{
 			string Strsql;
-			double Descuento;
+			decimal Descuento;
 			string StrGrupo;
 			string StrLinea;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
@@ -3442,7 +3481,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			Strsql += "Where StrIdProducto = '" + PStrProducto + "'" + Environment.NewLine;
 			try
 			{
-				Descuento = Convert.ToDouble(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+				Descuento = Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
 			}
 			catch (Exception ex)
 			{
@@ -3454,14 +3493,14 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				if (PBGru)
 				{
 					StrGrupo = GetProductoCampoString(PStrProducto, "StrGrupo");
-					Descuento = GetGrupoCampoDouble(StrGrupo, "intDescuento");
+					Descuento = GetGrupoCampoDecimal(StrGrupo, "IntDescuento");
 				}
 				if (Descuento == 0)
 				{
 					if (PBLin)
 					{
 						StrLinea = GetProductoCampoString(PStrProducto, "StrLinea");
-						Descuento = GetLineaCampoDouble(StrLinea, "intDescuento");
+						Descuento = GetLineaCampoDecimal(StrLinea, "IntDescuento");
 					}
 				}
 			}
@@ -3469,7 +3508,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			return Descuento;
 		}
 
-		public double GetGrupoCampoDouble(string PCodigo, string PCampo)
+		public decimal GetGrupoCampoDecimal(string PCodigo, string PCampo)
 		{
 			string Strsql;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
@@ -3479,7 +3518,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			Strsql += "Where StrIdGrupo = '" + PCodigo + "'" + Environment.NewLine;
 			try
 			{
-				return Convert.ToDouble(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
 			}
 			catch (Exception ex)
 			{
@@ -3487,7 +3526,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 		}
 
-		public double GetLineaCampoDouble(string PStrLinea, string PstrCampo)
+		public decimal GetLineaCampoDecimal(string PStrLinea, string PstrCampo)
 		{
 			string Strsql;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
@@ -3498,7 +3537,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			try
 			{
-				return Convert.ToDouble(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
 			}
 			catch (Exception ex)
 			{
@@ -3506,7 +3545,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 		}
 
-		public double GetLoteCampoDouble(string Plote, string PProducto, string PCampo)
+		public decimal GetLoteCampoDecimal(string Plote, string PProducto, string PCampo)
 		{
 			string Strsql;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
@@ -3518,7 +3557,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			try
 			{
-				return Convert.ToDouble(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
 			}
 			catch (Exception ex)
 			{
@@ -3526,16 +3565,16 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 		}
 
-		public double GetProductoDescuentoMaximo(string PstrTansaccion, string PStrProducto, string PStrLote)
+		public decimal GetProductoDescuentoMaximo(string PstrTansaccion, string PStrProducto, string PStrLote)
 		{
-			double DescuentoMax = 0;
+			decimal DescuentoMax = 0;
 			string StrGrupo;
 			string StrLinea;
 			int i = 0;
-			byte Prioridad1;
-			byte Prioridad2;
-			byte Prioridad3;
-			byte Prioridad4;
+			byte Prioridad1 = 0;
+			byte Prioridad2 = 0;
+			byte Prioridad3 = 0;
+			byte Prioridad4 = 0;
 			int[] Prioridad = new int[0];
 			int Elementos;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
@@ -3543,10 +3582,16 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			try
 			{
-				Prioridad1 = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad1", codigo_empresa, conexion_sql);
-				Prioridad2 = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad2", codigo_empresa, conexion_sql);
-				Prioridad3 = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad3", codigo_empresa, conexion_sql);
-				Prioridad4 = Cl_FuncionesBD.GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad4", codigo_empresa, conexion_sql);
+				DataTable datos_transacciones = new DataTable();
+				datos_transacciones = GetTablaTransacciones(PstrTansaccion);
+
+				if (datos_transacciones.Rows.Count > 0)
+				{
+					Prioridad1 = Convert.ToByte(datos_transacciones.Rows[0]["IntDescMaxPrioridad1"]);
+					Prioridad2 = Convert.ToByte(datos_transacciones.Rows[0]["IntDescMaxPrioridad2"]);
+					Prioridad3 = Convert.ToByte(datos_transacciones.Rows[0]["IntDescMaxPrioridad3"]);
+					Prioridad4 = Convert.ToByte(datos_transacciones.Rows[0]["IntDescMaxPrioridad4"]);
+				}
 
 				Elementos = -1;
 
@@ -3596,49 +3641,49 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 					{
 						case 1:
 							{
-								DescuentoMax = GetLoteCampoDouble(PStrLote, PStrProducto, "intDescuentoMax");
+								DescuentoMax = GetLoteCampoDecimal(PStrLote, PStrProducto, "intDescuentoMax");
 								if (DescuentoMax > 0)
-                                    return DescuentoMax; 
+									return DescuentoMax;
 								break;
 							}
 
 						case 2:
 							{
 								StrLinea = GetProductoCampoString(PStrProducto, "StrLinea");
-								DescuentoMax = GetLineaCampoDouble(StrLinea, "intDescuentoMax");
+								DescuentoMax = GetLineaCampoDecimal(StrLinea, "intDescuentoMax");
 								if (DescuentoMax > 0)
-                                    return DescuentoMax; 
+									return DescuentoMax;
 								break;
 							}
 
 						case 3:
 							{
 								StrGrupo = GetProductoCampoString(PStrProducto, "StrGrupo");
-								DescuentoMax = GetGrupoCampoDouble(StrGrupo, "intDescuentoMax");
+								DescuentoMax = GetGrupoCampoDecimal(StrGrupo, "IntDescuentoMax");
 								if (DescuentoMax > 0)
-                                    return DescuentoMax; 
+									return DescuentoMax;
 								break;
 							}
 
 						case 4:
 							{
-								DescuentoMax = GetProductoCampoDouble(PStrProducto, "intDescuentoMax");
+								DescuentoMax = GetProductoCampoDecimal(PStrProducto, "IntDescuentoMax");
 								if (DescuentoMax > 0)
-                                    return DescuentoMax; 
+									return DescuentoMax;
 								break;
 							}
 
 						default:
 							{
 								DescuentoMax = 0;
-                                return DescuentoMax;
+								return DescuentoMax;
 							}
 					}
-                }
-                return DescuentoMax;
+				}
+				return DescuentoMax;
 
-            }
-            catch (Exception ex)
+			}
+			catch (Exception ex)
 			{
 				return 0;
 			}
@@ -5571,12 +5616,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			Cl_EjecutarSQL cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
 
-			TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PProducto)).FirstOrDefault();
+			DataTable datos_producto = new DataTable();
+			datos_producto = GetTablaProductos(PProducto);
 
-			if (Producto != null)
+			if (datos_producto.Rows.Count > 0)
 			{
-				Linea = Producto.StrLinea;
-				Grupo = Producto.StrGrupo;
+				Linea = datos_producto.Rows[0]["StrLinea"].ToString();
+				Grupo = datos_producto.Rows[0]["StrGrupo"].ToString();
 			}
 
 			Strsql = "select IntValorTotal as Valor,IntCantidad as Puntos" + Environment.NewLine;
@@ -5612,12 +5658,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-			TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PProducto)).FirstOrDefault();
+			DataTable datos_producto = new DataTable();
+			datos_producto = GetTablaProductos(PProducto);
 
-			if (Producto != null)
+			if (datos_producto.Rows.Count > 0)
 			{
-				Linea = Producto.StrLinea;
-				Grupo = Producto.StrGrupo;
+				Linea = datos_producto.Rows[0]["StrLinea"].ToString();
+				Grupo = datos_producto.Rows[0]["StrGrupo"].ToString();
 			}
 
 			switch (PTipo)
@@ -5748,6 +5795,153 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			catch (Exception ex)
 			{
 				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+		public decimal GetProductoUltimoCosto(string StrCodProducto)
+		{
+			try
+			{
+				string Strsql;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				Strsql = "select IntUltimocosto  from tblProductos " + Environment.NewLine;
+				Strsql += "where StridProducto = '" + StrCodProducto + "'" + Environment.NewLine;
+				Strsql += "And intkardex = 1" + Environment.NewLine;
+
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public int GetBodegaListaPrecio(string PBodega)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Strsql = "SELECT IntListaPrecio" + Environment.NewLine;
+			Strsql += "FROM TblBodegas " + Environment.NewLine;
+			Strsql += "Where IntIdBodega = '" + PBodega + "'" + Environment.NewLine;
+			try
+			{
+				return Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public int GetTerceroListaPrecio(string PTercero)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Strsql = "SELECT TblTiposTercero.IntPrecio " + Environment.NewLine;
+			Strsql += "FROM TblTiposTercero " + Environment.NewLine;
+			Strsql += "INNER JOIN TblTerceros ON TblTiposTercero.IntIdTipoTercero = TblTerceros.IntTipoTercero " + Environment.NewLine;
+			Strsql += "Where TblTerceros.StrIdTercero = '" + PTercero + "'" + Environment.NewLine;
+			try
+			{
+				return Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+				//return 0;
+			}
+		}
+
+		public bool TieneEnsambleProducto(string PstrProducto)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Strsql = "SELECT TblEnsamble.StrProductoPPal";
+			Strsql = Strsql + " From TblEnsamble";
+			Strsql = Strsql + " WHERE TblEnsamble.StrProductoPPal = '" + PstrProducto + "'";
+			try
+			{
+				return Convert.ToBoolean(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public DataTable GetTablaTransacciones(string StrTransaccion)
+		{
+			try
+			{
+				string Strsql;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				Strsql = "SELECT *" + Environment.NewLine;
+				Strsql += "FROM tblTransacciones" + Environment.NewLine;
+				Strsql += "Where IntIdTransaccion='" + StrTransaccion + "' AND IntEmpresa= " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+
+				Cl_EjecutarSQL Cmd;
+				Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+				DataTable Lector = new DataTable();
+				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+
+				return Lector;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public DataTable GetTablaEmpresaAcual()
+		{
+			try
+			{
+				string Strsql;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				Strsql = "SELECT *" + Environment.NewLine;
+				Strsql += "FROM TblEmpresas" + Environment.NewLine;
+				Strsql += "Where IntIdEmpresa= " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+
+				Cl_EjecutarSQL Cmd;
+				Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+				DataTable Lector = new DataTable();
+				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+
+				return Lector;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public DataTable GetTablaProductos(string StrProducto)
+		{
+			try
+			{
+				string Strsql;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				Strsql = "SELECT *" + Environment.NewLine;
+				Strsql += "FROM TblProductos" + Environment.NewLine;
+				Strsql += "Where StrIdProducto='" + StrProducto + "'" + Environment.NewLine;
+
+				Cl_EjecutarSQL Cmd;
+				Cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+				DataTable Lector = new DataTable();
+				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+
+				return Lector;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
 
