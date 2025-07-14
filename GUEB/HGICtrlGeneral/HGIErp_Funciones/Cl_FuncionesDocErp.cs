@@ -1,6 +1,9 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
+using System.Data;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -252,14 +255,24 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
-				TblTransacciones Transaccion = context.TblTransacciones.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntIdTransaccion.Equals(PTransaccion)).FirstOrDefault();
-				TblProductos Productos = context.TblProductos.Where(t => t.StrIdProducto.Equals(PstrProducto)).FirstOrDefault();
-				Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-				string PstrUnidad = Productos.StrUnidad;
-				short GintCapturaTotal = Transaccion.IntCapturaTotal;
-				short IntValorUnitarioTr = Transaccion.IntPrecioUnitario;
-				bool GBolIvaIncluido = Convert.ToBoolean(Transaccion.IntIvaIncluido);
+				DataTable datos_transacciones = new DataTable();
+				Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+				datos_transacciones = ctrl_erp.GetTablaTransacciones(PTransaccion);
+
+				string PstrUnidad = ctrl_erp.GetProductoCampoString(PstrProducto, "StrUnidad");
+
+				short GintCapturaTotal = 0, IntValorUnitarioTr = 0, IntOrigenPrecioUnitario = 0;
+				bool GBolIvaIncluido = false;
+
+				if (datos_transacciones.Rows.Count > 0)
+				{
+					GintCapturaTotal = Convert.ToInt16(datos_transacciones.Rows[0]["IntCapturaTotal"]);
+					IntValorUnitarioTr = Convert.ToInt16(datos_transacciones.Rows[0]["IntPrecioUnitario"]);
+					GBolIvaIncluido = Convert.ToBoolean(datos_transacciones.Rows[0]["IntIvaIncluido"]);
+					IntOrigenPrecioUnitario = Convert.ToInt16(datos_transacciones.Rows[0]["IntOrigenPrecioUnitario"]);
+				}
 
 				if (GintCapturaTotal == 0)
 				{
@@ -274,7 +287,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 						case 6:
 						case 8:
 							{
-								switch (Transaccion.IntOrigenPrecioUnitario)
+								switch (IntOrigenPrecioUnitario)
 								{
 									case 0:
 										{
@@ -294,16 +307,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 										}
 								}
-
 								break;
 							}
-
 						case 2:
 						case 4:
 							{
 								return ctrl_erp.GetInventarioCosto(PstrProducto, PstrLote, PstrBodega, PTransaccion, false);
 							}
-
 						case 5:
 							{
 								return PrecioPorcentaje(PstrTercero, PVinculado, PstrProducto, PstrLote, PdatFecha, PstrBodega, GBolIvaIncluido, PTransaccion);
@@ -321,60 +331,42 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public decimal GetProductoPrecioMenudeo(string PstrBodega, string PstrTercero, string PVinculado, string PstrProducto, DateTime PdatFecha, string PUnidad)
 		{
-			int Lista = 0;
-			decimal VPrecio;
-
-			Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
-			TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
-
-			short EnsambleRecalculaPrecio = datos_empresa.IntEnsambleRecalculaPrecio;
-
-			Lista = Convert.ToInt32(ctrl_erp.GetTerceroProductoCampo(2, PstrTercero, PstrProducto, PVinculado));
-
-			if (Lista == 0)
+			try
 			{
+				decimal Lista = 0;
+				decimal VPrecio;
+				Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-				var resultado = (from item in context.TblTiposTercero
-								 join tercero in context.TblTerceros on item.IntIdTipoTercero equals tercero.IntTipoTercero
-								 where tercero.StrIdTercero.Equals(PstrTercero)
-								 select item).FirstOrDefault();
+				byte EnsambleRecalculaPrecio = Cl_FuncionesBD.GetEmpresaCampoByte("IntEnsambleRecalculaPrecio", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
 
-				Lista = (int)resultado.IntPrecio;
+				Lista = ctrl_erp.GetTerceroProductoCampo(2, PstrTercero, PstrProducto, PVinculado);
+
+				if (Lista == 0)
+					Lista = ctrl_erp.GetTerceroListaPrecio(PstrTercero);
+
+				if (Lista == 0)
+					Lista = ctrl_erp.GetBodegaListaPrecio(PstrBodega);
+
+				if (Lista == 0)
+					Lista = 1;
+
+				if (ctrl_erp.TieneEnsambleProducto(PstrProducto) & EnsambleRecalculaPrecio == 1)
+					VPrecio = GetProductoEnsamblePrecio(PstrProducto, (int)Lista);
+				else
+					VPrecio = GetTerceroProductoPrecio(PstrTercero, PstrProducto);
+
+				if (VPrecio == 0)
+					VPrecio = ctrl_erp.GetProductoPrecioProducto(PstrProducto, (short)Lista);
+
+				return VPrecio;
 			}
-
-			if (Lista == 0)
+			catch (Exception exception)
 			{
-				TblBodegas Bodega = context.TblBodegas.Where(t => t.IntIdBodega.Equals(PstrBodega)).FirstOrDefault();
-				Lista = (Bodega.IntListaPrecio.HasValue) ? Bodega.IntListaPrecio.Value : 1;
+				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
-
-			if (Lista == 0)
-				Lista = 1;
-
-			TblEnsamble Ensamble = context.TblEnsamble.Where(t => t.StrProductoPPal.Equals(PstrProducto)).FirstOrDefault();
-
-			if (Ensamble != null & EnsambleRecalculaPrecio == 1)
-				VPrecio = GetProductoEnsamblePrecio(PstrProducto, Lista);
-			else
-			{
-				TblProductosTercero ProductoTercero = context.TblProductosTercero.Where(t => t.StrTercero.Equals(PstrTercero) && t.StrProducto.Equals(PstrProducto)).FirstOrDefault();
-				VPrecio = (ProductoTercero.IntPrecio.HasValue) ? ProductoTercero.IntPrecio.Value : 0;
-			}
-
-			if (VPrecio == 0)
-			{
-				var propiedad = typeof(TblProductos).GetProperty($"IntPrecio{Lista}");
-
-				var resultado = (from item in context.TblPresentacion
-								 where item.StrProducto == PstrProducto
-									   && (string.IsNullOrEmpty(PUnidad) || item.StrUnidad == PUnidad)
-								 select new { Precio = (double)propiedad.GetValue(item) }).FirstOrDefault();
-
-				VPrecio = Convert.ToDecimal(resultado.Precio);
-			}
-
-			return VPrecio;
 		}
+
 
 		public decimal GetProductoEnsamblePrecio(string PstrProducto, int PbytListaPrecio)
 		{
@@ -415,57 +407,40 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public decimal PrecioPorcentaje(string PstrTercero, string PVinculado, string PstrProducto, string PstrLote, DateTime PdatFecha, string PstrBodega, bool GBolIvaIncluido, string PTransaccion)
 		{
-			decimal IntPorcentaje;
+			decimal IntPorcentaje = 0;
 			decimal IntPrecioPorcentaje = 0;
-			Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
 
-			TblEmpresas Empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
-			short IntFormaCosteo = Empresa.IntFormaCosteo;
+			byte IntFormaCosteo = Cl_VariablesGlobales.IntFormaCosteo;
 
-			TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PstrProducto)).FirstOrDefault();
-			TblImpuesto1 Impuesto1 = context.TblImpuesto1.Where(t => t.IntIdCodigo.Equals(Producto.IntImpuesto1)).FirstOrDefault();
-
-			var resultado_iva = (from iva in context.TblIvas
-								 join producto in context.TblProductos on iva.IntIdIva equals producto.IntIva
-								 where producto.StrIdProducto == PstrProducto
-								 let tercero = context.TblTerceros.FirstOrDefault(t => t.StrIdTercero == PstrTercero)
-								 where tercero != null
-								 select new
-								 {
-									 Valor = tercero.IntContratoEstabilidad == 0 ? iva.intValor : iva.intValor2
-								 }).FirstOrDefault();
+			Cl_FuncionesBDErp cl_funciones_bd = new Cl_FuncionesBDErp(autenticacion);
 
 			if (IntFormaCosteo == 0)
 			{
-				IntPorcentaje = (Producto.IntPorcentaje) + 1;
+				IntPorcentaje = (cl_funciones_bd.GetProductoCampoDecimal(PstrProducto, "IntPorcentaje")) + 1;
 
 				if (IntPorcentaje == 1)
-					ctrl_erp.GetProductoPrecio(PstrBodega, PstrTercero, PstrProducto, 0, PdatFecha, PVinculado);
+					cl_funciones_bd.GetProductoPrecio(PstrBodega, PstrTercero, PstrProducto, 0, PdatFecha, PVinculado);
 				else
 				{
-					// DgrDetalle.Columns(GistrVrUnitario).Text = ValN(ProductoUltimoCosto(DgrDetalle.Columns(GistrProducto).Text)) * IntPorcentaje
-					if (PstrBodega.Length > 0)
-						IntPrecioPorcentaje = ctrl_erp.GetInventarioCosto(PstrProducto, PstrLote, PstrBodega, PTransaccion, false) * IntPorcentaje;
-					/*else
-						AMTR IntPrecioPorcentaje = ctrl_erp.GetProductoUltimoCosto(PstrProducto, obj_variables_globales) * IntPorcentaje;*/
-
+					if (string.IsNullOrWhiteSpace(PstrBodega))
+						IntPrecioPorcentaje = cl_funciones_bd.GetInventarioCosto(PstrProducto, PstrLote, PstrBodega, PTransaccion, false) * IntPorcentaje;
+					else
+						IntPrecioPorcentaje = cl_funciones_bd.GetProductoUltimoCosto(PstrProducto) * IntPorcentaje;
 					if (GBolIvaIncluido)
-					{
-						IntPrecioPorcentaje = IntPrecioPorcentaje + (IntPrecioPorcentaje * (((resultado_iva.Valor.HasValue) ? resultado_iva.Valor.Value : 0) + Impuesto1.intValor));
-					}
+						IntPrecioPorcentaje = IntPrecioPorcentaje + (IntPrecioPorcentaje * (cl_funciones_bd.ProductoIva(PstrProducto, PstrTercero) + cl_funciones_bd.ProductoImpuesto1(PstrProducto)));
 				}
 			}
 			else
 			{
-				IntPorcentaje = 1 - Producto.IntPorcentaje;
-
+				IntPorcentaje = 1 - (cl_funciones_bd.GetProductoCampoDecimal(PstrProducto, "IntPorcentaje"));
 				if (IntPorcentaje == 0)
-					ctrl_erp.GetProductoPrecio(PstrBodega, PstrTercero, PstrProducto, 0, PdatFecha, PVinculado);
+					// Call PrecioProducto(PstrProducto, GBytManejaFechas, PdatFecha)
+					cl_funciones_bd.GetProductoPrecio(PstrBodega, PstrTercero, PstrProducto, 0, PdatFecha, PVinculado);
 				else
 				{
-					//AMTR IntPrecioPorcentaje = Cl_FuncionesBD.GetProductoUltimoCosto(PstrProducto, obj_variables_globales) / IntPorcentaje;
+					IntPrecioPorcentaje = cl_funciones_bd.GetProductoUltimoCosto(PstrProducto) / IntPorcentaje;
 					if (GBolIvaIncluido)
-						IntPrecioPorcentaje = IntPrecioPorcentaje + (IntPrecioPorcentaje * (((resultado_iva.Valor.HasValue) ? resultado_iva.Valor.Value : 0) + Impuesto1.intValor));
+						IntPrecioPorcentaje = IntPrecioPorcentaje + (IntPrecioPorcentaje * (cl_funciones_bd.ProductoIva(PstrProducto, PstrTercero) + cl_funciones_bd.ProductoImpuesto1(PstrProducto)));
 				}
 			}
 			return IntPrecioPorcentaje;
@@ -638,12 +613,10 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		}
 
-		public bool ValidaDescuentoMaximo(short GbytValidaDescuento, double PPorcentaje, string PTercero, string PProducto, string PLote, string PTransaccion, ref double DescuentoMaximo)
+		public bool ValidaDescuentoMaximo(short GbytValidaDescuento, decimal PPorcentaje, string PTercero, string PProducto, string PLote, string PTransaccion, ref decimal DescuentoMaximo)
 		{
 			try
 			{
-				DescuentoMaximo = 0;
-
 				if (GbytValidaDescuento == 0)
 					return true;
 				if (PProducto == "0")
@@ -667,6 +640,24 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 		}
 
+		public decimal GetTerceroProductoPrecio(string PstrTercero, string PstrProducto)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Strsql = "select intprecio" + Environment.NewLine;
+			Strsql += "from TblProductosTercero" + Environment.NewLine;
+			Strsql += "where StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
+			Strsql += "And StrProducto = '" + PstrProducto + "'" + Environment.NewLine;
+			try
+			{
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception ex)
+			{
+				return 0;
+			}
+		}
 
 		//public bool CreaDetalleDocumentos(string PTransaccion, long PDocumento, string PProducto, string PStrUnidad, string PLote, string PTalla, string PColor, string PstrDocRefD, string PstrTercero1, decimal PintCantidad, double PintCantidadInv, double PintPrecio1, decimal PstrSerie, decimal PstrSerie1, decimal PstrSerie2, decimal PstrSerie3, decimal PintFactor, DateTime PDatFecha1, DateTime PDatFecha2, string PstrBodega, bool PDescuentoTercero, double PDescuentoU, double PPorDescuento, string PStrDependencia, string PVendedor, string PSucursal, string PCCosto, string PSubCCosto, byte PTipo, double PintValorCosto, string PDescripcion1, bool PActualizaPrecio0, byte PMensaje, ref string PmensajeRet, bool PPedido = false, bool PGratis = false, double PValorBaseImpuesto = 0, double IntValRteFuente = 0, string StrUbicacion = "0", bool ConvierteFE = false, double PintValorMoneda = 1, bool SoloRecalcula = false, string IdSeguridadDet = null, double ValorTotal = 0, double ValorImpuesto2 = 0, short IvaIncluidoDoc = 0)
 		//{
