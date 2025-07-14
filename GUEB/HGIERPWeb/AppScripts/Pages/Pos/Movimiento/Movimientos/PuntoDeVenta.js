@@ -7501,6 +7501,28 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         } else {
             $("#lblPuntoDeVenta_existencia").text("");
         }
+
+        if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
+            if (configuracion_transaccion_puntoventa.det_capturar_costo || configuracion_transaccion_puntoventa.det_mostrar_costo || configuracion_transaccion_puntoventa.det_costo_precio_unitario) {
+                if (Producto != "") {
+                    imagen_de_carga = false;
+                    console.log(lote)
+                    SrvProductos.ConsultarCosto(Producto, txt_hgi_PuntoDeVenta_Bodega, lote).then(function (costo) {
+                        try {
+                            var cantidad_productos = $('#txtPuntoDeVenta_Detalle_Cantidad_1').dxNumberBox("instance").option().value;
+
+                            if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
+                                if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
+                                    $('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: (costo * cantidad_productos) });
+                                }
+                            }
+                        } catch (e) {
+                            console.log("sendRequest: ", e);
+                        }
+                    });
+                }
+            }
+        }
     }
 
     var sendRequest = function (options, n) {

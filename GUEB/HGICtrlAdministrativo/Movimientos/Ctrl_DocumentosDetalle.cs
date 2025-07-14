@@ -332,12 +332,12 @@ namespace HGICtrlAdministrativo.Movimientos
 
                         }
 
-                    objeto.IntValorUnitarioW = 0;
+                    objeto.IntValorUnitarioW = objeto.IntValorCosto;
                     objeto.IntCostoAgregado = 0;
                     objeto.IntSaldoI = 0;
                     objeto.IntSaldoF = saldo - detalle.IntCantidad;
                     objeto.IntVUSaldoI = 0;
-                    objeto.IntVUSaldoF = detalle.IntValorCosto / detalle.IntCantidad;
+                    objeto.IntVUSaldoF = objeto.IntValorCosto / detalle.IntCantidad;
                 }
                 else
                 {

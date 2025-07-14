@@ -50,8 +50,8 @@
         });
     }
     //
-    this.ConsultarCosto = function (codigo_producto, bodega) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarCosto?producto=' + codigo_producto + '&bodega=' + bodega).then(function (response) {
+    this.ConsultarCosto = function (codigo_producto, bodega, lote) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarCosto?producto=' + codigo_producto + '&bodega=' + bodega + '&lote=' + lote).then(function (response) {
             return response.data;
             imagen_de_carga = true;
         }, function (response) {
