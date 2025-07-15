@@ -23,6 +23,15 @@
         });
     }
 
+    this.ObtenerPermisos = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerPermisos').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Ontener todos los Transacciones sin permisos
     this.ObtenerSinPermiso = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Consultar?valida_permiso=false').then(function (response) {

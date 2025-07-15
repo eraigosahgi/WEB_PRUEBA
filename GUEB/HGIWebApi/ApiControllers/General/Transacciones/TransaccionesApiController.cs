@@ -55,9 +55,36 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-		#region Consultar
+        #region Consultar
+        /// <summary>
+        /// Metodos para obtener permisos del usuario autenticado
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Transacciones/ObtenerPermisos")]
+        public HttpResponseMessage ObtenerPermisos()
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
 
-		[JwtAuthentication]
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
+
+                var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion, auth.Periodo_de_gracia);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ObtenerPermiso")]
 		public HttpResponseMessage ObtenerPermiso(string permiso)

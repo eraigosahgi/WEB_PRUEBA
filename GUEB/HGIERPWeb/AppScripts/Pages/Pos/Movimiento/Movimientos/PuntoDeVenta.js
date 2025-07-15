@@ -13931,34 +13931,14 @@ document.addEventListener('keyup', e => {
 }, false);
 
 function toggleFullScreenMode() {
-    //if (document.fullscreenElement == null) {
-    //    $("#divpanelmaster").show();
-    //    $(".navbar.navbar-expand-md.navbar-light").show();
-    //    $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: true });
-    //    $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
-    //} else {
-    //    return;
-    //}
 
-    const alturaPantalla = screen.height;
-    const alturaVentana = window.innerHeight;
-    const diferencia = Math.abs(alturaPantalla - alturaVentana);
-
-    if (diferencia <= 100) {
-        aplicarModoPantallaCompletaVisual();
-    } else if (diferencia == 0) {
-
-        const panelVisible = $("#divpanelmaster").is(":visible");
-        const navbarVisible = $(".navbar.navbar-expand-md.navbar-light").is(":visible");
-
-        if (panelVisible && navbarVisible) {
-            aplicarModoPantallaCompletaVisual();
-        } else {
-            salirPantallaCompleta()
-        }
-
+    if (document.fullscreenElement == null) {
+        $("#divpanelmaster").show();
+        $(".navbar.navbar-expand-md.navbar-light").show();
+        $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: true });
+        $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
     } else {
-        salirPantallaCompleta()
+        return;
     }
 
     ajustarAlturaGridPorModoPantalla();
@@ -13969,25 +13949,6 @@ document.addEventListener("fullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("webkitfullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("mozfullscreenchange", toggleFullScreenMode, false);
 
-function aplicarModoPantallaCompletaVisual() {
-    $("#divpanelmaster").hide();
-    $(".navbar.navbar-expand-md.navbar-light").hide();
-
-    $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: false });
-    $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: true });
-
-    ajustarAlturaGridPorModoPantalla();
-}
-
-function quitarModoPantallaCompletaVisual() {
-    $("#divpanelmaster").show();
-    $(".navbar.navbar-expand-md.navbar-light").show();
-
-    $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: true });
-    $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
-
-    ajustarAlturaGridPorModoPantalla();
-}
 
 window.addEventListener('resize', () => {
     ajustarAlturaGridPorModoPantalla();
