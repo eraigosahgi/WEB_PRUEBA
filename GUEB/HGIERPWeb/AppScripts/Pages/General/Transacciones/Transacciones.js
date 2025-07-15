@@ -512,6 +512,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
+            allowColumnResizing: true,
             keyExpr: "IntIdTransaccion",
             filterRow: {
                 visible: true,
@@ -652,17 +653,18 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
                     dataField: "IntIdTransaccion",
                     caption: "Transacción",
                     dataType: "string",
-                    width: "10%"
+                    width: "auto",
+                    minWidth: 200
                 }, {
                     caption: "Descripción",
                     dataField: "StrDescripcion",
                     dataType: "string",
-                    width: "40%"
+                    minWidth: 200
                 },
                 {
                     caption: "Consecutivo",
                     dataField: "IntManConsecutivo",
-                    width: "20%",
+                    width: 150,
                     alignment: "center",
                     cellTemplate: function (container, options) {
                         Documento_Indice++;
@@ -674,7 +676,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
                 }, {
                     caption: "Activo",
                     dataField: "IntEstado",
-                    width: "20%",
+                    width: 150,
                     alignment: "center",
                     cellTemplate: function (container, options) {
                         Documento_Indice++;

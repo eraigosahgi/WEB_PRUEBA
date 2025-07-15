@@ -128,8 +128,8 @@ app.controller('ConsultaPromocionController', function ConsultaPromocionControll
                     var filtros = [];
 
                     if (TipoConsulta == "Fecha") {
-                        filtros.push(["DatFechaI", ">=", toISODateOnly(FechaInicial)]);
-                        filtros.push(["DatFechaF", "<=", toISODateOnly(FechaFinal)]);
+                        filtros.push(["DatFechaI", ">=", toISODateOnly(FechaInicial) + "T00:00:00"]);
+                        filtros.push(["DatFechaF", "<=", toISODateOnly(FechaFinal) + "T23:59:59"]);
 
                     } else if (TipoConsulta == "Cantidad") {
                         filtros.push(["IntCantidad", ">=", 1]);
@@ -137,7 +137,7 @@ app.controller('ConsultaPromocionController', function ConsultaPromocionControll
 
                     if (Vigentes === true) {
                         var hoy = toISODateOnly(new Date());
-                        filtros.push(["DatFechaF", ">", hoy]);
+                        filtros.push(["DatFechaF", ">", hoy + "T23:59:59"]);
                     }
 
                     if (filtros.length > 0) {
@@ -157,6 +157,7 @@ app.controller('ConsultaPromocionController', function ConsultaPromocionControll
                 id: "BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
+            remoteOperations: true,
             rowAlternationEnabled: true,
             showRowLines: true,
             showColumnLines: true,
@@ -301,13 +302,13 @@ app.controller('ConsultaPromocionController', function ConsultaPromocionControll
                     caption: 'Fecha Inicial',
                     dataField: 'DatFechaI',
                     dataType: 'date',
-                    format: "yyyy-MM-dd",
+                    format: "yyyy-MM-dd hh:mm a",
                 },
                 {
                     caption: 'Fecha Final',
                     dataField: 'DatFechaF',
                     dataType: 'date',
-                    format: "yyyy-MM-dd",
+                    format: "yyyy-MM-dd hh:mm a",
                 },
                 {
                     caption: 'Cantidad',
@@ -1631,8 +1632,15 @@ app.controller('GestionPromocionController', function GestionPromocionController
         }
     });
 
+    const fechaActual = new Date();
+    fechaActual.setHours(0, 0, 0, 0);
+
     $('#txtPromocion_DatFechaI').dxDateBox({
         label: "Fecha Inicial",
+        value: fechaActual,
+        type: 'datetime',
+        displayFormat: 'yyyy-MM-dd hh:mm a',
+        inputAttr: { 'aria-label': 'Date' },
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Promocion_DatFechaI = data.value;
@@ -1659,6 +1667,10 @@ app.controller('GestionPromocionController', function GestionPromocionController
 
     $('#txtPromocion_DatFechaF').dxDateBox({
         label: "Fecha Final",
+        value: fechaActual,
+        type: 'datetime',
+        displayFormat: 'yyyy-MM-dd hh:mm a',
+        inputAttr: { 'aria-label': 'Date' },
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Promocion_DatFechaF = data.value;
@@ -1969,8 +1981,8 @@ app.controller('GestionPromocionController', function GestionPromocionController
     limpiarPromocion = function () {
         Set_Promocion_IntIdOferta('', false);
         Set_Promocion_StrNombre('', false);
-        Set_Promocion_DatFechaI('', false);
-        Set_Promocion_DatFechaF('', false);
+        Set_Promocion_DatFechaI(fechaActual, false);
+        Set_Promocion_DatFechaF(fechaActual, false);
         Set_Promocion_StrLinea([], false);
         Set_Promocion_StrGrupo([], false);
         Set_Promocion_StrProducto([], false);

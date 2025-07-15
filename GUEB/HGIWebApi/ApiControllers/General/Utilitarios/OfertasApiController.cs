@@ -65,6 +65,9 @@ namespace HGIWebApi.ApiControllers
 
                 Objeto.TblPromocion = null;
 
+                Objeto.DatFechaI = Objeto.DatFechaI.AddHours(-5);
+                Objeto.DatFechaF = Objeto.DatFechaF.AddHours(-5);
+
                 //Guardamos registro
                 TblOfertas tabla = _ctrl_oferta.Insertar(Objeto);
 
