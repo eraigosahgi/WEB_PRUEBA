@@ -9487,10 +9487,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             let rutaArchivoPDF = data.documento.StrRutaPDF;
 
                             DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
-                            sessionStorage.setItem("DocEdit", txt_hgi_PuntodeVenta_idSeguridad);
-                            $rootScope.EditarDocumento_PuntoVenta();
-                            //PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
-                            $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion)
+                            //sessionStorage.setItem("DocEdit", txt_hgi_PuntodeVenta_idSeguridad);
+                            //$rootScope.EditarDocumento_PuntoVenta();
+                            PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
+                            //$scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion)
 
                             if (rutaArchivoPDF != "") {
                                 // QUEDAMO PARA QUE SE ABRA EL PDF DENTRO DEL MODAL MIENTRAS SE TERMINA DE PULIR EL AGENTE
