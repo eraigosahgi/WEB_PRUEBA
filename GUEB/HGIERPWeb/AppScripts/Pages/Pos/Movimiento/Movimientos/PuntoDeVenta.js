@@ -6455,6 +6455,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             DevExpress.ui.notify("Porcentaje de descuento errado", 'error', 3000);
             return false;
         }
+
         if (detalle.StrProducto == "" || detalle.StrProducto == undefined) {
             DevExpress.ui.notify("Debe seleccionar el producto", 'error', 3000);
             return false;
@@ -11197,7 +11198,8 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     //Se hace esta validación, ya que si el producto se modifica mientras la vista de documentos
                     //ya esta cargada, entonces no se podria ubicar el producto en la lista local del F4
                     if (cant_busquedas < 2) {
-                        seleccionarProducto_PuntoVenta(item.codigo_producto);
+                        Obtener_F4_Producto_PuntoVenta(item.codigo_producto)
+                        //seleccionarProducto_PuntoVenta(item.codigo_producto);
                     }
                 }
             });
