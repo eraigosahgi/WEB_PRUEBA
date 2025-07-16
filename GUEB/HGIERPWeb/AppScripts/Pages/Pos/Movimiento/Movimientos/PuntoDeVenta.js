@@ -845,7 +845,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 },
             },
         }],
-        format: '#',
+        format: '##0',
         onInput: function (data) {
             // Obtener valor del campo
             txt_hgi_PuntoDeVenta_Documento = data.value;
@@ -898,6 +898,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //txt_hgi_PuntoDeVenta_Documento = $("#txtPuntoDeVenta_Documento").val();
                 txt_hgi_PuntoDeVenta_Documento = data.component._formattedValue;
 
+                console.log(txt_hgi_PuntoDeVenta_Documento)
                 // Valiar si el documento está vacío
                 if (!txt_hgi_PuntoDeVenta_Documento) {
                     // Obtener index del campo actual
