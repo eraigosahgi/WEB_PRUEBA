@@ -1286,7 +1286,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/Terceros/Eliminar")]
-        public HttpResponseMessage Eliminar(string codigo_identificacion)
+        public HttpResponseMessage Eliminar(Guid codigo_identificacion)
         {
             try
             {
