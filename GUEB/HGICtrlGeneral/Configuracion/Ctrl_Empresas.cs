@@ -623,6 +623,14 @@ namespace HGICtrlGeneral
 
                 if (autenticacion.App_Edicion_Codigo > 1)
                 {
+
+                    //Campos pestaña general 
+                    objeto_retorno.IntMargenSup = objeto.IntMargenSup;
+                    objeto_retorno.IntMargenInf = objeto.IntMargenInf;
+                    objeto_retorno.IntMargenIzq = objeto.IntMargenIzq;
+                    objeto_retorno.IntMargenDer = objeto.IntMargenDer;
+                    objeto_retorno.BitAgrupaSeccion = objeto.BitAgrupaSeccion;
+
                     //Campos pestaña Parametros
                     //Columna Terceros
                     objeto_retorno.StrTerceroDato0 = objeto.StrTerceroDato0;

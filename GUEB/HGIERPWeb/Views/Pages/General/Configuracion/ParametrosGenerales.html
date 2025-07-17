@@ -629,12 +629,41 @@
                                 <!--Administrativo/General-->
                                 <div class="tab-pane p-0 active" id="tabs_parametrosAdmin_content_General">
                                     <div class="row">
-                                        <div class="col-md-2">
-                                            <label class="font-weight-semibold">Modo Contable</label>
+                                        <div class="col-md-3">
+                                            <label class="font-weight-semibold">Márgenes</label>
                                             <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-                                            <div class="dx-field">
-                                                <div id="TxtPrm_General_IntModoGral" style="margin-bottom: 12px;"></div>
+                                            <div class="row" ng-show="Edicion>1">
+                                                <div class="col-md-6">
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntMargenSup"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntMargenInf"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntMargenIzq"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntMargenDer"></div>
+                                                    </div>
+                                                </div>
                                             </div>
+                                            <div class="row" ng-show="Edicion>1">
+                                                <div class="col-md-12">
+                                                    <div id="TxtParametrosGenerales_General_BitAgrupaSeccion"></div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                            <div class="row">
+                                                <label class="font-weight-semibold">Modo Contable</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                                <div class="dx-field">
+                                                    <div id="TxtPrm_General_IntModoGral" style="margin-bottom: 12px;"></div>
+                                                </div>
+                                            </div>
+                                            
                                         </div>
 
                                         <div class="col-md-2">
@@ -680,7 +709,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-2">
+                                        <div class="col-md-1">
                                             <label class="font-weight-semibold">Decimales Documentos</label>
                                             <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 

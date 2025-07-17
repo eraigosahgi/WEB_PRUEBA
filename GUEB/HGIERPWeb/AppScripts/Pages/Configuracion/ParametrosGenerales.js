@@ -41,7 +41,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	var Datos_IntModoGral,
         Datos_StrFormatoIValor,
         Datos_StrFormatoICantidad,
-        Datos_StrFormatoIPrecio;
+        Datos_StrFormatoIPrecio,
+        Datos_IntMargenSup,
+        Datos_IntMargenInf,
+        Datos_IntMargenIzq,
+        Datos_IntMargenDer,
+        Datos_BitAgrupaSeccion;
+        
 
 	//Campos Pestaña Parametros
 	var Datos_StrTerceroDato0,
@@ -1057,6 +1063,91 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 						}
 					});
 				}
+			});
+
+            //Margenes
+			$("#TxtParametrosGenerales_General_IntMargenSup").dxNumberBox({
+			    name: "TxtParametrosGenerales_General_IntMargenSup",
+			    label: "**Superior**",
+			    accessKey: "TxtParametrosGenerales_General_IntMargenSup",
+                showSpinButtons: true,
+                min: 0,
+		        //width: "70%",
+                disabled: true,
+                value: datos.IntMargenSup,
+                onValueChanged: function (data) {
+			        Datos_IntMargenSup = data.value;
+			    },
+                onContentReady: function (data) {
+			        Datos_IntMargenSup = datos.IntMargenSup;
+			    }
+			});
+
+			$("#TxtParametrosGenerales_General_IntMargenInf").dxNumberBox({
+			    name: "TxtParametrosGenerales_General_IntMargenInf",
+			    label: "**Inferior**",
+			    accessKey: "TxtParametrosGenerales_General_IntMargenInf",
+                showSpinButtons: true,
+                min: 0,
+		        //width: "70%",
+                disabled: true,
+                value: datos.IntMargenInf,
+                onValueChanged: function (data) {
+			        Datos_IntMargenInf = data.value;
+			    },
+                onContentReady: function (data) {
+			        Datos_IntMargenInf = datos.IntMargenInf;
+			    }
+			});
+
+			$("#TxtParametrosGenerales_General_IntMargenIzq").dxNumberBox({
+			    name: "TxtParametrosGenerales_General_IntMargenIzq",
+			    label: "**Izquierda**",
+			    accessKey: "TxtParametrosGenerales_General_IntMargenIzq",
+			    showSpinButtons: true,
+			    min: 0,
+			    //width: "70%",
+			    disabled: true,
+			    value: datos.IntMargenIzq,
+			    onValueChanged: function (data) {
+			        Datos_IntMargenIzq = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntMargenIzq = datos.IntMargenIzq;
+			    }
+			});
+
+			$("#TxtParametrosGenerales_General_IntMargenDer").dxNumberBox({
+			    name: "TxtParametrosGenerales_General_IntMargenDer",
+			    label: "**Derecha**",
+			    accessKey: "TxtParametrosGenerales_General_IntMargenDer",
+			    showSpinButtons: true,
+			    min: 0,
+			    //width: "70%",
+			    disabled: true,
+			    value: datos.IntMargenDer,
+			    onValueChanged: function (data) {
+			        Datos_IntMargenDer = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntMargenDer = datos.IntMargenDer;
+			    }
+			});
+
+			$("#TxtParametrosGenerales_General_BitAgrupaSeccion").dxCheckBox({
+			    text: '**Agrupa Sección**',
+			    value: datos.BitAgrupaSeccion,
+			    disabled: true,
+			    onValueChanged: function (data) {
+			        if (data.value == true)
+			            data.value = 1;
+			        else
+			            data.value = 0;
+			        Datos_BitAgrupaSeccion = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_BitAgrupaSeccion = datos.BitAgrupaSeccion;
+			    }
 			});
 
 			$("#TxtPrm_General_StrFormatoIValor").dxTextBox({
@@ -5264,6 +5355,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtPrm_General_StrFormatoIValor").dxTextBox({ disabled: false });
 			$("#TxtPrm_General_StrFormatoICantidad").dxTextBox({ disabled: false });
 			$("#TxtPrm_General_StrFormatoIPrecio").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntMargenSup").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntMargenInf").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntMargenIzq").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntMargenDer").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_General_BitAgrupaSeccion").dxCheckBox({ disabled: false });
+
 
 			//Campos Pestaña Parametros
 			//Parametros Columna Terceros
@@ -5871,6 +5968,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtPrm_General_StrFormatoIValor").dxTextBox({ disabled: true });
 			$("#TxtPrm_General_StrFormatoICantidad").dxTextBox({ disabled: true });
 			$("#TxtPrm_General_StrFormatoIPrecio").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntMargenSup").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntMargenInf").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntMargenIzq").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntMargenDer").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_General_BitAgrupaSeccion").dxCheckBox({ disabled: true });
 
 			//Campos Pestaña Parametros
 			//Parametros Columna Terceros
@@ -6216,6 +6318,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				StrFormatoIValor: Datos_StrFormatoIValor,
 				StrFormatoICantidad: Datos_StrFormatoICantidad,
 				StrFormatoIPrecio: Datos_StrFormatoIPrecio,
+				IntMargenSup: Datos_IntMargenSup,
+				IntMargenInf: Datos_IntMargenInf,
+				IntMargenIzq: Datos_IntMargenIzq,
+				IntMargenDer: Datos_IntMargenDer,
+				BitAgrupaSeccion: Datos_BitAgrupaSeccion,
 
 				//Parametros
 				//Columna Terceros
