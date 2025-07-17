@@ -84,7 +84,7 @@ namespace HGICtrlGeneral.Terceros
                 {
                     resultado = DataSourceLoader.Load(context.TblTerceros, loadOptions);
 
-                    if (todos)
+                    if (todos && loadOptions.Skip == 0)
                     {
                         var todosItem = new
                         {

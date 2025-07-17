@@ -98,7 +98,7 @@ namespace HGICtrlGeneral.Localizacion
                 {
                     resultado = DataSourceLoader.Load(context.TblBodegas, loadOptions);
 
-                    if (todos)
+                    if (todos && loadOptions.Skip == 0)
                     {
                         var todosItem = new
                         {

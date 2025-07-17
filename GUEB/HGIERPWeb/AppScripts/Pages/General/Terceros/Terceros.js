@@ -3139,17 +3139,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         caption: 'Linea',
                         dataField: 'StrLinea',
                         lookup: {
-                            dataSource: DevExpress.data.AspNet.createStore({
-                                key: 'StrIdLinea',
-                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Lineas/ConsultarNew?valida_permiso=false&todos=true',
-                                loadParams: { select: "[ 'StrIdLinea','StrDescripcion']" },
-                                onBeforeSend(method, ajaxOptions) {
-
-                                    ajaxOptions.headers = {
-                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                    };
-                                },
-                            }),
+                            dataSource: {
+                                store: DevExpress.data.AspNet.createStore({
+                                    key: "StrIdLinea",
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Lineas/ConsultarNew?valida_permiso=false&todos=true',
+                                    loadParams: { select: "[ 'StrIdLinea','StrDescripcion']" },
+                                    onBeforeSend: function (method, ajaxOptions) {
+                                        ajaxOptions.data.sort = '[{"selector":"StrIdLinea","desc":false}]';
+                                        ajaxOptions.headers = {
+                                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                                        };
+                                    },
+                                }),
+                                paginate: true,
+                                pageSize: 20
+                            },
                             valueExpr: 'StrIdLinea',
                             displayExpr: function (item) {
                                 return item.StrIdLinea + ' - ' + item.StrDescripcion;
@@ -3167,17 +3171,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         caption: 'Grupo',
                         dataField: 'StrGrupo',
                         lookup: {
-                            dataSource: DevExpress.data.AspNet.createStore({
-                                key: 'StrIdGrupo',
-                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Grupos/Obtener?valida_permiso=false&todos=true',
-                                loadParams: { select: "[ 'StrIdGrupo','StrDescripcion']" },
-                                onBeforeSend(method, ajaxOptions) {
-
-                                    ajaxOptions.headers = {
-                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                    };
-                                },
-                            }),
+                            dataSource: {
+                                store: DevExpress.data.AspNet.createStore({
+                                    key: "StrIdGrupo",
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + "api/Grupos/Obtener?valida_permiso=false&todos=true",
+                                    loadParams: { select: "[ 'StrIdGrupo','StrDescripcion']" },
+                                    onBeforeSend: function (method, ajaxOptions) {
+                                        ajaxOptions.data.sort = '[{"selector":"StrIdGrupo","desc":false}]';
+                                        ajaxOptions.headers = {
+                                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                                        };
+                                    },
+                                }),
+                                paginate: true,
+                                pageSize: 20
+                            },
                             valueExpr: 'StrIdGrupo',
                             displayExpr: function (item) {
                                 return item.StrIdGrupo + ' - ' + item.StrDescripcion;
@@ -3195,17 +3203,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         caption: 'Producto',
                         dataField: 'StrProducto',
                         lookup: {
-                            dataSource: DevExpress.data.AspNet.createStore({
-                                key: 'StrIdProducto',
-                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Productos/Obtener?valida_permiso=false&todos=true',
-                                loadParams: { select: "[ 'StrIdProducto','StrDescripcion']" },
-                                onBeforeSend(method, ajaxOptions) {
-
-                                    ajaxOptions.headers = {
-                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                    };
-                                },
-                            }),
+                            dataSource: {
+                                store: DevExpress.data.AspNet.createStore({
+                                    key: "StrIdProducto",
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Productos/Obtener?valida_permiso=false&todos=true',
+                                    loadParams: { select: "[ 'StrIdProducto','StrDescripcion']" },
+                                    onBeforeSend: function (method, ajaxOptions) {
+                                        ajaxOptions.data.sort = '[{"selector":"StrIdProducto","desc":false}]';
+                                        ajaxOptions.headers = {
+                                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                                        };
+                                    },
+                                }),
+                                paginate: true,
+                                pageSize: 20
+                            },
                             dropDownOptions: {
                                 hideOnOutsideClick: true,
                                 showTitle: true,

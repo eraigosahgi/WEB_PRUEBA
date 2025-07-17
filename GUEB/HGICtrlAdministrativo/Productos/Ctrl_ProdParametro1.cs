@@ -171,7 +171,7 @@ namespace HGICtrlAdministrativo.Productos
                     resultado = DataSourceLoader.Load(context.TblProdParametro1, loadOptions);
 
 
-                    if (todos)
+                    if (todos && loadOptions.Skip == 0)
                     {
                         var todosItem = new
                         {

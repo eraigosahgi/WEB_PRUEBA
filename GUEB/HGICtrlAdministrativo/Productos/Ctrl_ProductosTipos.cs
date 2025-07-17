@@ -132,7 +132,7 @@ namespace HGICtrlAdministrativo.Productos
 				{
 					resultado = DataSourceLoader.Load(context.TblTipos, loadOptions);
 
-                    if (todos)
+                    if (todos && loadOptions.Skip == 0)
                     {
                         var todosItem = new
                         {
