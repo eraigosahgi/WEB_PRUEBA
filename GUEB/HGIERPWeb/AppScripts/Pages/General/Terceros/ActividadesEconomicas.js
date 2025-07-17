@@ -174,7 +174,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				dataField: "StrDescripcion",
 				dataType: "string"
 			}, {
-                caption: "Tarifa Cree",
+				caption: "Tarifas Aut. Retención",
                 dataField: "IntTarifaCree",
                 dataType: "int",
                 lookup: {
@@ -318,7 +318,7 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 
     CargarListaLookup("/api/TarifasCree/ConsultarNew?valida_permiso=false", "txtActividadEconomica_TarifaCree", "", "IntIdTarifaCree", "StrDescripcion", 23101272);
     $("#txtActividadEconomica_TarifaCree").dxLookup({
-        label: "Tarifa Cree",
+		label: "Tarifas Aut. Retención",
         displayExpr: "StrDescripcion",
         accessKey: "txtActividadEconomica_TarifaCree",
         placeholder: '',

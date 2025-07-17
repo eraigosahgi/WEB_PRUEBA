@@ -27,7 +27,7 @@ namespace HGICtrlUtilidades
 		ReteIva = 8,
 		[Description("ReteFte")]
 		ReteFte = 9,
-		[Description("ReteCree")]
+		[Description("AutRetencion")]
 		ReteCree = 0,
 		[Description("ReteIca")]
 		ReteIca = 10,

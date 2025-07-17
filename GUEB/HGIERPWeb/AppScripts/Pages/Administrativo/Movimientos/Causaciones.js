@@ -2079,7 +2079,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_RCree").dxNumberBox({
-        label: "R Cree",
+        label: "Aut. Rete Fte",
         readOnly: true,
         value: 0,
         format: {

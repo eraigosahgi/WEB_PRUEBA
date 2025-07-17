@@ -450,6 +450,8 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
         } catch (e) {
 
         }
+
+        $rootScope.obtenerTransacciones();
     });
 
     $rootScope.obtenerTransacciones = function () {
@@ -693,7 +695,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
     }
 
-    $rootScope.obtenerTransacciones();
 
     $scope.CodigoTransaccion;
 
@@ -6529,7 +6530,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({
         tabIndex: 44,
-        text: 'Bases ReteCREE Por Producto (AIU)',
+        text: 'Bases AutRetencion Por Producto (AIU)',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;

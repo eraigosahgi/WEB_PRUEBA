@@ -6448,7 +6448,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     });
 
     $("#txtDocumento_AutReteF").dxNumberBox({
-        label: "Aut. Rete F.",
+        label: "Aut. Rete Fte",
         readOnly: true,
         value: 0,
         format: {
