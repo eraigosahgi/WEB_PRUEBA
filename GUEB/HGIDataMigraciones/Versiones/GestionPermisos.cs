@@ -127,7 +127,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(1, "10149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "1014", 1, 1);
 				script += GestionPermisoBD(1, "101491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto", "1014", 1, 1);
 				script += GestionPermisoBD(1, "101492", "Transportadores", "ATransportadores", "Ppal", 3, "Transportadores", "1014", 1, 1);
-				script += GestionPermisoBD(1, "101493", "Tarifas Cree", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "1014", 1, 1);
+				script += GestionPermisoBD(1, "101493", "Tarifas Aut. Retención", "TarifasAutRetención", "Ppal", 1, "Tarifas Aut. Retención", "1014", 1, 1);
 
 				//Configuración
 				script += GestionPermisoBD(1, "1015", "Configuración", "AGConfiguracion", "Ppal", -1, "", "101", 0, 1);
@@ -1031,7 +1031,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(4, "40147", "Unidades", "AUnidades", "Ppal", 1, "Maestro de Unidades para Clasificación de Productos", "4014", 1, 1);
 				script += GestionPermisoBD(4, "40149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "4014", 1, 1);
 				script += GestionPermisoBD(4, "401491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto", "4014", 1, 1);
-				script += GestionPermisoBD(4, "401493", "Tarifas Cree de Impuesto1", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "4014", 1, 1);
+				script += GestionPermisoBD(4, "401493", "Tarifas Aut. Retención", "ATarifasAutRetencion", "Ppal", 1, "Tarifas Aut. Retención", "4014", 1, 1);
 				script += GestionPermisoBD(4, "401494", "Denominaciones", "ADenominaciones", "Ppal", 1, "Denominaciones de moneda", "4014", 1, 1);
 
 				//Configuración
@@ -1646,7 +1646,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "2310149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "231014", 1, 1, "icon-piggy-bank", "Bancos");
 				script += GestionPermisoBD(23, "23101491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto", "231014", 1, 1, "icon-percent", "TarifasImpuesto1");
 				//script += GestionPermisoBD(23, "23101492", "Transportadores", "ATransportadores", "Ppal", 3, "Transportadores", "231014", 1, 1);
-				script += GestionPermisoBD(23, "23101493", "Tarifas Cree", "ATarifasCree", "Ppal", -1, "Tarifas del Cree", "231014", 1, 1, "icon-percent", "TarifasCree");
+				script += GestionPermisoBD(23, "23101493", "Tarifas Aut. Retención", "ATarifasAutRetencion", "Ppal", -1, "Tarifas Aut. Retención", "231014", 1, 1, "icon-percent", "TarifasCree");
 
 				// Configuración
 				script += GestionPermisoBD(23, "231015", "Configuración", "AGConfiguracion", "Ppal", -1, "", "23101", 0, 1, "icon-primitive-dot");
@@ -2542,7 +2542,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "2640147", "Unidades", "AUnidades", "Ppal", 1, "Maestro de Unidades para Clasificación de Productos", "264014", 1, 1, "icon-new-tab2", "Unidades");
 				script += GestionPermisoBD(26, "2640149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "264014", 1, 1, "icon-piggy-bank", "Bancos");
 				script += GestionPermisoBD(26, "26401491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", 1, "Tarifas de Impuesto", "264014", 1, 1, "icon-percent", "TarifasImpuesto1");
-				script += GestionPermisoBD(26, "26401493", "Tarifas Cree", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "264014", 1, 1, "icon-percent", "TarifasCree");
+				script += GestionPermisoBD(26, "26401493", "Tarifas Aut. Retención", "TarifasAutRetencion", "Ppal", 1, "Tarifas Aut. Retención", "264014", 1, 1, "icon-percent", "TarifasCree");
 				script += GestionPermisoBD(26, "26401494", "Denominaciones", "ADenominaciones", "Ppal", 1, "Denominaciones de moneda", "264014", 1, 1, "icon-cash3", "Denominaciones");
 
 				//Configuración

@@ -91,10 +91,95 @@ namespace HGIDataMigraciones
 				ALTER TABLE TblPrestaciones
 				ADD CONSTRAINT PK_TblPrestaciones PRIMARY KEY (StrEmpleado, IntContratoNominaE);
 
+
+				/********** Tabla Nuevo - TblOfertas  **********/
+				IF NOT EXISTS (
+					SELECT 1 FROM INFORMATION_SCHEMA.TABLES 
+					WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblOfertas')
+				BEGIN
+					CREATE TABLE dbo.TblOfertas (
+						IntIdOferta      int NOT NULL PRIMARY KEY CLUSTERED,
+						StrNombre        varchar(200) NOT NULL,
+						StrObservaciones varchar(MAX) NULL,
+						DatFechaI        datetime NOT NULL,
+						DatFechaF        datetime NOT NULL,
+						IntDescuento     numeric(17, 5) NOT NULL CONSTRAINT DF_TblOfertas_IntDescuento DEFAULT (0),
+						StrDescuento     varchar(50) NOT NULL CONSTRAINT DF_TblOfertas_StrDescuento DEFAULT ('*'),
+						IntCantidad      numeric(17, 5) NOT NULL CONSTRAINT DF_TblOfertas_IntCantidad DEFAULT (0),
+						IntValor         numeric(17, 5) NOT NULL CONSTRAINT DF_TblOfertas_IntValor DEFAULT (0),
+						IdSeguridad      uniqueidentifier NOT NULL CONSTRAINT DF_TblOfertas_IdSeguridad DEFAULT (NEWID())
+					);
+				END;
+
+
+				IF NOT EXISTS (
+					SELECT 1 FROM dbo.TblOfertas
+					WHERE IntIdOferta = 0)
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					 ALTER TABLE TblOfertas DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOfertas (IntIdOferta, StrNombre, DatFechaI, DatFechaF, StrDescuento)
+					VALUES (0, 'GENERAL', GETDATE(), DATEADD(DAY, 30, GETDATE()), DEFAULT);
+
+					/*Se Habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOfertas ENABLE TRIGGER ALL;
+				END;
+
+
+				IF NOT EXISTS (
+					SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+					WHERE COLUMN_NAME = 'IntIdOferta' AND TABLE_NAME = 'TblPromocion')
+				BEGIN
+					ALTER TABLE TblPromocion
+					ADD IntIdOferta int NOT NULL DEFAULT(0);
+				END
+
+
+				IF NOT EXISTS (
+					SELECT 1 FROM sys.foreign_keys
+					WHERE name = 'FK_TblPromocion_TblOfertas')
+				BEGIN
+					ALTER TABLE dbo.TblPromocion WITH CHECK ADD CONSTRAINT FK_TblPromocion_TblOfertas FOREIGN KEY (IntIdOferta)
+					REFERENCES dbo.TblOfertas (IntIdOferta);
+				END;
+
+
+				/********** CASO 819210 - Nuevo Campo TblAnos  **********/
+				IF NOT EXISTS
+				(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblAnos' AND COLUMN_NAME = 'IntValAprendLec')
+				BEGIN
+					ALTER TABLE dbo.TblAnos
+					ADD IntValAprendLec DECIMAL(17, 5) NOT NULL DEFAULT 0.75;
+				END
+
+				/********** CASO 819298 - Nuevos Campos TblAnos  **********/
+				IF NOT EXISTS
+				(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblAnos' AND COLUMN_NAME = 'IntHoraIni')
+				BEGIN
+					ALTER TABLE dbo.TblAnos
+					ADD IntHoraIni varchar(5) NOT NULL default('06:00');
+				END
+
+
+				IF NOT EXISTS
+				(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblAnos' AND COLUMN_NAME = 'IntHoraIni')
+				BEGIN
+					ALTER TABLE dbo.TblAnos
+					ADD IntHoraIni varchar(5) NOT NULL default('21:00');
+				END
+
+
 				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;"
 
 				+ GestionPermisos.PermisosAdministrativo(auth)
+				+ GestionPermisos.PermisosPos(auth)
+				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
+				+ GestionPermisos.PermisosHappgiPos(auth)
 
 				+ @"
 				UPDATE TblOpciones
@@ -105,10 +190,7 @@ namespace HGIDataMigraciones
 				SET OpcionPadre = '1092'
 				WHERE IdOpcion = '10638'
 
-				/*Se Deshabilitan todos los trigger de la tabla*/
-				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-
-				/*Se Deshabilitan todos los trigger de la tabla*/
+				/*Se Habilitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
 
 			return sql;

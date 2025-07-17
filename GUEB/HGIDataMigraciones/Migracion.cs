@@ -827,6 +827,8 @@ namespace HGIDataMigraciones
 
 				//Insertar todas las opciones por usuario
 				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+
+				GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
 			}
 
 		}
