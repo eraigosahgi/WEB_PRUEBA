@@ -10977,6 +10977,8 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
         for (p = 0; p < fLen_prod; p++) {
             if (Datos_F4_Producto_PuntoVenta[p].Codigo == Codigo.codigo_producto || Datos_F4_Producto_PuntoVenta[p].EAN == Codigo.codigo_producto) {
 
+                Codigo.codigo_producto = Datos_F4_Producto_PuntoVenta[p].Codigo;
+
                 if (Datos_F4_Producto_PuntoVenta[p].ManejaLote == 1) {
                     prod_maneja_lote_pv = true;
                 } else {
