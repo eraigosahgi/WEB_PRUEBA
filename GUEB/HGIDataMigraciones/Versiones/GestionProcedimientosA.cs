@@ -535,198 +535,198 @@ namespace HGIDataMigraciones
 			Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
 
 			//Crear el SP
-			Sql = @"create PROCEDURE [dbo].[sp_TemporalADocumentoReal]
+			Sql = @"CREATE PROCEDURE [dbo].[sp_TemporalADocumentoReal]
 				@Empresa INT,
 				@Transaccion NVARCHAR(50),
 				@IntDocumentoTemporal INT,
 				@NuevoIntDocumento INT,
 				@IdSeguridad UNIQUEIDENTIFIER,
 				@DocumentoElectronico bit
-				AS
-				BEGIN
-					SET NOCOUNT ON;
-					BEGIN TRY         
-						----------------------------
-						-- Copia de cabecera limpia
-						----------------------------
-						INSERT INTO TblDocumentos (
-							IdSeguridad, IntEmpresa, IntTransaccion, IntDocumento, IntAno, IntPeriodo,
-							IntAnoCartera, IntPeriodoCartera, DatFecha, DatVencimiento, StrTercero, IntVinculado,
-							StrTerceroAux, StrOportunidad, StrDVendedor, StrTransportador, IntBodegaDes,
-							IntBodega, StrClase, StrMoneda, StrSucursal, StrCCosto, StrSubCCosto,
-							StrProductoP, StrLoteP, IntCantidadP, IntBaseP, StrTipoEvento, IntTranAux,
-							IntDocRef, StrLocal, StrReferencia, StrReferencia1, StrReferencia2, StrReferencia3,
-							StrConceptoDocAdicional, StrPlazo, StrFormaDePagoDian, IntTipoDoc, IntValor,
-							IntSubtotal, IntDDescuento, IntIva, IntVrImpuesto1, IntFletes, IntIntereses,
-							intPorIntereses, IntOtrosCobros, IntTotal, IntRetFte, IntRetCree, IntRetIva,
-							IntRetIca, IntNeto, IntCostoAgregado, IntPago, IntCambio, StrObservaciones,
-							StrCampo1, IntPasoCupo, IntControl, IntEstado, IntExportado, IntGestion,
-							IntTotalesManual, Impresiones, IntActivacion, IntPedido, IntPorDescuento,
-							IntPorDescuentoFin, IntValDescuentoFin, DatFeclDescuentoFin, IntInteres,
-							IntRegistros, IntCartera, IntCuotas, IntIntervaloCuotas, IntConceptoNotasDian,
-							IntTipoPuntos, IntPuntos, DatVencimientoPuntos, IntSaldoPuntos, IntPuntosPVenc,
-							IntCaja, IntTurno, IntTCantidad, IntValor1, IntValor2, IntValor3, IntValor4,
-							DatFecha1, DatFecha2, DatFecha3, DatFecha4, IntValorPar1, IntValorPar2, IntValorPar3,
-							IntValorPar4, DatFechaGra, StrUsuarioGra, StrParametroDoc, StrFacturaECufe,
-							StrTipoCartera, IntCosto1, IntBienCubierto, IdSeguridadEnvio, IntSincronizado,
-							StrMsjSincronizado, IntDependenciaAux, StrTranCostos, StrDocCostos
-						)
-						SELECT
-							@IdSeguridad, IntEmpresa, IntTransaccion, @NuevoIntDocumento, IntAno, IntPeriodo,
-							IntAnoCartera, IntPeriodoCartera, DatFecha, DatVencimiento, StrTercero, IntVinculado,
-							StrTerceroAux, StrOportunidad, StrDVendedor, StrTransportador, IntBodegaDes,
-							IntBodega, StrClase, StrMoneda, StrSucursal, StrCCosto, StrSubCCosto,
-							StrProductoP, StrLoteP, IntCantidadP, IntBaseP, StrTipoEvento, IntTranAux,
-							IntDocRef, StrLocal, StrReferencia, StrReferencia1, StrReferencia2, StrReferencia3,
-							StrConceptoDocAdicional, StrPlazo, StrFormaDePagoDian, IntTipoDoc, IntValor,
-							IntSubtotal, IntDDescuento, IntIva, IntVrImpuesto1, IntFletes, IntIntereses,
-							intPorIntereses, IntOtrosCobros, IntTotal, IntRetFte, IntRetCree, IntRetIva,
-							IntRetIca, IntNeto, IntCostoAgregado, 0, 0, StrObservaciones,
-							StrCampo1, IntPasoCupo, IntControl, IntEstado, IntExportado, IntGestion,
-							IntTotalesManual, 0, IntActivacion, IntPedido, IntPorDescuento,
-							IntPorDescuentoFin, IntValDescuentoFin, DatFeclDescuentoFin, IntInteres,
-							IntRegistros, IntCartera, IntCuotas, IntIntervaloCuotas, IntConceptoNotasDian,
-							IntTipoPuntos, IntPuntos, DatVencimientoPuntos, IntSaldoPuntos, IntPuntosPVenc,
-							IntCaja, IntTurno, IntTCantidad, IntValor1, IntValor2, IntValor3, IntValor4,
-							DatFecha1, DatFecha2, DatFecha3, DatFecha4, IntValorPar1, IntValorPar2, IntValorPar3,
-							IntValorPar4, DatFechaGra, StrUsuarioGra, StrParametroDoc, StrFacturaECufe,
-							StrTipoCartera, IntCosto1, IntBienCubierto, IdSeguridadEnvio, IntSincronizado,
-							StrMsjSincronizado, IntDependenciaAux, StrTranCostos, StrDocCostos
-						FROM TblDocumentos
-						WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
+			AS
+			BEGIN
+				SET NOCOUNT ON;
+				BEGIN TRY
+					----------------------------
+					-- Copia de cabecera limpia
+					----------------------------
+					INSERT INTO TblDocumentos (
+						IdSeguridad, IntEmpresa, IntTransaccion, IntDocumento, IntAno, IntPeriodo,
+						IntAnoCartera, IntPeriodoCartera, DatFecha, DatVencimiento, StrTercero, IntVinculado,
+						StrTerceroAux, StrOportunidad, StrDVendedor, StrTransportador, IntBodegaDes,
+						IntBodega, StrClase, StrMoneda, StrSucursal, StrCCosto, StrSubCCosto,
+						StrProductoP, StrLoteP, IntCantidadP, IntBaseP, StrTipoEvento, IntTranAux,
+						IntDocRef, StrLocal, StrReferencia, StrReferencia1, StrReferencia2, StrReferencia3,
+						StrConceptoDocAdicional, StrPlazo, StrFormaDePagoDian, IntTipoDoc, IntValor,
+						IntSubtotal, IntDDescuento, IntIva, IntVrImpuesto1, IntFletes, IntIntereses,
+						intPorIntereses, IntOtrosCobros, IntTotal, IntRetFte, IntRetCree, IntRetIva,
+						IntRetIca, IntNeto, IntCostoAgregado, IntPago, IntCambio, StrObservaciones,
+						StrCampo1, IntPasoCupo, IntControl, IntEstado, IntExportado, IntGestion,
+						IntTotalesManual, Impresiones, IntActivacion, IntPedido, IntPorDescuento,
+						IntPorDescuentoFin, IntValDescuentoFin, DatFeclDescuentoFin, IntInteres,
+						IntRegistros, IntCartera, IntCuotas, IntIntervaloCuotas, IntConceptoNotasDian,
+						IntTipoPuntos, IntPuntos, DatVencimientoPuntos, IntSaldoPuntos, IntPuntosPVenc,
+						IntCaja, IntTurno, IntTCantidad, IntValor1, IntValor2, IntValor3, IntValor4,
+						DatFecha1, DatFecha2, DatFecha3, DatFecha4, IntValorPar1, IntValorPar2, IntValorPar3,
+						IntValorPar4, DatFechaGra, StrUsuarioGra, StrParametroDoc, StrFacturaECufe,
+						StrTipoCartera, IntCosto1, IntBienCubierto, IdSeguridadEnvio, IntSincronizado,
+						StrMsjSincronizado, IntDependenciaAux, StrTranCostos, StrDocCostos
+					)
+					SELECT
+						@IdSeguridad, IntEmpresa, IntTransaccion, @NuevoIntDocumento, IntAno, IntPeriodo,
+						IntAnoCartera, IntPeriodoCartera, DatFecha, DatVencimiento, StrTercero, IntVinculado,
+						StrTerceroAux, StrOportunidad, StrDVendedor, StrTransportador, IntBodegaDes,
+						IntBodega, StrClase, StrMoneda, StrSucursal, StrCCosto, StrSubCCosto,
+						StrProductoP, StrLoteP, IntCantidadP, IntBaseP, StrTipoEvento, IntTranAux,
+						IntDocRef, StrLocal, StrReferencia, StrReferencia1, StrReferencia2, StrReferencia3,
+						StrConceptoDocAdicional, StrPlazo, StrFormaDePagoDian, IntTipoDoc, IntValor,
+						IntSubtotal, IntDDescuento, IntIva, IntVrImpuesto1, IntFletes, IntIntereses,
+						intPorIntereses, IntOtrosCobros, IntTotal, IntRetFte, IntRetCree, IntRetIva,
+						IntRetIca, IntNeto, IntCostoAgregado, IntPago, IntCambio, StrObservaciones,
+						StrCampo1, IntPasoCupo, IntControl, IntEstado, IntExportado, IntGestion,
+						IntTotalesManual, Impresiones, IntActivacion, IntPedido, IntPorDescuento,
+						IntPorDescuentoFin, IntValDescuentoFin, DatFeclDescuentoFin, IntInteres,
+						IntRegistros, IntCartera, IntCuotas, IntIntervaloCuotas, IntConceptoNotasDian,
+						IntTipoPuntos, IntPuntos, DatVencimientoPuntos, IntSaldoPuntos, IntPuntosPVenc,
+						IntCaja, IntTurno, IntTCantidad, IntValor1, IntValor2, IntValor3, IntValor4,
+						DatFecha1, DatFecha2, DatFecha3, DatFecha4, IntValorPar1, IntValorPar2, IntValorPar3,
+						IntValorPar4, DatFechaGra, StrUsuarioGra, StrParametroDoc, StrFacturaECufe,
+						StrTipoCartera, IntCosto1, IntBienCubierto, IdSeguridadEnvio, IntSincronizado,
+						StrMsjSincronizado, IntDependenciaAux, StrTranCostos, StrDocCostos
+					FROM TblDocumentos
+					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
-						--------------------------
-						-- Copia de Detalles
-						--------------------------
-						INSERT INTO TblDetalleDocumentos (
-							IdSeguridad, IntEmpresa, IntTransaccion, IntDocumento, StrProducto, StrLote,
-							StrTalla, StrColor, IntBodega, StrSerie, StrSerie1, StrSerie2, StrSerie3,
-							IntCantidadDoc, IntCantidad, StrUnidad, IntFactor, IntValorUnitario, IntValorTotal,
-							IntPorDescuento, IntValorDescuento, IntValorIva, IntVrImpuesto1, IntValorCosto,
-							IntValorUnitarioW, IntDocRefD, IntCostoAgregado, IntReteFte, IntSaldoI, IntVUSaldoI,
-							IntSaldoF, IntVUSaldoF, DatFecha1, DatFecha2, StrSucursal, StrCCosto, StrSubCCosto,
-							StrDescripcion1, StrTercero, StrVinculado, StrVendedor, IntTipo, IntImpresion,
-							IntGratis, IntVlrBaseImpto, IntBienCubierto, StrUbicacion, StrActivoFijo,
-							IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso
-						)
-						SELECT
-							NEWID(), IntEmpresa, IntTransaccion, @NuevoIntDocumento, StrProducto, StrLote,
-							StrTalla, StrColor, IntBodega, StrSerie, StrSerie1, StrSerie2, StrSerie3,
-							IntCantidadDoc, IntCantidad, StrUnidad, IntFactor, IntValorUnitario, IntValorTotal,
-							IntPorDescuento, IntValorDescuento, IntValorIva, IntVrImpuesto1, IntValorCosto,
-							IntValorUnitarioW, IntDocRefD, IntCostoAgregado, IntReteFte, IntSaldoI, IntVUSaldoI,
-							IntSaldoF, IntVUSaldoF, DatFecha1, DatFecha2, StrSucursal, StrCCosto, StrSubCCosto,
-							StrDescripcion1, StrTercero, StrVinculado, StrVendedor, IntTipo, IntImpresion,
-							IntGratis, IntVlrBaseImpto, IntBienCubierto, StrUbicacion, StrActivoFijo,
-							IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso
-						FROM TblDetalleDocumentos
-						WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
+					--------------------------
+					-- Copia de Detalles
+					--------------------------
+					INSERT INTO TblDetalleDocumentos (
+						IdSeguridad, IntEmpresa, IntTransaccion, IntDocumento, StrProducto, StrLote,
+						StrTalla, StrColor, IntBodega, StrSerie, StrSerie1, StrSerie2, StrSerie3,
+						IntCantidadDoc, IntCantidad, StrUnidad, IntFactor, IntValorUnitario, IntValorTotal,
+						IntPorDescuento, IntValorDescuento, IntValorIva, IntVrImpuesto1, IntValorCosto,
+						IntValorUnitarioW, IntDocRefD, IntCostoAgregado, IntReteFte, IntSaldoI, IntVUSaldoI,
+						IntSaldoF, IntVUSaldoF, DatFecha1, DatFecha2, StrSucursal, StrCCosto, StrSubCCosto,
+						StrDescripcion1, StrTercero, StrVinculado, StrVendedor, IntTipo, IntImpresion,
+						IntGratis, IntVlrBaseImpto, IntBienCubierto, StrUbicacion, StrActivoFijo,
+						IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso
+					)
+					SELECT
+						NEWID(), IntEmpresa, IntTransaccion, @NuevoIntDocumento, StrProducto, StrLote,
+						StrTalla, StrColor, IntBodega, StrSerie, StrSerie1, StrSerie2, StrSerie3,
+						IntCantidadDoc, IntCantidad, StrUnidad, IntFactor, IntValorUnitario, IntValorTotal,
+						IntPorDescuento, IntValorDescuento, IntValorIva, IntVrImpuesto1, IntValorCosto,
+						IntValorUnitarioW, IntDocRefD, IntCostoAgregado, IntReteFte, IntSaldoI, IntVUSaldoI,
+						IntSaldoF, IntVUSaldoF, DatFecha1, DatFecha2, StrSucursal, StrCCosto, StrSubCCosto,
+						StrDescripcion1, StrTercero, StrVinculado, StrVendedor, IntTipo, IntImpresion,
+						IntGratis, IntVlrBaseImpto, IntBienCubierto, StrUbicacion, StrActivoFijo,
+						IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso
+					FROM TblDetalleDocumentos
+					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
-						--------------------------
-						-- Copia de Pagos
-						--------------------------
-						INSERT INTO TblDocumentosPago (
-							IdSeguridad, IntEmpresa, IntTransaccion, IntDocumento, IntForPago, StrDocref,
-							IdRegistro, StrBanco, StrTransref, IntDenominacion, IntCant, IntPuntos,
-							IntValorUni, IntValor, StrObservaciones
-						)
-						SELECT
-							NEWID(), IntEmpresa, IntTransaccion, @NuevoIntDocumento, IntForPago, StrDocref,
-							IdRegistro, StrBanco, StrTransref, IntDenominacion, IntCant, IntPuntos,
-							IntValorUni, IntValor, StrObservaciones
-						FROM TblDocumentosPago
-						WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
+					--------------------------
+					-- Copia de Pagos
+					--------------------------
+					INSERT INTO TblDocumentosPago (
+						IdSeguridad, IntEmpresa, IntTransaccion, IntDocumento, IntForPago, StrDocref,
+						IdRegistro, StrBanco, StrTransref, IntDenominacion, IntCant, IntPuntos,
+						IntValorUni, IntValor, StrObservaciones
+					)
+					SELECT
+						NEWID(), IntEmpresa, IntTransaccion, @NuevoIntDocumento, IntForPago, StrDocref,
+						IdRegistro, StrBanco, StrTransref, IntDenominacion, IntCant, IntPuntos,
+						IntValorUni, IntValor, StrObservaciones
+					FROM TblDocumentosPago
+					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
-						 --------------------------
-						-- Copia de DocPagos
-						--------------------------
-						INSERT INTO dbo.TblDocPagos(
-							IdSeguridad,IntEmpresa, IntTipoRecibo
-							,IntRecibo ,DatFecha ,StrTercero ,IntVinculado ,StrVendedor
-							,StrMoneda ,IntRecibido ,StrObservaciones ,IntEstado ,IntAno
-							,IntPeriodo ,DatFechaPago ,IntPosFechado ,StrBeneficiario ,IntPago
-							,IntDiferencia ,IntExportado ,StrCopia ,DatFechaGra ,StrUsuarioGra
-							,IntCaja ,Impresiones ,IntActivacion ,StrParametroDoc 
-							,IntGestion)
-						SELECT 
-							NEWID(),IntEmpresa, IntTipoRecibo
-							,@NuevoIntDocumento ,DatFecha ,StrTercero ,IntVinculado ,StrVendedor
-							,StrMoneda ,IntRecibido ,StrObservaciones ,IntEstado ,IntAno
-							,IntPeriodo ,DatFechaPago ,IntPosFechado ,StrBeneficiario ,IntPago
-							,IntDiferencia ,IntExportado ,StrCopia ,DatFechaGra ,StrUsuarioGra
-							,IntCaja ,Impresiones ,IntActivacion ,StrParametroDoc 
-							,IntGestion
-						FROM TblDocPagos
-						WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
-						 --------------------------
-						-- Copia de DocPagos
-						--------------------------
-						INSERT INTO dbo.TblForPagos
-							(IdSeguridad ,IntEmpresa ,IntTipoRecibo ,IntRecibo ,IntRegistro
-							,IntForPago ,StrBanco ,StrDocumento ,IntValor ,IntSaldo
-							,IntConciliado ,IntNaturaleza ,StrCaja ,IntTurno)
-						 SELECT 		
-							NEWID() ,IntEmpresa ,IntTipoRecibo ,@NuevoIntDocumento ,IntRegistro
-							,IntForPago ,StrBanco ,StrDocumento ,IntValor ,IntSaldo
-							,IntConciliado ,IntNaturaleza ,StrCaja ,IntTurno 
-						 FROM TblForPagos
-						 WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
-						  --------------------------
-						-- Documento Electronico
-						--------------------------
-						--Si el Documento es electronico, debe crear el documento
-						   IF (@DocumentoElectronico = 1)
-								BEGIN
-									INSERT INTO TblFacturaE
-									(
-										IdSeguridad,
-										IntProceso,
-										IntEstado,
-										IntEstadoFacturaE,
-										IntTransaccion,
-										IntDocumento,
-										IntEmpresa,
-										IntVersionFe,
-										IntEnviar
-									)
-									VALUES 
-									(
-										@IdSeguridad,
-										0,
-										0,
-										0,
-										@Transaccion,
-										@NuevoIntDocumento,
-										@Empresa,
-										2,  -- Versión de la DIAN
-										1
-									);
-								END		
+					 --------------------------
+					-- Copia de DocPagos
+					--------------------------
+					INSERT INTO dbo.TblDocPagos(
+						IdSeguridad,IntEmpresa, IntTipoRecibo
+						,IntRecibo ,DatFecha ,StrTercero ,IntVinculado ,StrVendedor
+						,StrMoneda ,IntRecibido ,StrObservaciones ,IntEstado ,IntAno
+						,IntPeriodo ,DatFechaPago ,IntPosFechado ,StrBeneficiario ,IntPago
+						,IntDiferencia ,IntExportado ,StrCopia ,DatFechaGra ,StrUsuarioGra
+						,IntCaja ,Impresiones ,IntActivacion ,StrParametroDoc 
+						,IntGestion)
+					SELECT 
+						NEWID(),IntEmpresa, IntTipoRecibo
+						,@NuevoIntDocumento ,DatFecha ,StrTercero ,IntVinculado ,StrVendedor
+						,StrMoneda ,IntRecibido ,StrObservaciones ,IntEstado ,IntAno
+						,IntPeriodo ,DatFechaPago ,IntPosFechado ,StrBeneficiario ,IntPago
+						,IntDiferencia ,IntExportado ,StrCopia ,DatFechaGra ,StrUsuarioGra
+						,IntCaja ,Impresiones ,IntActivacion ,StrParametroDoc 
+						,IntGestion
+					FROM TblDocPagos
+					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
+					 --------------------------
+					-- Copia de DocPagos
+					--------------------------
+					INSERT INTO dbo.TblForPagos
+						(IdSeguridad ,IntEmpresa ,IntTipoRecibo ,IntRecibo ,IntRegistro
+						,IntForPago ,StrBanco ,StrDocumento ,IntValor ,IntSaldo
+						,IntConciliado ,IntNaturaleza ,StrCaja ,IntTurno)
+					 SELECT 		
+						NEWID() ,IntEmpresa ,IntTipoRecibo ,@NuevoIntDocumento ,IntRegistro
+						,IntForPago ,StrBanco ,StrDocumento ,IntValor ,IntSaldo
+						,IntConciliado ,IntNaturaleza ,StrCaja ,IntTurno 
+					 FROM TblForPagos
+					 WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
+					  --------------------------
+					-- Documento Electronico
+					--------------------------
+					--Si el Documento es electronico, debe crear el documento
+					   IF (@DocumentoElectronico = 1)
+							BEGIN
+								INSERT INTO TblFacturaE
+								(
+									IdSeguridad,
+									IntProceso,
+									IntEstado,
+									IntEstadoFacturaE,
+									IntTransaccion,
+									IntDocumento,
+									IntEmpresa,
+									IntVersionFe,
+									IntEnviar
+								)
+								VALUES 
+								(
+									@IdSeguridad,
+									0,
+									0,
+									0,
+									@Transaccion,
+									@NuevoIntDocumento,
+									@Empresa,
+									2,  -- Versión de la DIAN
+									1
+								);
+							END	
 		 
-						--------------------------
-						-- Limpieza datos temporales
-						--------------------------
-						DELETE FROM TblDetalleDocumentos
-						WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
+					--------------------------
+					-- Limpieza datos temporales
+					--------------------------
+					DELETE FROM TblDetalleDocumentos
+					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
-						DELETE FROM TblDocumentosPago
-						WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
+					DELETE FROM TblDocumentosPago
+					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
-						DELETE TblDocumentos        
-						WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
+					DELETE TblDocumentos        
+					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
-						DELETE TblDocPagos        
-						WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
+					DELETE TblDocPagos        
+					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
 
-						DELETE TblForPagos        
-						WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
+					DELETE TblForPagos        
+					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
 
-					END TRY
-					BEGIN CATCH
-						DECLARE @ErrorMsg NVARCHAR(4000) = ERROR_MESSAGE();
-						RAISERROR(@ErrorMsg, 16, 1);
-					END CATCH
-				END";
+				END TRY
+				BEGIN CATCH
+					DECLARE @ErrorMsg NVARCHAR(4000) = ERROR_MESSAGE();
+					RAISERROR(@ErrorMsg, 16, 1);
+				END CATCH
+			END";
 
 			Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
 		}

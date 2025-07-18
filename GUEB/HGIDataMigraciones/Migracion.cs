@@ -816,6 +816,12 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, string.Empty, "20252104", conexion_sql, Version, false);
 			}
 
+			//Version 2025.2 Rev5(20252105)
+			if (Version < 20252105)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20252105", conexion_sql, Version, false);
+			}
+
 			//Version 2025.3 (20253100)
 			if (Version < 20253100)
 			{
@@ -830,7 +836,7 @@ namespace HGIDataMigraciones
 
 				GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
 			}
-
+			
 		}
 
 		/// <summary>
