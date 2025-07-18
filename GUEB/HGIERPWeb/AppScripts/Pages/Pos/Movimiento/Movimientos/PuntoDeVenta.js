@@ -898,7 +898,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //txt_hgi_PuntoDeVenta_Documento = $("#txtPuntoDeVenta_Documento").val();
                 txt_hgi_PuntoDeVenta_Documento = data.component._formattedValue;
 
-                console.log(txt_hgi_PuntoDeVenta_Documento)
                 // Valiar si el documento está vacío
                 if (!txt_hgi_PuntoDeVenta_Documento) {
                     // Obtener index del campo actual
@@ -3308,10 +3307,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (data == undefined || data == "") {
             documento_productos_PuntoVenta = null;
         } else {
+
+            documento_productos_PuntoVenta = data.detalles;
+
             if (data.detalles.length == 0) {
                 $("#PuntoDeVenta_BtnPago").dxButton({ visible: false });
-            } else {
-                documento_productos_PuntoVenta = data.detalles;
             }
         }
 
@@ -4139,6 +4139,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 type: "remove",
                 key: IdSeguridad
             }]);
+
             try {
                 ConsultarDetalleProductos_PuntoVenta(data);
             } catch (e) { }
