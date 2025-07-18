@@ -3236,9 +3236,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			try
 			{
-				return Convert.ToDecimal(Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql));
-			}
-			catch (Exception ex)
+                return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+            }
+            catch (Exception ex)
 			{
 				return 0;
 			}
@@ -3255,8 +3255,8 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			try
 			{
-				return Convert.ToBoolean(Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql));
-			}
+				return Convert.ToBoolean(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+            }
 			catch (Exception ex)
 			{
 				return false;
