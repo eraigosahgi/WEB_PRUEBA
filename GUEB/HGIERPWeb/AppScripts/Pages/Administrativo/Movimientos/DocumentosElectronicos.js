@@ -26,41 +26,50 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
                 mode: "multiple"
             },
             columns: [
-            {
-                dataField: "IdSeguridad",
-                visible: false
-            },
-            {
-                caption: "Documento",
-                dataField: "IntDocumento",
-                dataType: "string"
-            },
-            {
-                caption: "Fecha Doc",
-                dataField: "DatFecha",
-                dataType: "date",
-                format: "yyyy-MM-dd",
-            },
-            {
-                caption: "Identificación Adquiriente",
-                dataField: "StrTercero",
-            },
-            {
-                caption: "Nombre Adquiriente",
-                dataField: "StrNombre",
-                dataType: "string"
-            },
-            {
-                caption: "Neto",
-                dataField: "IntNeto",
-                dataType: "number",
-                format: "currency",
-                alignment: "right",
-            },
-            {
-                caption: "Mensaje",
-                dataField: "Strmensaje",
-            }
+                {
+                    dataField: "IdSeguridad",
+                    visible: false
+                },
+                {
+                    caption: "Documento",
+                    dataField: "IntDocumento",
+                    dataType: "string"
+                },
+                {
+                    caption: "Fecha Doc",
+                    dataField: "DatFecha",
+                    dataType: "date",
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: "Identificación Adquiriente",
+                    dataField: "StrTercero",
+                },
+                {
+                    caption: "Nombre Adquiriente",
+                    dataField: "StrNombre",
+                    dataType: "string"
+                },
+                {
+                    caption: "Neto",
+                    dataField: "IntNeto",
+                    dataType: "number",
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    alignment: "right",
+                    editorOptions: {
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        }
+                    }
+                },
+                {
+                    caption: "Mensaje",
+                    dataField: "Strmensaje",
+                }
             ]
         });
     }
@@ -75,54 +84,54 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
             focusedRowEnabled: true,
             allowColumnResizing: true,
             columns: [
-            {
-                dataField: "IdSeguridad",
-                visible: false
-            }, {
-                caption: "Gestión",
-                width: "auto",
-            },
-            {
-                caption: "Documento",
-                dataField: "IntDocumento",
-                dataType: "string"
-            },
-            {
-                caption: "Fecha Doc",
-                dataField: "DatFecha",
-                dataType: "date",
-                format: "yyyy-MM-dd",
-            },
-            {
-                caption: "Fecha Envio",
-                dataField: "DatFechaEnvio",
-                dataType: "date",
-                format: "yyyy-MM-dd",
-                visible: false,
-            },
-            {
-                caption: "Identificación Adquiriente",
-                dataField: "StrTercero",
-            },
-            {
-                caption: "Nombre Adquiriente",
-                dataField: "StrNombre",
-                dataType: "string"
-            },
-            {
-                caption: "Mail Adquiriente",
-                dataField: "StrMailFE",
-                dataType: "string",
-                visible: false,
-            },
-            {
-                caption: "Estado Plataforma",
-                dataField: "descripcion_estado",
-            },
-            {
-                caption: "Mensaje",
-                dataField: "Strmensaje",
-            }
+                {
+                    dataField: "IdSeguridad",
+                    visible: false
+                }, {
+                    caption: "Gestión",
+                    width: "auto",
+                },
+                {
+                    caption: "Documento",
+                    dataField: "IntDocumento",
+                    dataType: "string"
+                },
+                {
+                    caption: "Fecha Doc",
+                    dataField: "DatFecha",
+                    dataType: "date",
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: "Fecha Envio",
+                    dataField: "DatFechaEnvio",
+                    dataType: "date",
+                    format: "yyyy-MM-dd",
+                    visible: false,
+                },
+                {
+                    caption: "Identificación Adquiriente",
+                    dataField: "StrTercero",
+                },
+                {
+                    caption: "Nombre Adquiriente",
+                    dataField: "StrNombre",
+                    dataType: "string"
+                },
+                {
+                    caption: "Mail Adquiriente",
+                    dataField: "StrMailFE",
+                    dataType: "string",
+                    visible: false,
+                },
+                {
+                    caption: "Estado Plataforma",
+                    dataField: "descripcion_estado",
+                },
+                {
+                    caption: "Mensaje",
+                    dataField: "Strmensaje",
+                }
             ]
         });
     }
@@ -137,19 +146,19 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
             focusedRowEnabled: true,
             allowColumnResizing: true,
             columns: [
-				{
-				    dataField: "IdSeguridad",
-				    visible: false
-				},
+                {
+                    dataField: "IdSeguridad",
+                    visible: false
+                },
                 {
                     caption: "Gestión",
                     width: "auto",
                 },
-				{
-				    caption: "Documento",
-				    dataField: "IntDocumento",
-				    dataType: "string"
-				},
+                {
+                    caption: "Documento",
+                    dataField: "IntDocumento",
+                    dataType: "string"
+                },
                 {
                     caption: "Estado",
                     dataField: "descripcion_estado",
@@ -308,7 +317,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
                     }
                 }, onCellPrepared: function (options) {
                     var fieldData = options.value,
-						fieldHtml = "";
+                        fieldHtml = "";
                     try {
 
 
@@ -324,51 +333,60 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
                 },
                 columns: [
-				{
-				    dataField: "IdSeguridad",
-				    visible: false
-				},
-				{
-				    caption: "Documento",
-				    dataField: "IntDocumento",
-				    dataType: "string"
-				},
-                {
-                    caption: "Fecha Doc",
-                    dataField: "DatFecha",
-                    dataType: "date",
-                    format: "yyyy-MM-dd",
-                },
-                {
-                    caption: "Identificación Adquiriente",
-                    dataField: "StrTercero",
-                },
-                {
-                    caption: "Nombre Adquiriente",
-                    dataField: "StrNombre",
-                    dataType: "string"
-                },
-				{
-				    caption: "Neto",
-				    dataField: "IntNeto",
-				    dataType: "number",
-				    format: "currency",
-				    alignment: "right",
-				},
-				{
-				    caption: "Mensaje",
-				    dataField: "Strmensaje",
-				    //dataType: "string",
-				    cellTemplate: function (container, options) {
-				        //$("<a  style='cursor:pointer;' onClick='cargarMensaje('" + options.data.Strmensaje + "');>")
-				        $("<a style='margin-top:5px'>" + options.data.Strmensaje + " </a>").dxButton({
-				            onClick: function () {
-				                cargarMensaje(options.data);
-				            }
-				        }).removeClass("dx-button dx-button-normal dx-widget")
-							.appendTo(container);
-				    }
-				}]
+                    {
+                        dataField: "IdSeguridad",
+                        visible: false
+                    },
+                    {
+                        caption: "Documento",
+                        dataField: "IntDocumento",
+                        dataType: "string"
+                    },
+                    {
+                        caption: "Fecha Doc",
+                        dataField: "DatFecha",
+                        dataType: "date",
+                        format: "yyyy-MM-dd",
+                    },
+                    {
+                        caption: "Identificación Adquiriente",
+                        dataField: "StrTercero",
+                    },
+                    {
+                        caption: "Nombre Adquiriente",
+                        dataField: "StrNombre",
+                        dataType: "string"
+                    },
+                    {
+                        caption: "Neto",
+                        dataField: "IntNeto",
+                        dataType: "number",
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        },
+                        alignment: "right",
+                        editorOptions: {
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_valor_decimales
+                            }
+                        }
+                    },
+                    {
+                        caption: "Mensaje",
+                        dataField: "Strmensaje",
+                        //dataType: "string",
+                        cellTemplate: function (container, options) {
+                            //$("<a  style='cursor:pointer;' onClick='cargarMensaje('" + options.data.Strmensaje + "');>")
+                            $("<a style='margin-top:5px'>" + options.data.Strmensaje + " </a>").dxButton({
+                                onClick: function () {
+                                    cargarMensaje(options.data);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                                .appendTo(container);
+                        }
+                    }]
             });
 
             $("#wait2").hide();
@@ -446,7 +464,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
                         }
                     }, onCellPrepared: function (options) {
                         var fieldData = options.value,
-							fieldHtml = "";
+                            fieldHtml = "";
                         try {
                             if (options.column.dataField == "IntNeto") {
                                 if (fieldData) {
@@ -459,142 +477,142 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
                     },
                     columns: [
-					{
-					    dataField: "IdSeguridad",
-					    visible: false
-					}, {
-					    caption: "Gestión",
-					    width: "auto",
-					    cellTemplate: function (container, options) {
+                        {
+                            dataField: "IdSeguridad",
+                            visible: false
+                        }, {
+                            caption: "Gestión",
+                            width: "auto",
+                            cellTemplate: function (container, options) {
 
 
-					        var linkPDF = (options.data.StrRutaPDF != null && options.data.StrRutaPDF != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"    class="icon-file-pdf" title="ver PDF"></a>' : ""
+                                var linkPDF = (options.data.StrRutaPDF != null && options.data.StrRutaPDF != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"    class="icon-file-pdf" title="ver PDF"></a>' : ""
 
-					        var linkXML = (options.data.StrRutaXML != null && options.data.StrRutaXML != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"    class="icon-file-xml" title="ver XML"></a>' : ""
+                                var linkXML = (options.data.StrRutaXML != null && options.data.StrRutaXML != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"    class="icon-file-xml" title="ver XML"></a>' : ""
 
-					        var linkAud = (options.data.StrUrlAuditoria != null && options.data.StrUrlAuditoria != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrUrlAuditoria + '" target="_blank"; class="icon-copy" title="ver Auditoria"></a>' : ""
+                                var linkAud = (options.data.StrUrlAuditoria != null && options.data.StrUrlAuditoria != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrUrlAuditoria + '" target="_blank"; class="icon-copy" title="ver Auditoria"></a>' : ""
 
 
-					        $("<div>")
-								.append(
-									$(linkPDF).dxButton({
-									    onClick: function () {
-									        if (options.data.StrRutaPDF != null && options.data.StrRutaPDF) {
-									            //window.open(options.data.facturae.StrRutaPDF);
+                                $("<div>")
+                                    .append(
+                                        $(linkPDF).dxButton({
+                                            onClick: function () {
+                                                if (options.data.StrRutaPDF != null && options.data.StrRutaPDF) {
+                                                    //window.open(options.data.facturae.StrRutaPDF);
 
-									            $.ajax({
-									                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
-									                data: {
-									                    id_transaccion: options.data.IntTransaccion,
-									                    doc_idSeguridad: options.data.IdSeguridad,
-									                    url_archivo: options.data.StrRutaPDF,
-									                    tipo: 0
-									                },
-									                headers:
-													{
-													    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-													},
-									                success: function (datos) {
-									                    //Abrimos url del archivo
-									                    window.open(datos);
-									                }
-									            });
-									        }
-									    }
-									}).removeClass("dx-button dx-button-normal dx-widget")
-								).append(
-									$(linkXML).dxButton({
-									    onClick: function () {
-									        if (options.data.StrRutaXML != null && options.data.StrRutaXML) {
-									            //window.open(options.data.facturae.StrRutaPDF);
+                                                    $.ajax({
+                                                        url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+                                                        data: {
+                                                            id_transaccion: options.data.IntTransaccion,
+                                                            doc_idSeguridad: options.data.IdSeguridad,
+                                                            url_archivo: options.data.StrRutaPDF,
+                                                            tipo: 0
+                                                        },
+                                                        headers:
+                                                        {
+                                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                        },
+                                                        success: function (datos) {
+                                                            //Abrimos url del archivo
+                                                            window.open(datos);
+                                                        }
+                                                    });
+                                                }
+                                            }
+                                        }).removeClass("dx-button dx-button-normal dx-widget")
+                                    ).append(
+                                        $(linkXML).dxButton({
+                                            onClick: function () {
+                                                if (options.data.StrRutaXML != null && options.data.StrRutaXML) {
+                                                    //window.open(options.data.facturae.StrRutaPDF);
 
-									            $.ajax({
-									                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
-									                data: {
-									                    id_transaccion: options.data.IntTransaccion,
-									                    doc_idSeguridad: options.data.IdSeguridad,
-									                    url_archivo: options.data.StrRutaXML,
-									                    tipo: 1
-									                },
-									                headers:
-													{
-													    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-													},
-									                success: function (datos) {
-									                    //Abrimos url del archivo
-									                    window.open(datos);
-									                }
-									            });
-									        }
-									    }
-									}).removeClass("dx-button dx-button-normal dx-widget")
-								).append(
-									$(linkAud).dxButton({
-									    onClick: function () {
+                                                    $.ajax({
+                                                        url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+                                                        data: {
+                                                            id_transaccion: options.data.IntTransaccion,
+                                                            doc_idSeguridad: options.data.IdSeguridad,
+                                                            url_archivo: options.data.StrRutaXML,
+                                                            tipo: 1
+                                                        },
+                                                        headers:
+                                                        {
+                                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                        },
+                                                        success: function (datos) {
+                                                            //Abrimos url del archivo
+                                                            window.open(datos);
+                                                        }
+                                                    });
+                                                }
+                                            }
+                                        }).removeClass("dx-button dx-button-normal dx-widget")
+                                    ).append(
+                                        $(linkAud).dxButton({
+                                            onClick: function () {
 
-									    }
-									}).removeClass("dx-button dx-button-normal dx-widget")
-								)
+                                            }
+                                        }).removeClass("dx-button dx-button-normal dx-widget")
+                                    )
 
-								.append($(""))
-								.appendTo(container);
-					    }
-					},
-					{
-					    caption: "Documento",
-					    dataField: "IntDocumento",
-					    dataType: "string"
-					},
-                    {
-                        caption: "Fecha Doc",
-                        dataField: "DatFecha",
-                        dataType: "date",
-                        format: "yyyy-MM-dd",
-                    },
-                    {
-                        caption: "Fecha Envio",
-                        dataField: "DatFechaEnvio",
-                        dataType: "date",
-                        format: "yyyy-MM-dd",
-                        visible: false,
-                    },
-                    {
-                        caption: "Identificación Adquiriente",
-                        dataField: "StrTercero",
-                    },
-                    {
-                        caption: "Nombre Adquiriente",
-                        dataField: "StrNombre",
-                        dataType: "string"
-                    },
-                    {
-                        caption: "Mail Adquiriente",
-                        dataField: "StrMailFE",
-                        dataType: "string",
-                        visible: false,
-                    },
-					{
-					    caption: "Estado Plataforma",
-					    dataField: "descripcion_estado",
-					    //dataType: "string",						
-					    cellTemplate: function (container, options) {
+                                    .append($(""))
+                                    .appendTo(container);
+                            }
+                        },
+                        {
+                            caption: "Documento",
+                            dataField: "IntDocumento",
+                            dataType: "string"
+                        },
+                        {
+                            caption: "Fecha Doc",
+                            dataField: "DatFecha",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                        },
+                        {
+                            caption: "Fecha Envio",
+                            dataField: "DatFechaEnvio",
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                            visible: false,
+                        },
+                        {
+                            caption: "Identificación Adquiriente",
+                            dataField: "StrTercero",
+                        },
+                        {
+                            caption: "Nombre Adquiriente",
+                            dataField: "StrNombre",
+                            dataType: "string"
+                        },
+                        {
+                            caption: "Mail Adquiriente",
+                            dataField: "StrMailFE",
+                            dataType: "string",
+                            visible: false,
+                        },
+                        {
+                            caption: "Estado Plataforma",
+                            dataField: "descripcion_estado",
+                            //dataType: "string",						
+                            cellTemplate: function (container, options) {
 
-					        $("<div>")
+                                $("<div>")
 
-								.append($(ColocarEstado(options.data.IntEstado, options.data.descripcion_estado)))
-								.appendTo(container);
-					    }
-					},
-					{
-					    caption: "Mensaje",
-					    dataField: "Strmensaje",
-					    //dataType: "string",
-					    cellTemplate: function (container, options) {
-					        $("<a>" + options.data.Strmensaje)
-								.append()
-								.appendTo(container);
-					    }
-					}]
+                                    .append($(ColocarEstado(options.data.IntEstado, options.data.descripcion_estado)))
+                                    .appendTo(container);
+                            }
+                        },
+                        {
+                            caption: "Mensaje",
+                            dataField: "Strmensaje",
+                            //dataType: "string",
+                            cellTemplate: function (container, options) {
+                                $("<a>" + options.data.Strmensaje)
+                                    .append()
+                                    .appendTo(container);
+                            }
+                        }]
                 });
 
                 ObtenerPorTransaccion(txt_hgi_Documentos_Electronicos_Transaccion);
@@ -705,10 +723,10 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
                 }
             },
             columns: [
-				{
-				    dataField: "IdSeguridad",
-				    visible: false
-				},
+                {
+                    dataField: "IdSeguridad",
+                    visible: false
+                },
                 {
                     caption: "Gestión",
                     width: "auto",
@@ -722,83 +740,83 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 
                         $("<div>")
-							.append(
-								$(linkPDF).dxButton({
-								    onClick: function () {
-								        if (options.data.StrRutaPDF != null && options.data.StrRutaPDF) {
-								            //window.open(options.data.facturae.StrRutaPDF);
+                            .append(
+                                $(linkPDF).dxButton({
+                                    onClick: function () {
+                                        if (options.data.StrRutaPDF != null && options.data.StrRutaPDF) {
+                                            //window.open(options.data.facturae.StrRutaPDF);
 
-								            $.ajax({
-								                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
-								                data: {
-								                    id_transaccion: options.data.IntTransaccion,
-								                    doc_idSeguridad: options.data.IdSeguridad,
-								                    url_archivo: options.data.StrRutaPDF,
-								                    tipo: 0
-								                },
-								                headers:
-												{
-												    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-												},
-								                success: function (datos) {
-								                    //Abrimos url del archivo
-								                    window.open(datos);
-								                }
-								            });
-								        }
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-							).append(
-								$(linkXML).dxButton({
-								    onClick: function () {
-								        if (options.data.StrRutaXML != null && options.data.StrRutaXML) {
-								            //window.open(options.data.facturae.StrRutaPDF);
+                                            $.ajax({
+                                                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+                                                data: {
+                                                    id_transaccion: options.data.IntTransaccion,
+                                                    doc_idSeguridad: options.data.IdSeguridad,
+                                                    url_archivo: options.data.StrRutaPDF,
+                                                    tipo: 0
+                                                },
+                                                headers:
+                                                {
+                                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                },
+                                                success: function (datos) {
+                                                    //Abrimos url del archivo
+                                                    window.open(datos);
+                                                }
+                                            });
+                                        }
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                            ).append(
+                                $(linkXML).dxButton({
+                                    onClick: function () {
+                                        if (options.data.StrRutaXML != null && options.data.StrRutaXML) {
+                                            //window.open(options.data.facturae.StrRutaPDF);
 
-								            $.ajax({
-								                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
-								                data: {
-								                    id_transaccion: options.data.IntTransaccion,
-								                    doc_idSeguridad: options.data.IdSeguridad,
-								                    url_archivo: options.data.StrRutaXML,
-								                    tipo: 1
-								                },
-								                headers:
-												{
-												    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-												},
-								                success: function (datos) {
-								                    //Abrimos url del archivo
-								                    window.open(datos);
-								                }
-								            });
-								        }
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-							)
+                                            $.ajax({
+                                                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+                                                data: {
+                                                    id_transaccion: options.data.IntTransaccion,
+                                                    doc_idSeguridad: options.data.IdSeguridad,
+                                                    url_archivo: options.data.StrRutaXML,
+                                                    tipo: 1
+                                                },
+                                                headers:
+                                                {
+                                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                },
+                                                success: function (datos) {
+                                                    //Abrimos url del archivo
+                                                    window.open(datos);
+                                                }
+                                            });
+                                        }
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
                             //.append(
-							//	$(linkAud).dxButton({
-							//	    onClick: function () {
+                            //	$(linkAud).dxButton({
+                            //	    onClick: function () {
 
-							//	    }
-							//	}).removeClass("dx-button dx-button-normal dx-widget")
-							//)
+                            //	    }
+                            //	}).removeClass("dx-button dx-button-normal dx-widget")
+                            //)
 
-							.append($(""))
-							.appendTo(container);
+                            .append($(""))
+                            .appendTo(container);
                     }
                 },
-				{
-				    caption: "Documento",
-				    dataField: "IntDocumento",
-				    dataType: "string"
-				},
+                {
+                    caption: "Documento",
+                    dataField: "IntDocumento",
+                    dataType: "string"
+                },
                 {
                     caption: "Estado",
                     dataField: "descripcion_estado",
                     cellTemplate: function (container, options) {
                         $("<div>")
-							.append($(ColocarEstado(options.data.IntEstado, options.data.descripcion_estado)))
-							.appendTo(container);
+                            .append($(ColocarEstado(options.data.IntEstado, options.data.descripcion_estado)))
+                            .appendTo(container);
                     }
                 },
                 {
