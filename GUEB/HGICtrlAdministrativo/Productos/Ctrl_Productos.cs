@@ -2671,6 +2671,8 @@ namespace HGICtrlAdministrativo.Productos
                     objeto_retorno.IntPorDesc7 = objeto.IntPorDesc7;
                     objeto_retorno.IntPorDesc8 = objeto.IntPorDesc8;
                     objeto_retorno.IntManLote = objeto.IntManLote;
+                    objeto_retorno.IntDescuentoMax = objeto.IntDescuentoMax;
+
 
                     objeto_retorno.StrParam1 = objeto.StrParam1;
                     objeto_retorno.StrParam2 = objeto.StrParam2;
