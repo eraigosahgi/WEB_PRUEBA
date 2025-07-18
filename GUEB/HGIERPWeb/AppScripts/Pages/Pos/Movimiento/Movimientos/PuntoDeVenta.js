@@ -5298,14 +5298,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         icon: "money",
         visible: false,
         onClick: function (e) {
-            if (puntoDeVenta_valorTope != 0) {
-                if (saldo_caja > puntoDeVenta_valorTope) {
-                    LoadSwalConfirm2('warning', 'Notificación', 'Esta sobrepasando el tope de la caja', 'btn btn-warning', 'Aceptar', CickBtnPago);
+            if ($("#PuntoDeVenta_Total").dxNumberBox("instance").option().value != 0) {
+                if (puntoDeVenta_valorTope != 0) {
+                    if (saldo_caja > puntoDeVenta_valorTope) {
+                        LoadSwalConfirm2('warning', 'Notificación', 'Esta sobrepasando el tope de la caja', 'btn btn-warning', 'Aceptar', CickBtnPago);
+                    } else {
+                        CickBtnPago();
+                    }
                 } else {
                     CickBtnPago();
                 }
             } else {
-                CickBtnPago();
+                LoadSwalBasic('warning', 'Notificación', "El total del documento no puede ser cero (0).", 'btn btn-warning', 'Aceptar');
             }
         }
     });
@@ -10851,14 +10855,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (e.which === 114) {
             e.preventDefault();
 
-            if (puntoDeVenta_valorTope != 0) {
-                if (saldo_caja > puntoDeVenta_valorTope) {
-                    LoadSwalConfirm2('warning', 'Notificación', 'Esta sobrepasando el tope de la caja', 'btn btn-warning', 'Aceptar', F3abrirmodalPagoPuntoVenta);
+            if ($("#PuntoDeVenta_Total").dxNumberBox("instance").option().value != 0) {
+                if (puntoDeVenta_valorTope != 0) {
+                    if (saldo_caja > puntoDeVenta_valorTope) {
+                        LoadSwalConfirm2('warning', 'Notificación', 'Esta sobrepasando el tope de la caja', 'btn btn-warning', 'Aceptar', F3abrirmodalPagoPuntoVenta);
+                    } else {
+                        F3abrirmodalPagoPuntoVenta();
+                    }
                 } else {
                     F3abrirmodalPagoPuntoVenta();
                 }
             } else {
-                F3abrirmodalPagoPuntoVenta();
+                LoadSwalBasic('warning', 'Notificación', "El total del documento no puede ser cero (0).", 'btn btn-warning', 'Aceptar');
             }
         }
     });
