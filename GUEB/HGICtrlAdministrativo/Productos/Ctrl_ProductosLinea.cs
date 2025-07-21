@@ -75,8 +75,10 @@ namespace HGICtrlAdministrativo.Productos
 
 				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.IntUVT = objeto.IntUVT;
+                objeto_retorno.IntDescuento = objeto.IntDescuento;
+                objeto_retorno.IntDescuentoMax = objeto.IntDescuentoMax;
 
-				objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno = this.Edit(objeto_retorno);
 
 			}
 			catch (Exception e)

@@ -5,23 +5,32 @@
             <div class="dx-fieldset">
                 <div class="row">
 
-                    <div class="col-md-4">
+                    <div class="col-md-6">
                         <div class="editor_personalizado" id="txtIdLinea"></div>
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-6">
                         <div class="editor_personalizado" id="txtLineas_Descripcion"></div>
                     </div>
+                </div>
 
-                    <div class="col-md-4">
-                        <div class="editor_personalizado" id="txtLineas_UVT"></div>
-                        <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
-                            <div id="BtnCancelarLinea" onclick="cerrarModal('modal_Lineas');"></div>
-                            <div id="BtnGuardarLinea"></div>
-                        </div>
+                <div class="row" ng-show="Edicion>1">
+                    <div class="col-md-6">
+                        <div class="editor_personalizado" id="txtLineas_Descuento"></div>
                     </div>
 
+                    <div class="col-md-6">
+                        <div class="editor_personalizado" id="txtLineas_DescuentoMax"></div>
+                    </div>
                 </div>
+
+                <div class="row">
+                    <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
+                        <div id="BtnCancelarLinea" onclick="cerrarModal('modal_Lineas');"></div>
+                        <div id="BtnGuardarLinea"></div>
+                    </div>
+                </div>
+
                 <div style="margin-top: 5px;" class="row">
                     <div class="col-md-12">
                         <div id="summary_Lineas"></div>

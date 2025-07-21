@@ -75,7 +75,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                     {
                         TblGrupos.IdSeguridad,
                         TblGrupos.StrIdGrupo,
-                        TblGrupos.StrDescripcion
+                        TblGrupos.StrDescripcion,
+                        TblGrupos.IntDescuento,
+                        TblGrupos.IntDescuentoMax
+
                     }
                 };
                 //Respuesta correcta
@@ -119,7 +122,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                     {
                         TblGrupos.IdSeguridad,
                         TblGrupos.StrIdGrupo,
-                        TblGrupos.StrDescripcion
+                        TblGrupos.StrDescripcion,
+                        TblGrupos.IntDescuento,
+                        TblGrupos.IntDescuentoMax
 
                     }
                 };
@@ -165,7 +170,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                     {
                         TblGrupos.IdSeguridad,
                         TblGrupos.StrIdGrupo,
-                        TblGrupos.StrDescripcion
+                        TblGrupos.StrDescripcion,
+                        TblGrupos.IntDescuento,
+                        TblGrupos.IntDescuentoMax
 
                     }
                 };
@@ -214,8 +221,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                         {
                             productoGrupos.IdSeguridad,
                             productoGrupos.StrIdGrupo,
-                            productoGrupos.StrDescripcion
-
+                            productoGrupos.StrDescripcion,
+                            productoGrupos.IntDescuento,
+                            productoGrupos.IntDescuentoMax
                         })
                     };
                 }
@@ -273,6 +281,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                         productoGrupos.IdSeguridad,
                         productoGrupos.StrIdGrupo,
                         productoGrupos.StrDescripcion,
+                        productoGrupos.IntDescuento,
+                        productoGrupos.IntDescuentoMax
 
                     }
                 };

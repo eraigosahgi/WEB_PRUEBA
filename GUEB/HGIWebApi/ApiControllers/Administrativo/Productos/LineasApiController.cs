@@ -74,7 +74,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                         TblLineas.IdSeguridad,
                         TblLineas.StrIdLinea,
                         TblLineas.StrDescripcion,
-                        TblLineas.IntUVT
+                        TblLineas.IntUVT,
+                        TblLineas.IntDescuento,
+                        TblLineas.IntDescuentoMax
+
                     }
                 };
                 //Respuesta correcta
@@ -118,7 +121,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                         TblLineas.IdSeguridad,
                         TblLineas.StrIdLinea,
                         TblLineas.StrDescripcion,
-                        TblLineas.IntUVT
+                        TblLineas.IntUVT,
+                        TblLineas.IntDescuento,
+                        TblLineas.IntDescuentoMax
                     }
                 };
 
@@ -163,7 +168,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                         TblLineas.IdSeguridad,
                         TblLineas.StrIdLinea,
                         TblLineas.StrDescripcion,
-                        TblLineas.IntUVT
+                        TblLineas.IntUVT,
+                        TblLineas.IntDescuento,
+                        TblLineas.IntDescuentoMax
                     }
                 };
 
@@ -211,7 +218,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                             productoLinea.IdSeguridad,
                             productoLinea.StrIdLinea,
                             productoLinea.StrDescripcion,
-                            productoLinea.IntUVT
+                            productoLinea.IntUVT,
+                            productoLinea.IntDescuento,
+                            productoLinea.IntDescuentoMax
                         })
                     };
                 }
@@ -222,7 +231,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     {
                         Codigo = d.StrIdLinea,
                         Descripcion = d.StrDescripcion,
-                        UVT = d.IntUVT
+                        UVT = d.IntUVT,
+                        Descuento = d.IntDescuento,
+                        DescuentoMax = d.IntDescuentoMax,
                     });
 
                 }
@@ -306,7 +317,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                         productoLinea.IdSeguridad,
                         productoLinea.StrIdLinea,
                         productoLinea.StrDescripcion,
-                        productoLinea.IntUVT
+                        productoLinea.IntUVT,
+                        productoLinea.IntDescuento,
+                        productoLinea.IntDescuentoMax
                     }
                 };
 

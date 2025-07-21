@@ -14,6 +14,23 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
 
         SrvGrupos.Obtener().then(function (response) {
 
+            var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+            if (lista_modulos != undefined || lista_modulos != null) {
+
+                for (var i = 0; i < lista_modulos.length; i++) {
+                    if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                        $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                        break;
+                    }
+                }
+            }
+
+            try {
+                $rootScope.ValidaEdicionAplicativoGrupos($rootScope.Edicion);
+            } catch (e) {
+
+            }
+
             Eliminar = response.Eliminar;
             Agregar = response.Ingresar;
             Editar = response.Editar
@@ -144,12 +161,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                                         elementAttr: { title: "Ver" },
                                         onClick: function () {
                                             GruposIrAGestion();
-                                            var data =
-                                            {
-                                                StrIdGrupo: options.data.StrIdGrupo,
-                                                StrDescripcion: options.data.StrDescripcion
-                                            };
-                                            $rootScope.editarGrupo(data, true);
+                                            $rootScope.editarGrupo(options.data, true);
                                         }
                                     }).removeClass("dx-button dx-button-normal dx-widget")
                             )
@@ -158,13 +170,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                                     elementAttr: { title: "Editar" },
                                     onClick: function () {
                                         GruposIrAGestion();
-                                        var data =
-                                        {
-                                            StrIdGrupo: options.data.StrIdGrupo,
-                                            StrDescripcion: options.data.StrDescripcion
-
-                                        };
-                                        $rootScope.editarGrupo(data);
+                                        $rootScope.editarGrupo(options.data);
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
@@ -266,6 +272,39 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
 app.controller('GestionGruposController', function GestionGruposController($scope, $rootScope, $location, SrvGrupos, SrvComboTabla) {
     var DatosGrupo_StrIdGrupo;
     var DatosGrupo_StrDescripcion;
+    var DatosGrupo_IntDescuento;
+    var DatosGrupo_IntDescuentoMax;
+
+    //Validar Edición
+    $rootScope.ValidaEdicionAplicativoGrupos = function (edicion) {
+        $scope.Edicion = edicion;
+        //Controlar Tab según la edición del aplicativo		
+        switch (edicion) {
+            case -1: //Happgi Lite
+                $("#txtIdGrupo").dxTextBox({ tabIndex: 23101120 });
+                $("#txtGrupo_Descripcion").dxTextBox({ tabIndex: 23101121 });
+                $("#txtGrupo_Descuento").dxNumberBox({ tabIndex: -1 });
+                $("#txtGrupo_DescuentoMax").dxNumberBox({ tabIndex: -1 });
+                $("#BtnGuardarGrupos").dxButton({ tabIndex: 23101122 });
+                break;
+            case 1://Happgi Plus
+                $("#txtIdGrupo").dxTextBox({ tabIndex: 23101120 });
+                $("#txtGrupo_Descripcion").dxTextBox({ tabIndex: 23101121 });
+                $("#txtGrupo_Descuento").dxNumberBox({ tabIndex: -1 });
+                $("#txtGrupo_DescuentoMax").dxNumberBox({ tabIndex: -1 });
+                $("#BtnGuardarGrupos").dxButton({ tabIndex: 23101122 });
+                break;
+            case 3:
+                $("#txtIdGrupo").dxTextBox({ tabIndex: 23101120 });
+                $("#txtGrupo_Descripcion").dxTextBox({ tabIndex: 23101121 });
+                $("#txtGrupo_Descuento").dxNumberBox({ tabIndex: 23101122 });
+                $("#txtGrupo_DescuentoMax").dxNumberBox({ tabIndex: 23101123 });
+                $("#BtnGuardarGrupos").dxButton({ tabIndex: 23101124 });
+                break;
+            default:
+                break;
+        }
+    }
 
     var ValidarGestionGrupos = "ValidarGestionGrupos";
     $("#summary_Grupos").dxValidationSummary(
@@ -274,7 +313,6 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 	});
 
     $("#txtIdGrupo").dxTextBox({
-        tabIndex: 23101120,
         label: "Código",
         accessKey: "StrIdGrupo",
         onValueChanged: function (data) {
@@ -316,7 +354,6 @@ app.controller('GestionGruposController', function GestionGruposController($scop
     });
 
     $("#txtGrupo_Descripcion").dxTextBox({
-        tabIndex: 23101121,
         label: "Descripción",
         name: "Descripcion",
         onValueChanged: function (data) {
@@ -349,11 +386,43 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         }]
     });
 
+    $("#txtGrupo_Descuento").dxNumberBox({
+        label: "Descuento",
+        value: 0,
+        max: 100,
+        min: 0,
+        format: {
+            type: "percent",
+            precision: ptro_gen_porcentaje_decimales,
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+        onValueChanged: function (data) {
+            DatosGrupo_IntDescuento = data.value;
+        },
+    });
+
+    $("#txtGrupo_DescuentoMax").dxNumberBox({
+        label: "Descuento Máximo",
+        value: 0,
+        max: 100,
+        min: 0,
+        format: {
+            type: "percent",
+            precision: ptro_gen_porcentaje_decimales,
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+        onValueChanged: function (data) {
+            DatosGrupo_IntDescuentoMax = data.value;
+        },
+    });
 
 
     //Botón guardar
     $("#BtnGuardarGrupos").dxButton({
-        tabIndex: 23101122,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -406,17 +475,24 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         if (Proceso == "Nuevo") {
             var ObjGrupo = ({
                 StrIdGrupo: DatosGrupo_StrIdGrupo,
-                StrDescripcion: DatosGrupo_StrDescripcion
+                StrDescripcion: DatosGrupo_StrDescripcion,
+                IntDescuento: DatosGrupo_IntDescuento,
+                IntDescuentoMax: DatosGrupo_IntDescuentoMax
+
             });
 
             var existe_grupo = MaestroExiste(AlmacenGrupos, "StrIdGrupo", "StrDescripcion", DatosGrupo_StrIdGrupo);
 
             if (!existe_grupo) {
                 SrvGrupos.Guardar(ObjGrupo).then(function (data) {
+
                     var nuevoGrupo = [{
                         StrIdGrupo: data.Datos.StrIdGrupo,
                         StrDescripcion: data.Datos.StrDescripcion,
+                        IntDescuento: data.Datos.IntDescuento,
+                        IntDescuentoMax: data.Datos.IntDescuentoMax
                     }];
+
                     CodigoGrupoGlobal = data.Datos.StrIdGrupo;
                     $rootScope.cargarGrupos(nuevoGrupo);
                     FocoRegistro(data.Datos.StrIdGrupo);
@@ -438,14 +514,17 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
             var ObjGrupo = ({
                 StrIdGrupo: DatosGrupo_StrIdGrupo,
-                StrDescripcion: DatosGrupo_StrDescripcion
+                StrDescripcion: DatosGrupo_StrDescripcion,
+                IntDescuento: DatosGrupo_IntDescuento,
+                IntDescuentoMax: DatosGrupo_IntDescuentoMax
             });
 
             SrvGrupos.Editar(ObjGrupo, CodigoGrupoGlobal).then(function (data) {
-
                 var GrupoActualizado = {
-                    StrIdGrupo: DatosGrupo_StrIdGrupo,
-                    StrDescripcion: DatosGrupo_StrDescripcion,
+                    StrIdGrupo: data.Datos.StrIdGrupo,
+                    StrDescripcion: data.Datos.StrDescripcion,
+                    IntDescuento: data.Datos.IntDescuento,
+                    IntDescuentoMax: data.Datos.IntDescuentoMax
                 }
 
                 //Si solo cambio datos del Grupo, entonces solo hacemos update
@@ -495,6 +574,9 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         CodigoGrupoGlobal = data.Grupo;
         Set_Grupos_StrIdGrupo(data.StrIdGrupo, solo_ver);
         Set_Grupos_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_Grupos_IntDescuento(data.IntDescuento, solo_ver);
+        Set_Grupos_IntDescuentoMax(data.IntDescuentoMax, solo_ver);
+
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         $("#txtIdGrupo").dxTextBox({ disabled: true });
@@ -510,8 +592,12 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
     //Limpia la pantalla para crear nuevo registro
     limpiarGrupo = function () {
+
         Set_Grupos_StrIdGrupo('', false);
         Set_Grupos_StrDescripcion('', false);
+        Set_Grupos_IntDescuento(0, false);
+        Set_Grupos_IntDescuentoMax(0, false);
+
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
 
@@ -557,6 +643,14 @@ function Set_Grupos_StrIdGrupo(StrIdGrupo_Grupos, deshabilitado) {
 
 function Set_Grupos_StrDescripcion(StrDescripcion_Grupos, deshabilitado) {
     $('#txtGrupo_Descripcion').dxTextBox({ value: StrDescripcion_Grupos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Grupos_IntDescuento(IntDescuento_Grupos, deshabilitado) {
+    $('#txtGrupo_Descuento').dxNumberBox({ value: IntDescuento_Grupos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Grupos_IntDescuentoMax(IntDescuentoMax_Grupos, deshabilitado) {
+    $('#txtGrupo_DescuentoMax').dxNumberBox({ value: IntDescuentoMax_Grupos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 //Gestionar consulta y edición

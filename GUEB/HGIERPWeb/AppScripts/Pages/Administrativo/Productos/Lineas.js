@@ -12,6 +12,8 @@ AlmacenLineas = new DevExpress.data.ArrayStore({
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaLineasController', function ConsultaLineasController($scope, $rootScope, $location, SrvLineas) {
 
+
+
     Maestro_Lineas_Obtener();
 
     function Maestro_Lineas_Obtener() {
@@ -27,6 +29,23 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
         });
         SrvLineas.Obtener().then(function (response) {
             $rootScope.consultarLineas(response);
+
+            var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+            if (lista_modulos != undefined || lista_modulos != null) {
+
+                for (var i = 0; i < lista_modulos.length; i++) {
+                    if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                        $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                        break;
+                    }
+                }
+            }
+
+            try {
+                $rootScope.ValidaEdicionAplicativoLineas($rootScope.Edicion);
+            } catch (e) {
+
+            }
         });
     }
 
@@ -218,7 +237,42 @@ app.controller('GestionLineasController', function GestionLineasController($scop
     var Datos_Lineas_UVT;
     var Datos_Lineas_StrIdLinea;
     var Datos_Lineas_StrDescripcion;
+    var Datos_Lineas_IntDescuento;
+    var Datos_Lineas_IntDescuentoMax;
     var Proceso = "Nuevo";
+
+    $scope.Edicion;
+
+    //Validar Edición
+    $rootScope.ValidaEdicionAplicativoLineas = function (edicion) {
+        $scope.Edicion = edicion;
+        //Controlar Tab según la edición del aplicativo		
+        switch (edicion) {
+            case -1: //Happgi Lite
+                $("#txtIdLinea").dxTextBox({ tabIndex: 23101110 });
+                $("#txtLineas_Descripcion").dxTextBox({ tabIndex: 23101111 });
+                $("#txtLineas_Descuento").dxNumberBox({ tabIndex: -1 });
+                $("#txtLineas_DescuentoMax").dxNumberBox({ tabIndex: -1 });
+                $("#BtnGuardarLinea").dxButton({ tabIndex: 23101112 });
+                break;
+            case 1://Happgi Plus
+                $("#txtIdLinea").dxTextBox({ tabIndex: 23101110 });
+                $("#txtLineas_Descripcion").dxTextBox({ tabIndex: 23101111 });
+                $("#txtLineas_Descuento").dxNumberBox({ tabIndex: -1 });
+                $("#txtLineas_DescuentoMax").dxNumberBox({ tabIndex: -1 });
+                $("#BtnGuardarLinea").dxButton({ tabIndex: 23101112 });
+                break;
+            case 3:
+                $("#txtIdLinea").dxTextBox({ tabIndex: 23101110 });
+                $("#txtLineas_Descripcion").dxTextBox({ tabIndex: 23101111 });
+                $("#txtLineas_Descuento").dxNumberBox({ tabIndex: 23101112 });
+                $("#txtLineas_DescuentoMax").dxNumberBox({ tabIndex: 23101113 });
+                $("#BtnGuardarLinea").dxButton({ tabIndex: 23101114 });
+                break;
+            default:
+                break;
+        }
+    }
 
     var ValidarGestionLineas = "ValidarGestionLineas";
     $("#summary_Lineas").dxValidationSummary(
@@ -227,7 +281,6 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 	});
 
     $("#txtIdLinea").dxTextBox({
-        tabIndex: 23101110,
         label: "Código",
         accessKey: "StrIdLinea",
         onValueChanged: function (data) {
@@ -269,7 +322,6 @@ app.controller('GestionLineasController', function GestionLineasController($scop
     });
 
     $("#txtLineas_Descripcion").dxTextBox({
-        tabIndex: 23101111,
         label: "Descripción",
         name: "controlDescripcion",
         onValueChanged: function (data) {
@@ -302,7 +354,6 @@ app.controller('GestionLineasController', function GestionLineasController($scop
     });
 
     $("#txtLineas_UVT").dxNumberBox({
-        tabIndex: 23101112,
         label: "UVT Máximo",
         onValueChanged: function (data) {
             Datos_Lineas_UVT = data.value;
@@ -330,9 +381,42 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         ]
     });
 
+    $("#txtLineas_Descuento").dxNumberBox({
+        label: "Descuento",
+        value: 0,
+        max: 100,
+        min: 0,
+        format: {
+            type: "percent",
+            precision: ptro_gen_porcentaje_decimales,
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+        onValueChanged: function (data) {
+            Datos_Lineas_IntDescuento = data.value;
+        },
+    });
+
+    $("#txtLineas_DescuentoMax").dxNumberBox({
+        label: "Descuento Máximo",
+        value: 0,
+        max: 100,
+        min: 0,
+        format: {
+            type: "percent",
+            precision: ptro_gen_porcentaje_decimales,
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+        onValueChanged: function (data) {
+            Datos_Lineas_IntDescuentoMax = data.value;
+        },
+    });
+
     //Botón guardar
     $("#BtnGuardarLinea").dxButton({
-        tabIndex: 23101113,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -370,20 +454,20 @@ app.controller('GestionLineasController', function GestionLineasController($scop
                 }]
             });
 
-            $("#txtLineas_UVT").dxNumberBox({}).dxValidator({
-                validationGroup: ValidarGestionLineas,
-                validationRules: [
-                {
-                    type: 'required',
-                    message: 'UVT Máximo requerido.'
-                },
-                {
-                    type: "pattern",
-                    pattern: /^[^.,]+$/,
-                    message: "UVT Máximo no permite números decimales."
-                }
-                ]
-            });
+            //$("#txtLineas_UVT").dxNumberBox({}).dxValidator({
+            //    validationGroup: ValidarGestionLineas,
+            //    validationRules: [
+            //    {
+            //        type: 'required',
+            //        message: 'UVT Máximo requerido.'
+            //    },
+            //    {
+            //        type: "pattern",
+            //        pattern: /^[^.,]+$/,
+            //        message: "UVT Máximo no permite números decimales."
+            //    }
+            //    ]
+            //});
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -399,7 +483,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             var ObjLinea = ({
                 StrIdLinea: Datos_Lineas_StrIdLinea,
                 StrDescripcion: Datos_Lineas_StrDescripcion,
-                IntUVT: Datos_Lineas_UVT
+                IntUVT: Datos_Lineas_UVT,
+                IntDescuento: Datos_Lineas_IntDescuento,
+                IntDescuentoMax: Datos_Lineas_IntDescuentoMax
 
             });
 
@@ -409,11 +495,15 @@ app.controller('GestionLineasController', function GestionLineasController($scop
                 SrvLineas.Guardar(ObjLinea).then(function (data) {
 
                     data = data.Datos;
+
                     var NuevoLinea = [{
                         StrIdLinea: data.StrIdLinea,
                         StrDescripcion: data.StrDescripcion,
                         IntUVT: data.IntUVT,
+                        IntDescuento: data.IntDescuento,
+                        IntDescuentoMax: data.IntDescuentoMax
                     }];
+
                     CodigoLineaGlobal = data.StrIdLinea;
                     $rootScope.cargarLineas(NuevoLinea);
                     FocoRegistro(data.StrIdLinea);
@@ -433,7 +523,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             var ObjLinea = ({
                 StrIdLinea: Datos_Lineas_StrIdLinea,
                 StrDescripcion: Datos_Lineas_StrDescripcion,
-                IntUVT: Datos_Lineas_UVT
+                IntUVT: Datos_Lineas_UVT,
+                IntDescuento: Datos_Lineas_IntDescuento,
+                IntDescuentoMax: Datos_Lineas_IntDescuentoMax
             });
 
             SrvLineas.Editar(ObjLinea, CodigoLineaGlobal).then(function (data) {
@@ -441,7 +533,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 				{
 				    StrIdLinea: Datos_Lineas_StrIdLinea,
 				    StrDescripcion: Datos_Lineas_StrDescripcion,
-				    IntUVT: Datos_Lineas_UVT,
+                    IntUVT: Datos_Lineas_UVT,
+                    IntDescuento: data.IntDescuento,
+                    IntDescuentoMax: data.IntDescuentoMax
 				}
 
                 //Si solo cambio datos del Linea, entonces solo hacemos update
@@ -493,6 +587,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         Set_Lineas_StrIdLinea(data.StrIdLinea, solo_ver);
         Set_Lineas_StrDescripcion(data.StrDescripcion, solo_ver);
         Set_Lineas_UVT(data.IntUVT, solo_ver);
+        Set_Lineas_IntDescuento(data.IntDescuento, solo_ver);
+        Set_Lineas_IntDescuentoMax(data.IntDescuentoMax, solo_ver);
+
         Proceso = "Editar";
         //Deshabilitamos el control de cogido cuando se edita ya que es la clave primaria
         $("#txtIdLinea").dxTextBox({ disabled: true });
@@ -510,7 +607,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
     limpiarLinea = function () {
         Set_Lineas_StrIdLinea('', false);
         Set_Lineas_StrDescripcion('', false);
-        Set_Lineas_UVT('', false);
+        Set_Lineas_UVT(0, false);
+        Set_Lineas_IntDescuento(0, false);
+        Set_Lineas_IntDescuentoMax(0, false);
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
@@ -557,6 +656,14 @@ function Set_Lineas_StrDescripcion(StrDescripcion_Lineas, deshabilitado) {
 
 function Set_Lineas_UVT(UVT_Lineas, deshabilitado) {
     $('#txtLineas_UVT').dxNumberBox({ value: UVT_Lineas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Lineas_IntDescuento(IntDescuento_Lineas, deshabilitado) {
+    $('#txtLineas_UVT').dxNumberBox({ value: IntDescuento_Lineas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Lineas_IntDescuentoMax(IntDescuentoMax_Lineas, deshabilitado) {
+    $('#txtLineas_UVT').dxNumberBox({ value: IntDescuentoMax_Lineas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 //Gestionar consulta y edición

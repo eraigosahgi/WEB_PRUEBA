@@ -44,8 +44,6 @@ namespace HGICtrlAdministrativo.Productos
                 objeto.StrConcepto = "0";
                 objeto.TipoGrupo = "0";
                 objeto.StrProducto2 = "0";
-                objeto.IntDescuento = 0;
-                objeto.IntDescuentoMax = 0;
                 objeto.IntPrioridad = 0;
                 objeto_retorno = this.Add(objeto);
             }
@@ -82,6 +80,10 @@ namespace HGICtrlAdministrativo.Productos
                     throw new ApplicationException("Registro No encontrado.");
 
                 objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.IntDescuento = objeto.IntDescuento;
+                objeto_retorno.IntDescuentoMax = objeto.IntDescuentoMax;
+
+
                 objeto_retorno = this.Edit(objeto_retorno);
 
             }
