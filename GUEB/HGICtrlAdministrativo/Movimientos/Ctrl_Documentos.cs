@@ -411,6 +411,20 @@ namespace HGICtrlAdministrativo.Movimientos
                     context.Detach(doc_consecutivo);
 
                     doc_consecutivo.IntDocumento = ConsultarDocumentoConsecutivo(documento.IntTransaccion) + 1;
+
+                    if (doc_consecutivo.IntDocumento <= 0)
+                    {
+                        if (trans.IntTipoDocumentoElectronico > 0)
+                        {
+                            doc_consecutivo.IntDocumento = trans.IntDocI;
+                        }
+                        else
+                        {
+                            doc_consecutivo.IntDocumento = 1;
+                        }
+                    }
+
+
                     doc_consecutivo.IdSeguridad = doc_idSeguridad;
 
                     //doc_consecutivo = Insertar(doc_consecutivo);

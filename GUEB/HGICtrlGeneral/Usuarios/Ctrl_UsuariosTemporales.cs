@@ -119,6 +119,33 @@ namespace HGICtrlGeneral.Usuarios
 
             return objeto_retorno;
         }
+
+        /// <summary>
+        /// Elimina un registro en TblUsuariosTemporales
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblUsuariosTemporales EliminarTemporal(string temporal)
+        {
+            TblUsuariosTemporales objeto_retorno = null;
+
+            try
+            {
+
+                objeto_retorno = ConsultarXTemporal(temporal);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
         #endregion
 
         #region Consultar

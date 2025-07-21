@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Usuarios;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using Newtonsoft.Json.Linq;
@@ -109,6 +110,11 @@ namespace HGICtrlGeneral.Configuracion
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("No se encontraron datos.");
+
+                Ctrl_UsuariosTemporales _ctrl_temp = new Ctrl_UsuariosTemporales(autenticacion);
+
+                _ctrl_temp.EliminarTemporal(objeto_retorno.IntDocumento.ToString());
+
 
                 this.Delete(objeto_retorno);
             }
