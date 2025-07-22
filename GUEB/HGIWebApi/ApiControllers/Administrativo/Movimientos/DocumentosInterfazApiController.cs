@@ -78,6 +78,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     d.IntValorPar2,
                     d.IntValorPar3,
                     d.IntValorPar4,
+					d.StrFormaDePagoDian,
                     Pdf = _docfe.ConsultarPdf(d.IdSeguridad),
                     detalles = d.TblDetalleDocumentos.Select(det => new
                     {
