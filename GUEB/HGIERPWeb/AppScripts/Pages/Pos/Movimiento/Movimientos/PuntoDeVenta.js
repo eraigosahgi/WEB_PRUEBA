@@ -1067,7 +1067,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     input.on('keyup.enterDetector', function (ev) {
 
                         if (ev.key === "Enter") {
+
                             const valorDigitado = $(this).val().trim();
+
+                            if (valorDigitado === "") {
+                                $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
+                            }
+
                             const resultados = $('.dx-overlay-content .dx-list-item');
                             const hayCoincidencias = resultados.filter(function () {
                                 return $(this).text().toLowerCase().includes(valorDigitado.toLowerCase());
@@ -1082,7 +1088,27 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         }
                     });
                 }, 200);
+            } else {
+                setTimeout(function () {
+                    const input = $('.dx-overlay-content .dx-texteditor-input');
+                    input.off('keyup.enterDetector');
+                    input.on('keyup.enterDetector', function (ev) {
+                        if (ev.key === "Enter") {
+                            $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
+                        }
+                    });
+                }, 200);
             }
+        },
+        onClosed: function (e) {
+            const input = $('.dx-overlay-content .dx-texteditor-input');
+            input.off('keyup.enterDetector');
+
+            if (txt_hgi_PuntoDeVenta_Tercero != undefined && txt_hgi_PuntoDeVenta_Tercero != '' && txt_hgi_PuntoDeVenta_Tercero != null) {
+                var indexCampo = $("#PuntoDeVenta_Tercero").dxLookup("instance").option().tabIndex;
+                envia_foco_al_siguiente_campo(indexCampo);
+            }
+
         },
         label: 'Tercero',
         onValueChanged: function (e) {
@@ -1092,7 +1118,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             // Obtener index del campo
             var indexCampo = $("#PuntoDeVenta_Tercero").dxLookup("instance").option().tabIndex;
 
-            if (txt_hgi_PuntoDeVenta_Tercero == undefined || txt_hgi_PuntoDeVenta_Tercero == '') {
+            if (txt_hgi_PuntoDeVenta_Tercero == undefined || txt_hgi_PuntoDeVenta_Tercero == '' || txt_hgi_PuntoDeVenta_Tercero == null) {
                 // Agregar validación
                 $("#PuntoDeVenta_Tercero").dxLookup({
                     // ...
@@ -1469,9 +1495,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             // Obtener valor campo
             txt_hgi_PuntoDeVenta_FormasPagoDIAN = e.value;
 
-            // Obtener index campo
-            var indexCampo = $("#PuntoDeVenta_FormasPagoDIAN").dxLookup("instance").option().tabIndex;
-
             // Validar si el campo está vacío
             if (txt_hgi_PuntoDeVenta_FormasPagoDIAN === null || txt_hgi_PuntoDeVenta_FormasPagoDIAN === '') {
                 // Agregar validación
@@ -1492,6 +1515,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //envia_foco_al_siguiente_campo(indexCampo);
             }
         },
+        onClosed: function (e) {
+            // Obtener index campo
+            var indexCampo = $("#PuntoDeVenta_FormasPagoDIAN").dxLookup("instance").option().tabIndex;
+
+            $scope.TeclaEnterDocumentoFormasPagoDIANCtrl(txt_hgi_PuntoDeVenta_FormasPagoDIAN);
+
+            // Enfocar siguiente campo
+            envia_foco_al_siguiente_campo(indexCampo);
+        }
     });
 
     //Detalle documento			
@@ -5387,7 +5419,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (Finalizacion == undefined) {
             Finalizacion = false
         }
-        
+
 
         // Habilitar botones de acción para el documento
         $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: false });
@@ -7073,9 +7105,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
                 //if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
                 //    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
-                    //PuntoDeVenta_ConsultarDocumento(Number(configuracion_transaccion_puntoventa.temporal_usuario));
+                //PuntoDeVenta_ConsultarDocumento(Number(configuracion_transaccion_puntoventa.temporal_usuario));
                 //} else {
-                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
+                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
                 //}
             } else if (configuracion_transaccion_puntoventa.temporal_usuario == "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
                 LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
@@ -7086,7 +7118,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             //setTimeout(function () {
             //    if (configuracion_transaccion_puntoventa.crea_encabezado_doc != 1 || configuracion_transaccion_puntoventa.empresa_maneja_temporales == false) {
-                    PuntoDeVenta_Documento.focus();
+            PuntoDeVenta_Documento.focus();
             //    }
             //}, 1000);
 
@@ -7175,22 +7207,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             index += 1;
         }
 
-        // Transacción aúxiliar
-        if (configuracion_transaccion_puntoventa.transaccion_referencia) {
-            $("#PuntoDeVenta_transaccion_ref").dxLookup({ tabIndex: index });
-            index += 1;
-        }
+        if (configuracion_transaccion_puntoventa.codigo_transaccion_aux) {
+            // Transacción aúxiliar
+            if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+                $("#PuntoDeVenta_transaccion_ref").dxLookup({ tabIndex: index });
+                index += 1;
+            }
 
-        //Documento referencia
-        if (configuracion_transaccion_puntoventa.documento_referencia) {
-            $("#PuntoDeVenta_documento_ref").dxNumberBox({ tabIndex: index });
-            index += 1;
-        }
+            //Documento referencia
+            if (configuracion_transaccion_puntoventa.documento_referencia) {
+                $("#PuntoDeVenta_documento_ref").dxNumberBox({ tabIndex: index });
+                index += 1;
+            }
 
-        //Notas Dian
-        if (configuracion_transaccion_puntoventa.notas_dian) {
-            $("#PuntoDeVenta_NotasDIAN").dxLookup({ tabIndex: index });
-            index += 1;
+            //Notas Dian
+            if (configuracion_transaccion_puntoventa.notas_dian) {
+                $("#PuntoDeVenta_NotasDIAN").dxLookup({ tabIndex: index });
+                index += 1;
+            }
         }
 
 
@@ -9503,7 +9537,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     //if (configuracion_transaccion_puntoventa.tipo_envio_dian_pos == 2) {
 
                     if (configuracion_transaccion_puntoventa.tipo_documento != 0) {
-                            if (data.documento.Enviado == true) {
+                        if (data.documento.Enviado == true) {
                             // Obtener ruta archivo PDF
                             let rutaArchivoPDF = data.documento.StrRutaPDF;
 
