@@ -630,6 +630,9 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntMargenIzq = objeto.IntMargenIzq;
                     objeto_retorno.IntMargenDer = objeto.IntMargenDer;
                     objeto_retorno.BitAgrupaSeccion = objeto.BitAgrupaSeccion;
+                    objeto_retorno.IntConcatenaNombreTercero = objeto.IntConcatenaNombreTercero;
+                    objeto_retorno.IntSeguridadEnCampos = objeto.IntSeguridadEnCampos;
+                    objeto_retorno.BitConsultaInactivos = objeto.BitConsultaInactivos;
 
                     //Campos pestaña Parametros
                     //Columna Terceros
@@ -711,6 +714,13 @@ namespace HGICtrlGeneral
                     objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
                     objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
                     objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
+                    objeto_retorno.LogoEnInformes = objeto.LogoEnInformes;
+                    objeto_retorno.IntPlantillaDefault = objeto.IntPlantillaDefault;
+                    objeto_retorno.IntPermiteDatoCero = objeto.IntPermiteDatoCero;
+                    objeto_retorno.IntPermiteDatoCeroTbl = objeto.IntPermiteDatoCeroTbl;
+                    objeto_retorno.BitMaximizaConsulta = objeto.BitMaximizaConsulta;
+                    objeto_retorno.IntProcesosAdm = objeto.IntProcesosAdm;
+                    objeto_retorno.IntImagenes = objeto.IntImagenes;
                     objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
                     objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
                     objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;

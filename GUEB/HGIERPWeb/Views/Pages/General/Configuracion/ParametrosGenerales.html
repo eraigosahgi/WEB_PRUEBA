@@ -681,6 +681,15 @@
                                             <div class="dx-field">
                                                 <div class="editor_personalizado" id="TxtPrm_General_StrFormatoIPrecio" style="margin-bottom: 12px;"></div>
                                             </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtParametrosGenerales_GenMaestros_LogoEnInformes"></div>
+                                            </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtParametrosGenerales_GenMaestros_IntPlantillaDefault"></div>
+                                            </div>
+
                                         </div>
 
 
@@ -760,10 +769,51 @@
                                             <div class="dx-field">
                                                 <div id="TxtParametrosGenerales_Pos_IntCreaMaestroPV"></div>
                                             </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtParametrosGenerales_GenMaestros_IntConcatenaNombreTercero"></div>
+                                            </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtParametrosGenerales_GenMaestros_IntSeguridadEnCampos"></div>
+                                            </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtParametrosGenerales_GenMaestros_BitConsultaInactivos"></div>
+                                            </div>
+
+
                                         </div>
 
 
 
+                                    </div>
+                                    <div class="row" ng-show="Edicion>1">
+                                        <div class="col-md-6">
+                                            <label class="font-weight-semibold">Reglas Generales</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_GenMaestros_IntPermiteDatoCero"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_GenMaestros_IntPermiteDatoCeroTbl"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_GenMaestros_BitMaximizaConsulta"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_GenMaestros_IntProcesosAdm"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_GenMaestros_IntImagenes"></div>
+                                                    </div>
+                                                </div>
+                                            </div>                                           
+                                        </div>
                                     </div>
                                 </div>
 
