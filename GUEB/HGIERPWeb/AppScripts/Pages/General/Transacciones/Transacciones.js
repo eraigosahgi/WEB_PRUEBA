@@ -7278,7 +7278,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntFormaPagoDian: Datos_tr_IntFormaPagoDian,
                 IntAlertaAnexos: Datos_IntAlertaAnexos,
                 StrCodPrestadorSalud: Datos_Tr_StrCodPrestadorSalud,
-                IntOpcionEnvioDianPos: $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxLookup("instance").option().value,
+                IntOpcionEnvioDianPos: 2,
 
                 //Parametros
                 IntManReferencia1: Datos_Parametros_TReferencia1,
@@ -7681,7 +7681,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntFormaPagoDian: Datos_tr_IntFormaPagoDian,
                 IntAlertaAnexos: Datos_IntAlertaAnexos,
                 StrCodPrestadorSalud: Datos_Tr_StrCodPrestadorSalud,
-                IntOpcionEnvioDianPos: $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxLookup("instance").option().value,
+                IntOpcionEnvioDianPos: 2,
 
                 //Parametros
                 IntManReferencia1: Datos_Parametros_TReferencia1,

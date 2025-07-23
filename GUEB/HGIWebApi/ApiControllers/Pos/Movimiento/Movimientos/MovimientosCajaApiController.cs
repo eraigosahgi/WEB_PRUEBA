@@ -200,6 +200,7 @@ namespace HGIWebApi.ApiControllers
                         facturae.StrRutaPDF,
                         facturae.Strmensaje,
                         result.IntDocumento,
+                        result.IdSeguridad,
                         Enviado = (facturae.IntProceso > 7 && facturae.IntProceso < 92 || facturae.IntEstado > EstadoFacturaE.Recibido.GetHashCode()) ? true : false,
                     }
                 };

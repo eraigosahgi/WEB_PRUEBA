@@ -378,6 +378,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 Ctrl_Empresas _emp = new Ctrl_Empresas(auth);
                 TblEmpresas empresa_info = _emp.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
+                bool nuevo_doc = false;
+
                 if (documento == null)
                 {
                     if (empresa_info.IntTempxUsuario)
@@ -401,6 +403,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                             new_doc.DatFeclDescuentoFin = DateTime.Today;
 
                             documento = _documento.Insertar(new_doc, true);
+
+                            nuevo_doc = true;
                         }
                         else
                         {
@@ -432,7 +436,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
                 var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
-                var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
+                var resultado = Convertir(documento, string.Empty, auth, habilitar_documento, nuevo_doc);
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -687,7 +691,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         /// <param name="msg_excep"></param>
         /// <param name="auth"></param>
         /// <returns></returns>
-        private static object Convertir(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
+        private static object Convertir(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento, bool nuevo_doc = false)
         {
 
             if (documento == null)
@@ -788,12 +792,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             object resultado = new
             {
-                habilitar_documento = habilitar_documento,
+                habilitar_documento,
                 habilitar_btndian,
                 habilitar_btnpago,
                 habilitar_btnajuste,
                 habilitar_btncuotas,
                 inactivar_btnimprimir,
+                nuevo_doc,
                 mensaje_contable = msg_excep,
                 documento.IntTransaccion,
                 documento.IntDocumento,

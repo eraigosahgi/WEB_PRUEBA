@@ -442,7 +442,7 @@ namespace HGICtrlAdministrativo.Movimientos
                                 documento_electronico = 1;
                             }
 
-                            string sql_sp = string.Format("exec sp_TemporalADocumentoReal {0},{1},{2},{3},'{4}',{5}", autenticacion.App_Parametros.UsuarioCodigoEmpresa, trans.IntIdTransaccion, documento_temporal, doc_consecutivo.IntDocumento, doc_idSeguridad, documento_electronico);
+                            string sql_sp = string.Format("exec sp_TemporalADocumentoReal {0},'{1}',{2},{3},'{4}',{5}", autenticacion.App_Parametros.UsuarioCodigoEmpresa, trans.IntIdTransaccion, documento_temporal, doc_consecutivo.IntDocumento, doc_idSeguridad, documento_electronico);
                             HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
                         }
                         catch (Exception)
@@ -615,7 +615,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 //Se debe actualizar el documento con los parametros generales y valores por defecto
 
 
-                if (trans.IntOpcionEnvioDianPos == 2 && trans.IntTipoDocumentoElectronico != 0) // envio automatico
+                if (trans.IntTipoDocumentoElectronico != 0)
                 {
                     List<Guid> list_id_documento = new List<Guid>();
                     list_id_documento.Add(doc_idSeguridad);
