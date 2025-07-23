@@ -113,7 +113,14 @@ namespace HGICtrlGeneral.Configuracion
 
                 Ctrl_UsuariosTemporales _ctrl_temp = new Ctrl_UsuariosTemporales(autenticacion);
 
-                _ctrl_temp.EliminarTemporal(objeto_retorno.IntDocumento.ToString());
+                try
+                {
+                    _ctrl_temp.EliminarTemporal(objeto_retorno.IntDocumento.ToString());
+                }
+                catch (Exception)
+                {
+
+                }
 
 
                 this.Delete(objeto_retorno);

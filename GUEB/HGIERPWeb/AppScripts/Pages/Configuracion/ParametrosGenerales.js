@@ -7980,11 +7980,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 	caption: 'Documento',
                 	dataField: 'IntDocumento',
                     editorType: 'dxNumberBox',
-                    editorOptions: {
-                        min: -999999,
-                        max: -1,
-                        showSpinButtons: false
-                    },
                 	validationRules: [{
                 		type: 'required',
                 		message: 'Este campo es requerido',

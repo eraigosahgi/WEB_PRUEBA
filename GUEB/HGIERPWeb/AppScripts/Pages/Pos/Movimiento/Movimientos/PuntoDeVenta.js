@@ -7102,27 +7102,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //Configura los indices de los campos
             PuntoDeVenta_OrdenarIndexCampos();
 
-            if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
-                //if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
-                //    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
-                //PuntoDeVenta_ConsultarDocumento(Number(configuracion_transaccion_puntoventa.temporal_usuario));
-                //} else {
+            if (configuracion_transaccion_puntoventa.temporal_usuario != "" && (Number(configuracion_transaccion_puntoventa.temporal_usuario) < 0) && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
-                //}
+
             } else if (configuracion_transaccion_puntoventa.temporal_usuario == "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
                 LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
+            } else if (configuracion_transaccion_puntoventa.temporal_usuario >= 0 && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+                LoadSwalConfirm2('warning', 'Notificación', 'El documento temporal asignado a su usuario debe ser un valor negativo.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
             } else {
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
             }
 
-
-            //setTimeout(function () {
-            //    if (configuracion_transaccion_puntoventa.crea_encabezado_doc != 1 || configuracion_transaccion_puntoventa.empresa_maneja_temporales == false) {
             PuntoDeVenta_Documento.focus();
-            //    }
-            //}, 1000);
-
-
         });
     }
 
@@ -9698,10 +9689,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
+                } else {
+                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
+                    // Cerrar ventana de Pagos
+                    cerrarModal('PuntoDeVenta_ModalPagoDocumento');
                 }
-                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
-                // Cerrar ventana de Pagos
-                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+
             },
         });
     }
