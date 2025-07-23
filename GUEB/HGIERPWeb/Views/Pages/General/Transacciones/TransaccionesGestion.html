@@ -36,6 +36,7 @@
                             <li class="nav-item"><a href="!#tabs_transaccion_content_Parametros" id="tabs_documento_Parametros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-hammer-wrench mr-2"></i> Parámetros</a></li>
                             <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_transaccion_content_Pagos" id="tabs_documento_Pagos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cash mr-2"></i> Pagos</a></li>
                             <li class="nav-item"><a href="!#tabs_transaccion_content_Impuestos" id="tabs_documento_Impuestos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coin-dollar mr-2"></i> Impuestos</a></li>
+                            <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_transaccion_content_Opciones" id="tabs_documento_Opciones" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list mr-2"></i> Opciones</a></li>
                             <li class="nav-item"><a href="!#tabs_transaccion_content_Defecto" id="tabs_documento_Defecto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Defecto</a></li>
                             <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_transaccion_content_Movil" id="tabs_documento_Movil" class="nav-link border-right-0" data-toggle="tab"><i class="icon-mobile mr-2"></i> Movil</a></li>
                             <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_transaccion_content_CamposFormatos" id="tabs_documento_CamposFormatos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-spreadsheet mr-2"></i> Campos Formatos</a></li>
@@ -1386,9 +1387,9 @@
                                             <div class="editor_personalizado" id="TxtTransaccion_Parametros_StrTipoTerceroRef"></div>
                                         </div>
 
-                                        <!--<div class="dx-field" ng-show="Edicion>1">
+                                        <div class="dx-field" ng-show="Edicion>1">
                                             <div class="editor_personalizado" id="TxtTransaccion_Parametros_StrCampania"></div>
-                                        </div>-->
+                                        </div>
 
                                         <div class="mb-3 mt-1" id="TxtTransaccion_Parametros_IntSmartPdfAdjunto"></div>
                                     </div>
@@ -1590,19 +1591,12 @@
                                         </div>
 
                                         <div class="dx-field">
-                                            <!--<div class="card-body" id="PnlComboTabla_ReservaCartera">-->
-                                            <div class="dx-field">
-                                                <div class="editor_personalizado" id="TxtTransaccion_Pagos_Concepto"></div>
-                                            </div>
-
-                                            <!--<div class="dx-field">
-                                                <div class="dx-field-label">T. Cartera Dife</div>
-                                                <div class="dx-field-value">
-                                                    <div data-hgi-combo="TxtTransaccion_Pagos_TCarteraDife"></div>
-                                                </div>
-                                            </div>-->
-                                            <!--</div>-->
+                                            <div class="editor_personalizado" id="TxtTransaccion_Pagos_Concepto"></div>
                                         </div>
+
+                                        <div class="dx-field" ng-show="Edicion>1">
+                                            <div class="editor_personalizado" id="TxtTransaccion_Pagos_StrTipoCarteraDiferencia"></div>
+                                        </div>   
 
                                         <div class="dx-field" ng-show="Edicion>1">
                                             <div class="editor_personalizado" id="TxtTransaccion_Pagos_IntTipoReciboAux"></div>
@@ -1661,6 +1655,30 @@
                                 </div>
 
                             </div>-->
+                            <!-- Pestaña Opciones -->
+                            <div class="tab-pane p-0" id="tabs_transaccion_content_Opciones">
+
+                                <div class="row">
+
+                                    <div class="col-md-12">
+                                        <div class="card-body" style="margin-top:-20px;">
+                                            <div id="gridTransaccionesRestriccion"></div>
+                                        </div>
+                                    </div>                                   
+
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-12">
+                                        <div class="card-body" style="margin-top:-20px;">
+                                            <div id="gridTransaccionesRestriccion2"></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
                             <!-- Pestaña Defecto -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Defecto">
                                 <div class="row">
@@ -1713,6 +1731,12 @@
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="TxtTransaccion_CboCptoDocAdicional"></div>
                                         </div>
+
+                                        <div class="dx-field" ng-show="Edicion>1">
+                                            <div class="editor_personalizado" id="TxtTransaccion_Pagos_StrTipoCarteraDef"></div>
+                                        </div>
+
+
 
                                         <!--<div class="dx-field" ng-show="Edicion>1">
                                             <div class="editor_personalizado" id="TxtTransaccion_TipoCarteraDef"></div>

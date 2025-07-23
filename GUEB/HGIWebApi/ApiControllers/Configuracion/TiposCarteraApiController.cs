@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Configuracion;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -47,5 +48,35 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
         #endregion
 
+
+        #region Consultar
+
+        /// <summary>
+        /// Metodos para obtener lista Correos companias
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/TiposCartera/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_TiposCartera _objeto = new Ctrl_TiposCartera(auth);
+
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        #endregion
     }
 }

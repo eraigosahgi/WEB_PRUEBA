@@ -91,6 +91,7 @@
     <Compile Include="Maestros\Ctrl_AgendaEstados.cs" />
     <Compile Include="Maestros\Ctrl_Areas.cs" />
     <Compile Include="Maestros\Ctrl_Competidores.cs" />
+    <Compile Include="Maestros\Ctrl_CorreosCampanias.cs" />
     <Compile Include="Maestros\Ctrl_CrmParametro1.cs" />
     <Compile Include="Maestros\Ctrl_CrmParametro2.cs" />
     <Compile Include="Maestros\Ctrl_CrmParametro3.cs" />

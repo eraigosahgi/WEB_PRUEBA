@@ -381,6 +381,7 @@
     <Compile Include="ApiControllers\Configuracion\ParametrosCiaApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\ParametrosMovilApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\ParametrosSmartApiController.cs" />
+    <Compile Include="ApiControllers\Crm\CorreosCampaniasApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Comercial\OportunidadesEntradasApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Documental\GestionDocumentalApiController.cs" />
     <Compile Include="ApiControllers\Crm\Indicadores\IndicadoresApiController.cs" />
@@ -509,6 +510,7 @@
     <Compile Include="ApiControllers\General\Terceros\ReferenciasTerceroApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\VendedoresApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\VinculadosApiController.cs" />
+    <Compile Include="ApiControllers\General\Transacciones\TransaccionesRestriccionApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\OpcionesExtrasPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosTemporalesApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\ActivarDocumentosApiController.cs" />
@@ -821,7 +823,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60660/</IISUrl>
+          <IISUrl>http://localhost:61076/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
