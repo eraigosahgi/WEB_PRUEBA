@@ -6431,6 +6431,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
 
         if (txt_hgi_PuntodeVenta_idSeguridad == "" || txt_hgi_PuntodeVenta_idSeguridad == undefined) {
+            $("#wait2").show();
+            $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
             SrvDocumentos.Guardar(ObjDocumento, true).then(function (data) {
                 DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
                 //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
@@ -6446,13 +6448,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 LlenarEncabezado_Documento_PuntoVenta(data);
                 setTimeout(function () {
                     $('input[accesskey="codigo_producto"]:last').focus();
+                    $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: false });
+                    $("#wait2").hide();
                 }, 500);
+            }).catch(function (data) {
+                $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: false });
+                $("#wait2").hide();
             });
         } else {
             if (txt_hgi_PuntoDeVenta_Documento == "" || txt_hgi_PuntoDeVenta_Documento == undefined) {
                 DevExpress.ui.notify("Documento invalido", 'error', 6000);
             } else {
-
+                $("#wait2").show();
+                $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
                 SrvDocumentos.Editar(ObjDocumento).then(function (data) {
                     DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
                     //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
@@ -6463,7 +6471,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     LlenarEncabezado_Documento_PuntoVenta(data);
                     setTimeout(function () {
                         $('input[accesskey="codigo_producto"]:last').focus();
+                        $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: false });
+                        $("#wait2").hide();
                     }, 500);
+                }).catch(function (data) {
+                    $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: false });
+                    $("#wait2").hide();
                 });
             }
         }
