@@ -506,6 +506,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.IntIdEmpresa,
                 d.IntIdentificacionAlt,
                 d.IntImagenes,
+                d.bitEliminaAuditoria,
+                d.IntMesesEliminacionAu,
                 d.IntImportarInterfaz,
                 d.IntImpresionPos,
                 d.IntImprimeComisionCero,

@@ -721,6 +721,8 @@ namespace HGICtrlGeneral
                     objeto_retorno.BitMaximizaConsulta = objeto.BitMaximizaConsulta;
                     objeto_retorno.IntProcesosAdm = objeto.IntProcesosAdm;
                     objeto_retorno.IntImagenes = objeto.IntImagenes;
+                    objeto_retorno.bitEliminaAuditoria = objeto.bitEliminaAuditoria;
+                    objeto_retorno.IntMesesEliminacionAu = objeto.IntMesesEliminacionAu;
                     objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
                     objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
                     objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;

@@ -56,7 +56,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntPermiteDatoCeroTbl,
         Datos_BitMaximizaConsulta,
         Datos_IntProcesosAdm,
-        Datos_IntImagenes;
+        Datos_IntImagenes,
+        Datos_bitEliminaAuditoria,
+        Datos_intMesesEliminacionAu;
         
 
 	//Campos Pestaña Parametros
@@ -5367,6 +5369,40 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			    }
 			});
 
+			$("#TxtParametrosGenerales_GenMaestros_bitEliminaAuditoria").dxCheckBox({
+			    text: '**Administrar Auditoria**',
+			    value: datos.bitEliminaAuditoria,
+			    disabled: true,
+			    onValueChanged: function (data) {
+			        if (data.value == true)
+			            data.value = 1;
+			        else
+			            data.value = 0;
+			        Datos_bitEliminaAuditoria = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_bitEliminaAuditoria = datos.bitEliminaAuditoria;
+			    }
+			});
+
+			$("#txtParametrosGenerales_GenMaestros_intMesesEliminacionAu").dxLookup({
+			    items: datos_ParGen_intMesesEliminacionAu,
+			    value: datos.IntMesesEliminacionAu,
+			    disabled: true,
+			    width: 50,
+			    searchEnabled: false,
+			    cancelButtonText: 'X',
+			    dropDownOptions: {
+			        showTitle: false,
+			    },
+			    onValueChanged: function (data) {
+			        Datos_intMesesEliminacionAu = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_intMesesEliminacionAu = datos.IntMesesEliminacionAu;
+			    }
+			});
+
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({
 				text: 'Temporales por usuario',
 				value: datos.IntTempxUsuario,
@@ -5704,6 +5740,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_GenMaestros_BitMaximizaConsulta").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_GenMaestros_IntProcesosAdm").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_GenMaestros_IntImagenes").dxCheckBox({ disabled: false });
+			$("#TxtParametrosGenerales_GenMaestros_bitEliminaAuditoria").dxCheckBox({ disabled: true, value: true });
+			$("#txtParametrosGenerales_GenMaestros_intMesesEliminacionAu").dxLookup({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: false });
 			//$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: false });
@@ -6339,6 +6377,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_GenMaestros_BitMaximizaConsulta").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_GenMaestros_IntProcesosAdm").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_GenMaestros_IntImagenes").dxCheckBox({ disabled: true });
+			$("#TxtParametrosGenerales_GenMaestros_bitEliminaAuditoria").dxCheckBox({ disabled: true, value: true });
+			$("#txtParametrosGenerales_GenMaestros_intMesesEliminacionAu").dxLookup({ disabled: true });
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: true });
 			//$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: true });
@@ -6523,6 +6563,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				BitMaximizaConsulta: Datos_BitMaximizaConsulta,
 				IntProcesosAdm: Datos_IntProcesosAdm,
 				IntImagenes: Datos_IntImagenes,
+				bitEliminaAuditoria: Datos_bitEliminaAuditoria,
+				IntMesesEliminacionAu: Datos_intMesesEliminacionAu,
 
 				//Parametros
 				//Columna Terceros
@@ -8524,6 +8566,10 @@ var ListaCampo2F6 = [
 { Codigo: 4, Descripcion: 'Dato4', },
 { Codigo: 5, Descripcion: 'Utilidad', },
 { Codigo: 6, Descripcion: 'Ubicacion', },
+];
+
+var datos_ParGen_intMesesEliminacionAu = [
+1, 2, 3, 4, 5, 6
 ];
 
 
