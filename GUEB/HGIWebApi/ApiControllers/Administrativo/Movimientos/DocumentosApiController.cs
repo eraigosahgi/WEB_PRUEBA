@@ -401,6 +401,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                             new_doc.DatVencimiento = DateTime.Today;
                             new_doc.DatFechaGra = DateTime.Now;
                             new_doc.DatFeclDescuentoFin = DateTime.Today;
+                            new_doc.IntCaja = codigo_caja;
 
                             documento = _documento.Insertar(new_doc, true);
 
