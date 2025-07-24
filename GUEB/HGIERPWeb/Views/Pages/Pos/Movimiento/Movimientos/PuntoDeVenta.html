@@ -218,13 +218,17 @@
     /*#PuntoDeVenta_FooterDocumento {
         margin-bottom: 120px;*/ /* para evitar que lo cubra el footer fijo */
     /*}*/
-    html, body, #PuntoDeVentaController {
-        height: 100%;
-        overflow: hidden;
+    #PuntoDeVentaController {
+        height: 100% !important;
+        overflow: hidden !important;
+    }
+
+    html, body {
+        height: 100% !important;
     }
 
     .dx-multiview-item-content, .dx-tabpanel {
-        height: 96% !important;
+        height: 95% !important;
         display: flex;
         flex-direction: column;
     }
@@ -239,6 +243,15 @@
         #gridProductosContainer {
             padding-bottom: 145px;
         }
+    }
+
+    .content-wrapper {
+        overflow: clip !important;
+    }
+
+    html:has(.navbar .dropdown-menu.show)
+    .content-wrapper {
+        overflow: hidden !important;
     }
 
     /* Para pantallas medianas */

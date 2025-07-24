@@ -4421,24 +4421,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 if (data != "" && data != undefined) {
                     LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
                 }
-                $("#lblPuntoDeVenta_UltimoDocumento").text('');
-                Set_PuntoDeVenta_Transaccion('');
-                txt_hgi_PuntoDeVenta_Documento = "";
-                //$("#txtPuntoDeVenta_Documento").val('');
-                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
 
-                // Limpiar formulario
-                PuntoDeVenta_LimpiarDocumento();
+                $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+
             } catch (e) {
-                //Se coloca esta validación ya que no siempre llega esta propiedad
             }
-
-            PuntoDeVenta_IrGestion();
-
-            //limpiarFila_PuntoDeVentaCaptura();
-
-            // Enfocar campo Transacciones
-            PuntoDeVenta_Transaccion.focus();
 
         });
     }
@@ -4523,26 +4510,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         text: "Nuevo",
         //type: "default",
         onClick: function (e) {
-            //$("#lblPuntoDeVenta_UltimoDocumento").text('');
-            var trx_actual = txt_hgi_PuntoDeVenta_Transaccion;
-            Set_PuntoDeVenta_Transaccion('');
-            Set_PuntoDeVenta_Transaccion(trx_actual);
-
-            //limpiarFila_PuntoDeVentaCaptura();
-
-            //txt_hgi_PuntoDeVenta_Documento = "";
-            ////$("#txtPuntoDeVenta_Documento").val('');
-            //$("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-
-            //// Limpiar formulario
-            //PuntoDeVenta_LimpiarDocumento();
-            //// 
-            //DocumentosIrAGestion();
-
-            //// Enfocar campo Transacciones
-            //var indexTransaccion = $("#PuntoDeVenta_Transaccion").dxLookup("instance").option().tabIndex;
-            ////indexTransaccion = indexTransaccion - 1;
-            //envia_foco_al_siguiente_campo(indexTransaccion);
+            $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
         }
     });
 
