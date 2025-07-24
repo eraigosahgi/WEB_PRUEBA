@@ -363,7 +363,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Documentos/ConsultarPorDocumento")]
-        public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento, bool valida_permiso = true, string codigo_caja = "")
         {
             try
             {

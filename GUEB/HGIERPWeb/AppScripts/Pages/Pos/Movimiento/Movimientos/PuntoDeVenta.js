@@ -5447,7 +5447,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             return false;
         }
 
-        SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
+        SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, Datos_PuntoDeVenta_StrIdCaja).then(function (data) {
             $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: data.inactivar_btnimprimir });
             $("#PuntoDeVenta_BtnPago").dxButton({ visible: data.habilitar_btnpago, disabled: !data.habilitar_btnpago });
 
@@ -7268,7 +7268,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 function Documento() {
                     if (!txt_hgi_PuntoDeVenta_Documento == "") {
-                        SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (datos) {
+                        SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, Datos_PuntoDeVenta_StrIdCaja).then(function (datos) {
                             txt_hgi_PuntoDeVenta_Vendedor = datos.StrDVendedor;
                             Set_PuntoDeVenta_Vendedor(datos.StrDVendedor);
                         });

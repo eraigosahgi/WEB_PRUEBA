@@ -35,8 +35,8 @@
     }
 
     //Obtener documento
-    this.ObtenerPorDocumento = function (codigo_transaccion, codigo_documento) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarPorDocumento?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento).then(function (response) {
+    this.ObtenerPorDocumento = function (codigo_transaccion, codigo_documento, codigo_caja = null) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarPorDocumento?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento + '&codigo_caja=' + codigo_caja).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
