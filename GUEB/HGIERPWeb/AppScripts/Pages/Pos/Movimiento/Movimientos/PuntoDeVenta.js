@@ -5961,6 +5961,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#PuntoDeVenta_Bodega").dxLookup({ disabled: true });
             $("#PuntoDeVenta_Bodega_D").dxLookup({ disabled: true });
             $("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
+            $("#PuntoDeVenta_Parametro1").dxLookup({ disabled: true });
             $("#Documento_Pedido").dxLookup({ disabled: true });
             $("#PuntoDeVenta_transaccion_ref").dxLookup({ disabled: true });
             $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true });
@@ -5970,8 +5971,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#txtDocumento_Plazo").dxNumberBox({ disabled: true });
             $("#PuntoDeVenta_Descuento").dxNumberBox({ disabled: true });
             $("#PuntoDeVenta_FormasPagoDIAN").dxLookup({ disabled: true });
-
-            // Bloquear campos pestaña Ubicación
             $("#PuntoDeVenta_NotasDIAN").dxLookup({ disabled: true });
 
         } else {
@@ -5988,8 +5987,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#txtDocumento_Plazo").dxNumberBox({ disabled: false });
             $("#PuntoDeVenta_Descuento").dxNumberBox({ disabled: false });
             $("#PuntoDeVenta_FormasPagoDIAN").dxLookup({ disabled: false });
-
-            // Desbloquear campos pestaña Ubicación
             $("#PuntoDeVenta_NotasDIAN").dxLookup({ disabled: false });
 
             if (configuracion_transaccion_puntoventa.transaccion_referencia) {
@@ -6049,7 +6046,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
 
             if (configuracion_transaccion_puntoventa.formas_pago) {
-                setTimeout(function (e) { Desbloquear_PuntoDeVenta_FormasPagoDIAN(); }, 1000);
+                Desbloquear_PuntoDeVenta_FormasPagoDIAN();
             }
         }
 
@@ -6955,8 +6952,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 Set_PuntoDeVenta_FormasPagoDIAN(datos.StrFormaDePagoDian);
             }
 
-            // Habilitar campo
-            setTimeout(function (e) { Desbloquear_PuntoDeVenta_FormasPagoDIAN(); }, 1000);
+            Desbloquear_PuntoDeVenta_FormasPagoDIAN();
+
         } else {
             Bloquear_PuntoDeVenta_FormasPagoDIAN();
             Set_PuntoDeVenta_FormasPagoDIAN(datos.defecto_forma_de_pago);
@@ -9511,29 +9508,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                     saldo_caja = data.Datos.IntSaldo;
 
-
-                    //if (configuracion_transaccion_puntoventa.tipo_envio_dian_pos == 0) { //No hace nada
-                    //    txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
-                    //    PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento, true);
-                    //}
-
-                    //if (configuracion_transaccion_puntoventa.tipo_envio_dian_pos == 1) { //Pregunta
-                    //    //$scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
-                    //    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.documento.IntDocumento });
-                    //    txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
-                    //    PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
-                    //    LoadSwalConfirm('warning', 'Enviar a la DIAN', '¿Desea enviar este documento a la DIAN ?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', EnviarDian, '', NoEnvia, data.documento.IntDocumento);
-                    //}
-
-                    //if (configuracion_transaccion_puntoventa.tipo_envio_dian_pos == 2) {
-
                     if (configuracion_transaccion_puntoventa.tipo_documento != 0) {
                         if (data.documento.Enviado == true) {
                             // Obtener ruta archivo PDF
                             let rutaArchivoPDF = data.documento.StrRutaPDF;
 
                             DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
-                            PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
+                            //PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
+
+                            if (configuracion_transaccion_puntoventa.crea_encabezado_doc) {
+                                $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                                PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento, false, true);
+                            } else {
+                                $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                            }
 
                             if (rutaArchivoPDF != "") {
 
@@ -9565,22 +9553,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                         // Borrar enlace PDF factura
                                         $("a.pdfFactura").remove();
 
-                                        // Obtener temporal
-                                        configuracion_transaccion_puntoventa.temporal_usuario = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox("instance").option().value;
-
                                         // Enfocar campo según configuraciones
-                                        if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
-                                            if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
-                                                // Enfocar fila vacía de la grid de productos
-                                                focusProducto();
-                                            } else {
-                                                // Enfocar documento
-                                                PuntoDeVenta_Documento.focus();
-                                            }
+                                        if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
+                                            // Enfocar fila vacía de la grid de productos
+                                            focusProducto();
                                         } else {
                                             // Enfocar documento
                                             PuntoDeVenta_Documento.focus();
                                         }
+
                                     });
 
                                     return;
@@ -9589,9 +9570,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             }
                         } else {
                             DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
-                            $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.documento.IntDocumento });
-                            txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
-                            PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
+
+                            if (configuracion_transaccion_puntoventa.crea_encabezado_doc) {
+                                $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                                PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento, false, true);
+                            } else {
+                                $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                            }
+
                         }
                     } else {
                         if (configuracion_transaccion_puntoventa.crea_encabezado_doc) {
@@ -9621,7 +9607,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             }
                         });
                     }
-                    //}
                 });
             }
         }

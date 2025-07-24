@@ -6258,7 +6258,16 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			Strsql = Strsql + " WHERE TblEnsamble.StrProductoPPal = '" + PstrProducto + "'";
 			try
 			{
-				return Convert.ToBoolean(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+				object valor = Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true);
+
+				if (valor != null)
+				{
+                    return true;
+				}
+				else
+				{
+					return false;
+				}	
 			}
 			catch (Exception exception)
 			{
