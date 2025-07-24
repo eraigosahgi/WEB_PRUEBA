@@ -90,6 +90,124 @@ namespace HGICtrlNomina.Movimientos
         #region Servicios Web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las liquidaciones de empleados
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="ano">ano</param>
+        /// <param name="periodo">periodo</param>
+        /// <param name="empleado">empleado</param>
+        /// <param name="contrato">contrato</param>
+        /// <returns>Lista de liquidaciones</returns>
+        public List<DocumentoLiquidacion> ConsultarDocumentos(string empresa, string ano, string periodo, string empleado, string contrato)
+        {
+            try
+            {
+                // obtiene las liquidaciones
+                List<TblLiquidacion> liquidaciones = Obtener(empresa, ano, periodo, empleado, contrato);
+                
+                var result = liquidaciones.GroupBy(x => x.StrEmpleado + x.IntEmpresa + x.IntAno + x.IntPeriodo + x.IntContrato).Select(g => g.First()).ToList();
+
+                List<DocumentoLiquidacion> lista_doc_liq = new List<DocumentoLiquidacion>();
+                Ctrl_LiquidacionNom liq_bd = new Ctrl_LiquidacionNom(autenticacion);
+
+                foreach (var item in result)
+                {
+                    // crea el documento de liquidación
+                    DocumentoLiquidacion doc_liq = new DocumentoLiquidacion();
+
+                    List<TblLiquidacion> liquidacion_distinct = liquidaciones.Where(_x => _x.IntEmpresa == item.IntEmpresa && _x.StrEmpleado.Equals(item.StrEmpleado) && _x.IntAno == item.IntAno && _x.IntPeriodo == item.IntPeriodo && _x.IntContrato == item.IntContrato).ToList();
+
+                    // obtiene el empleado de la liquidación
+                    Ctrl_Empleados ctrl_Empleados = new Ctrl_Empleados(autenticacion);
+                    TblEmpleados emp = ctrl_Empleados.Consultar(item.StrEmpleado);
+
+                    // adiciona el empleado
+                    Empleado _empleado = new Empleado();
+                    doc_liq.Empleado = _empleado.Convertir(emp);
+                    doc_liq.Liquidacion = new List<Liquidacion>();
+
+                    // adiciona los otros datos
+                    doc_liq.Empresa = item.IntEmpresa;
+                    doc_liq.Ano = item.IntAno;
+                    doc_liq.Periodo = item.IntPeriodo;
+                    doc_liq.CodigoEmpleado = item.StrEmpleado;
+                    doc_liq.Contrato = item.IntContrato;
+
+                    foreach (var itemLiq in liquidacion_distinct)
+                    {
+                        Liquidacion liquidacion = liq_bd.Convertir(itemLiq, true);
+
+                        // adiciona a la lista de documentos de liquidacion la liquidación
+                        doc_liq.Liquidacion.Add(liquidacion);
+
+                        if (liquidacion.Concepto != null)
+                        {
+                            if (liquidacion.Concepto.TipoConcepto == 1)
+                                doc_liq.ValorDevengado += itemLiq.intValor;
+                            else
+                                doc_liq.ValorDeduccion += itemLiq.intValor;
+                        }
+                    }
+
+                    doc_liq.ValorNeto = doc_liq.ValorDevengado - doc_liq.ValorDeduccion;
+
+                    // adiciona el documento de liquidación
+                    lista_doc_liq.Add(doc_liq);
+                }
+
+                return lista_doc_liq;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las liquidaciones de los empleados
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="ano">ano</param>
+        /// <param name="periodo">periodo</param>
+        /// <param name="empleado">empleado</param>
+        /// <param name="contrato">contrato</param>
+        /// <returns>Liquidaciones</returns>
+        public List<TblLiquidacion> Obtener(string empresa, string ano, string periodo, string empleado, string contrato)
+        {
+            try
+            {
+                short id_empresa = -1;
+                short.TryParse(empresa, out id_empresa);
+
+                short id_ano = -1;
+                short.TryParse(ano, out id_ano);
+
+                short id_periodo = -1;
+                short.TryParse(periodo, out id_periodo);
+
+                int id_contrato = -1;
+                int.TryParse(contrato, out id_contrato);
+
+                var liquidaciones = (from liquidacion in context.TblLiquidacion
+                                     where (liquidacion.IntEmpresa == id_empresa || empresa.Equals("*"))
+                                     && (liquidacion.IntAno == id_ano || ano.Equals("*"))
+                                     && (liquidacion.IntPeriodo == id_periodo || periodo.Equals("*"))
+                                     && (liquidacion.StrEmpleado.Equals(empleado) || empleado.Equals("*"))
+                                     && (liquidacion.IntContrato == id_contrato || contrato.Equals("*"))
+                                     orderby liquidacion.IntEmpresa, liquidacion.StrEmpleado, liquidacion.IntAno, liquidacion.IntPeriodo, liquidacion.IntContrato
+                                     select liquidacion).ToList();
+
+                return liquidaciones;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de las liquidaciones definitivas de empleados
         /// </summary>
         /// <param name="codigo_empleado">codigo_empleado</param>
@@ -165,12 +283,12 @@ namespace HGICtrlNomina.Movimientos
                 short.TryParse(codigo_contrato, out id_contrato);
 
                 var liquidaciones = (from liquidacion in context.TblEmpleadosContratos
-                                    join empleado in context.TblEmpleados on liquidacion.StrEmpleado equals empleado.StrIdEmpleado
-                                    where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
-                                    && (liquidacion.IntContrato == id_contrato || codigo_contrato.Equals("*"))
-                                    && (liquidacion.IntEstado == 0)
-                                    orderby empleado.StrIdEmpleado, liquidacion.IntContrato
-                                    select liquidacion).ToList();
+                                     join empleado in context.TblEmpleados on liquidacion.StrEmpleado equals empleado.StrIdEmpleado
+                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
+                                     && (liquidacion.IntContrato == id_contrato || codigo_contrato.Equals("*"))
+                                     && (liquidacion.IntEstado == 0)
+                                     orderby empleado.StrIdEmpleado, liquidacion.IntContrato
+                                     select liquidacion).ToList();
 
                 return liquidaciones;
             }

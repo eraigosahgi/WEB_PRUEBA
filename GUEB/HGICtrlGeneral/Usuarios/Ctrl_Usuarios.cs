@@ -1419,8 +1419,7 @@ namespace HGICtrlGeneral.Usuarios
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Actualiza el Campo StrTerceroSmart
@@ -1575,6 +1574,79 @@ namespace HGICtrlGeneral.Usuarios
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la existencia del id de seguridad y actualiza la clave del usuario
+        /// </summary>
+        /// <param name="id_seguridad">id_seguridad</param>
+        /// <param name="clave">clave</param>
+        /// <returns>Bool</returns>
+        public bool RestablecerClaves(System.Guid id_seguridad, string clave)
+        {
+            try
+            {
+                var usuarios = from usuario in context.TblUsuarios
+                               where (usuario.IdSeguridad.Equals(id_seguridad))
+                               && usuario.IntEstadoUsuario == 1
+                               select usuario;
+
+                if (usuarios.Any())
+                {
+                    DateTime fechaExpedicion = usuarios.FirstOrDefault().DatFechaSeguridad.Value.AddHours(24);
+
+                    if (fechaExpedicion >= usuarios.FirstOrDefault().DatFechaSeguridad)
+                    {
+                        ActualizarClave(usuarios.FirstOrDefault().StrIdUsuario, clave);
+                        return true;
+                    }
+                    else
+                    {
+                        throw new ApplicationException("El ID de seguridad ha expirado; realice el proceso de recuperación de contraseña nuevamente.");
+                    }
+                }
+                else
+                    throw new ApplicationException("El ID de seguridad no ha sido encontrado."); ;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza la clave del usuario
+        /// </summary>
+        /// <param name="usuario">usuario</param>
+        /// <param name="clave">clave</param>
+        /// <param name="actualizar_guid">actualiza idSeguridad y fechaSeguridad</param>
+        /// <returns></returns>
+        public Usuario ActualizarClave(string usuario, string clave)
+        {
+            try
+            {
+                TblUsuarios usuario_bd = new TblUsuarios();
+                Usuario usuarios = new Usuario();
+
+                usuario_bd = ObtenerUsuarios(usuario).FirstOrDefault();
+
+                System.Guid id_seguridad = System.Guid.NewGuid();
+
+                usuario_bd.IdSeguridad = id_seguridad;
+                usuario_bd.DatFechaSeguridad = Cl_Fecha.GetFecha();
+                usuario_bd.StrClave = Cl_Seguridad.Encripta(clave);
+
+                // actualiza el caso en la base de datos
+                this.Edit(usuario_bd);
+
+                return usuarios.Convertir(usuario_bd);
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
         #endregion
 
     }

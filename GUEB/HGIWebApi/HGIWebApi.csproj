@@ -544,6 +544,7 @@
     <Compile Include="ApiControllers\Nomina\Movimientos\LiquidacionNomApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Movimientos\VacacionesApiController.cs" />
     <Compile Include="ApiControllers\Nomina\NominaE\DocumentosNominaElectronicaApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\ParafiscalesImp\RegimenesApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Procesos\DispersionFondosController.cs" />
     <Compile Include="ApiControllers\Pos\Archivos\ImpuestosUnidades\DenominacionesApiController.cs" />
     <Compile Include="ApiControllers\Pos\Archivos\Productos\CajasApiController.cs" />
@@ -561,6 +562,7 @@
     <Compile Include="ApiControllers\Reportes\ReportesFiltrosListaController.cs" />
     <Compile Include="ApiControllers\SeguimientoGps\SeguimientoGpsApiController.cs" />
     <Compile Include="ApiControllers\Utilidades\AplicativosApiController.cs" />
+    <Compile Include="ApiControllers\Utilidades\ValidacionesAplicativosApiController.cs" />
     <Compile Include="Properties\CodigosPermisosWS.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -823,7 +825,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61076/</IISUrl>
+          <IISUrl>http://localhost:60660/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

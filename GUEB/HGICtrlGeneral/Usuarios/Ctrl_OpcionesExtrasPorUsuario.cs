@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades.Enumerables;
+using HGICtrlGeneral.Perfiles;
 
 namespace HGICtrlGeneral.Usuarios
 {
@@ -519,6 +520,218 @@ namespace HGICtrlGeneral.Usuarios
                                           select permiso).ToList();
 
                 return _permisoporusuario;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los permisos por usuario
+        /// </summary>
+        /// <param name="codigo_usuarios">codigo_usuarios</param>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="tipo">tipo</param>
+        /// <returns>Lista de los permisos por usuario</returns>
+        public List<HGIData.HGIServiciosWeb.TransaccionOpcionExtra> ObtenerPermisosPorUsuarios(string codigo_usuarios, int codigo_empresa, TipoOpcionExtra tipo)
+        {
+            try
+            {
+                int tipoInt = (int)tipo;
+
+                var _permisoporusuario = (from permiso in context.TblOpcExtrasXUsuario
+                                          join transaccion in context.TblTransacciones on permiso.StrValor equals transaccion.IntIdTransaccion
+                                          where permiso.IntEmpresa == codigo_empresa
+                                          && permiso.IntEmpresa == transaccion.IntEmpresa
+                                          && (permiso.Usuario.Equals(codigo_usuarios) || codigo_usuarios.Equals("*"))
+                                          && permiso.IntTipo == tipoInt
+                                          select new { permiso, transaccion }).AsEnumerable()
+                          .Select(x => new HGIData.HGIServiciosWeb.TransaccionOpcionExtra
+                          {
+                              Codigo = x.transaccion.IntIdTransaccion,
+                              Descripcion = x.transaccion.StrDescripcion,
+                              Estado = x.transaccion.IntEstado,
+                              Tipo = x.transaccion.IntCausacion,
+                              Consultar = x.permiso.Activado,
+                              Editar = x.permiso.Editar,
+                              Ingresar = x.permiso.Ingresar,
+                              Imprimir = x.permiso.Imprimir,
+                              Eliminar = x.permiso.Eliminar,
+                              Anular = x.permiso.Anular,
+                              Gestion = x.permiso.Gestion,
+                              SeguimientoGps = x.permiso.Seguimiento,
+                              ConsecutivoAutomatico = Convert.ToBoolean(x.transaccion.IntManConsecutivo)
+                          }).ToList();
+
+                foreach (HGIData.HGIServiciosWeb.TransaccionOpcionExtra item in _permisoporusuario)
+                {
+                    if (item.Tipo == 1)
+                        item.TipoNombre = "Documentos";
+                    else if (item.Tipo == 2)
+                        item.TipoNombre = "Pagos";
+                    else
+                        item.TipoNombre = "Causaciones";
+                }
+
+                return _permisoporusuario;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las transacciones que tiene permisos el usuario configuradas bien sea por perfil o por usuarios
+        /// </summary>
+        /// <param name="codigo_usuario">codigo_usuario</param>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <returns>Lista de las transacciones que tiene permisos el usuario configuradas bien sea por perfil o por usuarios</returns>
+        public List<HGIData.HGIServiciosWeb.TransaccionOpcionExtra> ObtenerPorUsuario(string codigo_usuario, string codigo_empresa)
+        {
+            List<HGIData.HGIServiciosWeb.TransaccionOpcionExtra> transaccion = new List<HGIData.HGIServiciosWeb.TransaccionOpcionExtra>();
+
+            Ctrl_OpcionesExtrasPorPerfil ctrl_OpcionesExtrasPorPerfil = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+
+            //Obtiene las bodegas por usuarios.
+            List<HGIData.HGIServiciosWeb.TransaccionOpcionExtra> _permisos_usuarios = ObtenerPermisosPorUsuarios(codigo_usuario, autenticacion.App_Parametros.UsuarioCodigoEmpresa, TipoOpcionExtra.Transaccion);
+
+            //asiga el consecutivo segun las transacciones configuradas en los permisos por usuario
+            foreach (HGIData.HGIServiciosWeb.TransaccionOpcionExtra item in _permisos_usuarios)
+            {
+                //Documentos
+                if (item.Tipo == 1)
+                    item.Consecutivo = ObtenerConsecutivo(Convert.ToInt32(codigo_empresa), item.Codigo);
+                //Pagos
+                else if (item.Tipo == 2)
+                    item.Consecutivo = ObtenerConsecutivoPago(Convert.ToInt32(codigo_empresa), item.Codigo);
+                else //Casaciones
+                    item.Consecutivo = ObtenerConsecutivoCausaciones(Convert.ToInt32(codigo_empresa), item.Codigo);
+            }
+
+            foreach (var item in _permisos_usuarios)
+            {
+                transaccion.Add(item);
+            }
+            //Obtiene las bodegas por perfil.
+            List<HGIData.HGIServiciosWeb.TransaccionOpcionExtra> _permisos_perfil = ctrl_OpcionesExtrasPorPerfil.ObtenerPermisosPorPerfil(codigo_usuario, autenticacion.App_Parametros.UsuarioCodigoEmpresa, TipoOpcionExtra.Transaccion);
+
+            //asiga el consecutivo segun las transacciones configuradas en los permisos por perfil
+            foreach (HGIData.HGIServiciosWeb.TransaccionOpcionExtra item in _permisos_perfil)
+            {
+                //Documentos
+                if (item.Tipo == 1)
+                    item.Consecutivo = ObtenerConsecutivo(Convert.ToInt32(codigo_empresa), item.Codigo);
+                //Pagos
+                else if (item.Tipo == 2)
+                    item.Consecutivo = ObtenerConsecutivoPago(Convert.ToInt32(codigo_empresa), item.Codigo);
+                else //Casaciones
+                    item.Consecutivo = ObtenerConsecutivoCausaciones(Convert.ToInt32(codigo_empresa), item.Codigo);
+            }
+
+            foreach (var item in _permisos_perfil)
+            {
+                transaccion.Add(item);
+            }
+
+            return transaccion
+                .GroupBy(x => x.Codigo)
+                .Select(g => g.First())
+                .ToList();
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el próximo consecutivo del documento
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <returns>Próximo consecutivo del documento</returns>
+        public int ObtenerConsecutivo(int codigo_empresa, string codigo_transaccion)
+        {
+            try
+            {
+                short tipoTransaccion = 1;
+
+                var _informe = from documento in context.TblDocumentos
+                               where documento.IntEmpresa == (short)codigo_empresa
+                               && documento.IntTransaccion.Equals(codigo_transaccion)
+                               && documento.TblTransacciones.IntCausacion == tipoTransaccion
+                               orderby documento.IntDocumento descending
+                               select documento;
+
+                if (_informe.Any())
+                {
+                    int consecutivo = Convert.ToInt32(_informe.First().IntDocumento);
+
+                    return Convert.ToInt32(consecutivo + 1);
+                }
+                else
+                    return 1;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el próximo consecutivo del documento de tipo Causación
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <returns>Próximo consecutivo del documento</returns>
+        public int ObtenerConsecutivoCausaciones(int codigo_empresa, string codigo_transaccion)
+        {
+            try
+            {
+                var _informe = from documento in context.TblDocumentos
+                               where documento.IntEmpresa == (short)codigo_empresa
+                               && documento.IntTransaccion.Equals(codigo_transaccion)
+                               && documento.TblTransacciones.IntCausacion == 3
+                               orderby documento.IntDocumento descending
+                               select documento;
+
+                if (_informe.Any())
+                {
+                    int consecutivo = Convert.ToInt32(_informe.First().IntDocumento);
+
+                    return Convert.ToInt32(consecutivo + 1);
+                }
+                else
+                    return 1;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el próximo consecutivo del documento de pago
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <returns>próximo consecutivo del documento de pago</returns>
+        public int ObtenerConsecutivoPago(int codigo_empresa, string codigo_transaccion)
+        {
+            try
+            {
+                var _informe = (from documento in context.TblDocPagos
+                               where documento.IntEmpresa == codigo_empresa
+                               && documento.IntTipoRecibo.Equals(codigo_transaccion)
+                               orderby documento.IntRecibo descending
+                               select documento).FirstOrDefault();
+
+                if (_informe == null)
+                    return 1;
+                else
+                    return Convert.ToInt32(_informe.IntRecibo) + 1;
             }
             catch (Exception excepcion)
             {

@@ -1,4 +1,6 @@
-﻿using HGICtrlGeneral.Configuracion;
+﻿using HGICtrlAdministrativo.Movimientos;
+using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Correos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -16,7 +18,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 	public class CorreosApiController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.Parametros;
-		private void ActualizarPermisoAplicacion()
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Contable_Empresas };
+        private void ActualizarPermisoAplicacion()
 		{
 			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
@@ -87,8 +90,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
 		#endregion
-
-
+        
 		#region Consultar Tipos Correo
 		// GET: api/Correo
 		[JwtAuthentication]
@@ -268,8 +270,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 
 		}
-		#endregion
+        #endregion
 
-	}
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/CorreosCRM/EnviarEmail")]
+        public HttpResponseMessage EnviarEmail(int uno_a_uno, List<DestinatarioEmail> correos_destino, List<DestinatarioEmail> correos_copia, string mensaje, string asunto, int contenido_html)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(asunto))
+                    throw new Exception("Asunto inválido.");
+
+                if (string.IsNullOrWhiteSpace(mensaje))
+                    throw new Exception("Mensaje inválido.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+                
+                bool envio_uno_a_uno = false;
+
+                if (uno_a_uno == 1)
+                    envio_uno_a_uno = true;
+
+                bool html = false;
+
+                if (contenido_html == 1)
+                    html = true;
+
+                // enviar correo electrónico
+                Ctrl_Mail ctrl_Mail = new Ctrl_Mail(auth);
+                ctrl_Mail.EnviarEmails(envio_uno_a_uno, mensaje, asunto, html, correos_destino, correos_copia);
+
+                return Request.CreateResponse(HttpStatusCode.OK, true);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/CorreosCRM/EnviarDocumento")]
+        public HttpResponseMessage EnviarDocumento(string codigo_transaccion, string numero_documento, string asunto, List<HGICtrlUtilidades.DestinatarioEmail> correos_destino, List<HGICtrlUtilidades.DestinatarioEmail> correos_copia)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_transaccion))
+                    throw new Exception("La Transacción es obligatoria.");
+                if (string.IsNullOrWhiteSpace(numero_documento))
+                    throw new Exception("El Número de Documento es obligatorio.");
+                if (string.IsNullOrWhiteSpace(asunto))
+                    throw new Exception("El Asunto es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                //Enviar e-mail
+                Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(auth);
+                ctrl_Documentos.Enviar(codigo_transaccion, numero_documento, asunto, correos_destino, correos_copia);
+
+                return Request.CreateResponse(HttpStatusCode.OK, true);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
+
+    }
 
 }

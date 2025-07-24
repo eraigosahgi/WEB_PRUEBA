@@ -226,14 +226,14 @@ namespace HGICtrlGeneral.Localizacion
         public bool ValidarExistenciaSubcentrosCostos(string subcentro_costo)
         {
             if (string.IsNullOrEmpty(subcentro_costo))
-                throw new ApplicationException("No se encontró el código del tercero.");
+                throw new ApplicationException("No se encontró el Subcentros de Costos.");
 
             var subcentrocosto_validado = Consultar(subcentro_costo);
 
             if (subcentrocosto_validado != null)
                 return true;
             else
-                throw new ApplicationException("El tercero no existe o no está activo.");
+                throw new ApplicationException("El Subcentros de Costos no existe o no está activo.");
         }
         
         #endregion

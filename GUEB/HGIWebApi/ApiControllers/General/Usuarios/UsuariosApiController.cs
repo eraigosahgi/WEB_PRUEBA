@@ -1125,6 +1125,27 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Usuarios/RestablecerClave")]
+        public HttpResponseMessage RestablecerClave(Guid id_seguridad, string clave, string compania, short empresa)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(auth);
+                bool respuesta_solicitud = ctrl_Usuarios.RestablecerClaves(id_seguridad, clave);
+
+                return Request.CreateResponse(HttpStatusCode.OK, respuesta_solicitud);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         #endregion
 
     }

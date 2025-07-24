@@ -3,6 +3,7 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades.Enumerables;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using Newtonsoft.Json.Linq;
 using System;
@@ -247,6 +248,65 @@ namespace HGICtrlGeneral.Perfiles
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los permisos por perfil usuario
+        /// </summary>
+        /// <param name="codigo_usuarios">codigo_usuarios</param>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="tipo">tipo</param>
+        /// <returns>Permisos por perfil</returns>
+        public List<TransaccionOpcionExtra> ObtenerPermisosPorPerfil(string codigo_usuarios, int codigo_empresa, TipoOpcionExtra tipo)
+        {
+            try
+            {
+                int tipoInt = (int)tipo;
+
+                var _permisoporperfil = (from permiso in context.TblOpcExtrasXPerfil
+                                         join usuarioperfil in context.TblUsuariosXPerfil on permiso.Perfil equals usuarioperfil.Perfil
+                                         join transaccion in context.TblTransacciones on permiso.StrValor equals transaccion.IntIdTransaccion
+                                         where permiso.IntEmpresa == codigo_empresa
+                                         && permiso.IntEmpresa == transaccion.IntEmpresa
+                                         && usuarioperfil.Usuario.Equals(codigo_usuarios) || codigo_usuarios.Equals("*")
+                                         && permiso.IntTipo == tipoInt
+                                         select new { permiso, transaccion }).AsEnumerable()
+                                  .Select(x => new HGIData.HGIServiciosWeb.TransaccionOpcionExtra
+                                  {
+                                      Codigo = x.transaccion.IntIdTransaccion,
+                                      Descripcion = x.transaccion.StrDescripcion,
+                                      Estado = x.transaccion.IntEstado,
+                                      Tipo = x.transaccion.IntCausacion,
+                                      Consultar = x.permiso.Activado,
+                                      Editar = x.permiso.Editar,
+                                      Ingresar = x.permiso.Ingresar,
+                                      Imprimir = x.permiso.Imprimir,
+                                      Eliminar = x.permiso.Eliminar,
+                                      Anular = x.permiso.Anular,
+                                      Gestion = x.permiso.Gestion,
+                                      SeguimientoGps = x.permiso.Seguimiento,
+                                      ConsecutivoAutomatico = Convert.ToBoolean(x.transaccion.IntManConsecutivo)
+                                  }).ToList();
+
+                foreach (TransaccionOpcionExtra item in _permisoporperfil)
+                {
+                    if (item.Tipo == 1)
+                        item.TipoNombre = "Documentos";
+                    else if (item.Tipo == 2)
+                        item.TipoNombre = "Pagos";
+                    else
+                        item.TipoNombre = "Causaciones";
+                }
+
+                return _permisoporperfil;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+
+        }
+
 
     }
 }

@@ -1,7 +1,9 @@
 ﻿using FworkHgi;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -20,6 +22,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
     public class DocPagosApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.DocumentosPagos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Pagos };
 
         [JwtAuthentication]
         [HttpGet]
@@ -268,9 +271,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
         }
-
-
-
+        
         [JwtAuthentication]
         [HttpPut]
         [Route("api/DocPagos/Actualizar")]
@@ -348,8 +349,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
         }
-
-
+        
         //[JwtAuthentication]
         //[HttpPut]
         //[Route("api/Documentos/Actualizar")]
@@ -402,8 +402,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         //	}
 
         //}
-
-
+        
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/DocPagos/Eliminar")]
@@ -431,10 +430,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
         }
-
-
-
-
+        
         /// <summary>
         /// Convertir la respuesta de documentos
         /// </summary>
@@ -566,8 +562,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             return resultado;
         }
-
-
+        
         /// <summary>
         /// Convertir la respuesta de documentos
         /// </summary>
@@ -600,6 +595,303 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             return habilitar_doc;
         }
 
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/DocumentosPagos/Crear")]
+        public HttpResponseMessage Crear(List<DocumentoPagos> documentos_pagos)
+        {
+            try
+            {
+                if (documentos_pagos == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_pagos.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                // agrega los documentos de pagos
+                Ctrl_DocPagos ctrl_DocPagos = new Ctrl_DocPagos(auth);
+                List<DocumentoPagos> documentos_pagos_procesados = ctrl_DocPagos.Agregar(documentos_pagos);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_pagos_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/DocumentosPagos/CrearDetalle")]
+        public HttpResponseMessage CrearDetalle(List<PagoDetalle> documentos_pagos_detalle)
+        {
+            try
+            {
+                if (documentos_pagos_detalle == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_pagos_detalle.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_DetallePago ctrl_DetallePago = new Ctrl_DetallePago(auth);
+                List<PagoDetalle> documentos_contables_detalle_procesados = ctrl_DetallePago.Agregar(documentos_pagos_detalle);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_contables_detalle_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("Api/DocumentosPagos/CrearMovimientoBancario")]
+        public HttpResponseMessage CrearMovimientoBancario(List<PagoForma> documentos_movimiento_bancario)
+        {
+            try
+            {
+                if (documentos_movimiento_bancario == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_movimiento_bancario.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Insertar, User);
+
+                Ctrl_FormasPago ctrl_FormasPago = new Ctrl_FormasPago(auth);
+                List<PagoForma> movimiento_bancario_procesados = ctrl_FormasPago.Agregar(documentos_movimiento_bancario);
+
+                return Request.CreateResponse(HttpStatusCode.OK, movimiento_bancario_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.creacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/DocumentosPagos/Actualizar")]
+        public HttpResponseMessage Actualizar(List<DocumentoPagos> documentos_pagos)
+        {
+            try
+            {
+                if (documentos_pagos == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_pagos.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_DocPagos ctrl_DocPagos = new Ctrl_DocPagos(auth);
+                List<DocumentoPagos> documentos_pagos_procesados = ctrl_DocPagos.Actualizar(documentos_pagos);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_pagos_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/DocumentosPagos/ActualizarDetalle")]
+        public HttpResponseMessage ActualizarDetalle(List<PagoDetalle> documentos_pagos_detalle)
+        {
+            try
+            {
+                if (documentos_pagos_detalle == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_pagos_detalle.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                // actualiza los documentos de pagos
+                Ctrl_DetallePago ctrl_DetallePago = new Ctrl_DetallePago(auth);
+                List<PagoDetalle> documentos_contables_detalle_procesados = ctrl_DetallePago.Actualizar(documentos_pagos_detalle);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_contables_detalle_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/DocumentosPagos/ActualizarMovimientoBancario")]
+        public HttpResponseMessage ActualizarMovimientoBancario(List<PagoForma> documentos_movimiento_bancario)
+        {
+            try
+            {
+                if (documentos_movimiento_bancario == null)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+                if (documentos_movimiento_bancario.Count() == 0)
+                    throw new ArgumentException(string.Format("La petición se encuentra vacía."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Actualizar, User);
+
+                Ctrl_MovimientoBancario ctrl_MovimientoBancario = new Ctrl_MovimientoBancario(auth);
+                List<PagoForma> movimiento_bancario_procesados = ctrl_MovimientoBancario.Actualizar(documentos_movimiento_bancario);
+
+                return Request.CreateResponse(HttpStatusCode.OK, movimiento_bancario_procesados);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("Api/DocumentosPagos/EliminarDetalle")]
+        public HttpResponseMessage EliminarDetalle(string codigo_transaccion, int numero_documento, string registro)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_transaccion))
+                    throw new ArgumentException("El Código de la Transacción es obligatorio.");
+                if (codigo_transaccion.Equals("*"))
+                    throw new ArgumentException("El Código de la Transacción no puede ser * (asterisco).");
+                if (numero_documento == null || numero_documento <= 0)
+                    throw new ArgumentException("El Número de Documento es obligatorio.");
+                if (string.IsNullOrWhiteSpace(registro))
+                    throw new ArgumentException("El Registro es obligatorio.");
+                
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Eliminar, User);
+
+                // elimina los detalles documentos de pagos
+                Ctrl_DetallePago ctrl_DetallePago = new Ctrl_DetallePago(auth);
+                ctrl_DetallePago.EliminarDetalle(Convert.ToInt16(auth.App_Parametros.UsuarioCodigoEmpresa), codigo_transaccion, numero_documento, registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK, true);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.eliminacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/DocumentosPagos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_transaccion, string numero_documento, string tercero, DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_transaccion))
+                    throw new Exception("La Transacción es obligatoria.");
+                if (string.IsNullOrWhiteSpace(numero_documento))
+                    throw new Exception("El Número de Documento es obligatorio.");
+                if (string.IsNullOrWhiteSpace(tercero))
+                    throw new Exception("El Tercero es obligatorio.");
+                if (fecha_inicial == null)
+                    throw new Exception("La Fecha Inicial es obligatoria.");
+                if (fecha_final == null)
+                    throw new Exception("La Fecha Final es obligatoria.");
+                if (fecha_final < fecha_inicial)
+                    throw new Exception("La Fecha Final no puede ser menor que la Fecha Inicial.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_DocPagos ctrl_DocPagos = new Ctrl_DocPagos(auth);
+                List<TblDocPagos> documentos_pagos = ctrl_DocPagos.ConsultarLista(codigo_transaccion, numero_documento, tercero, fecha_inicial, fecha_final);
+                                
+                var datos = (from documento_pago in documentos_pagos select ctrl_DocPagos.Convertir(documento_pago, true)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/DocumentosPagos/HistorialPagos")]
+        public HttpResponseMessage HistorialPagos(string codigo_transaccion, string numero_documento, string tercero, DateTime fecha_inicial, DateTime fecha_final, int tipo_pago)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_transaccion))
+                    throw new Exception("La Transacción es obligatoria.");
+                if (string.IsNullOrWhiteSpace(numero_documento))
+                    throw new Exception("El Número de Documento es obligatorio.");
+                if (string.IsNullOrWhiteSpace(tercero))
+                    throw new Exception("El Tercero es obligatorio.");
+                if (fecha_inicial == null)
+                    throw new Exception("La Fecha Inicial es obligatoria.");
+                if (fecha_final == null)
+                    throw new Exception("La Fecha Final es obligatoria.");
+                if (fecha_final < fecha_inicial)
+                    throw new Exception("La Fecha Final no puede ser menor que la Fecha Inicial.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_DocPagos ctrl_DocPagos = new Ctrl_DocPagos(auth);
+                List<TblDocPagos> documentos_pagos = ctrl_DocPagos.HistorialPagos(codigo_transaccion, numero_documento, tercero, fecha_inicial, fecha_final, tipo_pago);
+
+                var datos = (from documento_pago in documentos_pagos select ctrl_DocPagos.Convertir(documento_pago, false)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/DocumentosPagos/ObtenerDetallado")]
+        public HttpResponseMessage ObtenerDetallado(string codigo_transaccion, string numero_documento, string tercero, DateTime fecha_inicial, DateTime fecha_final, int tipo_pago)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_transaccion))
+                    throw new Exception("La Transacción es obligatoria.");
+                if (string.IsNullOrWhiteSpace(numero_documento))
+                    throw new Exception("El Número de Documento es obligatorio.");
+                if (string.IsNullOrWhiteSpace(tercero))
+                    throw new Exception("El Tercero es obligatorio.");
+                if (fecha_inicial == null)
+                    throw new Exception("La Fecha Inicial es obligatoria.");
+                if (fecha_final == null)
+                    throw new Exception("La Fecha Final es obligatoria.");
+                if (fecha_final < fecha_inicial)
+                    throw new Exception("La Fecha Final no puede ser menor que la Fecha Inicial.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_DocPagos ctrl_DocPagos = new Ctrl_DocPagos(auth);            
+                List<PagoDetallado> documentos_pagos = ctrl_DocPagos.ObtenerDetallado(codigo_transaccion, numero_documento, tercero, fecha_inicial, fecha_final, tipo_pago);
+
+                return Request.CreateResponse(HttpStatusCode.OK, documentos_pagos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }      
+
+        #endregion
 
     }
 }

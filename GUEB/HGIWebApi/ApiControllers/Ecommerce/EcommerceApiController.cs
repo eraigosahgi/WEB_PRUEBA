@@ -19,6 +19,26 @@ namespace HGIWebApi.ApiControllers.Ecommerce
         private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.EcommerceServiciosMagento };
 
         #region Servicios web
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("Api/Ecommerce/EnviarNotificacion")]
+        public HttpResponseMessage EnviarNotificacion(NotificacionEcommerce informacion_envio)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Ecommerce ctrl_Ecommerce = new Ctrl_Ecommerce(auth);
+                bool datos = ctrl_Ecommerce.EnviarNotificacion(informacion_envio);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
 
         [JwtAuthentication]
         [HttpGet]
@@ -54,8 +74,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-
-
+        
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Ecommerce/ObtenerSaldosInventario")]
@@ -127,8 +146,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-
-
+        
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Ecommerce/ObtenerResumen")]

@@ -814,7 +814,7 @@ namespace HGICtrlAdministrativo.Movimientos
             try
             {
                 var datos = from doc_pago in context.TblDocPagos
-                            where doc_pago.IntEmpresa.Equals(codigo_empresa)
+                            where doc_pago.IntEmpresa == codigo_empresa
                             && doc_pago.IntTipoRecibo.Equals(codigo_transaccion)
                             && doc_pago.IntRecibo == documento
                             orderby doc_pago.IntTipoRecibo

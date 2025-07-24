@@ -151,10 +151,7 @@ namespace HGICtrlGeneral.Perfiles
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-
-
-
+        
         /// <summary>
         /// Inserta un nuevo registro en TblOpcXPerfil
         /// </summary>
@@ -179,8 +176,6 @@ namespace HGICtrlGeneral.Perfiles
 			}
             return opciones_Perfil;
         }
-
-
         #endregion
 
         #region Actualizar
@@ -239,8 +234,79 @@ namespace HGICtrlGeneral.Perfiles
         }
 
         #endregion
+        
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de permisos por perfil
+        /// </summary>
+        /// <param name="perfil">perfil</param>
+        /// <param name="opcion">opcion</param>
+        /// <param name="codigo_aplicativo">codigo_aplicativo</param>
+        /// <param name="es_servicio">es_servicio</param>
+        /// <returns>Lista de permisos por perfil</returns>
+        public List<PermisoPerfil> ObtenerPorPerfil(string perfil, List<string> opcion, string codigo_aplicativo, bool es_servicio = false)
+        {
+            try
+            {
+                int aplicativo = -1;
+                int.TryParse(codigo_aplicativo, out aplicativo);
+
+                bool opciones = false;
+                if (opcion == null || !opcion.Any() || opcion.Contains("*"))
+                {
+                    opcion = new List<string>();
+                    opciones = true;
+                }
+
+                List<PermisoPerfil> listadoPerfil =
+                        (from OpcPerfil in context.TblOpcXPerfil
+                         join Opcion in context.TblOpciones on OpcPerfil.Opcion equals Opcion.IdOpcion
+                         where (OpcPerfil.Perfil.Equals(perfil) || perfil.Equals("*"))
+                         && (Opcion.Aplicacion == aplicativo || codigo_aplicativo.Equals("*") || codigo_aplicativo.Equals("10") || codigo_aplicativo.Equals("11") || codigo_aplicativo.Equals("12"))
+                         && (opciones
+                          // valida permiso anterior
+                          || (opcion.Contains(OpcPerfil.Opcion) && (!OpcPerfil.Opcion.StartsWith("11-") && (OpcPerfil.Servicios == es_servicio) && (OpcPerfil.Activado || OpcPerfil.Ingresar || OpcPerfil.Editar || OpcPerfil.Eliminar || OpcPerfil.Anular || OpcPerfil.Imprimir || OpcPerfil.Gestion)))
+
+                          // valida estructura de permisos actual
+                          || (opcion.Contains(OpcPerfil.Opcion) && (OpcPerfil.Opcion.Equals("11") || OpcPerfil.Opcion.StartsWith("11-")) && (OpcPerfil.Activado || OpcPerfil.Ingresar || OpcPerfil.Editar || OpcPerfil.Eliminar || OpcPerfil.Anular || OpcPerfil.Imprimir || OpcPerfil.Gestion))
+
+                          // valida permiso para el Smart
+                          || (opcion.Contains(OpcPerfil.Opcion) && (OpcPerfil.Opcion.Equals("12") || OpcPerfil.Opcion.StartsWith("12-")) && (OpcPerfil.Activado || OpcPerfil.Ingresar || OpcPerfil.Editar || OpcPerfil.Eliminar || OpcPerfil.Anular || OpcPerfil.Imprimir || OpcPerfil.Gestion)))
+
+                         select new PermisoPerfil
+                         {
+                             Aplicacion = Opcion.Aplicacion.ToString(),
+                             Opcion = OpcPerfil.Opcion,
+                             Activado = OpcPerfil.Activado,
+                             Editar = OpcPerfil.Editar,
+                             Ingresar = OpcPerfil.Ingresar,
+                             Eliminar = OpcPerfil.Eliminar,
+                             Anular = OpcPerfil.Anular,
+                             Imprimir = OpcPerfil.Imprimir,
+                             Gestion = OpcPerfil.Gestion,
+                             Perfil = OpcPerfil.Perfil
+                         }).Distinct().ToList();
 
 
+                if (codigo_aplicativo.Equals("10"))
+                    listadoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals("10") || _opcion.Opcion.StartsWith("10-")).ToList();
+
+                else if (codigo_aplicativo.Equals("11"))
+                    listadoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals("11") || _opcion.Opcion.StartsWith("11-")).ToList();
+
+                else if (codigo_aplicativo.Equals("12"))
+                    listadoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals("12") || _opcion.Opcion.StartsWith("12-")).ToList();
+
+                return listadoPerfil;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        #endregion
 
     }
 }

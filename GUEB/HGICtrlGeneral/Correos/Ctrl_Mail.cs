@@ -1,4 +1,5 @@
 ﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -44,14 +45,12 @@ namespace HGICtrlGeneral.Correos
 		}
 
 
-		#endregion
+        #endregion
 
 
 
-		#region Enviar
-
-
-		public void EnviarEmail(TblParametrosCorreo parametros_mail, bool uno_a_uno, string mensaje, string asunto, bool contenido_html, List<DestinatarioEmail> correos_destino, List<DestinatarioEmail> correos_copia = null, List<DestinatarioEmail> correos_copia_oculta = null, string ruta_plantilla_html = "", string tag_mensaje = "", IEnumerable<string> rutas_adjuntos = null)
+        #region Enviar
+        public void EnviarEmail(TblParametrosCorreo parametros_mail, bool uno_a_uno, string mensaje, string asunto, bool contenido_html, List<HGICtrlUtilidades.DestinatarioEmail> correos_destino, List<HGICtrlUtilidades.DestinatarioEmail> correos_copia = null, List<HGICtrlUtilidades.DestinatarioEmail> correos_copia_oculta = null, string ruta_plantilla_html = "", string tag_mensaje = "", IEnumerable<string> rutas_adjuntos = null)
 		{
 			try
 			{
@@ -344,8 +343,107 @@ namespace HGICtrlGeneral.Correos
 		}
 
 
-		#endregion
+        #endregion
+
+        #region Servicios Web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los datos del tipo de correo
+        /// </summary>
+        /// <param name="empresa">código de la empresa</param>
+        /// <param name="tipo_correo">código del tipo de correo</param>
+        /// <returns></returns>
+
+        public TblParametrosCorreo Obtener()
+        {
+            try
+            {
+
+                var _mail = from mail in context.TblParametrosCorreo
+                            where (mail.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                            && (mail.StrtipoCorreo.Equals("11") || mail.StrtipoCorreo.Equals("4") || mail.StrtipoCorreo.Equals("*"))
+                            select mail;
+
+                if (_mail.Any())
+                {
+                    TblParametrosCorreo configuracion = _mail.Where(configmail => configmail.StrtipoCorreo.Equals("11")).FirstOrDefault();
+                    if (configuracion != null)
+                        return configuracion;
+
+                    configuracion = _mail.Where(configmail => configmail.StrtipoCorreo.Equals("4")).FirstOrDefault();
+                    if (configuracion != null)
+                        return configuracion;
+
+                    configuracion = _mail.Where(configmail => configmail.StrtipoCorreo.Equals("*")).FirstOrDefault();
+                    if (configuracion != null)
+                        return configuracion;
+
+                }
+
+                throw new ApplicationException("No se encontró una configuración para el envío de correos electrónicos.");
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Envío de correo electrónico
+        /// </summary>
+        /// <param name="uno_a_uno">uno_a_uno</param>
+        /// <param name="mensaje">mensaje</param>
+        /// <param name="asunto">asunto</param>
+        /// <param name="contenido_html">contenido_html</param>
+        /// <param name="correos_destino">correos_destino</param>
+        /// <param name="correos_copia">correos_copia</param>
+        /// <param name="correos_copia_oculta">correos_copia_oculta</param>
+        /// <param name="ruta_plantilla_html">ruta_plantilla_html</param>
+        /// <param name="tag_mensaje">tag_mensaje</param>
+        /// <param name="rutas_adjuntos">rutas_adjuntos</param>
+        public void EnviarEmails(bool uno_a_uno, string mensaje, string asunto, bool contenido_html, List<DestinatarioEmail> correos_destino, List<DestinatarioEmail> correos_copia = null, List<DestinatarioEmail> correos_copia_oculta = null, string ruta_plantilla_html = "", string tag_mensaje = "", IEnumerable<string> rutas_adjuntos = null)
+        {
+            try
+            {
+                /*// obtiene la configuración de la empresa
+				EmpresaBD _empresa = new EmpresaBD();
+				_empresa.Model_db = this.Model_db;
+
+				TblEmpresas empresa = _empresa.Obtener();*/
+                //obtiene los parametros del mail
+                TblParametrosCorreo mail = Obtener();
 
 
-	}
+                if (mail != null)
+                {
+                    // convierte las direcciones de los destinatarios
+                    MailAddressCollection to = ConvertirDestinatarios(correos_destino);
+                    MailAddressCollection cc = ConvertirDestinatarios(correos_copia);
+                    MailAddressCollection bcc = ConvertirDestinatarios(correos_copia_oculta);
+                    MailAddress from = new MailAddress(mail.StrMailEnvio, mail.StrMailEnvioNombre);
+
+                    // construye el correo para el envío
+                    Cl_MailSmtp correo = new Cl_MailSmtp(uno_a_uno, from, to, cc, bcc);
+
+                    // configura los datos de conexión smtp
+                    correo.ConfigurarSmtp(mail.StrHostEnvio, mail.IntPuertoEnvio, mail.StrCuentaEnvio, mail.StrPwdMailEnvio, mail.BitSslEnvio);
+
+                    // codificación UTF8 (por defecto)
+                    Encoding codificacion = Encoding.UTF8;
+
+                    // envía el correo electrónico
+                    correo.Enviar(mensaje, asunto, contenido_html, codificacion, tag_mensaje, ruta_plantilla_html, rutas_adjuntos);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+    }
 }

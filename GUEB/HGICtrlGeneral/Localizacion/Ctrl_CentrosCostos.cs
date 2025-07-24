@@ -224,14 +224,14 @@ namespace HGICtrlGeneral.Localizacion
         public bool ValidarExistenciaCentroCosto(string centro_costo)
         {
             if (string.IsNullOrEmpty(centro_costo))
-                throw new ApplicationException("No se encontró el código del tercero.");
+                throw new ApplicationException("No se encontró el código del Centro Costo.");
 
             var centrocosto_validado = Consultar(centro_costo);
 
             if (centrocosto_validado != null)
                 return true;
             else
-                throw new ApplicationException("El tercero no existe o no está activo.");
+                throw new ApplicationException("El Centro Costo no existe o no está activo.");
         }
 
     }

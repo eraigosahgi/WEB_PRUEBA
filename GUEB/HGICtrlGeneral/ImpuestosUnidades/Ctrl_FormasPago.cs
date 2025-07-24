@@ -8,6 +8,7 @@ using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -255,157 +256,6 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         }
 
         #region Servicios web
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de las formas de pago o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Lista de tipo TblFormasdePago </returns>
-        public List<TblFormasdePago> Consultar(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
-
-            short codigo_new = 0;
-
-            short.TryParse(codigo, out codigo_new);
-
-            var datos = (from item in context.TblFormasdePago
-                         where (item.IntIdFormaPago == codigo_new || codigo.Equals("*"))
-                         select item).ToList();
-
-            return datos;
-        }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Valida la existencia de la Forma de Pago
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Existencia de la Forma de Pago</returns>
-        public bool ValidarExistenciaFormaPago(short codigo)
-        {
-            if (codigo == 0)
-                throw new ApplicationException("No se encontró el código.");
-
-            var forma_pago = Consultar(codigo);
-
-            if (forma_pago != null)
-                return true;
-            else
-                throw new ApplicationException("La Forma de Pago no existe.");
-        }
-
-        /// <summary>
-        /// *******MÉTODO SERVICIOS WEB *******
-        /// Elimina las formas de pago
-        /// </summary>
-        /// <param name="empresa">empresa</param>
-        /// <param name="codigo_transaccion">codigo_transaccion</param>
-        /// <param name="numero_documento">numero_documento</param>
-        /// <param name="registro">registro</param>
-        /// <returns>TblForPagos</returns>
-        public TblForPagos EliminarFormaPago(short empresa, string codigo_transaccion, int numero_documento, string registro)
-        {
-            try
-            {
-                TblForPagos obj = new TblForPagos();
-
-                int serie = 0;
-                int.TryParse(registro, out serie);
-
-                var _forma_pago = (from documento in context.TblForPagos
-                                   join transaccion in context.TblTransacciones on documento.IntTipoRecibo equals transaccion.IntIdTransaccion
-                                   where (documento.IntEmpresa == empresa)
-                                   && (documento.IntTipoRecibo.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
-                                   && (documento.IntRecibo == numero_documento)
-                                   && (documento.IntRegistro == serie || registro.Equals("*"))
-                                   select documento).Distinct();
-
-                if (_forma_pago.Any())
-                {
-                    foreach (var item in _forma_pago)
-                    {
-                        try
-                        {
-                            context.TblForPagos.Remove(item);
-                            context.SaveChanges();
-                        }
-                        catch (Exception excepcion)
-                        {
-                            Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
-                            throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-                        }
-                    }
-                }
-
-                return obj;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        public TblFormasdePago EliminarItem(TblFormasdePago objeto)
-        {
-            TblFormasdePago objeto_retorno = null;
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                this.Delete(objeto);
-                objeto_retorno = objeto;
-            }
-            catch (Exception e)
-            {
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
-
-            return objeto_retorno;
-        }
-
-        /// <summary>
-        /// *******MÉTODO SERVICIOS WEB *******
-        /// Actualiza la lista de número del documento pago en los movimientos bancarios
-        /// </summary>
-        /// <param name="numero_documento">numero_documento</param>
-        /// <param name="detalle_mov_bco">detalle_mov_bco</param>
-        /// <returns>Lista número del documento pago en los movimientos bancarios validada</returns>
-        public List<PagoForma> ActualizarNumeroMovimientos(int numero_documento, List<PagoForma> detalle_mov_bco)
-        {
-            try
-            {
-                foreach (var item in detalle_mov_bco)
-                {
-                    try
-                    {
-                        if (numero_documento < 0)
-                            throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "numero_documento", numero_documento));
-                        else if (numero_documento > 0 && item.Documento == 0)
-                            item.Documento = numero_documento;
-                        else if (numero_documento > 0 && item.Documento != numero_documento)
-                            throw new ApplicationException("El número del documento en el movimiento bancario del pago no corresponde al mismo del encabezado.");
-                    }
-                    catch (Exception excepcion)
-                    {
-                        Error error = new Error(Error.CodigoError.VALIDACION, excepcion);
-                        item.Error = error;
-                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-                    }
-                }
-
-                return detalle_mov_bco;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
         /// <summary>
         /// *******MÉTODO SERVICIOS WEB *******
         /// Insertar la lista de los documentos de movimientos bancarios en la base de datos
@@ -478,6 +328,240 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
+        }
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Actualiza la lista de número del documento pago en los movimientos bancarios
+        /// </summary>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="detalle_mov_bco">detalle_mov_bco</param>
+        /// <returns>Lista número del documento pago en los movimientos bancarios validada</returns>
+        public List<PagoForma> ActualizarNumeroMovimientos(int numero_documento, List<PagoForma> detalle_mov_bco)
+        {
+            try
+            {
+                foreach (var item in detalle_mov_bco)
+                {
+                    try
+                    {
+                        if (numero_documento < 0)
+                            throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "numero_documento", numero_documento));
+                        else if (numero_documento > 0 && item.Documento == 0)
+                            item.Documento = numero_documento;
+                        else if (numero_documento > 0 && item.Documento != numero_documento)
+                            throw new ApplicationException("El número del documento en el movimiento bancario del pago no corresponde al mismo del encabezado.");
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.VALIDACION, excepcion);
+                        item.Error = error;
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+                }
+
+                return detalle_mov_bco;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Elimina las formas de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="registro">registro</param>
+        /// <returns>TblForPagos</returns>
+        public TblForPagos EliminarFormaPago(short empresa, string codigo_transaccion, int numero_documento, string registro)
+        {
+            try
+            {
+                TblForPagos obj = new TblForPagos();
+
+                int serie = 0;
+                int.TryParse(registro, out serie);
+
+                var _forma_pago = (from documento in context.TblForPagos
+                                   join transaccion in context.TblTransacciones on documento.IntTipoRecibo equals transaccion.IntIdTransaccion
+                                   where (documento.IntEmpresa == empresa)
+                                   && (documento.IntTipoRecibo.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                   && (documento.IntRecibo == numero_documento)
+                                   && (documento.IntRegistro == serie || registro.Equals("*"))
+                                   select documento).Distinct();
+
+                if (_forma_pago.Any())
+                {
+                    foreach (var item in _forma_pago)
+                    {
+                        try
+                        {
+                            context.TblForPagos.Remove(item);
+                            context.SaveChanges();
+                        }
+                        catch (Exception excepcion)
+                        {
+                            Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                            throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                        }
+                    }
+                }
+
+                return obj;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public TblFormasdePago EliminarItem(TblFormasdePago objeto)
+        {
+            TblFormasdePago objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las formas de pago o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de tipo TblFormasdePago </returns>
+        public List<TblFormasdePago> Consultar(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            short codigo_new = 0;
+
+            short.TryParse(codigo, out codigo_new);
+
+            var datos = (from item in context.TblFormasdePago
+                         where (item.IntIdFormaPago == codigo_new || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene las formas de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="registro">registro</param>
+        /// <returns>Formas de pago</returns>
+        public TblForPagos Consultar(short empresa, string codigo_transaccion, int numero_documento, int registro)
+        {
+            try
+            {               
+                var forma_pago = (from documento in context.TblForPagos
+                                  join transaccion in context.TblTransacciones 
+                                  on documento.IntTipoRecibo equals transaccion.IntIdTransaccion.ToString()
+                                  where (documento.IntEmpresa == empresa)
+                                  && (documento.IntTipoRecibo.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                  && (documento.IntRecibo == numero_documento)
+                                  && (documento.IntRegistro == registro)
+                                  select documento).FirstOrDefault();
+
+                return forma_pago;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene los documentos de pagos
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="documento">documento</param>
+        /// <returns></returns>
+        public TblDocPagos Obtener(int codigo_empresa, string codigo_transaccion, int documento)
+        {
+            try
+            {
+                var _informe = (from doc_pago in context.TblDocPagos
+                                where doc_pago.IntEmpresa == codigo_empresa
+                                && doc_pago.IntTipoRecibo.Equals(codigo_transaccion)
+                                && doc_pago.IntRecibo == documento
+                                orderby doc_pago.IntTipoRecibo
+                                select doc_pago).FirstOrDefault();
+
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los deralles del documento de pago
+        /// </summary>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>Lista de los deralles del documento de pago</returns>
+        public List<TblForPagos> ObtenerFormasPago(short empresa, string codigo_transaccion, int numero_documento)
+        {
+            try
+            {
+                var _informe = (from detalle_pago in context.TblForPagos
+                                where (detalle_pago.IntEmpresa == empresa)
+                                && detalle_pago.IntTipoRecibo.Equals(codigo_transaccion)
+                                && detalle_pago.IntRecibo == numero_documento
+                                select detalle_pago).ToList();
+
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #region Validaciones
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la existencia de la Forma de Pago
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Existencia de la Forma de Pago</returns>
+        public bool ValidarExistenciaFormaPago(short codigo)
+        {
+            if (codigo == 0)
+                throw new ApplicationException("No se encontró el código.");
+
+            var forma_pago = Consultar(codigo);
+
+            if (forma_pago != null)
+                return true;
+            else
+                throw new ApplicationException("La Forma de Pago no existe.");
         }
 
         /// <summary>
@@ -559,91 +643,9 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             if (documento_mvo_bco.Banco.Equals("0"))
                 throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "banco", documento_mvo_bco.Banco));
         }
-        
-        /// <summary>
-        /// *******MÉTODO SERVICIOS WEB *******
-        /// Obtiene los documentos de pagos
-        /// </summary>
-        /// <param name="codigo_empresa">codigo_empresa</param>
-        /// <param name="codigo_transaccion">codigo_transaccion</param>
-        /// <param name="documento">documento</param>
-        /// <returns></returns>
-        public TblDocPagos Obtener(int codigo_empresa, string codigo_transaccion, int documento)
-        {
-            try
-            {
-                var _informe = (from doc_pago in context.TblDocPagos
-                                where doc_pago.IntEmpresa.Equals(codigo_empresa)
-                                && doc_pago.IntTipoRecibo.Equals(codigo_transaccion)
-                                && doc_pago.IntRecibo == documento
-                                orderby doc_pago.IntTipoRecibo
-                                select doc_pago).FirstOrDefault();
 
-                return _informe;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
+        #endregion
 
-        /// <summary>
-        /// *******MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de los deralles del documento de pago
-        /// </summary>
-        /// <param name="empresa">empresa</param>
-        /// <param name="codigo_transaccion">codigo_transaccion</param>
-        /// <param name="numero_documento">numero_documento</param>
-        /// <returns>Lista de los deralles del documento de pago</returns>
-        public List<TblForPagos> ObtenerFormasPago(short empresa, string codigo_transaccion, int numero_documento)
-        {
-            try
-            {
-                var _informe = (from detalle_pago in context.TblForPagos
-                                where (detalle_pago.IntEmpresa == empresa)
-                                && detalle_pago.IntTipoRecibo.Equals(codigo_transaccion)
-                                && detalle_pago.IntRecibo == numero_documento
-                                select detalle_pago).ToList();
-
-                return _informe;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// *******MÉTODO SERVICIOS WEB *******
-        /// Obtiene las formas de pago
-        /// </summary>
-        /// <param name="empresa">empresa</param>
-        /// <param name="codigo_transaccion">codigo_transaccion</param>
-        /// <param name="numero_documento">numero_documento</param>
-        /// <param name="registro">registro</param>
-        /// <returns>Formas de pago</returns>
-        public TblForPagos Consultar(short empresa, string codigo_transaccion, int numero_documento, int registro)
-        {
-            try
-            {
-                TblForPagos obj = new TblForPagos();
-
-                var forma_pago = (from documento in context.TblForPagos
-                                  join transaccion in context.TblTransacciones on documento.IntTipoRecibo equals transaccion.IntIdTransaccion
-                                  where (documento.IntEmpresa == empresa)
-                                  && (documento.IntTipoRecibo.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
-                                  && (documento.IntRecibo == numero_documento)
-                                  && (documento.IntRegistro == registro || registro.Equals("*"))
-                                  select documento).FirstOrDefault();
-
-                return forma_pago;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-        
         #endregion
 
     }

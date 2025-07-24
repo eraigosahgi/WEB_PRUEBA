@@ -1,5 +1,7 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.ImpuestosUnidades;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -157,7 +159,74 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			return objeto_retorno;
 		}
-		#endregion
+        #endregion
 
-	}
+        #region Servicios Web
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Actualiza los documentos de movimientos bancarios en la base de datos
+        /// </summary>
+        /// <param name="detalles_movimiento_bancario">detalles_movimiento_bancario</param>
+        /// <returns>Lista de datos de los documentos de movimientos bancarios creados</returns>
+        public List<PagoForma> Actualizar(List<PagoForma> detalles_movimiento_bancario)
+        {
+            try
+            {
+                foreach (var item in detalles_movimiento_bancario)
+                {
+                    try
+                    {
+                        TblForPagos tmp_detalle_pago = Actualizar(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return detalles_movimiento_bancario;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Actualiza un documento de movimiento bancario en la base de datos
+        /// </summary>
+        /// <param name="movimiento_bancario">movimiento_bancario</param>
+        /// <returns>documento de movimiento bancario actualizados</returns>
+        public TblForPagos Actualizar(PagoForma movimiento_bancario)
+        {
+            try
+            {
+                // valida que el objeto no contenga error
+                PagoForma pago_forma = new PagoForma();
+                Ctrl_FormasPago ctrl_FormasPago = new Ctrl_FormasPago(autenticacion);
+                if (movimiento_bancario.Error != null)
+                    return pago_forma.Convertir(movimiento_bancario);
+
+                // valida los datos del movimiento bancario
+                movimiento_bancario = ctrl_FormasPago.Validar(movimiento_bancario, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblForPagos doc_pago_movimiento_bancario = pago_forma.Convertir(movimiento_bancario);
+
+                // actualiza el movimiento bancario en la base de datos         
+                this.Edit(doc_pago_movimiento_bancario);
+
+                return doc_pago_movimiento_bancario;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+    }
 }

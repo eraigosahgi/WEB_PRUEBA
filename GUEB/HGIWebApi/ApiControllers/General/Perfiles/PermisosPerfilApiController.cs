@@ -1,6 +1,7 @@
 ﻿using HGICtrlGeneral.Perfiles;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Objetos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -18,9 +19,9 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
     [Route("api/PermisosPorPerfil/{accion}")]
     public class PermisosPerfilApiController : ApiController
     {
-
         private string CodigoOpcion = CodigosPermisos.PermisosxPerfil;
-
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Permisos };
+        
         #region ActualizarPermisoAplicacion
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
@@ -37,19 +38,19 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
                 case 25:
                     CodigoOpcion = CodigosPermisos.NomPermisosxPerfil;//Permiso Nomina
                     break;
-				case 26:
-					CodigoOpcion = CodigosPermisos.PosPermisosxPerfil;//Permiso POS
-					break;
-				case 27:
-					CodigoOpcion = CodigosPermisos.CrmPermisosxPerfil;//Permiso CRM
-					break;
-				case 28:
-					CodigoOpcion = CodigosPermisos.WmsPermisosxPerfil;//Permiso WMS
-					break;
-				default:
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosPermisosxPerfil;//Permiso POS
+                    break;
+                case 27:
+                    CodigoOpcion = CodigosPermisos.CrmPermisosxPerfil;//Permiso CRM
+                    break;
+                case 28:
+                    CodigoOpcion = CodigosPermisos.WmsPermisosxPerfil;//Permiso WMS
+                    break;
+                default:
                     CodigoOpcion = CodigosPermisos.PermisosxPerfil; //Permiso administrativo
                     break;
-                
+
             }
         }
         #endregion
@@ -86,8 +87,6 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
 
         }
 
-
-
         #endregion
 
         #region GestionarOpciones
@@ -113,12 +112,58 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
         }
 
+        #endregion
 
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Permisos/ObtenerPorPerfil")]
+        public HttpResponseMessage ObtenerPorPerfil(string perfil, string opcion, string codigo_aplicativo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
+                List<string> opciones = new List<string>();
+                opciones.Add(opcion);
 
+                Ctrl_PermisosPerfil ctrl_PermisosPerfil = new Ctrl_PermisosPerfil(auth);
+                List<PermisoPerfil> lista_permisos = ctrl_PermisosPerfil.ObtenerPorPerfil(perfil, opciones, codigo_aplicativo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_permisos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Permisos/ObtenerPorUsuario")]
+        public HttpResponseMessage ObtenerPorUsuario(string opcion_permiso, string codigo_aplicativo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                List<string> opciones = new List<string>();
+                opciones.Add(opcion_permiso);
+
+                Ctrl_Permisos ctrl_Permisos = new Ctrl_Permisos(auth);
+                    List<PermisoUsuario> lista_permisos = ctrl_Permisos.ObtenerPorUsuario(auth.App_Usuario, opciones, false, codigo_aplicativo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_permisos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
 
         #endregion
 

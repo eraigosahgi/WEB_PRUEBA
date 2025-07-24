@@ -3137,7 +3137,6 @@ namespace HGIWebApi.ApiControllers
 		#endregion
 
 		#region Servicios web
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/Transacciones/Obtener")]
@@ -3167,7 +3166,6 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
 			}
 		}
-
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -3199,7 +3197,31 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-		#endregion
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Transacciones/ObtenerPorUsuario")]
+        public HttpResponseMessage ObtenerPorUsuario(string codigo_usuario)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_usuario))
+                    throw new Exception("El Código del Usuario es obligatorio.");
 
-	}
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_OpcionesExtrasPorUsuario ctrl_OpcionesExtrasPorUsuario = new Ctrl_OpcionesExtrasPorUsuario(auth);
+                List<TransaccionOpcionExtra> informe = ctrl_OpcionesExtrasPorUsuario.ObtenerPorUsuario(codigo_usuario, auth.App_Parametros.UsuarioCodigoEmpresa.ToString());
+
+                return Request.CreateResponse(HttpStatusCode.OK, informe);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+
+    }
 }

@@ -350,6 +350,70 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Actualiza la lista de los detalles de documentos de pagos en la base de datos
+        /// </summary>
+        /// <param name="detalles_pagos">detalles_pagos</param>
+        /// <returns>Lista de los detalles de documentos de pagos en la base de datos</returns>
+        public List<PagoDetalle> Actualizar(List<PagoDetalle> detalles_pagos)
+        {
+            try
+            {
+                foreach (var item in detalles_pagos)
+                {
+                    try
+                    {
+                        TblDetallePagos tmp_detalle_pago = Actualizar(item);
+
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_EDITAR, excepcion);
+                        item.Error = error;
+                    }
+                }
+
+                return detalles_pagos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Actualiza un detalle de documento de pago en la base de datos
+        /// </summary>
+        /// <param name="detalle">detalle</param>
+        /// <returns>TblDetallePagos</returns>
+        public TblDetallePagos Actualizar(PagoDetalle detalle)
+        {
+            try
+            {   // valida que el objeto no contenga error
+                PagoDetalle detalle_pago = new PagoDetalle();
+
+                if (detalle.Error != null)
+                    return detalle_pago.Convertir(detalle);
+
+                // valida los datos del detalle documento de pago
+                detalle = Validar(detalle, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblDetallePagos detalle_documento_pago = detalle_pago.Convertir(detalle);
+
+                // actualiza el detalle del documento en la base de datos
+                this.Edit(detalle_documento_pago);
+
+                return detalle_documento_pago;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
+        /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Actualiza la lista del número del documento pago en los detalles
         /// </summary>
@@ -471,6 +535,7 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
         /// Completa el detalle del pago
         /// </summary>
         /// <param name="item">item</param>
@@ -551,6 +616,7 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
         /// Valida los datos del objeto pago detalle
         /// </summary>
         /// <param name="detalle_documento">detalle_documento</param>
@@ -585,8 +651,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (detalle_validar == null)
                     throw new ApplicationException("El detalle del documento de pago no correponde con los datos indicados.");
             }
-
-
+            
             // valida la naturaleza del detalle
             if (detalle_documento.Naturaleza > 2 || detalle_documento.Naturaleza < 0)
                 throw new ApplicationException(string.Format(RecursoMensajes.ArgumentTypeError, "naturaleza", detalle_documento.Naturaleza));
@@ -660,8 +725,8 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el código de la cuenta PCGA", detalle_documento.CuentaPCGA));
 
             // valida el nivel detalle de la cuenta PCGA
-            if (!ctrl_PlanContable_PCGA.ValidarNivelDetalle(detalle_documento.CuentaPCGA))
-                throw new ApplicationException(string.Format("La cuenta PCGA {0} no tiene nivel de detalle.", detalle_documento.CuentaPCGA));
+            //if (!ctrl_PlanContable_PCGA.ValidarNivelDetalle(detalle_documento.CuentaPCGA))
+            //    throw new ApplicationException(string.Format("La cuenta PCGA {0} no tiene nivel de detalle.", detalle_documento.CuentaPCGA));
 
             // obtiene la cuenta NIIF con el código y el estado
             Ctrl_PlanContable_NIIF ctrl_PlanContable_NIIF = new Ctrl_PlanContable_NIIF(autenticacion);
@@ -672,8 +737,8 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el código de la cuenta NIIF", detalle_documento.CuentaNIIF));
 
             // valida el nivel detalle de la cuenta NIIF
-            if (!ctrl_PlanContable_PCGA.ValidarNivelDetalle(detalle_documento.CuentaNIIF)) //Así esta en le proyecto viejo pero creo que esta mal
-                throw new ApplicationException(string.Format("La cuenta NIIF {0} no tiene nivel de detalle.", detalle_documento.CuentaNIIF));
+            //if (!ctrl_PlanContable_PCGA.ValidarNivelDetalle(detalle_documento.CuentaNIIF)) //Así esta en le proyecto viejo pero creo que esta mal
+            //    throw new ApplicationException(string.Format("La cuenta NIIF {0} no tiene nivel de detalle.", detalle_documento.CuentaNIIF));
 
             // modo contable: Mixto
             if (parametros_general.IntModoGral > 1)
@@ -707,31 +772,32 @@ namespace HGICtrlAdministrativo.Movimientos
         /// *******MÉTODO SERVICIOS WEB *******
         /// Obtiene los detalles del pago por transacción, documento y registro
         /// </summary>
-        /// <param name="empresa"></param>
-        /// <param name="codigo_transaccion"></param>
-        /// <param name="numero_documento"></param>
-        /// <param name="registro"></param>
-        /// <returns></returns>
+        /// <param name="empresa">empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="registro">registro</param>
+        /// <returns>Detalles del pago por transacción, documento y registro</returns>
         public TblDetallePagos Obtener(short empresa, string codigo_transaccion, int numero_documento, int registro)
         {
             try
             {
                 var datos = (from documento in context.TblDetallePagos
-                             join transaccion in context.TblTransacciones on documento.IntTipoRecibo equals transaccion.IntIdTransaccion
-                             where (documento.IntEmpresa == empresa)
-                             && (documento.IntTipoRecibo.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
-                             && (documento.IntRecibo == numero_documento)
-                             && (documento.IntDocumento == registro || registro.Equals("*"))
+                             join transaccion in context.TblTransacciones
+                             on documento.IntTipoRecibo equals transaccion.IntIdTransaccion.ToString()
+                             where documento.IntEmpresa == empresa
+                                   && (codigo_transaccion == "*" || documento.IntTipoRecibo == codigo_transaccion)
+                                   && documento.IntRecibo == numero_documento
+                                   && (documento.IntRegistro == registro)
                              select documento).FirstOrDefault();
 
                 return datos;
-
             }
             catch (Exception excepcion)
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
 
         /// <summary>
         /// *******MÉTODO SERVICIOS WEB *******
@@ -794,6 +860,12 @@ namespace HGICtrlAdministrativo.Movimientos
             return concepto;
         }
 
+        /// <summary>
+        /// *******MÉTODO SERVICIOS WEB *******
+        /// Valida los datos que no pueden estar con valor cero en la cuenta contable PCGA o NIIF
+        /// </summary>
+        /// <param name="detalle_documento">detalle_documento</param>
+        /// <param name="cuenta_contable">cuenta_contable</param>
         public void ValidarDatosCero(PagoDetalle detalle_documento, PlanContable cuenta_contable)
         {
             if (cuenta_contable.Sucursal == 1 && detalle_documento.Sucursal.Equals("0"))

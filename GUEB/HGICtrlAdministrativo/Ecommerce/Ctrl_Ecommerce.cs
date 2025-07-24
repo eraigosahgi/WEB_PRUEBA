@@ -18,6 +18,8 @@ using HGICtrlGeneral.Usuarios;
 using System.IO;
 using HGICtrlGeneral.Correos;
 using HGICtrlUtilidades.Enumerables.Ecommerce;
+using HGICtrlUtilidades.Recursos;
+using HGInetControladores;
 
 namespace HGICtrlAdministrativo.Ecommerce
 {
@@ -105,6 +107,222 @@ namespace HGICtrlAdministrativo.Ecommerce
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Realiza el envío del mail del documento
+        /// </summary>
+        /// <param name="informacion_envio"></param>
+        /// <returns></returns>
+        public bool EnviarNotificacion(NotificacionEcommerce informacion_envio)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(informacion_envio.CodigoTransaccion))
+                    throw new ApplicationException("La transacción de la petición es inválida.");
+
+                if (string.IsNullOrWhiteSpace(informacion_envio.NumeroDocumento))
+                    throw new ApplicationException("El número de documento de la petición es inválida.");
+
+                if (informacion_envio.CorreosDestino == null)
+                    throw new ApplicationException("La lista de correos de destino de la petición es inválida.");
+
+
+                string codigo_campania = string.Empty;
+                string asunto = string.Empty;
+                string contenido_html = string.Empty;
+                List<string> rutas_adjuntos = new List<string>();
+
+                Ctrl_Transacciones clase_transaccion = new Ctrl_Transacciones(autenticacion);
+                Ctrl_Documentos clase_documento = new Ctrl_Documentos(autenticacion);
+
+
+                TblDocumentos datos_documento = clase_documento.ObtenerDocumento(Convert.ToInt16(autenticacion.App_Parametros.UsuarioCodigoEmpresa), informacion_envio.CodigoTransaccion, Convert.ToInt32(informacion_envio.NumeroDocumento));
+
+                if (datos_documento == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", string.Format("{0}-{1}", informacion_envio.CodigoTransaccion, informacion_envio.NumeroDocumento)));
+
+                //Obtiene los datos de la transacción.
+                TblTransacciones datos_transaccion = clase_transaccion.ConsultarTransaccion(autenticacion.App_Parametros.UsuarioCodigoEmpresa, informacion_envio.CodigoTransaccion);
+
+                if (datos_transaccion == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Transacción", informacion_envio.CodigoTransaccion));
+
+                if (string.IsNullOrWhiteSpace(datos_transaccion.StrCampania))
+                    throw new ApplicationException("La transacción no tiene una campaña configurada para el envío del email.");
+
+                //Obtiene los datos de la campaña.
+                Campanias datos_campania = ObtenerCampania(datos_transaccion.StrCampania).FirstOrDefault();
+
+                if (datos_transaccion == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Campaña", datos_transaccion.StrCampania));
+
+                if (string.IsNullOrWhiteSpace(datos_campania.Asunto))
+                    throw new ApplicationException("La campaña no tiene un asunto configurado.");
+
+                asunto = datos_campania.Asunto;
+
+                if (string.IsNullOrWhiteSpace(datos_campania.Detalle))
+                    throw new ApplicationException("La campaña no tiene un contenido configurado.");
+
+                if (!datos_campania.Detalle.Contains("{ContenidoDetallesDocumento}"))
+                    throw new ApplicationException("El contenido de la campaña debe contener la etiqueta {ContenidoDetallesDocumento}.");
+
+                contenido_html = datos_campania.Detalle;
+
+                List<TblDetalleDocumentos> detalles_documento = datos_documento.TblDetalleDocumentos.ToList();
+
+                if (detalles_documento == null || detalles_documento.Count() == 0)
+                {
+                    Ctrl_DocumentosDetalle clase_detalle_doc = new Ctrl_DocumentosDetalle(autenticacion);
+                  
+                    detalles_documento = clase_detalle_doc.ObtenerDetallesDocumento(Convert.ToInt16(autenticacion.App_Parametros.UsuarioCodigoEmpresa), informacion_envio.CodigoTransaccion, Convert.ToInt32(informacion_envio.NumeroDocumento));
+
+                    if (detalles_documento == null || detalles_documento.Count() == 0)
+                        throw new ApplicationException(string.Format("No se encontraron detalles para el documento #{0}-{1}", informacion_envio.CodigoTransaccion, informacion_envio.NumeroDocumento));
+                }
+
+                string contenido_html_detalle = string.Empty;
+                string detalles_html = string.Empty;
+
+                Ctrl_ProductoImagen _imagen = new Ctrl_ProductoImagen(autenticacion);
+
+                string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_detalle_mail_ecommerce.html");
+
+                if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
+                {
+                    FileInfo file = new FileInfo(ruta_plantilla_html);
+
+                    contenido_html_detalle = file.OpenText().ReadToEnd();
+                }
+
+                foreach (TblDetalleDocumentos item in detalles_documento)
+                {
+                    string ImagenPrincipalUrl = string.Empty;
+
+                    //Obtiene las imagenes del producto.
+                    List<TblImagenes> imagenes = _imagen.ObtenerProductoImagen(item.StrProducto).ToList();
+
+                    if (imagenes.Count() > 0)
+                    {
+                        Ctrl_ProductoImagen clase_imagenes = new Ctrl_ProductoImagen(autenticacion);
+
+                        List<ProductoImagenUrl> imagenes_procesadas = new List<ProductoImagenUrl>();
+                        imagenes_procesadas = clase_imagenes.GestionImagenes(imagenes, item.StrProducto, informacion_envio.RutaWS, autenticacion.Empresa_Identificacion);
+
+                        if (imagenes_procesadas.Count() > 0)
+                            ImagenPrincipalUrl = imagenes_procesadas.FirstOrDefault().Url;
+                    }
+
+                    string item_detalle = "<tr><td width=\"50\">";
+
+                    if (!string.IsNullOrWhiteSpace(ImagenPrincipalUrl))
+                        item_detalle = item_detalle + "<img data-imagetype=\"External\" src=\"" + ImagenPrincipalUrl + "\" height =\"80px\" width=\"80%\" alt=\"\" style=\"display: block; height: auto; max-height: 70px; margin-left: auto; margin-right: auto; max-width: 100\">";
+
+                    item_detalle = item_detalle + "</td>";
+                    item_detalle = item_detalle + "<td width=\"10px\"></td><td>";
+                    item_detalle = item_detalle + "<p style=\"color: #303336; line-height: 1; letter-spacing: -0.5; font-size: 14px; text-decoration: none\">" + item.TblProductos.StrDescripcion + "</p>";
+                    item_detalle = item_detalle + "<p style=\"color: #6b6f72; line-height: 1; letter-spacing: -0.5; font-size: 14px\">" + item.IntCantidad.ToString("#####") + " " + item.StrUnidad + "</p></td>";
+                    item_detalle = item_detalle + "<td style=\"text-align: right;\">";
+
+                    //decimal total_item = item.IntValorTotal + item.IntValorIva - item.IntValorDescuento;
+
+                    item_detalle = item_detalle + "<p style=\"color: #303336; line-height: 1; letter-spacing: -0.5; font-size: 14px\">" + string.Format("$ {0:###,##0.}", item.IntValorTotal) + "</p>";
+                    item_detalle = item_detalle + "<p style=\"color: #9fa2a2; line-height: 1; letter-spacing: -0.5; font-size: 14px\">" + string.Format("$ {0:###,##0.}", item.IntValorUnitario) + " c/u</p></td>";
+                    item_detalle = item_detalle + "</tr>";
+
+                    detalles_html = detalles_html + item_detalle;
+                }
+
+                contenido_html_detalle = contenido_html_detalle.Replace("{DetallesDocumento}", detalles_html);
+                contenido_html_detalle = contenido_html_detalle.Replace("{SubtotalDocumento}", string.Format("$ {0:###,##0.##}", datos_documento.IntSubtotal));
+                contenido_html_detalle = contenido_html_detalle.Replace("{IvaDocumento}", string.Format("$ {0:###,##0.##}", datos_documento.IntIva));
+                contenido_html_detalle = contenido_html_detalle.Replace("{DescuentoDocumento}", string.Format("$ {0:###,##0.##}", datos_documento.IntDDescuento));
+                contenido_html_detalle = contenido_html_detalle.Replace("{TotalDocumento}", string.Format("$ {0:###,##0.##}", datos_documento.IntTotal));
+
+                contenido_html = contenido_html.Replace("{ContenidoDetallesDocumento}", contenido_html_detalle);
+
+
+                if (datos_transaccion.IntSmartPdfAdjunto == 1)
+                {
+                    string ruta_pdf = string.Empty;
+
+                    try
+                    {
+                        Cl_VariablesGlobales.RutaDocumentos = string.Empty;
+                        Cl_VariablesGlobales.MostrarBarraEstado = false;
+
+                        Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(autenticacion);
+                        var tbl_oldsw_doc = ctrl_Documentos.MapByReflection<TblDocumentos, ConexionDatosHGInet.TblDocumentos>(datos_documento);
+                        var transaccion_conexion = ctrl_Documentos.MapByReflection<TblTransacciones, ConexionDatosHGInet.TblTransacciones>(datos_transaccion);
+
+                        ruta_pdf = Cl_FuncionesGenerales.GeneraDocumentosPdf(tbl_oldsw_doc, transaccion_conexion);
+                        rutas_adjuntos.Add(ruta_pdf);
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }             
+
+                bool uno_a_uno = false;
+                bool cont_html = true;
+
+                List<HGIData.HGIServiciosWeb.DestinatarioEmail> origen = informacion_envio.CorreosDestino;
+
+                List<HGICtrlUtilidades.DestinatarioEmail> destino = origen
+                    .Select(d => new HGICtrlUtilidades.DestinatarioEmail
+                    {
+                        Nombre = d.Nombre,
+                        Email = d.Email
+                    }).ToList();
+
+                List<HGIData.HGIServiciosWeb.DestinatarioEmail> origen_copia = informacion_envio.CorreosCopia;
+
+                List<HGICtrlUtilidades.DestinatarioEmail> destino_copia = origen_copia
+                    .Select(d => new HGICtrlUtilidades.DestinatarioEmail
+                    {
+                        Nombre = d.Nombre,
+                        Email = d.Email
+                    }).ToList();
+
+                // envía el correo electrónico
+                Ctrl_Mail _mail = new Ctrl_Mail(autenticacion);               
+                _mail.EnviarEmails(uno_a_uno, contenido_html, asunto, cont_html, destino, destino_copia, null, "", "", rutas_adjuntos);
+
+                return true;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los datos de la campaña por código ó las obtiene todas, si el código es igual a asterisco (*).
+        /// </summary>
+        /// <param name="codigo_campania">codigo_campania</param>
+        /// <returns>Lista campanias</returns>
+        public List<Campanias> ObtenerCampania(string codigo_campania)
+        {
+            try
+            {
+                List<Campanias> lista_campanias = (from item in context.TblCorreosCampanias
+                                                   where item.StrIdCampania.Equals(codigo_campania) || codigo_campania.Equals("*")
+                                                   select new Campanias
+                                                   {
+                                                       IdCampania = item.StrIdCampania,
+                                                       Asunto = item.StrAsunto,
+                                                       Descripcion = item.StrDescripcion,
+                                                       Detalle = item.StrDetalle,
+                                                   }).ToList();
+
+                return lista_campanias;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******

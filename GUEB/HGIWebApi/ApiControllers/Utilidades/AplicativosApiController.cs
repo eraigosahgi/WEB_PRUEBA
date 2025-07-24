@@ -38,8 +38,7 @@ namespace HGIWebApi.ApiControllers.Utilidades
                 List<TblAplicativos> datos = ctrl_Aplicativos.ConsultarLista(codigo_tercero, aplicativo);
 
                 List<AplicacionesDetallada> lista_aplicaciones = (from contratos in datos select ctrl_Aplicativos.Convertir(contratos)).ToList();
-
-
+                
                 return Request.CreateResponse(HttpStatusCode.OK, lista_aplicaciones);
             }
 

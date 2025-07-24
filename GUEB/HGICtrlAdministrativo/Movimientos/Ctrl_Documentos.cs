@@ -31,6 +31,8 @@ using HGICtrlUtilidades.Enumerables.DatosFijos;
 using System.Reflection;
 using TblDocumentosModelo = HGIData.Modelo.TblDocumentos;
 using TblDocumentosConexion = ConexionDatosHGInet.TblDocumentos;
+using System.IO;
+using HGICtrlGeneral.Correos;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -400,7 +402,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 Ctrl_Pendientes _pendientes = new Ctrl_Pendientes(autenticacion);
                 var esTemporal = _pendientes.ConsultarDocumento(documento.IntDocumento);
-                
+
                 if (empresa.IntTempxUsuario && esTemporal)
                 {
                     #region Documento
@@ -4750,7 +4752,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         // actualiza los detalles del documento
                         if (item.DocumentoDetalle != null && item.DocumentoDetalle.Any())
                         {
-                            Ctrl_DocumentosDetalle ctrl_DocumentosDetalle = new Ctrl_DocumentosDetalle(autenticacion);                           
+                            Ctrl_DocumentosDetalle ctrl_DocumentosDetalle = new Ctrl_DocumentosDetalle(autenticacion);
 
                             // actualiza el número de los detalles
                             item.DocumentoDetalle = ctrl_DocumentosDetalle.ActualizarNumeroDetalles(item.Numero, item.DocumentoDetalle);
@@ -4869,7 +4871,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     {
                         ValidarEstadoDian(obj.IntTransaccion, obj.IntDocumento, obj.IntAno, obj.IntPeriodo);
 
-                        var flag_datos = obj; 
+                        var flag_datos = obj;
                         //this.Delete(obj); 
                     }
                     catch (Exception excepcion)
@@ -4888,7 +4890,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene un documento por id de seguridad.
@@ -4916,7 +4918,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los documentos por filtro
@@ -5508,6 +5510,113 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Envía un documento por correo electrónico
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="asunto">asunto</param>
+        /// <param name="correos_destino">correos_destino</param>
+        /// <param name="correos_copia">correos_copia</param>
+        /// <returns>documento_ws</returns>
+        public Documento Enviar(string codigo_transaccion, string numero_documento, string asunto, List<HGICtrlUtilidades.DestinatarioEmail> correos_destino, List<HGICtrlUtilidades.DestinatarioEmail> correos_copia)
+        {
+            try
+            {
+                string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_documento.html");
+
+                // obtener documento
+                TblDocumentos documento = ObtenerDocumento(codigo_transaccion, numero_documento);
+
+                if (documento != null)
+                {
+                    Documento documento_ws = ConvertirWS(documento);
+
+                    // plantilla Html
+                    if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
+                    {
+                        FileInfo file = new FileInfo(ruta_plantilla_html);
+
+                        string mensaje = file.OpenText().ReadToEnd();
+
+                        // html para el detalle
+                        string detalle = "<tr style=\"-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;-webkit-transition: background-color ease-in-out .15s;-o-transition: background-color ease-in-out .15s;transition: background-color ease-in-out .15s;background: 0 0!important;color: #000!important;box-shadow: none!important;text-shadow: none!important;\">";
+                        detalle = detalle + "<td style=\"-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;padding: 15px 20px;-webkit-transition: background-color ease-in-out .15s;-o-transition: background-color ease-in-out .15s;transition: background-color ease-in-out .15s;line-height: 1.5384616;vertical-align: middle;border-top: 1px solid #ddd;white-space: nowrap;background: 0 0!important;color: #000!important;box-shadow: none!important;text-shadow: none!important;background-color: #fff!important;\">{DetalleCodigo}</td>";
+                        detalle = detalle + "<td style=\"-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;padding: 15px 20px;-webkit-transition: background-color ease-in-out .15s;-o-transition: background-color ease-in-out .15s;transition: background-color ease-in-out .15s;line-height: 1.5384616;vertical-align: middle;border-top: 1px solid #ddd;white-space: nowrap;background: 0 0!important;color: #000!important;box-shadow: none!important;text-shadow: none!important;background-color: #fff!important;\">";
+                        detalle = detalle + "<h6 class=\"no-margin\" style=\"-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;font-family: inherit;font-weight: 400;line-height: 1.5384616;color: #000!important;margin-top: 10px;margin-bottom: 10px;font-size: 13px;letter-spacing: -.015em;background: 0 0!important;box-shadow: none!important;text-shadow: none!important;margin: 0!important;\">{DetalleDescripcion}</h6>";
+                        detalle = detalle + "</td>";
+                        detalle = detalle + "<td style=\"-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;padding: 15px 20px;-webkit-transition: background-color ease-in-out .15s;-o-transition: background-color ease-in-out .15s;transition: background-color ease-in-out .15s;line-height: 1.5384616;vertical-align: middle;border-top: 1px solid #ddd;white-space: nowrap;background: 0 0!important;color: #000!important;box-shadow: none!important;text-shadow: none!important;background-color: #fff!important;\">{DetalleCantidad}</td>";
+                        detalle = detalle + "<td style=\"-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;padding: 15px 20px;-webkit-transition: background-color ease-in-out .15s;-o-transition: background-color ease-in-out .15s;transition: background-color ease-in-out .15s;line-height: 1.5384616;vertical-align: middle;border-top: 1px solid #ddd;white-space: nowrap;background: 0 0!important;color: #000!important;box-shadow: none!important;text-shadow: none!important;background-color: #fff!important;\">{DetallePrecioUnitario}</td>";
+                        detalle = detalle + "<td style=\"-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;padding: 15px 20px;-webkit-transition: background-color ease-in-out .15s;-o-transition: background-color ease-in-out .15s;transition: background-color ease-in-out .15s;line-height: 1.5384616;vertical-align: middle;border-top: 1px solid #ddd;white-space: nowrap;background: 0 0!important;color: #000!important;box-shadow: none!important;text-shadow: none!important;background-color: #fff!important;\">{DetalleValorTotal}</td>";
+                        detalle = detalle + "<td style=\"-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;padding: 15px 20px;-webkit-transition: background-color ease-in-out .15s;-o-transition: background-color ease-in-out .15s;transition: background-color ease-in-out .15s;line-height: 1.5384616;vertical-align: middle;border-top: 1px solid #ddd;white-space: nowrap;background: 0 0!important;color: #000!important;box-shadow: none!important;text-shadow: none!important;background-color: #fff!important;\">{DetalleValorIva}</td>";
+                        detalle = detalle + "</tr>";
+
+                        if (file != null)
+                        {
+                            // Encabezado Documento
+                            mensaje = mensaje.Replace("{DocumentoTipo}", documento.TblTransacciones.StrDescripcion);
+                            mensaje = mensaje.Replace("{DocumentoTransaccion}", documento.IntTransaccion);
+                            mensaje = mensaje.Replace("{DocumentoNumero}", documento.IntDocumento.ToString());
+                            mensaje = mensaje.Replace("{DocumentoFecha}", documento.DatFecha.ToString(Cl_Fecha.formato_fecha_hginet));
+                            mensaje = mensaje.Replace("{DocumentoObservacion}", documento.StrObservaciones);
+
+                            // Datos del Tercero
+                            mensaje = mensaje.Replace("{TerceroNombre}", documento.TblTerceros.StrNombre);
+                            mensaje = mensaje.Replace("{TerceroNombreComercial}", documento.TblTerceros.StrNombreComercial);
+                            mensaje = mensaje.Replace("{TerceroTipoIdentificacion}", documento.TblTerceros.StrTipoId);
+                            mensaje = mensaje.Replace("{TerceroIdentificacion}", documento.TblTerceros.IntIdentificacion);
+                            mensaje = mensaje.Replace("{TerceroDireccion}", documento.TblTerceros.StrDireccion);
+                            mensaje = mensaje.Replace("{TerceroTelefono}", documento.TblTerceros.StrTelefono);
+                            mensaje = mensaje.Replace("{TerceroCelular}", documento.TblTerceros.StrCelular);
+                            mensaje = mensaje.Replace("{TerceroCorreo}", documento.TblTerceros.StrMail);
+
+                            // Datos del vendedor
+                            mensaje = mensaje.Replace("{VendedorNombre}", documento.TblVendedores.StrNombre);
+                            mensaje = mensaje.Replace("{VendedorCodigo}", documento.TblVendedores.StrIdVendedor);
+
+                            // Detalles del Documento
+                            string detalles_html = "";
+
+                            foreach (TblDetalleDocumentos item in documento.TblDetalleDocumentos)
+                            {
+                                string detalle_documento = detalle;
+
+                                detalle_documento = detalle_documento.Replace("{DetalleCodigo}", item.StrProducto);
+                                detalle_documento = detalle_documento.Replace("{DetalleDescripcion}", item.StrDescripcion1);
+                                detalle_documento = detalle_documento.Replace("{DetalleCantidad}", String.Format("{0:###,##0.}", item.IntCantidad));
+                                detalle_documento = detalle_documento.Replace("{DetallePrecioUnitario}", String.Format("{0:###,##0.}", item.IntValorUnitario));
+                                detalle_documento = detalle_documento.Replace("{DetalleValorTotal}", String.Format("{0:###,##0.}", item.IntValorTotal));
+                                detalle_documento = detalle_documento.Replace("{DetalleValorIva}", String.Format("{0:###,##0.}", item.IntValorIva));
+
+                                detalles_html = detalles_html + detalle_documento;
+                            }
+
+                            mensaje = mensaje.Replace("{DocumentoDetalles}", detalles_html);
+
+                            mensaje = mensaje.Replace("{DocumentoSubtotal}", String.Format("{0:###,##0.}", documento.IntSubtotal));
+                            mensaje = mensaje.Replace("{DocumentoDescuento}", String.Format("{0:###,##0.}", documento.IntDDescuento));
+                            mensaje = mensaje.Replace("{DocumentoIva}", String.Format("{0:###,##0.}", documento.IntIva));
+                            mensaje = mensaje.Replace("{DocumentoTotal}", String.Format("{0:###,##0.}", documento.IntTotal));
+
+                            // envía el correo electrónico
+                            Ctrl_Mail _mail = new Ctrl_Mail(autenticacion);
+                            _mail.EnviarEmails(false, mensaje, asunto, true, correos_destino, correos_copia);
+                        }
+                    }
+
+                    return documento_ws;
+                }
+                else
+                    throw new ApplicationException(string.Format("No se encontró transacción {0} con número {1}", codigo_transaccion, numero_documento));
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
         ///Api Api/Documentos/ObtenerPorPermisos en DocumentosApiController
         //public List<Documento> ObtenerPorPermisos(string codigo_tercero, DateTime fecha_inicial, DateTime fecha_final)
         //{
@@ -6037,7 +6146,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 HGICtrlGeneral.Cl_VariablesGlobales.MostrarBarraEstado = false;
 
                 Cl_FuncionesGenerales.CodRespuesta = new List<string>();
-                
+
                 //REPARAR EL PARAMETRO FORM()
                 ////Totaliza y realiza los procesos auxiliares del documento, envía email.
                 ObjVariablesGlobales obj_variables_globales = null;
@@ -7269,7 +7378,7 @@ namespace HGICtrlAdministrativo.Movimientos
         /// <typeparam name="TDestino"TDestino></typeparam>
         /// <param name="origen">origen</param>
         /// <returns>Tabla convertida de un modelo a otro</returns>
-        private TDestino MapByReflection<TOrigen, TDestino>(TOrigen origen)
+        public TDestino MapByReflection<TOrigen, TDestino>(TOrigen origen)
          where TDestino : class, new()
         {
             if (origen == null)
@@ -7313,7 +7422,7 @@ namespace HGICtrlAdministrativo.Movimientos
         {
             try
             {
-                Ctrl_Documentos _documentos = new Ctrl_Documentos(autenticacion);               
+                Ctrl_Documentos _documentos = new Ctrl_Documentos(autenticacion);
                 Ctrl_DocumentosDetalle _detalles = new Ctrl_DocumentosDetalle(autenticacion);
                 Ctrl_DocumentoDetallePago _forma_pago = new Ctrl_DocumentoDetallePago(autenticacion);
                 Ctrl_DocumentosCuotas _cuotas = new Ctrl_DocumentosCuotas(autenticacion);

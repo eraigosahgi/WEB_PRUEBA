@@ -234,6 +234,29 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
         }
         #endregion
 
+        #endregion
+
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Liquidaciones/Obtener")]
+        public HttpResponseMessage Obtener(string empresa, string ano, string periodo, string empleado, string contrato)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_LiquidacionNom ctrl_LiquidacionNom = new Ctrl_LiquidacionNom(auth);
+                List<DocumentoLiquidacion> lista_liquidaciones = ctrl_LiquidacionNom.ConsultarDocumentos(empresa, ano, periodo, empleado, contrato);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_liquidaciones);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
 
         [JwtAuthentication]
         [HttpGet]
@@ -246,7 +269,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
                     throw new Exception("El Código del Empleado es obligatorio.");
                 if (string.IsNullOrWhiteSpace(codigo_contrato))
                     throw new Exception("El Código del Contrato es obligatorio.");
-                
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_LiquidacionNom ctrl_LiquidacionNom = new Ctrl_LiquidacionNom(auth);
@@ -260,7 +283,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Movimientos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-
     }
 
     #endregion

@@ -2,6 +2,7 @@
 using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Enumerables.Ecommerce;
@@ -9,6 +10,7 @@ using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -27,10 +29,211 @@ namespace HGICtrlAdministrativo.Ecommerce
 
         #endregion
 
-        #region Servicios web
+        #region Servicios web 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Construye la petición para dar inicio al reporte del pago electrónico en la plataforma de servicios.
+        /// </summary>
+        /// <param name="datos_peticion">datos_peticion</param>
+        /// <returns>objeto_envio</returns>
+        public TblPasarelaPagosPI DatosPeticionReporte(PeticionInicioPagosE datos_peticion)
+        {
+            try
+            {
+                TblPasarelaPagosPI objeto_envio = new TblPasarelaPagosPI();
+
+                //Corresponde al id del registro (pago).
+                objeto_envio.StrIdSeguridadRegistro = Guid.NewGuid();
+
+                //Indica id seguridad del documento, para este caso el mismo del registro
+                objeto_envio.StrIdSeguridad = objeto_envio.StrIdSeguridadRegistro.ToString();
+                objeto_envio.StrIdSeguridadDoc = objeto_envio.StrIdSeguridadRegistro;
+                objeto_envio.DatFechaDocumento = Cl_Fecha.GetFecha();
+                objeto_envio.DatFechaVencDocumento = Cl_Fecha.GetFecha();
+                objeto_envio.DatFechaRegistro = Cl_Fecha.GetFecha();
+                objeto_envio.StrComercioData = null;
+
+                /******************** OBTIENE LOS DATOS DEL BANCO ********************/
+                Ctrl_Bancos clase_banco = new Ctrl_Bancos(autenticacion);
+    
+                TblBancos datos_banco = clase_banco.ConsultarCodigo(datos_peticion.CodigoBanco).FirstOrDefault();
+
+                /******************** VALIDA LA COFIGURACIÓN DE LA PASARELA ********************/
+                if (datos_banco == null)
+                    throw new Exception("Entidad bancaria no encontrada.");
+
+                if (!string.IsNullOrWhiteSpace(datos_banco.StrComercioConfigId))
+                    objeto_envio.StrIdSeguridadComercio = new Guid(datos_banco.StrComercioConfigId);
+                else
+                    throw new Exception("La entidad financiera no tiene un operador de pagos asociado.");
+
+                objeto_envio.StrPagoIdPlataforma = "";
+
+                objeto_envio.StrIdDocumento = Guid.NewGuid().ToString();
+
+                objeto_envio.IntPagoEstado = EstadoPago.Pendiente.GetHashCode();
+                objeto_envio.IntValor = datos_peticion.DetallePago.Sum(x => x.ValorPago);
+
+                if (objeto_envio.IntValor <= 0)
+                    throw new ApplicationException("El valor del pago no puede ser menor o igual a 0 (cero).");
+
+                objeto_envio.IntValorIva = 0;
+                objeto_envio.IntVlrTotalDocumento = objeto_envio.IntValor;
+                objeto_envio.StrDescripcionPago = string.Empty;
+                objeto_envio.StrCampo1 = string.Empty;
+                objeto_envio.StrCampo2 = string.Empty;
+                objeto_envio.StrCampo3 = string.Empty;
+
+                /******************** OBTIENE LOS DATOS DEL TERCERO ********************/
+                Ctrl_Terceros clase_tercero = new Ctrl_Terceros(autenticacion);               
+                TblTerceros datos_tercero = clase_tercero.ObtenerCodigoTercero(datos_peticion.CodigoTercero, "*", "*", "*", "*", "*").FirstOrDefault();
+
+                if (datos_tercero == null)
+                    throw new Exception("Identificación del Tercero no encontrada.");
+
+                objeto_envio.StrClienteTipoId = datos_tercero.StrTipoId;
+                objeto_envio.StrClienteIdentificacion = datos_tercero.StrIdTercero;
+                objeto_envio.StrClienteNombre = string.Format("{0} {1} {2} {3}", datos_tercero.StrNombre1, datos_tercero.StrNombre2, datos_tercero.StrApellido1, datos_tercero.StrApellido2);
+
+                /******************** VALIDA QUE EL TERCERO CONTENGA LOS CAMPOS OBLIGATORIOS PARA EL PAGOS ********************/
+                if (!string.IsNullOrWhiteSpace(datos_tercero.StrMail))
+                    objeto_envio.StrClienteEmail = datos_tercero.StrMail;
+                else
+                    throw new Exception("El tercero no tiene un e-mail asociado.");
+
+                if (!string.IsNullOrWhiteSpace(datos_tercero.StrTelefono))
+                    objeto_envio.StrClienteTelefono = datos_tercero.StrTelefono;
+                else
+                    throw new Exception("El tercero no tiene número telefónico asociado.");
+
+                objeto_envio.StrPagoTicketID = string.Empty;
+                objeto_envio.StrPagoTransaccionCUS = string.Empty;
+                objeto_envio.IntPagoClicloTransaccion = 0;
+                objeto_envio.StrPagoCodBanco = null;
+                objeto_envio.IntPagoCodServicio = 0;
+                objeto_envio.IntPagoFormaPago = 0;
+                objeto_envio.StrPagoCodFranquicia = "";
+                objeto_envio.DatFechaVerificacion = Cl_Fecha.GetFecha();
+                objeto_envio.StrMensajeVerificacion = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoPago>(objeto_envio.IntPagoEstado));
+                objeto_envio.IntIdAplicativo = 0;
+                objeto_envio.StrRutaProcedencia = ""; //datos_peticion.RutaProcedencia;
+                objeto_envio.StrRutaDestino = "";//string.Format("{0}{1}?compania={2}&empresa={3}", datos_peticion.RutaServicios, "ProcesosWeb/Pagos/DocumentosPago.aspx", this.CodigoCompania, this.CodigoEmpresa);
+
+                //Ruta de la api para sincronizar.
+                objeto_envio.StrRutaSync = string.Format("{0}{1}", datos_peticion.RutaServicios, "Api/PagosE/Recepcion");
+
+                objeto_envio.StrAuthToken = autenticacion.Empresa_Identificacion;
+                objeto_envio.StrIdTercero = autenticacion.Empresa_Identificacion;
+
+                objeto_envio.IntAuthCompania = Convert.ToInt32(autenticacion.Codigo_Cia);
+                objeto_envio.IntAuthEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                objeto_envio.IntSincronizacion = true;
+                objeto_envio.DatFechaSync = Cl_Fecha.GetFecha();
+                objeto_envio.StrIdSeguridadPago = null;
+                objeto_envio.StrIdPlataforma = null;
+
+                /******************** CONSTRUYE LA ENCRIPCIÓN DE LOS DATOS DE LA EMPRESA PARA EL INICIO DE LA PETICIÓN ********************/
+                objeto_envio.StrAuthIdEmpresa = Cl_Seguridad.Encriptar_SHA256(objeto_envio.StrIdSeguridadRegistro.ToString() + "-" + objeto_envio.StrClienteIdentificacion + "-" + objeto_envio.DatFechaRegistro.ToString("dd/MM/yyyy h:m:s.F t", CultureInfo.InvariantCulture) + objeto_envio.StrIdSeguridadComercio + "-" + objeto_envio.IntValor.ToString("0.##"));
+
+                /******************** CONVIERTE EL OBJETO A FORMATO JSON Y LUEGO A BASE64 ********************/
+                var ObjetoPago = JsonConvert.SerializeObject(objeto_envio);
+                var bytes = System.Text.Encoding.UTF8.GetBytes(ObjetoPago);
+                string datos_retorno_peticion = System.Convert.ToBase64String(bytes);
+
+                /******************** REGISTRA EL ENCABEZADO DEL PAGO ********************/
+                TblEncabezadoPagosE encabezado_pago = new TblEncabezadoPagosE();
+                encabezado_pago.StrIdRegistro = objeto_envio.StrIdSeguridadRegistro;
+                encabezado_pago.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                encabezado_pago.IntEstadoVerificacion = 0;
+                encabezado_pago.DatFecha = Cl_Fecha.GetFecha();
+                encabezado_pago.StrCliente = datos_peticion.CodigoTercero;
+                encabezado_pago.IntEstadoPago = EstadoPago.Pendiente.GetHashCode();
+
+                //Codigo del banco interno del sistema.
+                encabezado_pago.StrCodigoBancoPago = datos_peticion.CodigoBanco;
+                encabezado_pago.StrCampo1 = string.Empty;
+                encabezado_pago.StrCampo2 = string.Empty;
+                encabezado_pago.StrCampo3 = string.Empty;
+                encabezado_pago.IntValorPago = objeto_envio.IntValor;
+                encabezado_pago.StrPeticionInicio = System.Convert.FromBase64String(datos_retorno_peticion);
+                encabezado_pago.IntDocPago = 0;
+                AgregarEncabezado(encabezado_pago);
+
+                /******************** REGISTRA LOS DETALLES DEL PAGO ********************/
+
+                PagoElectronicoDocumentos pago_electronico_doc = new PagoElectronicoDocumentos();
+                foreach (PagoElectronicoDocumentos item_detalle in datos_peticion.DetallePago)
+                {
+                    try
+                    {
+                        item_detalle.IdRegistro = encabezado_pago.StrIdRegistro;
+                        item_detalle.IdBanco = encabezado_pago.StrCodigoBancoPago;
+
+                        AgregarDetalle(pago_electronico_doc.ConvertirDetalle(item_detalle));
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+
+                return objeto_envio;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega los detalles del pago electrónico en la base de datos.
+        /// </summary>
+        /// <param name="datos_almacenamiento">datos_almacenamiento</param>
+        /// <returns>Datos almacenados</returns>
+        public TblDetallesPagoE AgregarDetalle(TblDetallesPagoE datos_almacenamiento)
+        {
+            try
+            {
+                datos_almacenamiento.IdSeguridad = Guid.NewGuid();
+
+                //Inserta el pago en la base de datos
+                context.TblDetallesPagoE.Add(datos_almacenamiento);
+                context.SaveChanges();
+
+                return datos_almacenamiento;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega el encabezado de los pagos en línea.
+        /// </summary>
+        /// <param name="datos_almacenamiento">datos_almacenamiento</param>
+        /// <returns>Datos almacenados</returns>
+        public TblEncabezadoPagosE AgregarEncabezado(TblEncabezadoPagosE datos_almacenamiento)
+        {
+            try
+            {
+                datos_almacenamiento.IdSeguridad = Guid.NewGuid();
+
+                //Inserta el pago en la base de datos
+                context.TblEncabezadoPagosE.Add(datos_almacenamiento);
+                context.SaveChanges();
+
+                return datos_almacenamiento;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         #region Obtener
-
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de los detalles asociados a un pago electrónico por id de registro del encabezado
@@ -683,8 +886,63 @@ namespace HGICtrlAdministrativo.Ecommerce
                 throw new ApplicationException(string.Format("{Error en la verificación del pago en la plataforma .0}", excepcion.Message), excepcion.InnerException);
             }
         }
-        
+
         #endregion
+
+        
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Verifica el pago en la plataforma de servicios y actualiza el registro en base de datos.
+        /// </summary>
+        /// <param name="id_registro">id_registro</param>
+        /// <returns>Objeto verificado</returns>
+        public PagoConfirmacionDetallado Verificar(Guid id_registro)
+        {
+            TblEncabezadoPagosE datos_bd = ObtenerIdRegistro(id_registro);
+            PagoConfirmacionDetallado item_retorno = new PagoConfirmacionDetallado();
+
+            if (datos_bd != null)
+            {
+                if (datos_bd.IntEstadoVerificacion == 0)
+                {
+                    TblPasarelaPagosPI respuesta_api = VerificarPagoApi(id_registro);
+                    if (respuesta_api != null)
+                        if (respuesta_api.IntPagoEstado != EstadoPago.Pendiente.GetHashCode())
+                            datos_bd = ActualizarRegistroEncabezado(id_registro, respuesta_api);
+                }
+
+                Ctrl_Terceros clase_tercero = new Ctrl_Terceros(autenticacion);
+                Ctrl_DocPagos clase_doc_pago = new Ctrl_DocPagos(autenticacion);
+                PagoElectronicoConfirmacion pago_electronico_confirmacion = new PagoElectronicoConfirmacion();
+
+                item_retorno.EncabezadoPago = pago_electronico_confirmacion.ConvertirEncabezado(datos_bd);
+                item_retorno.ClientePago = clase_tercero.ObtenerTercero(datos_bd.StrCliente);
+
+                //Valida que el registro contenga una transacción y un número de documento.
+                if (!string.IsNullOrWhiteSpace(datos_bd.StrTransDocPago) && datos_bd.IntDocPago > 0)
+                {
+                    //Valida el tipo de documento generado y obtiene la información.
+                    if (datos_bd.IntTipoPago == TipoPagoRecibo.ReciboCaja.GetHashCode())
+                    {  
+                        TblDocPagos doc_pago = clase_doc_pago.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, datos_bd.StrTransDocPago, datos_bd.IntDocPago.Value);
+
+                        if (doc_pago != null)
+                            item_retorno.ReciboCaja = clase_doc_pago.Convertir(doc_pago, true);
+                    }
+                    else
+                    {
+                        Ctrl_DocumentoDetallePago documento = new Ctrl_DocumentoDetallePago(autenticacion);
+                        DocumentoDetallePago doc = documento.ObtenerDocumentos(datos_bd.StrTransDocPago, datos_bd.IntDocPago.ToString()).FirstOrDefault();
+
+                        if (doc != null)
+                            item_retorno.DocumentoPago = doc;
+                    }
+                }
+
+            }
+
+            return item_retorno;
+        }
 
         #endregion
 
