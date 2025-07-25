@@ -58,7 +58,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntProcesosAdm,
         Datos_IntImagenes,
         Datos_bitEliminaAuditoria,
-        Datos_intMesesEliminacionAu;
+        Datos_intMesesEliminacionAu,
+        Datos_IntTiempoTareas,
+        Datos_IntDiasCopia,
+        Datos_IntGridAltoTit,
+        Datos_IntGridAltoFila,
+        Datos_IntGridAltoAnchar;
         
 
 	//Campos Pestaña Parametros
@@ -5403,6 +5408,90 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			    }
 			});
 
+            $("#TxtParametrosGenerales_General_IntTiempoTareas").dxNumberBox({
+			    name: "TxtParametrosGenerales_General_IntTiempoTareas",
+			    label: "**Tiempo Tareas**",
+			    accessKey: "TxtParametrosGenerales_General_IntTiempoTareas",
+                showSpinButtons: true,
+                min: 0,
+		        width: 150,
+                disabled: true,
+                value: datos.IntTiempoTareas,
+                onValueChanged: function (data) {
+			        Datos_IntTiempoTareas = data.value;
+			    },
+                onContentReady: function (data) {
+			        Datos_IntTiempoTareas = datos.IntTiempoTareas;
+			    }
+            });
+
+            $("#TxtParametrosGenerales_General_IntDiasCopia").dxNumberBox({
+                name: "TxtParametrosGenerales_General_IntDiasCopia",
+                label: "**Días Copias**",
+                accessKey: "TxtParametrosGenerales_General_IntDiasCopia",
+                showSpinButtons: true,
+                min: 0,
+                width: 150,
+                disabled: true,
+                value: datos.IntDiasCopia,
+                onValueChanged: function (data) {
+                    Datos_IntDiasCopia = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntDiasCopia = datos.IntDiasCopia;
+                }
+            });
+
+            $("#TxtParametrosGenerales_General_IntGridAltoTit").dxNumberBox({
+                name: "TxtParametrosGenerales_General_IntGridAltoTit",
+                label: "**Título**",
+                accessKey: "TxtParametrosGenerales_General_IntGridAltoTit",
+                showSpinButtons: true,
+                min: 0,
+                width: 150,
+                disabled: true,
+                value: datos.IntGridAltoTit,
+                onValueChanged: function (data) {
+                    Datos_IntGridAltoTit = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntGridAltoTit = datos.IntGridAltoTit;
+                }
+            });
+
+            $("#TxtParametrosGenerales_General_IntGridAltoFila").dxNumberBox({
+                name: "TxtParametrosGenerales_General_IntGridAltoFila",
+                label: "**Filas**",
+                accessKey: "TxtParametrosGenerales_General_IntGridAltoFila",
+                showSpinButtons: true,
+                min: 0,
+                width: 150,
+                disabled: true,
+                value: datos.IntGridAltoFila,
+                onValueChanged: function (data) {
+                    Datos_IntGridAltoFila = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntGridAltoFila = datos.IntGridAltoFila;
+                }
+            });
+
+            $("#TxtParametrosGenerales_GenMaestros_IntGridAltoAnchar").dxCheckBox({
+                text: '**Auto Ancho**',
+                value: datos.IntGridAltoAnchar,
+                disabled: true,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntGridAltoAnchar = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntGridAltoAnchar = datos.IntGridAltoAnchar;
+                }
+            });
+
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({
 				text: 'Temporales por usuario',
 				value: datos.IntTempxUsuario,
@@ -5742,6 +5831,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_GenMaestros_IntImagenes").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_GenMaestros_bitEliminaAuditoria").dxCheckBox({ disabled: true, value: true });
 			$("#txtParametrosGenerales_GenMaestros_intMesesEliminacionAu").dxLookup({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntTiempoTareas").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntDiasCopia").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntGridAltoTit").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntGridAltoFila").dxNumberBox({ disabled: false });
+            $("#TxtParametrosGenerales_GenMaestros_IntGridAltoAnchar").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: false });
 			//$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: false });
@@ -6379,6 +6473,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_GenMaestros_IntImagenes").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_GenMaestros_bitEliminaAuditoria").dxCheckBox({ disabled: true, value: true });
 			$("#txtParametrosGenerales_GenMaestros_intMesesEliminacionAu").dxLookup({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntTiempoTareas").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntDiasCopia").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntGridAltoTit").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntGridAltoFila").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_GenMaestros_IntGridAltoAnchar").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: true });
 			//$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: true });
@@ -6565,6 +6664,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				IntImagenes: Datos_IntImagenes,
 				bitEliminaAuditoria: Datos_bitEliminaAuditoria,
 				IntMesesEliminacionAu: Datos_intMesesEliminacionAu,
+				IntTiempoTareas: Datos_IntTiempoTareas,
+				IntDiasCopia: Datos_IntDiasCopia,
+				IntGridAltoTit: Datos_IntGridAltoTit,
+				IntGridAltoFila: Datos_IntGridAltoFila,
+                IntGridAltoAnchar: Datos_IntGridAltoAnchar,
 
 				//Parametros
 				//Columna Terceros

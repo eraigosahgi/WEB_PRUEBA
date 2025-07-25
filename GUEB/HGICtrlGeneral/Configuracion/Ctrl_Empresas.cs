@@ -723,6 +723,11 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntImagenes = objeto.IntImagenes;
                     objeto_retorno.bitEliminaAuditoria = objeto.bitEliminaAuditoria;
                     objeto_retorno.IntMesesEliminacionAu = objeto.IntMesesEliminacionAu;
+                    objeto_retorno.IntTiempoTareas = objeto.IntTiempoTareas;
+                    objeto_retorno.IntDiasCopia = objeto.IntDiasCopia;
+                    objeto_retorno.IntGridAltoTit = objeto.IntGridAltoTit;
+                    objeto_retorno.IntGridAltoFila = objeto.IntGridAltoFila;
+                    objeto_retorno.IntGridAltoAnchar = objeto.IntGridAltoAnchar;
                     objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
                     objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
                     objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
