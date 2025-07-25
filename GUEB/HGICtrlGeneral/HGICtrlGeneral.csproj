@@ -132,6 +132,8 @@
     <Compile Include="Administrativo\Ctrl_Procesos.cs" />
     <Compile Include="ApiFE\Ctrl_FEListas.cs" />
     <Compile Include="ApiFE\Ctrl_Resolucion.cs" />
+    <Compile Include="Balanzas\Ctrl_BalanzaCOM.cs" />
+    <Compile Include="Balanzas\Ctrl_BalanzaRegistros.cs" />
     <Compile Include="Cl_VariablesGlobales.cs" />
     <Compile Include="Configuracion\Ctrl_TiposCartera.cs" />
     <Compile Include="Configuracion\Ctrl_CorreosEnviados.cs" />
