@@ -166,10 +166,10 @@ namespace HGIDataMigraciones
 
 				IF NOT EXISTS
 				(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
-				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblAnos' AND COLUMN_NAME = 'IntHoraIni')
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblAnos' AND COLUMN_NAME = 'IntHoraFin')
 				BEGIN
 					ALTER TABLE dbo.TblAnos
-					ADD IntHoraIni varchar(5) NOT NULL default('21:00');
+					ADD IntHoraFin varchar(5) NOT NULL default('21:00');
 				END
 
 
