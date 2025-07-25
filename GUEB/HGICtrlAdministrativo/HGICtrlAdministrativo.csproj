@@ -118,6 +118,7 @@
     <Compile Include="Ecommerce\Ctrl_Transportadoras.cs" />
     <Compile Include="Informes\Cl_FuncionesInv.cs" />
     <Compile Include="Informes\Ctrl_Inventarios.cs" />
+    <Compile Include="Informes\Ctrl_TransaccionesPC.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosDocAdicionalDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_ConceptosNotasDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_DetallePago.cs" />
