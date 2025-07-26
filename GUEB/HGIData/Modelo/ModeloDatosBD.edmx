@@ -273,6 +273,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntPeriodosNom1" Type="smallint" Nullable="false" />
           <Property Name="IntIpc1" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntValAprendLec" Type="decimal" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntHoraIni" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="IntHoraFin" Type="varchar" MaxLength="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblAplicativos">
           <Key>
@@ -15636,7 +15639,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySet Name="TblActParametro1" EntityType="ModelBD.TblActParametro1" />
           <EntitySet Name="TblAcumulado" EntityType="ModelBD.TblAcumulado" />
           <EntitySet Name="TblAgendaEstados" EntityType="ModelBD.TblAgendaEstados" />
-          <EntitySet Name="TblAnos" EntityType="ModelBD.TblAnos" />
           <EntitySet Name="TblAplicativos" EntityType="ModelBD.TblAplicativos" />
           <EntitySet Name="TblAplicativosActualizacion" EntityType="ModelBD.TblAplicativosActualizacion" />
           <EntitySet Name="TblAplicativosServidores" EntityType="ModelBD.TblAplicativosServidores" />
@@ -17335,6 +17337,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             <End Role="TblOfertas" EntitySet="TblOfertas" />
             <End Role="TblPromocion" EntitySet="TblPromocion" />
           </AssociationSet>
+          <EntitySet Name="TblAnos" EntityType="ModelBD.TblAnos" />
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -17627,31 +17630,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="StrValor" Type="Int32" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblAreas" Relationship="ModelBD.FK_TblAgendaEstados_TblAreas" FromRole="TblAgendaEstados" ToRole="TblAreas" />
-        </EntityType>
-        <EntityType Name="TblAnos">
-          <Key>
-            <PropertyRef Name="IntIdAno" />
-          </Key>
-          <Property Name="IntIdAno" Type="Int32" Nullable="false" />
-          <Property Name="IntDiasCalendario" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodosAdm" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodosCon" Type="Int16" Nullable="false" />
-          <Property Name="IntSalarioMinimo" Type="Int32" Nullable="false" />
-          <Property Name="IntSubTransporte" Type="Int32" Nullable="false" />
-          <Property Name="IntUvt" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValPensionE" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValSaludE" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValSalud" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValPension" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValCC" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValICBF" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValSena" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValEsap" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValMinE" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="Borrar" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="IntPeriodosNom1" Type="Int16" Nullable="false" />
-          <Property Name="IntIpc1" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
         </EntityType>
         <EntityType Name="TblAplicativos">
           <Key>
@@ -31622,6 +31600,34 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="TblAnos">
+          <Key>
+            <PropertyRef Name="IntIdAno" />
+          </Key>
+          <Property Name="IntIdAno" Type="Int32" Nullable="false" />
+          <Property Name="IntDiasCalendario" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodosAdm" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodosCon" Type="Int16" Nullable="false" />
+          <Property Name="IntSalarioMinimo" Type="Int32" Nullable="false" />
+          <Property Name="IntSubTransporte" Type="Int32" Nullable="false" />
+          <Property Name="IntUvt" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValPensionE" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValSaludE" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValSalud" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValPension" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValCC" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValICBF" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValSena" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValEsap" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValMinE" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="Borrar" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="IntPeriodosNom1" Type="Int16" Nullable="false" />
+          <Property Name="IntIpc1" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntValAprendLec" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntHoraIni" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="IntHoraFin" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -31940,32 +31946,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
                 <ScalarProperty Name="IntCodigo" ColumnName="IntCodigo" />
                 <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
                 <ScalarProperty Name="StrIdArea" ColumnName="StrIdArea" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TblAnos">
-            <EntityTypeMapping TypeName="ModelBD.TblAnos">
-              <MappingFragment StoreEntitySet="TblAnos">
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntIpc1" ColumnName="IntIpc1" />
-                <ScalarProperty Name="IntPeriodosNom1" ColumnName="IntPeriodosNom1" />
-                <ScalarProperty Name="Borrar" ColumnName="Borrar" />
-                <ScalarProperty Name="IntValMinE" ColumnName="IntValMinE" />
-                <ScalarProperty Name="IntValEsap" ColumnName="IntValEsap" />
-                <ScalarProperty Name="IntValSena" ColumnName="IntValSena" />
-                <ScalarProperty Name="IntValICBF" ColumnName="IntValICBF" />
-                <ScalarProperty Name="IntValCC" ColumnName="IntValCC" />
-                <ScalarProperty Name="IntValPension" ColumnName="IntValPension" />
-                <ScalarProperty Name="IntValSalud" ColumnName="IntValSalud" />
-                <ScalarProperty Name="IntValSaludE" ColumnName="IntValSaludE" />
-                <ScalarProperty Name="IntValPensionE" ColumnName="IntValPensionE" />
-                <ScalarProperty Name="IntUvt" ColumnName="IntUvt" />
-                <ScalarProperty Name="IntSubTransporte" ColumnName="IntSubTransporte" />
-                <ScalarProperty Name="IntSalarioMinimo" ColumnName="IntSalarioMinimo" />
-                <ScalarProperty Name="IntPeriodosCon" ColumnName="IntPeriodosCon" />
-                <ScalarProperty Name="IntPeriodosAdm" ColumnName="IntPeriodosAdm" />
-                <ScalarProperty Name="IntDiasCalendario" ColumnName="IntDiasCalendario" />
-                <ScalarProperty Name="IntIdAno" ColumnName="IntIdAno" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -40869,6 +40849,35 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
                 <ScalarProperty Name="StrObservaciones" ColumnName="StrObservaciones" />
                 <ScalarProperty Name="StrNombre" ColumnName="StrNombre" />
                 <ScalarProperty Name="IntIdOferta" ColumnName="IntIdOferta" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblAnos">
+            <EntityTypeMapping TypeName="ModelBD.TblAnos">
+              <MappingFragment StoreEntitySet="TblAnos">
+                <ScalarProperty Name="IntHoraFin" ColumnName="IntHoraFin" />
+                <ScalarProperty Name="IntHoraIni" ColumnName="IntHoraIni" />
+                <ScalarProperty Name="IntValAprendLec" ColumnName="IntValAprendLec" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="IntIpc1" ColumnName="IntIpc1" />
+                <ScalarProperty Name="IntPeriodosNom1" ColumnName="IntPeriodosNom1" />
+                <ScalarProperty Name="Borrar" ColumnName="Borrar" />
+                <ScalarProperty Name="IntValMinE" ColumnName="IntValMinE" />
+                <ScalarProperty Name="IntValEsap" ColumnName="IntValEsap" />
+                <ScalarProperty Name="IntValSena" ColumnName="IntValSena" />
+                <ScalarProperty Name="IntValICBF" ColumnName="IntValICBF" />
+                <ScalarProperty Name="IntValCC" ColumnName="IntValCC" />
+                <ScalarProperty Name="IntValPension" ColumnName="IntValPension" />
+                <ScalarProperty Name="IntValSalud" ColumnName="IntValSalud" />
+                <ScalarProperty Name="IntValSaludE" ColumnName="IntValSaludE" />
+                <ScalarProperty Name="IntValPensionE" ColumnName="IntValPensionE" />
+                <ScalarProperty Name="IntUvt" ColumnName="IntUvt" />
+                <ScalarProperty Name="IntSubTransporte" ColumnName="IntSubTransporte" />
+                <ScalarProperty Name="IntSalarioMinimo" ColumnName="IntSalarioMinimo" />
+                <ScalarProperty Name="IntPeriodosCon" ColumnName="IntPeriodosCon" />
+                <ScalarProperty Name="IntPeriodosAdm" ColumnName="IntPeriodosAdm" />
+                <ScalarProperty Name="IntDiasCalendario" ColumnName="IntDiasCalendario" />
+                <ScalarProperty Name="IntIdAno" ColumnName="IntIdAno" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

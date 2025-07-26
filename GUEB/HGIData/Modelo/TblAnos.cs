@@ -34,5 +34,8 @@ namespace HGIData.Modelo
         public short IntPeriodosNom1 { get; set; }
         public decimal IntIpc1 { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public decimal IntValAprendLec { get; set; }
+        public string IntHoraIni { get; set; }
+        public string IntHoraFin { get; set; }
     }
 }

@@ -19,7 +19,6 @@
         <EntityTypeShape EntityType="ModelBD.TblActParametro1" Width="1.5" PointX="5.25" PointY="121.875" />
         <EntityTypeShape EntityType="ModelBD.TblAcumulado" Width="1.5" PointX="21.75" PointY="53.125" />
         <EntityTypeShape EntityType="ModelBD.TblAgendaEstados" Width="1.5" PointX="24" PointY="48.875" />
-        <EntityTypeShape EntityType="ModelBD.TblAnos" Width="1.5" PointX="9.75" PointY="58.125" />
         <EntityTypeShape EntityType="ModelBD.TblAplicativos" Width="1.5" PointX="9.75" PointY="45.625" />
         <EntityTypeShape EntityType="ModelBD.TblAplicativosActualizacion" Width="1.5" PointX="13.5" PointY="103.375" />
         <EntityTypeShape EntityType="ModelBD.TblAplicativosServidores" Width="1.5" PointX="7.5" PointY="238.75" />
@@ -776,6 +775,7 @@
         <EntityTypeShape EntityType="ModelBD.TblBalanzaCOM" Width="1.5" PointX="9.375" PointY="5.75" />
         <EntityTypeShape EntityType="ModelBD.TblOfertas" Width="1.5" PointX="55" PointY="34.625" />
         <AssociationConnector Association="ModelBD.FK_TblPromocion_TblOfertas" />
+        <EntityTypeShape EntityType="ModelBD.TblAnos" Width="1.5" PointX="9.375" PointY="8.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
