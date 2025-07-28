@@ -11406,9 +11406,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
-            scrolling: {
-                mode: "virtual"
-            },
             onFocusedCellChanging: function (e) {
                 var registro_anterior = e.prevRowIndex + 1;
                 var registro_actual = e.newRowIndex + 1;

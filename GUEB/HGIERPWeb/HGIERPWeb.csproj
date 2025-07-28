@@ -3653,6 +3653,8 @@
     <Content Include="Views\Pages\General\F4_TomaFisica.html" />
     <Content Include="Views\Pages\General\F5_SaldosLotes_Documentos.html" />
     <Content Include="Views\Pages\General\F5_SaldosLotes_PuntoDeVenta.html" />
+    <Content Include="Views\Pages\General\PuntoDeVenta_F4Bancos.html" />
+    <Content Include="Views\Pages\General\PuntoDeVenta_F4FormaPagos.html" />
     <Content Include="Views\Pages\General\ImpuestosUnidades\BancosGestion.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioConsulta.html" />
     <Content Include="Views\Pages\General\Configuracion\CalendarioGestion.html" />

@@ -211,7 +211,14 @@ function abrirModal(ventana) {
 //Abre ventanas modal new
 function abrirModalNew(ventana) {
 	$('#' + ventana + '').removeAttr('style');
-	$('#' + ventana + '').attr("style", "display:block; padding-right: 17px; z-index: 9999 !important");
+	$('#' + ventana + '').attr("style", "display:block; padding-right: 17px; z-index: 9997 !important; overflow-y:auto !important");
+	$('#' + ventana + '').addClass("modal fade in show");
+	//$('#panelfondo').addClass("modal-backdrop fade in");
+}
+
+function abrirModalNew2(ventana) {
+	$('#' + ventana + '').removeAttr('style');
+	$('#' + ventana + '').attr("style", "display:block; padding-right: 17px; z-index: 9999 !important; overflow-y:auto !important");
 	$('#' + ventana + '').addClass("modal fade in show");
 	//$('#panelfondo').addClass("modal-backdrop fade in");
 }

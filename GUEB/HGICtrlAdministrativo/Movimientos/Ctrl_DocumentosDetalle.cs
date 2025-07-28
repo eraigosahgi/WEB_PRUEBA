@@ -495,6 +495,11 @@ namespace HGICtrlAdministrativo.Movimientos
                             objeto_bd.IntPorDescuento = 0;
 
                         }
+                        else if (objeto.IntPorDescuento != objeto_bd.IntPorDescuento && objeto.IntValorDescuento != objeto_bd.IntValorDescuento)
+                        {
+                            objeto_bd.IntPorDescuento = objeto.IntPorDescuento;
+                            objeto_bd.IntValorDescuento = objeto.IntValorDescuento;
+                        }
                         else if (act_valores == true)
                         {
                             //objeto_bd.IntValorDescuento = (objeto_bd.IntCantidad * objeto_bd.IntValorUnitario) * objeto_bd.IntPorDescuento;

@@ -159,6 +159,15 @@
         color: #fff;
     }
 
+    /*Grid captura pagos*/
+    #PuntoDeVenta_GridCapturaPagos .dx-datagrid .dx-row > td {
+        padding: 0px !important;
+    }
+
+    #PuntoDeVenta_GridCapturaPagos .dx-datagrid-headers .dx-datagrid-table .dx-row > td {
+        padding: 5px !important;
+    }
+
     /* MODALES */
     #modal_SeleccionarCaja .card-body {
         padding-top: 0;
@@ -213,7 +222,7 @@
         background: #fff;
         border-top: 1px solid #ccc;
         padding: 10px 10px;
-        z-index: 9999;
+        z-index: 9995 !important;
     }
     /*#PuntoDeVenta_FooterDocumento {
         margin-bottom: 120px;*/ /* para evitar que lo cubra el footer fijo */
@@ -325,6 +334,13 @@
         <div>
             <div data-ng-include="'/Views/Pages/General/PuntoDeVenta_F4SubCcosto.html'"></div>
         </div>
+        <div>
+            <div data-ng-include="'/Views/Pages/General/PuntoDeVenta_F4FormaPagos.html'"></div>
+        </div>
+        <div>
+            <div data-ng-include="'/Views/Pages/General/PuntoDeVenta_F4Bancos.html'"></div>
+        </div>
+
         <div class="card-body" style="padding-bottom: 0px !important;">
             <!-- Panel de selección de transacción -->
             <div class="row">
@@ -376,7 +392,7 @@
 
                 <div class="col-md-10 text-right">
                     <!--<div id="PuntoDeVenta_BtnXML"></div>
-                    <div id="PuntoDeVenta_BtnPDF"></div>-->
+                <div id="PuntoDeVenta_BtnPDF"></div>-->
                     <div id="PuntoDeVenta_BtnEntrarFullPantalla"></div>
                     <div id="PuntoDeVenta_BtnSalirFullPantalla"></div>
                     <div id="PuntoDeVenta_BtnNuevoDocumento"></div>
@@ -563,7 +579,7 @@
     </div>
 
     <!--// Ventana modal Pago documentos -->
-    <div id="PuntoDeVenta_ModalPagoDocumento" class="modal fade" style="display: none;">
+    <div id="PuntoDeVenta_ModalPagoDocumento" class="modal fade" style="display: none; z-index: 9999 !important; overflow-y:auto !important">
 
         <div class="modal-dialog">
             <div class="modal-content">
@@ -576,7 +592,8 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientos"></div>
+                            <div id="PuntoDeVenta_GridCapturaPagos"></div>
+                            <div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientos" style="max-height: 90px !important"></div>
                         </div>
 
                         <div class="col-md-12"><hr></div>
@@ -860,7 +877,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- Ventana modal detalle totales documento -->
     <div id="PuntoDeVenta_modal_detalle_totales_documento" class="modal fade" style="display: none; margin-top: 100px; margin-left: 10px; width: 50px">
