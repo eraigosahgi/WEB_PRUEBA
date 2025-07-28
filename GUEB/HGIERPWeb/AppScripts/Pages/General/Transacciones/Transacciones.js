@@ -4327,7 +4327,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     CargarListaLookupC("", "TxtTransaccion_Cartera_Descuento_Aplicacion", "", "ID", "Descripcion");
     $("#TxtTransaccion_Cartera_Descuento_Aplicacion").dxLookup({
-        label: "**Aplicación del descuent**o",
+        label: "Aplicación del descuento",
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
             data: data_cartera_DescuentoAplicacion
@@ -4345,7 +4345,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     CargarListaLookupC("", "TxtTransaccion_Cartera_Descuento_Prioridad1", "", "ID", "Descripcion");
     $("#TxtTransaccion_Cartera_Descuento_Prioridad1").dxLookup({
-        label: "**Prioridad 1**",
+        label: "Prioridad 1",
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
             data: data_cartera_DescuentoPrioridad
@@ -4363,7 +4363,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     CargarListaLookupC("", "TxtTransaccion_Cartera_Descuento_Prioridad2", "", "ID", "Descripcion");
     $("#TxtTransaccion_Cartera_Descuento_Prioridad2").dxLookup({
-        label: "**Prioridad 2**",
+        label: "Prioridad 2",
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
             data: data_cartera_DescuentoPrioridad
@@ -4381,7 +4381,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     CargarListaLookupC("", "TxtTransaccion_Cartera_Descuento_Prioridad3", "", "ID", "Descripcion");
     $("#TxtTransaccion_Cartera_Descuento_Prioridad3").dxLookup({
-        label: "**Prioridad 3**",
+        label: "Prioridad 3",
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
             data: data_cartera_DescuentoPrioridad
@@ -4398,28 +4398,28 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     $("#TxtTransaccion_Cartera_Descuento_ManejaDctoFin").dxCheckBox({
-        text: '**Maneja Dcto Final**',
+        text: '**Maneja Dcto Fin.**',
         onValueChanged: function (data) {
             Datos_Cartera_ManejaDctoFin = (data.value) ? 1 : 0;
         },
     });
 
     $("#TxtTransaccion_Cartera_Descuento_DctoFinProducto").dxCheckBox({
-        text: '**Dcto Final x Producto**',
+        text: '**Dcto Fin. x Producto**',
         onValueChanged: function (data) {
             Datos_Cartera_DctoFinProducto = (data.value) ? 1 : 0;
         },
     });
 
     $("#TxtTransaccion_Cartera_Descuento_PlazoTerceroDctoFin").dxCheckBox({
-        text: '**Plazo Tercero en Dcto Final**',
+        text: '**Plazo Tercero en Dcto Fin.**',
         onValueChanged: function (data) {
             Datos_Cartera_PlazoTerceroDctoFin = (data.value) ? 1 : 0;
         },
     });
 
     $("#TxtTransaccion_Cartera_Descuento_ValidaDctoMax").dxCheckBox({
-        text: '**Valida Descuento Máximo**',
+        text: 'Valida Descuento Máximo',
         onValueChanged: function (data) {
             Datos_Cartera_ValidaDescuentoMax = (data.value) ? 1 : 0;
         },
@@ -4427,7 +4427,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     CargarListaLookupC("", "TxtTransaccion_Cartera_DescuentoMax_Prioridad1", "", "ID", "Descripcion");
     $("#TxtTransaccion_Cartera_DescuentoMax_Prioridad1").dxLookup({
-        label: "**Prioridad 1**",
+        label: "Prioridad 1",
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
             data: DescuentoMaxPrioridad
@@ -4445,7 +4445,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     CargarListaLookupC("", "TxtTransaccion_Cartera_DescuentoMax_Prioridad2", "", "ID", "Descripcion");
     $("#TxtTransaccion_Cartera_DescuentoMax_Prioridad2").dxLookup({
-        label: "**Prioridad 2**",
+        label: "Prioridad 2",
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
             data: DescuentoMaxPrioridad
@@ -4464,7 +4464,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     CargarListaLookupC("", "TxtTransaccion_Cartera_DescuentoMax_Prioridad3", "", "ID", "Descripcion");
     $("#TxtTransaccion_Cartera_DescuentoMax_Prioridad3").dxLookup({
-        label: "**Prioridad 3**",
+        label: "Prioridad 3",
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
             data: DescuentoMaxPrioridad
@@ -4483,7 +4483,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     CargarListaLookupC("", "TxtTransaccion_Cartera_DescuentoMax_Prioridad4", "", "ID", "Descripcion");
     $("#TxtTransaccion_Cartera_DescuentoMax_Prioridad4").dxLookup({
-        label: "**Prioridad 4**",
+        label: "Prioridad 4",
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
             data: DescuentoMaxPrioridad
