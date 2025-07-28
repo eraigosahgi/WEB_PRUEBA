@@ -390,6 +390,7 @@
     <Compile Include="ApiControllers\Crm\Servicio\ContratosTercerosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\LlamadasApiController.cs" />
     <Compile Include="ApiControllers\Ecommerce\PagosEApiController.cs" />
+    <Compile Include="ApiControllers\General\Balanzas\BalanzasController.cs" />
     <Compile Include="ApiControllers\General\Terceros\CategoriaPuntosApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\PuntosTerceroApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TallasApiController.cs" />
