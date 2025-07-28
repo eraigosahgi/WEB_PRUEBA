@@ -1,5 +1,6 @@
-﻿using HGICtrlGeneral;
-using HGICtrlGeneral.BalanzaCOM;
+﻿using HGICtrlAdministrativo.BalanzaCOM;
+using HGICtrlAdministrativo.BalanzaRegistros;
+using HGICtrlGeneral;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
