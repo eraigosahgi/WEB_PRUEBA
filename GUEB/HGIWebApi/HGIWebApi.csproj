@@ -339,6 +339,7 @@
     </Compile>
     <Compile Include="ApiControllers\Administracion\CalendarioEstadoApiController.cs" />
     <Compile Include="ApiControllers\Administracion\ParametrosAnyoApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Balanzas\BalanzasController.cs" />
     <Compile Include="ApiControllers\Administrativo\Informes\PtoCInformeDocumentosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\ConceptosDocAdicionalDIANApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\ConceptosNotasDianApiController.cs" />
@@ -390,7 +391,6 @@
     <Compile Include="ApiControllers\Crm\Servicio\ContratosTercerosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\LlamadasApiController.cs" />
     <Compile Include="ApiControllers\Ecommerce\PagosEApiController.cs" />
-    <Compile Include="ApiControllers\General\Balanzas\BalanzasController.cs" />
     <Compile Include="ApiControllers\General\Terceros\CategoriaPuntosApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\PuntosTerceroApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TallasApiController.cs" />

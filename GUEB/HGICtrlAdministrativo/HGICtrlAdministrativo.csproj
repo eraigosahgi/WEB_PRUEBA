@@ -107,6 +107,8 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Balanzas\Ctrl_BalanzaCOM.cs" />
+    <Compile Include="Balanzas\Ctrl_BalanzaRegistros.cs" />
     <Compile Include="Cartera\Ctrl_Cartera.cs" />
     <Compile Include="Ecommerce\Ctrl_DireccionesComprador.cs" />
     <Compile Include="Ecommerce\Ctrl_Ecommerce.cs" />

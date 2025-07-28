@@ -123,7 +123,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 TblDocumentos documento = _documento.ConsultarPorCodigo(TblDocumentosDetalle.IntTransaccion, TblDocumentosDetalle.IntDocumento);
 
                 //Proceso que hace ERP
-                if (CodigoOpcion != "26") // Si es distinto de POS, que haga TotalesDocumento
+                if (auth.App_Codigo != 26) // Si es distinto de POS, que haga TotalesDocumento
                 {
                     _documento.TotalesDocumento(ref documento);
                 }
