@@ -298,8 +298,9 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	    tabIndex: 231014912,
         label: "Porcentaje",
 		value: 0,
-		max: 100,
 		min: 0,
+		max: 1,
+		step: 0.01,
 		format: {
 			type: "percent",
 			precision: ptro_gen_porcentaje_decimales,

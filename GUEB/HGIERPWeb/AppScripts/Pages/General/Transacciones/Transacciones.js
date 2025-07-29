@@ -5830,6 +5830,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         label: "**% Apli**",
         tabIndex: 16,
         showSpinButtons: true,
+        min: 0,
+        max: 1,
+        step: 0.01,
         format: {
             type: "percent",
             precision: ptro_gen_porcentaje_decimales,
@@ -5843,6 +5846,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         label: "**% Apli**",
         tabIndex: 16,
         showSpinButtons: true,
+        min: 0,
+        max: 1,
+        step: 0.01,
         format: {
             type: "percent",
             precision: ptro_gen_porcentaje_decimales,
@@ -5856,6 +5862,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         label: "**% Apli**",
         tabIndex: 16,
         showSpinButtons: true,
+        min: 0,
+        max: 1,
+        step: 0.01,
         format: {
             type: "percent",
             precision: ptro_gen_porcentaje_decimales,
@@ -5869,6 +5878,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         label: "**% Apli**",
         tabIndex: 16,
         showSpinButtons: true,
+        min: 0,
+        max: 1,
+        step: 0.01,
         format: {
             type: "percent",
             precision: ptro_gen_porcentaje_decimales,
@@ -9480,6 +9492,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                         $('<div id="txtDocumento_Impuestos_RetIva_' + consecutivo_impuestos + '"></div>').dxNumberBox({
                             value: options.data.IntRetIva,
                             disabled: solo_ver,
+                            min: 0,
+                            max: 1,
+                            step: 0.01,
                             format: {
                                 type: "percent",
                                 precision: ptro_gen_porcentaje_decimales,
@@ -9561,6 +9576,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                         $('<div id="txtDocumento_Impuestos_RetIvaSubTotal_' + consecutivo_impuestos + '"></div>').dxNumberBox({
                             value: options.data.IntRetIvaSubTotal,
                             disabled: solo_ver,
+                            min: 0,
+                            max: 1,
+                            step: 0.01,
                             format: {
                                 type: "percent",
                                 precision: ptro_gen_porcentaje_decimales,

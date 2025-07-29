@@ -493,8 +493,9 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
         label: "Porcentaje base",
         tabIndex: opcion_permiso + 1008,
         value: 0,
-        max: 100,
         min: 0,
+        max: 1,
+        step: 0.01,
         inputAttr: {
             style: "text-align: right;",
         },

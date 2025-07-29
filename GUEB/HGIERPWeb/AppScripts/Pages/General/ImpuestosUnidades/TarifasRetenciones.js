@@ -348,8 +348,9 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
         label: "Porcentaje ND",
 		format: "#0.##%",
 		value: 0,
-		max: 1,
 		min: 0,
+		max: 1,
+		step: 0.01,
 		format: {
 			type: "percent",
 			precision: ptro_gen_porcentaje_decimales,
@@ -364,8 +365,9 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
         label: "Porcentaje Decl",
 		format: "#0.##%",
 		value: 0,
-		max: 1,
 		min: 0,
+		max: 1,
+		step: 0.01,
 		format: {
 			type: "percent",
 			precision: ptro_gen_porcentaje_decimales,
@@ -392,8 +394,9 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
         label: "Porcentaje",
 		format: "#0.##%",
 		value: 0,
-		max: 1,
 		min: 0,
+		max: 1,
+		step: 0.01,
 		format: {
 			type: "percent",
 			precision: ptro_gen_porcentaje_decimales,

@@ -1400,6 +1400,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         inputAttr: {
             style: "text-align: right;",
         },
+        min: 0,
+        max: 1,
+        step: 0.01,
         format: {
             type: "percent",
             precision: ptro_gen_porcentaje_decimales,
@@ -2690,6 +2693,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 style: "width: 100%; text-align:right;",
                             },
                             tabIndex: Documento_Indice_PuntoVenta,
+                            min: 0,
+                            max: 1,
+                            step: 0.01,
                             format: {
                                 type: "percent",
                                 precision: ptro_gen_porcentaje_decimales

@@ -1268,7 +1268,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         hint: "Porcentaje de descuento (porcentual) permanente que se le van a realizar a las transacciones relacionadas con el Tercero.",
         tabIndex: codpermiso_Terceros + 100,
         value: 0,
-        max: 100,
+        max: 1,
+        step: 0.01,
         min: 0,
         format: {
             type: "percent",
@@ -1292,7 +1293,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         label: "Porcentaje documento auxiliar",
         tabIndex: codpermiso_Terceros + 100,
         value: 0,
-        max: 100,
+        max: 1,
+        step: 0.01,
         min: 0,
         format: {
             type: "percent",
@@ -3248,6 +3250,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             format: {
                                 type: "fixedPoint",
                                 precision: ptro_gen_precio_decimales,
+
                             }
                         }
                     },
@@ -3267,7 +3270,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             format: {
                                 type: "percent",
                                 precision: ptro_gen_porcentaje_decimales,
-                            }
+                            },
+                            min: 0,
+                            max: 1,
+                            step: 0.01
                         }
                     },
                     {

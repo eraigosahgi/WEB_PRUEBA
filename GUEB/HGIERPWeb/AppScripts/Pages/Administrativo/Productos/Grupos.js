@@ -389,8 +389,9 @@ app.controller('GestionGruposController', function GestionGruposController($scop
     $("#txtGrupo_Descuento").dxNumberBox({
         label: "Descuento",
         value: 0,
-        max: 100,
         min: 0,
+        max: 1,
+        step: 0.01,
         format: {
             type: "percent",
             precision: ptro_gen_porcentaje_decimales,
@@ -406,8 +407,9 @@ app.controller('GestionGruposController', function GestionGruposController($scop
     $("#txtGrupo_DescuentoMax").dxNumberBox({
         label: "Descuento Máximo",
         value: 0,
-        max: 100,
         min: 0,
+        max: 1,
+        step: 0.01,
         format: {
             type: "percent",
             precision: ptro_gen_porcentaje_decimales,

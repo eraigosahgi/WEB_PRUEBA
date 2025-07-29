@@ -3065,6 +3065,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         inputAttr: {
             style: "text-align: right;",
         },
+        min: 0,
+        max: 1,
+        step: 0.01,
         format: {
             type: "percent",
             precision: ptro_gen_porcentaje_decimales,
@@ -5042,7 +5045,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                    id: "txtDocumento_Detalle_Porcentaje_Des_cursor_" + consecutivoProducto,
 			                    style: "width: 100%; text-align:right;",
 			                },
-			                tabIndex: Documento_Indice,
+                            tabIndex: Documento_Indice,
+                            min: 0,
+                            max: 1,
+                            step: 0.01,
 			                format: {
 			                    type: "percent",
 			                    precision: ptro_gen_porcentaje_decimales
@@ -6366,6 +6372,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         inputAttr: {
             style: "text-align: right;",
         },
+        min: 0,
+        max: 1,
+        step: 0.01,
         format: {
             type: "percent",
             precision: ptro_gen_porcentaje_decimales,

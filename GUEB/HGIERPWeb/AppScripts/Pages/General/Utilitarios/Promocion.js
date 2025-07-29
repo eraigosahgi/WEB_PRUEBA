@@ -1365,7 +1365,8 @@ app.controller('GestionPromocionController', function GestionPromocionController
     $('#txtPromocion_IntDescuento').dxNumberBox({
         label: "Porcentaje",
         min: 0,
-        max: 100,
+        max: 1,
+        step: 0.01,
         accessKey: 'Promocion_IntDescuento',
         format: {
             type: "percent",

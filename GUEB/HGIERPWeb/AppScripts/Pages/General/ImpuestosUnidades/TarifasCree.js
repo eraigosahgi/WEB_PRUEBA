@@ -346,8 +346,9 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 	    tabIndex: 231014932,
         label: "Porcentaje",
 		value: 0,
-		max: 100,
 		min: 0,
+		max: 1,
+		step: 0.01,
 		format: {
 			type: "percent",
 			precision: ptro_gen_porcentaje_decimales,
