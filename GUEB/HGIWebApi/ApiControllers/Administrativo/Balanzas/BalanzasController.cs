@@ -18,6 +18,23 @@ namespace HGIWebApi.ApiControllers
     public class BalanzasController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.Documentos;
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosDocumentos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Documentos; //Permiso administrativo
+                    break;
+            }
+        }
 
         [JwtAuthentication]
         [HttpGet]
@@ -45,17 +62,20 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Balanzas/InsertarDetallebalanzas")]
-        public HttpResponseMessage InsertarDetalleBalanzas()
+        public HttpResponseMessage InsertarDetalleBalanzas(string codigoEanDoc, string bodega, string transaccion, int documento, string tercero, string vinculado, decimal porcDescDoc)
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
                 Ctrl_BalanzaRegistros ctrl = new Ctrl_BalanzaRegistros(auth);
 
-                
+                string resultado = ctrl.InsertarDetalleBalanzaProceso(codigoEanDoc, bodega, transaccion, documento, tercero, vinculado, porcDescDoc, auth.App_Usuario);
 
                 //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, "");
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception e)
             {
