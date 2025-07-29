@@ -49,37 +49,37 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				objeto_retorno = Consultar(list_id_documento);
 
-                if (objeto_retorno.Count() == 1)
-                {
-                    var item = objeto_retorno[0];
-                    if (item.IntEstado == 300 && transaccion.IntOpcionImpresion == 2)
-                    {
-                        try
-                        {
-                            string urlPdf = item.StrRutaPDF;
-                            string nombreArchivo = $"Factura_{item.IdSeguridad}.pdf";
-                            string carpetaDestino = context.TblEmpresas.Where(x => x.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).Select(x => x.StrRutaDocumentos).FirstOrDefault();
-                            string ruta = String.Format(@"{0}\{1}\{2}\cia{3}\emp{4}\{5}\{6}\{7}", carpetaDestino, "dms", autenticacion.Empresa_Identificacion, autenticacion.Codigo_Cia, autenticacion.App_Parametros.UsuarioCodigoEmpresa, "documentos", autenticacion.App_Usuario, transaccion.IntFormatoFactura);
+				if (objeto_retorno.Count() == 1)
+				{
+					var item = objeto_retorno[0];
+					if (item.IntEstado == 300 && transaccion.IntOpcionImpresion == 2)
+					{
+						try
+						{
+							string urlPdf = item.StrRutaPDF;
+							string nombreArchivo = $"Factura_{item.IdSeguridad}.pdf";
+							string carpetaDestino = context.TblEmpresas.Where(x => x.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).Select(x => x.StrRutaDocumentos).FirstOrDefault();
+							string ruta = String.Format(@"{0}\{1}\{2}\cia{3}\emp{4}\{5}\{6}\{7}", carpetaDestino, "dms", autenticacion.Empresa_Identificacion, autenticacion.Codigo_Cia, autenticacion.App_Parametros.UsuarioCodigoEmpresa, "documentos", autenticacion.App_Usuario, transaccion.IntFormatoFactura);
 
-                            // Verificar y crear la carpeta si no existe
-                            if (!Directory.Exists(ruta))
-                            {
-                                Directory.CreateDirectory(ruta);
-                            }
+							// Verificar y crear la carpeta si no existe
+							if (!Directory.Exists(ruta))
+							{
+								Directory.CreateDirectory(ruta);
+							}
 
-                            string rutaDestino = Path.Combine(ruta, nombreArchivo);
+							string rutaDestino = Path.Combine(ruta, nombreArchivo);
 
-                            using (WebClient client = new WebClient())
-                            {
-                                client.DownloadFile(urlPdf, rutaDestino);
-                            }
-                        }
-                        catch (Exception)
-                        {
+							using (WebClient client = new WebClient())
+							{
+								client.DownloadFile(urlPdf, rutaDestino);
+							}
+						}
+						catch (Exception)
+						{
 
-                        }
-                    }
-                }
+						}
+					}
+				}
 
 			}
 			catch (Exception e)
@@ -264,7 +264,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					if (!string.IsNullOrEmpty(error_mensaje))
 					{
 						Actualizar = true;
-						if (item.IdProceso == 94)
+						if (item.IdProceso == 94 || item.IdProceso == 95)
 						{
 							objeto_bd.IntProceso = item.IdProceso;
 						}
@@ -278,7 +278,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 					else
 					{
-						if ((item.IdProceso > 2 && item.IdProceso < 92) || item.IdProceso == 94 || item.IdProceso > 96)
+						if ((item.IdProceso > 2 && item.IdProceso < 92) || item.IdProceso == 94 || item.IdProceso == 95 || item.IdProceso > 96)
 						{
 							Actualizar = true;
 						}
@@ -288,7 +288,7 @@ namespace HGICtrlAdministrativo.Movimientos
 							if (item.Error == null)
 							{
 								//Se valida si llega la repsuesta con ese estado o el documento en bd lo estaba
-								if (item.IdProceso == 94 || objeto_bd.IntProceso == 94)
+								if ((item.IdProceso == 94 || objeto_bd.IntProceso == 94) || (item.IdProceso == 95 || objeto_bd.IntProceso == 95))
 								{
 									objeto_bd.IntProceso = item.IdProceso;
 									objeto_bd.Strmensaje = error_mensaje;
@@ -302,7 +302,7 @@ namespace HGICtrlAdministrativo.Movimientos
 								objeto_bd.IntProceso = 0;
 								objeto_bd.IntEstado = 0;
 								objeto_bd.Strmensaje = item.Error.Mensaje.Replace("'", ""); //item.Error.Mensaje.Replace("'", "");
-								if (item.IdProceso == 94)
+								if (item.IdProceso == 94 || item.IdProceso == 95)
 									objeto_bd.IntProceso = item.IdProceso;
 							}
 						}

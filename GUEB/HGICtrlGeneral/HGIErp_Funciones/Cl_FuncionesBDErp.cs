@@ -2139,7 +2139,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			Strsql += ",CASE " + Environment.NewLine;
 			// Strsql += "When 0 THEN ''" & vbCrLf
 			if (PBolDesdeImprimir)
-				Strsql += "When TblFacturaE.IntEstado <= 200 THEN 'DOCUMENTO SIN VALIDAR POR LA DIAN'  " + Environment.NewLine;
+				Strsql += "When TblFacturaE.IntEstado <= 200 And TblFacturaE.IntProceso <> 95 THEN 'DOCUMENTO SIN VALIDAR POR LA DIAN'  " + Environment.NewLine;
 			Strsql += "When TblDocumentos.IntEstado = 2 THEN 'ANULADO'  " + Environment.NewLine;
 			// Strsql += "else  TblTransacciones.StrMarcaAgua" & vbCrLf
 			Strsql += "else '" + StrMarcaAgua + "'" + Environment.NewLine;
@@ -3236,9 +3236,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			try
 			{
-                return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
-            }
-            catch (Exception ex)
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+			}
+			catch (Exception ex)
 			{
 				return 0;
 			}
@@ -3256,7 +3256,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			try
 			{
 				return Convert.ToBoolean(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
-            }
+			}
 			catch (Exception ex)
 			{
 				return false;
@@ -6262,12 +6262,12 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 				if (valor != null)
 				{
-                    return true;
+					return true;
 				}
 				else
 				{
 					return false;
-				}	
+				}
 			}
 			catch (Exception exception)
 			{
