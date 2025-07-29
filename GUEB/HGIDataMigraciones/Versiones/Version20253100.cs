@@ -172,6 +172,24 @@ namespace HGIDataMigraciones
 					ADD IntHoraFin varchar(5) NOT NULL default('21:00');
 				END
 
+				UPDATE TblTerceros
+				SET IntTipoCuenta = CASE 
+					WHEN IntTipoCuenta = '2' THEN '3'
+					WHEN IntTipoCuenta = '1' THEN '2'
+					WHEN IntTipoCuenta = '0' THEN '1'
+					ELSE IntTipoCuenta
+				END
+				WHERE IntTipoCuenta IN ('3', '2', '1','0');
+
+				UPDATE TblBancos
+				SET IntTipoCuenta = CASE 
+					WHEN IntTipoCuenta = '2' THEN '3'
+					WHEN IntTipoCuenta = '1' THEN '2'
+					WHEN IntTipoCuenta = '0' THEN '1'
+					ELSE IntTipoCuenta
+				END
+				WHERE IntTipoCuenta IN ('0', '1', '2');
+
 
 				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;"
