@@ -266,8 +266,9 @@ namespace HGICtrlGeneral
             try
             {
                 string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-
-                string Strsql = "DELETE FROM TblPromocion WHERE IntIdOferta = " + id_oferta;
+                string Strsql = "ALTER TABLE TblPromocion DISABLE TRIGGER ALL;";
+                Strsql += "DELETE FROM TblPromocion WHERE IntIdOferta = " + id_oferta;
+                Strsql += "ALTER TABLE TblPromocion ENABLE TRIGGER ALL;";
 
                 Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
             }

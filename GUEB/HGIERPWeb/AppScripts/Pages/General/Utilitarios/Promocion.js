@@ -367,11 +367,13 @@ app.controller('ConsultaPromocionController', function ConsultaPromocionControll
 app.controller('GestionPromocionController', function GestionPromocionController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvPromocion, SrvOfertas) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    const fechaActual = new Date();
+    fechaActual.setHours(0, 0, 0, 0);
 
     var Datos_Promocion_IntIdOferta,
         Datos_Promocion_StrNombre,
-        Datos_Promocion_DatFechaI,
-        Datos_Promocion_DatFechaF,
+        Datos_Promocion_DatFechaI = fechaActual,
+        Datos_Promocion_DatFechaF = fechaActual,
         Datos_Promocion_StrLinea,
         Datos_Promocion_StrGrupo,
         Datos_Promocion_StrProducto,
@@ -1631,9 +1633,6 @@ app.controller('GestionPromocionController', function GestionPromocionController
             Datos_Promocion_IntTipoTercero = e.value;
         }
     });
-
-    const fechaActual = new Date();
-    fechaActual.setHours(0, 0, 0, 0);
 
     $('#txtPromocion_DatFechaI').dxDateBox({
         label: "Fecha Inicial",

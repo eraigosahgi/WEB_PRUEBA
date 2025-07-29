@@ -151,12 +151,11 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Ofertas _ctrl = new Ctrl_Ofertas(auth);
                 Ctrl_Promocion _ctrl_promo = new Ctrl_Promocion(auth);
 
+                _ctrl_promo.EliminarAll(codigo_ctrl);
 
                 TblOfertas tabla = _ctrl.Consultar(codigo_ctrl);
 
                 tabla = _ctrl.Eliminar(tabla);
-
-                _ctrl_promo.EliminarAll(codigo_ctrl);
 
                 var resultado = new
                 {
