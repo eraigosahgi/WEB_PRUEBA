@@ -704,7 +704,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
 
 			var habilitar_btndian = true;
-			if (documento_fe != null && documento_fe.IntProceso.Equals(94) || documento_fe.IntProceso.Equals(95))
+			if (documento_fe != null && (documento_fe.IntProceso.Equals(94) || documento_fe.IntProceso.Equals(95)))
 			{
 				if (habilitar_documento == true)
 				{
