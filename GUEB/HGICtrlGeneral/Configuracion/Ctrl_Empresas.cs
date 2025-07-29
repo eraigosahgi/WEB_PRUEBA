@@ -1231,7 +1231,27 @@ namespace HGICtrlGeneral
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
                 return null;
             }
+        }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los parametros del Smart
+        /// </summary>
+        /// <returns></returns>
+        public TblEmpresas ConsultarParametros()
+        {
+            try
+            {
+                var _parametros = from usuario in context.TblEmpresas
+                                  where (usuario.IntIdEmpresa.Equals(autenticacion.App_Parametros.UsuarioCodigoEmpresa))
+                                  select usuario;
+
+                return _parametros.FirstOrDefault();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         /// <summary>
@@ -1288,211 +1308,208 @@ namespace HGICtrlGeneral
                 throw;
             }
         }
-
-
+        
         ///estacomentado porque falta algo que tiene que ver con la clave que no esta llegando en la autenticación 
-        //   public ParametrosSmart ObtenerParametros(short empresa, string compania, string rutaWS, string nit, int id_aplicativo)
-        //   {
-        //       try
-        //       {
-        //           List<string> _img_retorno = new List<string>();
-        //           Cl_Colores cl_Colores = new Cl_Colores();
+        public ParametrosSmart ObtenerParametros(string rutaWS, string nit)
+        {
+            try
+            {
+                List<string> _img_retorno = new List<string>();
+                Cl_Colores cl_Colores = new Cl_Colores();
 
-        //           ParametrosSmart parametros = (from _parametros in context.TblEmpresas
-        //                                         where (_parametros.IntIdEmpresa.Equals(empresa))
-        //                                         select new ParametrosSmart
-        //                                         {
-        //                                             CodigoEmpresa = _parametros.IntIdEmpresa,
-        //                                             Color = cl_Colores.ConvertirColor(_parametros.IntColorSmart),
-        //                                             Logo = _parametros.LogoSmart,
-        //                                             Plantilla = _parametros.StrPlantilla,
-        //                                             TextoBoton = (_parametros.StrBoton != null) ? _parametros.StrBoton : "INGRESAR",
-        //                                             TituloFormulario = (_parametros.StrTitulo1 != null) ? _parametros.StrTitulo1 : "AUTENTICACIÓN",
-        //                                             VisibilidadCompania = _parametros.IntVisibleCodCom,
-        //                                             VisibilidadDocTercero = _parametros.IntVisibleDocTer,
-        //                                             VisibilidadEmpresa = _parametros.IntVisibleCodEmp,
-        //                                             VisibilidadImagenes = _parametros.IntCargaVisible,
-        //                                             RutaTerminos = _parametros.StrRutaTerminos,
-        //                                             TiempoDesplazamiento = (_parametros.IntTiempo != null) ? (_parametros.IntTiempo * 1000) : 10000,
-        //                                             UrlUsuarioExterno = (_parametros.StrInicioUsuarioExterno != null) ? _parametros.StrInicioUsuarioExterno : string.Empty,
-        //                                             UrlUsuarioInterno = (_parametros.StrInicioUsuarioInterno != null) ? _parametros.StrInicioUsuarioInterno : string.Empty,
-        //                                             RutaOtros = _parametros.StrRutaOtros,
-        //                                             DescripcionOtros = _parametros.StrDescripcionOtros,
-        //                                             RutaManual = _parametros.StrRutaManual,
-        //                                             PlantillaEcommerce = (_parametros.IntPlantillaEcomerce != null || _parametros.IntPlantillaEcomerce > 0) ? _parametros.IntPlantillaEcomerce : (short)1
-        //                                         }).FirstOrDefault();
+                ParametrosSmart parametros = (from _parametros in context.TblEmpresas
+                                              where (_parametros.IntIdEmpresa.Equals(autenticacion.App_Parametros.UsuarioCodigoEmpresa))
+                                              select new ParametrosSmart
+                                              {
+                                                  CodigoEmpresa = _parametros.IntIdEmpresa,
+                                                  Color = cl_Colores.ConvertirColor(_parametros.IntColorSmart),
+                                                  Logo = _parametros.LogoSmart,
+                                                  Plantilla = _parametros.StrPlantilla,
+                                                  TextoBoton = (_parametros.StrBoton != null) ? _parametros.StrBoton : "INGRESAR",
+                                                  TituloFormulario = (_parametros.StrTitulo1 != null) ? _parametros.StrTitulo1 : "AUTENTICACIÓN",
+                                                  VisibilidadCompania = _parametros.IntVisibleCodCom,
+                                                  VisibilidadDocTercero = _parametros.IntVisibleDocTer,
+                                                  VisibilidadEmpresa = _parametros.IntVisibleCodEmp,
+                                                  VisibilidadImagenes = _parametros.IntCargaVisible,
+                                                  RutaTerminos = _parametros.StrRutaTerminos,
+                                                  TiempoDesplazamiento = (_parametros.IntTiempo != null) ? (_parametros.IntTiempo * 1000) : 10000,
+                                                  UrlUsuarioExterno = (_parametros.StrInicioUsuarioExterno != null) ? _parametros.StrInicioUsuarioExterno : string.Empty,
+                                                  UrlUsuarioInterno = (_parametros.StrInicioUsuarioInterno != null) ? _parametros.StrInicioUsuarioInterno : string.Empty,
+                                                  RutaOtros = _parametros.StrRutaOtros,
+                                                  DescripcionOtros = _parametros.StrDescripcionOtros,
+                                                  RutaManual = _parametros.StrRutaManual,
+                                                  PlantillaEcommerce = (_parametros.IntPlantillaEcomerce != null || _parametros.IntPlantillaEcomerce > 0) ? _parametros.IntPlantillaEcomerce : (short)1
+                                              }).FirstOrDefault();
 
-        //           if (parametros != null)
-        //           {
-        //               // Obtiene la ubicación fisica de los archivos.
-        //               string ruta_almacenamiento = Cl_Dms.ObtenerCarpeta("", nit, compania, empresa, Cl_Dms.DmsTipo.Login);
+                if (parametros != null)
+                {
+                    // Obtiene la ubicación fisica de los archivos.
+                    string ruta_almacenamiento = Cl_Dms.ObtenerCarpeta("", nit, autenticacion.Codigo_Cia, autenticacion.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Login);
 
-        //               List<ProductoImagen> _imagenes = ObtenerPorEmpresa("TblEmpresas", Convert.ToInt16(empresa));
+                    List<ProductoImagen> _imagenes = ObtenerPorEmpresa("TblEmpresas", Convert.ToInt16(autenticacion.App_Parametros.UsuarioCodigoEmpresa));
 
-        //               foreach (var item in _imagenes)
-        //               {
-        //                   if (item.Imagen != null)
-        //                   {
-        //                       byte[] item_array = (byte[])(item.Imagen).ToArray();
-        //                       string b64_item = Convert.ToBase64String(item_array);
+                    foreach (var item in _imagenes)
+                    {
+                        if (item.Imagen != null)
+                        {
+                            byte[] item_array = (byte[])(item.Imagen).ToArray();
+                            string b64_item = Convert.ToBase64String(item_array);
 
-        //                       _img_retorno.Add(b64_item);
-        //                   }
-        //               }
+                            _img_retorno.Add(b64_item);
+                        }
+                    }
 
-        //               if (parametros.Logo != null)
-        //               {
-        //                   byte[] logo_array = (byte[])(parametros.Logo).ToArray();
-        //                   string b64_logo = Convert.ToBase64String(logo_array);
-        //                   parametros.UrlLogo = b64_logo;
-        //               }
+                    if (parametros.Logo != null)
+                    {
+                        byte[] logo_array = (byte[])(parametros.Logo).ToArray();
+                        string b64_logo = Convert.ToBase64String(logo_array);
+                        parametros.UrlLogo = b64_logo;
+                    }
 
+                    //Reparar AlmacenarArchivos falta "Constantes"
+                    //ParametrosSmart archivos_almacenamiento = AlmacenarArchivos(parametros, ruta_almacenamiento, rutaWS, nit);
+                    //parametros.RutaTerminos = archivos_almacenamiento.RutaTerminos;
+                    //parametros.RutaOtros = archivos_almacenamiento.RutaOtros;
+                    //parametros.RutaManual = archivos_almacenamiento.RutaManual;
 
-        //               ParametrosSmart archivos_almacenamiento = AlmacenarArchivos(parametros, ruta_almacenamiento, rutaWS, nit);
-        //               parametros.RutaTerminos = archivos_almacenamiento.RutaTerminos;
-        //               parametros.RutaOtros = archivos_almacenamiento.RutaOtros;
-        //               parametros.RutaManual = archivos_almacenamiento.RutaManual;
+                    // Valida la actualización de los achivos
+                    //bool actualizar = ValidarActualizacion();
 
-        //               // Valida la actualización de los achivos
-        //               //bool actualizar = ValidarActualizacion();
+                    /*if (actualizar)
+                    {
+                        ParametrosSmart archivos_almacenamiento = AlmacenarArchivos(parametros, ruta_almacenamiento, rutaWS, nit);
+                        parametros.UrlLogo = archivos_almacenamiento.UrlLogo;
+                        parametros.RutaTerminos = archivos_almacenamiento.RutaTerminos;
+                        parametros.RutaOtros = archivos_almacenamiento.RutaOtros;
+                        parametros.RutaManual = archivos_almacenamiento.RutaManual;
+                        _img_retorno = archivos_almacenamiento.Imagenes;
+                    }
+                    else
+                    {
+                        ParametrosSmart archivos_locales = ObtenerArchivosLocales(parametros, ruta_almacenamiento, rutaWS, nit);
+                        parametros.UrlLogo = archivos_locales.UrlLogo;
+                        parametros.RutaTerminos = archivos_locales.RutaTerminos;
+                        parametros.RutaOtros = archivos_locales.RutaOtros;
+                        parametros.RutaManual = archivos_locales.RutaManual;
+                        _img_retorno = archivos_locales.Imagenes;
+                    }*/
 
-        //               /*if (actualizar)
+                    //valida el tipo de visibilidad de las imagenes (0: aleatoria - 1: desplazamiento)
+                    if (parametros.VisibilidadImagenes == 0 && _img_retorno != null)
+                    {
+                        if (_img_retorno.Count() > 0)
+                        {
+                            Random rnd = new Random();
+                            int r = rnd.Next(_img_retorno.Count);
+                            List<string> _img = new List<string>();
+                            _img.Add(_img_retorno[r]);
+                            parametros.Imagenes = _img;
+                        }
+                    }
+                    else if (parametros.VisibilidadImagenes == 1)
+                    {
+                        parametros.Imagenes = _img_retorno;
+                    }
+
+                    parametros.Actualiza = false;
+                    parametros.Logo = null;
+                    return parametros;
+                }
+                else throw new ArgumentException(string.Format("No se encontraron datos."));
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                return null;
+            }
+        }
+
+        //Reparar AlmacenarArchivos falta "Constantes"  
+        //public ParametrosSmart AlmacenarArchivos(ParametrosSmart parametros, string ruta_almacenamiento, string rutaWS, string nit)
         //{
-        //	ParametrosSmart archivos_almacenamiento = AlmacenarArchivos(parametros, ruta_almacenamiento, rutaWS, nit);
-        //	parametros.UrlLogo = archivos_almacenamiento.UrlLogo;
-        //	parametros.RutaTerminos = archivos_almacenamiento.RutaTerminos;
-        //	parametros.RutaOtros = archivos_almacenamiento.RutaOtros;
-        //	parametros.RutaManual = archivos_almacenamiento.RutaManual;
-        //	_img_retorno = archivos_almacenamiento.Imagenes;
-        //}
-        //else
-        //{
-        //	ParametrosSmart archivos_locales = ObtenerArchivosLocales(parametros, ruta_almacenamiento, rutaWS, nit);
-        //	parametros.UrlLogo = archivos_locales.UrlLogo;
-        //	parametros.RutaTerminos = archivos_locales.RutaTerminos;
-        //	parametros.RutaOtros = archivos_locales.RutaOtros;
-        //	parametros.RutaManual = archivos_locales.RutaManual;
-        //	_img_retorno = archivos_locales.Imagenes;
-        //}*/
-
-        //               //valida el tipo de visibilidad de las imagenes (0: aleatoria - 1: desplazamiento)
-        //               if (parametros.VisibilidadImagenes == 0 && _img_retorno != null)
-        //               {
-        //                   if (_img_retorno.Count() > 0)
-        //                   {
-        //                       Random rnd = new Random();
-        //                       int r = rnd.Next(_img_retorno.Count);
-        //                       List<string> _img = new List<string>();
-        //                       _img.Add(_img_retorno[r]);
-        //                       parametros.Imagenes = _img;
-        //                   }
-        //               }
-        //               else if (parametros.VisibilidadImagenes == 1)
-        //               {
-        //                   parametros.Imagenes = _img_retorno;
-        //               }
-
-        //               parametros.Actualiza = false;
-        //               parametros.Logo = null;
-        //               return parametros;
-        //           }
-        //           else throw new ArgumentException(string.Format("No se encontraron datos."));
-        //       }
-        //       catch (Exception excepcion)
-        //       {
-        //           throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-        //           return null;
-        //       }
-        //   }
-
-
-        ///estacomentado porque falta algo que tiene que ver con la clave que no esta llegando en la autenticación 
-        //    public ParametrosSmart AlmacenarArchivos(ParametrosSmart parametros, string ruta_almacenamiento, string rutaWS, string nit)
+        //    try
         //    {
-        //        try
+        //        ParametrosSmart retorno = new ParametrosSmart();
+        //        Cl_Directorio.BorrarArchivos(ruta_almacenamiento);
+        //        /*ProductoImagenBD _imagen = new ProductoImagenBD();
+        //        _imagen.Model_db = this.Model_db;
+
+        //        ParametrosSmart retorno = new ParametrosSmart();
+        //        List<string> img_retorno = new List<string>();
+
+        //        //Obtiene las imagenes de TblImagenes
+        //        List<ProductoImagen> _imagenes = _imagen.ObtenerPorEmpresa("TblEmpresas", Convert.ToInt16(this.CodigoEmpresa));
+
+        //        LibreriaGlobalHGInet.General.Imagen img = new LibreriaGlobalHGInet.General.Imagen();
+        //        bool almacenamiento = false;
+
+        //        // borrar las imágenes del directorio si existe
+        //        Directorio.BorrarArchivos(ruta_almacenamiento);
+
+        //        if (_imagenes.Count() > 0)
         //        {
-        //            ParametrosSmart retorno = new ParametrosSmart();
-        //            Cl_Directorio.BorrarArchivos(ruta_almacenamiento);
-        //            /*ProductoImagenBD _imagen = new ProductoImagenBD();
-        //_imagen.Model_db = this.Model_db;
-
-        //ParametrosSmart retorno = new ParametrosSmart();
-        //List<string> img_retorno = new List<string>();
-
-        ////Obtiene las imagenes de TblImagenes
-        //List<ProductoImagen> _imagenes = _imagen.ObtenerPorEmpresa("TblEmpresas", Convert.ToInt16(this.CodigoEmpresa));
-
-        //LibreriaGlobalHGInet.General.Imagen img = new LibreriaGlobalHGInet.General.Imagen();
-        //bool almacenamiento = false;
-
-        //// borrar las imágenes del directorio si existe
-        //Directorio.BorrarArchivos(ruta_almacenamiento);
-
-        //if (_imagenes.Count() > 0)
-        //{
-        //	//retorna las url de las imagenes de slide.
-        //	foreach (ProductoImagen item in _imagenes)
-        //	{
-        //		if (item.Imagen != null)
-        //		{
-        //			byte[] array = (byte[])(item.Imagen).ToArray();
-
-        //			almacenamiento = img.GuardarRutaEspecifica(array, item.Descripcion, ruta_almacenamiento, ImageFormat.Png);
-
-        //			if (almacenamiento)
-        //			{
-        //				string url_imagen = (string.Format("{0}/{1}.{2}", LibreriaGlobalHGInet.Dms.ObtenerUrl(rutaWS, nit, this.CodigoCompania, this.CodigoEmpresa, LibreriaGlobalHGInet.Dms.DmsTipo.Login), item.Descripcion, ImageFormat.Png));
-        //				img_retorno.Add(url_imagen);
-        //			}
-        //		}
-        //	}
-
-        //	retorno.Imagenes = img_retorno;
-        //}
-
-        ////Retorna la url del logo de autenticación
-        //if (parametros.Logo != null)
-        //{
-        //	byte[] logo_array = (byte[])(parametros.Logo).ToArray();
-        //	almacenamiento = img.GuardarRutaEspecifica(logo_array, "logo", ruta_almacenamiento, ImageFormat.Png);
-        //	retorno.UrlLogo = string.Format("{0}/{1}.{2}", LibreriaGlobalHGInet.Dms.ObtenerUrl(rutaWS, nit, this.CodigoCompania, this.CodigoEmpresa, LibreriaGlobalHGInet.Dms.DmsTipo.Login), "logo", ImageFormat.Png);
-        //}*/
-        //            //Almacena el documento de términos y condiciones.
-        //            if (!string.IsNullOrWhiteSpace(parametros.RutaTerminos))
+        //            //retorna las url de las imagenes de slide.
+        //            foreach (ProductoImagen item in _imagenes)
         //            {
-        //                byte[] bytes = System.IO.File.ReadAllBytes(parametros.RutaTerminos);
-        //                string nombre = Constantes.ArchivoTerminosYCondiciones;
-        //                File.WriteAllBytes(System.IO.Path.Combine(ruta_almacenamiento, nombre), bytes);
+        //                if (item.Imagen != null)
+        //                {
+        //                    byte[] array = (byte[])(item.Imagen).ToArray();
 
-        //                retorno.RutaTerminos = string.Format("{0}/{1}", Cl_Dms.ObtenerUrl(rutaWS, nit, compania, empresa, Cl_Dms.DmsTipo.Login), nombre);
-        //            }
-        //            //Almacena el documento de términos adicionales
-        //            if (!string.IsNullOrWhiteSpace(parametros.RutaOtros))
-        //            {
-        //                byte[] bytes = System.IO.File.ReadAllBytes(parametros.RutaOtros);
-        //                string nombre = Constantes.ArchivoTerminosAdicionales;
-        //                File.WriteAllBytes(System.IO.Path.Combine(ruta_almacenamiento, nombre), bytes);
+        //                    almacenamiento = img.GuardarRutaEspecifica(array, item.Descripcion, ruta_almacenamiento, ImageFormat.Png);
 
-        //                retorno.RutaOtros = string.Format("{0}/{1}", Cl_Dms.ObtenerUrl(rutaWS, nit, compania, empresa, Cl_Dms.DmsTipo.Login), nombre);
-        //            }
-        //            //Almacena el manual de usuario del cliente.
-        //            if (!string.IsNullOrWhiteSpace(parametros.RutaManual))
-        //            {
-        //                byte[] bytes = System.IO.File.ReadAllBytes(parametros.RutaManual);
-        //                string nombre = Constantes.ArchivoManualUsuario;
-        //                File.WriteAllBytes(System.IO.Path.Combine(ruta_almacenamiento, nombre), bytes);
-
-        //                retorno.RutaManual = string.Format("{0}/{1}", Cl_Dms.ObtenerUrl(rutaWS, nit, compania, empresa, Cl_Dms.DmsTipo.Login), nombre);
+        //                    if (almacenamiento)
+        //                    {
+        //                        string url_imagen = (string.Format("{0}/{1}.{2}", LibreriaGlobalHGInet.Dms.ObtenerUrl(rutaWS, nit, this.CodigoCompania, this.CodigoEmpresa, LibreriaGlobalHGInet.Dms.DmsTipo.Login), item.Descripcion, ImageFormat.Png));
+        //                        img_retorno.Add(url_imagen);
+        //                    }
+        //                }
         //            }
 
-        //            return retorno;
+        //            retorno.Imagenes = img_retorno;
         //        }
-        //        catch (Exception excepcion)
+
+        //        //Retorna la url del logo de autenticación
+        //        if (parametros.Logo != null)
         //        {
-        //            throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+        //            byte[] logo_array = (byte[])(parametros.Logo).ToArray();
+        //            almacenamiento = img.GuardarRutaEspecifica(logo_array, "logo", ruta_almacenamiento, ImageFormat.Png);
+        //            retorno.UrlLogo = string.Format("{0}/{1}.{2}", LibreriaGlobalHGInet.Dms.ObtenerUrl(rutaWS, nit, this.CodigoCompania, this.CodigoEmpresa, LibreriaGlobalHGInet.Dms.DmsTipo.Login), "logo", ImageFormat.Png);
+        //        }*/
+        //        //Almacena el documento de términos y condiciones.
+        //        if (!string.IsNullOrWhiteSpace(parametros.RutaTerminos))
+        //        {
+        //            byte[] bytes = System.IO.File.ReadAllBytes(parametros.RutaTerminos);
+        //            string nombre = Constantes.ArchivoTerminosYCondiciones;
+        //            File.WriteAllBytes(System.IO.Path.Combine(ruta_almacenamiento, nombre), bytes);
+
+        //            retorno.RutaTerminos = string.Format("{0}/{1}", Cl_Dms.ObtenerUrl(rutaWS, nit, compania, empresa, Cl_Dms.DmsTipo.Login), nombre);
         //        }
+        //        //Almacena el documento de términos adicionales
+        //        if (!string.IsNullOrWhiteSpace(parametros.RutaOtros))
+        //        {
+        //            byte[] bytes = System.IO.File.ReadAllBytes(parametros.RutaOtros);
+        //            string nombre = Constantes.ArchivoTerminosAdicionales;
+        //            File.WriteAllBytes(System.IO.Path.Combine(ruta_almacenamiento, nombre), bytes);
+
+        //            retorno.RutaOtros = string.Format("{0}/{1}", Cl_Dms.ObtenerUrl(rutaWS, nit, compania, empresa, Cl_Dms.DmsTipo.Login), nombre);
+        //        }
+        //        //Almacena el manual de usuario del cliente.
+        //        if (!string.IsNullOrWhiteSpace(parametros.RutaManual))
+        //        {
+        //            byte[] bytes = System.IO.File.ReadAllBytes(parametros.RutaManual);
+        //            string nombre = Constantes.ArchivoManualUsuario;
+        //            File.WriteAllBytes(System.IO.Path.Combine(ruta_almacenamiento, nombre), bytes);
+
+        //            retorno.RutaManual = string.Format("{0}/{1}", Cl_Dms.ObtenerUrl(rutaWS, nit, compania, empresa, Cl_Dms.DmsTipo.Login), nombre);
+        //        }
+
+        //        return retorno;
         //    }
-
+        //    catch (Exception excepcion)
+        //    {
+        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+        //    }
+        //}
 
         #endregion
 

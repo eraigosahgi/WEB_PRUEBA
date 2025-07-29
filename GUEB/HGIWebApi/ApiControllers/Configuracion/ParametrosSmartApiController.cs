@@ -4,6 +4,7 @@ using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using LibreriaGlobalHGInet.Parametros;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,41 +16,36 @@ namespace HGIWebApi.ApiControllers.Configuracion
 {
     public class ParametrosSmartApiController : ApiController
     {
-        private List<string> CodigoOpcionWS = new List<string>() { };
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.SmartSeguimientoGps };
 
         #region Servicios Web
-        //[AllowAnonymous]
-        //[HttpGet]
-        //[Route("Api/ParametrosSmart/Obtener")]
-        //public HttpResponseMessage Obtener(short empresa, string compania, string rutaWS, string nit, int id_aplicativo)
-        //{
-        //    try
-        //    {
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("Api/ParametrosSmart/Obtener")]
+        public HttpResponseMessage Obtener(short empresa, string compania, string rutaWS, string nit, int id_aplicativo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, false, Crud.Consultar, User);
 
-        //        ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+                //if (id_aplicativo != AplicativoEnum.HGInetSmart.GetHashCode() && id_aplicativo != AplicativoEnum.HGInetMovil.GetHashCode())
+                //    parametros_bd.IdAplicativo = id_aplicativo;
+                //else
+                //    parametros_bd.IdAplicativo = Parametro.id_aplicativo;
 
-        //        //auth.App_Parametros.CodigoCia = compania;
-        //        //auth.App_Parametros.UsuarioCodigoEmpresa = empresa;
+                Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(auth);
+                ParametrosSmart parametros = ctrl_Empresas.ObtenerParametros(rutaWS, nit);
 
-        //        //if (id_aplicativo != CodigosAplicativo.HGInetSmart.GetHashCode() && id_aplicativo != CodigosAplicativo.HGInetMovil.GetHashCode())
-        //        //    auth.App_Codigo = id_aplicativo;
-        //        //else
-        //        //    auth.IdAplicativo = id_aplicativo;
+                return Request.CreateResponse(HttpStatusCode.OK, parametros);
 
-        //        Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(auth);
+            }
 
-        //        ParametrosSmart parametros = ctrl_Empresas.ObtenerParametros(empresa, compania, rutaWS, nit, id_aplicativo);
-
-        //        return Request.CreateResponse(HttpStatusCode.OK, parametros);
-
-        //    }
-
-        //    catch (Exception excepcion)
-        //    {
-        //        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
-        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
-        //    }
-        //}
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
 
         #endregion
     }

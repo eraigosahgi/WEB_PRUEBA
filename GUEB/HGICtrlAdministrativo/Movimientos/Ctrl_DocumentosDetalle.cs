@@ -1453,6 +1453,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 List<TblTransacciones> lista_transacciones = new List<TblTransacciones>();
                 Ctrl_Transacciones clase_transaccion = new Ctrl_Transacciones(autenticacion);
                 Ctrl_Documentos clase_documento = new Ctrl_Documentos(autenticacion);
+                ObjVariablesGlobales obj_var_globales = new ObjVariablesGlobales();
 
                 TblTransacciones transaccion_documento = clase_transaccion.ConsultarTransaccion(detalles_documentos.FirstOrDefault().Empresa, detalles_documentos.FirstOrDefault().Transaccion);
 
@@ -1533,7 +1534,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 foreach (var item in lista_documentos)
                 {
                     TblTransacciones transaccion_item = lista_transacciones.Where(x => x.IntIdTransaccion.Equals(item.IntTransaccion)).FirstOrDefault();
-
+                    
                     if (transaccion_item != null)
                         clase_documento.ProcesoDocumento(item, true, 0, transaccion_item);
                 }
@@ -1786,9 +1787,8 @@ namespace HGICtrlAdministrativo.Movimientos
                             //valida si el documento ya se encuentra sincronizado a la dian.
                             clase_documento.ValidarEstadoDian(datos_documento.IntTransaccion, datos_documento.IntDocumento, datos_documento.IntAno, datos_documento.IntPeriodo);
                         }
-
-                        var flag_datos = obj;
-                        //this.Delete(obj);
+                                               
+                        this.Delete(obj);
 
                         respuesta = true;
                     }

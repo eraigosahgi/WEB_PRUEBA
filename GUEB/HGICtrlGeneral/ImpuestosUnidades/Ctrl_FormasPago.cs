@@ -392,7 +392,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                                    && (documento.IntTipoRecibo.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
                                    && (documento.IntRecibo == numero_documento)
                                    && (documento.IntRegistro == serie || registro.Equals("*"))
-                                   select documento).Distinct();
+                                   select documento).Distinct().ToList(); ;
 
                 if (_forma_pago.Any())
                 {

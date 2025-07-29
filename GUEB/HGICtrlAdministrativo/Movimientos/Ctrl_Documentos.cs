@@ -5799,6 +5799,10 @@ namespace HGICtrlAdministrativo.Movimientos
         {
             try
             {
+                ObjVariablesGlobales obj_var_globales = new ObjVariablesGlobales();
+                obj_var_globales.RutaDocumentos = obj_var_globales.RutaDocumentos;
+                var datos_flag = obj_var_globales.RutaDocumentos;
+
                 // Obtiene transacción
                 Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
                 short tipoTransaccion = 1;
@@ -5813,7 +5817,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 // Configuración adicional
                 HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(
-                    HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos,
+                    datos_flag,
                     autenticacion.Empresa_Identificacion,
                     autenticacion.Codigo_Cia,
                     autenticacion.App_Parametros.UsuarioCodigoEmpresa,
@@ -5824,12 +5828,26 @@ namespace HGICtrlAdministrativo.Movimientos
                 var transaccion_conexion = MapByReflection<TblTransacciones, ConexionDatosHGInet.TblTransacciones>(tbl_transaccion);
 
                 // Invoca el método de envío
-                ObjVariablesGlobales obj_variables_globales = null;
+                obj_var_globales.EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                obj_var_globales.IdAplicativo = autenticacion.App_Codigo;
+                obj_var_globales.IdEdicion = autenticacion.App_Edicion_Codigo;
+                obj_var_globales.AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                obj_var_globales.PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+                obj_var_globales.MesActual = DateTime.Now.Month;
+                obj_var_globales.NombreAplicacion = Cl_Version.ObtenerNombreAplicacion(Convert.ToInt32(autenticacion.App_Codigo));
+                obj_var_globales.BaseDatosSql = autenticacion.BD_Nombre;
+                obj_var_globales.servidor_sql = autenticacion.BD_Servidor;
+                obj_var_globales.base_datos = autenticacion.BD_Nombre;
+                obj_var_globales.usuario_bd = autenticacion.BD_Usuario;
+                obj_var_globales.clave_bd = autenticacion.BD_Clave;
+                obj_var_globales.RutaDocumentos = HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos;
+
+
                 Cl_FuncionesGenerales.EnviarMailDocumento(
                     documento_conexion,
                     transaccion_conexion,
                     correo_destino,
-                    ref obj_variables_globales);
+                    ref obj_var_globales);
 
                 return correo_destino;
             }
@@ -6124,12 +6142,12 @@ namespace HGICtrlAdministrativo.Movimientos
             {
                 // establecer conexión
                 // Cl_Conexion.Establecer(this.IdAplicativo, this.Conexion.EmpresaNit, this.CodigoEmpresa, documento.IntAno, documento.IntPeriodo, this.Usuario, this.Conexion.EmpresaServidor, this.Conexion.EmpresaBaseDatos, this.Conexion.UsuarioBaseDatos, this.Conexion.ClaveBaseDatos, this.Conexion.ModoAutenticacion.ToString());
-
+                ObjVariablesGlobales obj_var_globales = new ObjVariablesGlobales();
                 // valida si la transacción es nula y la obtiene
                 if (transaccion == null)
                 {
                     // obtiene la información de la transacción
-                    ObjVariablesGlobales obj_var_globales = null;
+            
                     DataTable Transacciones = Cl_FuncionesBD.GetTabla("TblTransacciones", documento.IntTransaccion, 0, ref obj_var_globales);
 
                     // convierte el DataTable al objeto
@@ -6141,6 +6159,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 if (envia_email == 1 && transaccion.IntEmailAuto == 1)
                     envio_email_doc = true;
+     
+                var datos_flag = obj_var_globales.RutaDocumentos;
 
                 HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos, autenticacion.Empresa_Identificacion, autenticacion.Codigo_Cia, autenticacion.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Documento, true);
                 HGICtrlGeneral.Cl_VariablesGlobales.MostrarBarraEstado = false;
@@ -6209,8 +6229,22 @@ namespace HGICtrlAdministrativo.Movimientos
                 // establecer conexión
                 //Cl_Conexion.Establecer(this.IdAplicativo, this.Conexion.EmpresaNit, this.CodigoEmpresa, anyo, periodo, this.Usuario, this.Conexion.EmpresaServidor, this.Conexion.EmpresaBaseDatos, this.Conexion.UsuarioBaseDatos, this.Conexion.ClaveBaseDatos, this.Conexion.ModoAutenticacion.ToString());
 
-                ObjVariablesGlobales obj_variables_globales = null;
-                if (Cl_FuncionesBD.ValidaModificarDocumento(codigo_transaccion, numero_documento, ref obj_variables_globales) == false)
+                ObjVariablesGlobales obj_var_globales = new ObjVariablesGlobales();
+
+                obj_var_globales.EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                obj_var_globales.IdAplicativo = autenticacion.App_Codigo;
+                obj_var_globales.IdEdicion = autenticacion.App_Edicion_Codigo;
+                obj_var_globales.AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                obj_var_globales.PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+                obj_var_globales.MesActual = DateTime.Now.Month;
+                obj_var_globales.NombreAplicacion = Cl_Version.ObtenerNombreAplicacion(Convert.ToInt32(autenticacion.App_Codigo));
+                obj_var_globales.BaseDatosSql = autenticacion.BD_Nombre;
+                obj_var_globales.servidor_sql = autenticacion.BD_Servidor;
+                obj_var_globales.base_datos = autenticacion.BD_Nombre;
+                obj_var_globales.usuario_bd = autenticacion.BD_Usuario;
+                obj_var_globales.clave_bd = autenticacion.BD_Clave;
+
+                if (Cl_FuncionesBD.ValidaModificarDocumento(codigo_transaccion, numero_documento, ref obj_var_globales) == false)
                 {
                     throw new ApplicationException(string.Format("El documento {0}  de la transacción {1}, se encuentra sincronizado a la Dian", numero_documento, codigo_transaccion));
                 }
