@@ -796,7 +796,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     // Botón Grabar
     $("#BtnGrabarDocumentosPago").dxButton({
         icon: "save",
-        text: "Grabar",
+        text: "Guardar",
         type: "success",
         tabIndex: 20004,
         disabled: true,
