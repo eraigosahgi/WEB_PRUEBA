@@ -773,11 +773,11 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
                         OpcionesUsuario = [];
                         ValidacionHP = false;
 
-                        Permisos_Storage = [];
-                        AlmacenPermisos = new DevExpress.data.ArrayStore({
-                            key: "Codigo",
-                            data: Permisos_Storage
-                        });
+                        //Permisos_Storage = [];
+                        //AlmacenPermisos = new DevExpress.data.ArrayStore({
+                        //    key: "Codigo",
+                        //    data: Permisos_Storage
+                        //});
                     });
                 });
             }

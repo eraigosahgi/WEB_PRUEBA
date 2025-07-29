@@ -777,11 +777,11 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
                         OpcionesPerfil = [];
                         ValidacionHP = false;
 
-                        PermisosPerfil_Storage = [];
-                        AlmacenPermisosPerfil = new DevExpress.data.ArrayStore({
-                            key: "Codigo",
-                            data: PermisosPerfil_Storage
-                        });
+                        //PermisosPerfil_Storage = [];
+                        //AlmacenPermisosPerfil = new DevExpress.data.ArrayStore({
+                        //    key: "Codigo",
+                        //    data: PermisosPerfil_Storage
+                        //});
                     });
                 });
             }
