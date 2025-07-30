@@ -499,7 +499,7 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
-        [JwtAuthentication]
+       /* [JwtAuthentication]
         [HttpPut]
         [Route("Api/Oportunidades/Actualizar")]
         public HttpResponseMessage Actualizar(List<Oportunidades> oportunidades)
@@ -524,7 +524,7 @@ namespace HGIWebApi.ApiControllers
                 Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.actualizacion);
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
-        }
+        }*/
 
         [JwtAuthentication]
         [HttpPut]
