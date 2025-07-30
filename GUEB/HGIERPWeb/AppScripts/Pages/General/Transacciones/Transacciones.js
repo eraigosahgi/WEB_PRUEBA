@@ -5118,7 +5118,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_Porcentaje").dxNumberBox({
         label: "Porcentaje",
-        format: "#,##0.##%",
+        min: 0,
+        max: 1,
+        step: 0.01,
+        format: {
+            type: "percent",
+            precision: ptro_gen_porcentaje_decimales,
+        },
         tabIndex: 1018,
         onValueChanged: function (data) {
             Datos_porcentaje = data.value;
