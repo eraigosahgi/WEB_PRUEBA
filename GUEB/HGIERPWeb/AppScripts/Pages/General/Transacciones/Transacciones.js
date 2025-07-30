@@ -3533,7 +3533,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     $("#TxtTransaccion_Doc_IngresoTicket").dxCheckBox({
-        text: '**Ingreso Ticket**',
+        text: 'Ingreso Ticket',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
