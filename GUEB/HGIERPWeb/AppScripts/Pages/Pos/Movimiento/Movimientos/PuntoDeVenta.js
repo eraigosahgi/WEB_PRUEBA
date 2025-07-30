@@ -9620,6 +9620,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             },
         });
 
+        //Botón Anticipos
+        $("#PuntoDeVenta_ModalPagoDocumento_BtnAnticipos").dxButton({
+            icon: "money",
+            text: "Anticipos",
+            type: "normal",
+            onClick: function (e) {
+                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+                PuntoDeVenta_ConsultarAnticipos();
+            },
+        });
+
         //Botón Aceptar
         $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({
             icon: "check",
@@ -9636,20 +9647,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             text: "Cancelar",
             type: "danger",
             onClick: function (e) {
-                valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
 
                 if (configuracion_transaccion_puntoventa.transaccion_maneja_puntos != 0) {
                     ConsultarPuntosPuntoVenta()
                 }
 
-                // Validar si la factura fue pagada totalmente
-                if (valor_cambio < 0) {
-                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
-                } else {
-                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
-                    // Cerrar ventana de Pagos
-                    cerrarModal('PuntoDeVenta_ModalPagoDocumento');
-                }
+                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
+                // Cerrar ventana de Pagos
+                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+
 
             },
         });
@@ -9737,6 +9743,218 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 abrirModalNew("PuntoDeVenta_ModalPagoDocumento");
             },
         });
+    }
+
+    //Grid Anticipos
+    function PuntoDeVenta_ConsultarAnticipos() {
+        abrirModalNew("PuntoDeVenta_modal_anticipos");
+
+        SrvDocumentos.ObtenerAnticipos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Tercero).then(function (datos) {
+            $('#PuntoDeVenta_GridAnticipos').dxDataGrid({
+                dataSource: new DevExpress.data.DataSource({
+                    store: new DevExpress.data.ArrayStore({
+                        data: datos,
+                        key: 'Guid'
+                    })
+                }),
+                keyExpr: 'Guid',
+                showBorders: true,
+                showRowLines: true,
+                focusedRowEnabled: false,
+                selection: {
+                    mode: "multiple",
+                },
+                paging: {
+                    pageSize: 1000,
+                },
+                pager: {
+                    visible: false,
+                },
+                filterRow: {
+                    visible: false,
+                },
+                editing: {
+                    mode: 'cell',
+                    allowUpdating: true,
+                    allowAdding: false,
+                    allowDeleting: false
+                },
+                onSelectionChanged(e) {
+                    e.component.refresh(true);
+                },
+                onRowDblClick: function (e) {
+                    const rowData = e.data;
+                    const gridInstance = e.component;
+
+                    rowData.Aplicar = rowData.Valor * -1;
+
+                    gridInstance.getDataSource().store().update(rowData.Guid, rowData)
+                        .then(() => {
+                            gridInstance.refresh();
+                        });
+                },
+                columns: [
+                    {
+                        dataField: 'Tr',
+                        caption: 'Transacción',
+                        allowEditing: false
+                    },
+                    {
+                        dataField: 'Des',
+                        caption: 'Descripcion',
+                        allowEditing: false
+                    },
+                    {
+                        dataField: 'Doc',
+                        caption: 'Documento',
+                        allowEditing: false
+                    },
+                    {
+                        dataField: 'Valor',
+                        caption: 'Valor',
+                        format: 'currency',
+                        allowEditing: false,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales,
+                        },
+                        editorOptions: {
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_valor_decimales,
+                            }
+                        },
+                    },
+                    {
+                        dataField: 'Aplicar',
+                        caption: 'Aplicar',
+                        format: 'currency',
+                        allowEditing: true,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales,
+                        },
+                        editorOptions: {
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_valor_decimales,
+                            }
+                        },
+                        validationRules: [
+                            {
+                                type: 'custom',
+                                reevaluate: true,
+                                validationCallback: function (e) {
+                                    const aplicar = e.value || 0;
+                                    const valor = e.data.Valor || 0;
+                                    const max = valor * -1;
+
+                                    if (aplicar < 0) {
+                                        return false;
+                                    }
+
+                                    if (aplicar > max) {
+                                        return false;
+                                    }
+
+                                    return true;
+                                },
+                                message: 'La aplicación del anticipo no puede ser menor a cero o mayor al valor.'
+                            }
+                        ]
+                    }],
+                summary: {
+                    totalItems: [
+                        {
+                            column: 'Valor',
+                            summaryType: 'sum',
+                            displayFormat: "{0}",
+                            customizeText: function (data) {
+                                return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+                            }
+                        },
+                        {
+                            name: 'customAplicar',
+                            showInColumn: 'Aplicar',
+                            summaryType: 'custom',
+                            displayFormat: "{0}",
+                            customizeText: function (data) {
+                                return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+                            }
+                        }
+                    ],
+                    calculateCustomSummary(options) {
+                        if (options.name === 'customAplicar') {
+                            if (options.summaryProcess === 'start') {
+                                options.totalValue = 0;
+                            }
+                            if (options.summaryProcess === 'calculate') {
+                                if (options.component.isRowSelected(options.value.Guid)) {
+                                    options.totalValue += options.value.Aplicar;
+                                }
+                            }
+                        }
+                    },
+                },
+
+            });
+
+            //Botón Aceptar Anticipo
+            $("#PuntoDeVenta_BtnAceptar_Anticipo").dxButton({
+                icon: "check",
+                text: "Aceptar",
+                type: "success",
+                onClick: function (e) {
+                    var gridInstance = $('#PuntoDeVenta_GridAnticipos').dxDataGrid('instance');
+                    const datosSeleccionados = gridInstance.getSelectedRowsData();
+
+                    var data_pago = [];
+
+                    for (var a = 0; a < datosSeleccionados.length; a++) {
+                        if (datosSeleccionados[a].Aplicar > 0) {
+                            var pago = {
+                                IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
+                                IntDocumento: txt_hgi_PuntoDeVenta_Documento,
+                                StrDocref: datosSeleccionados[a].Doc,
+                                StrTransref: datosSeleccionados[a].Tr,
+                                IntValor: datosSeleccionados[a].Aplicar,
+                            }
+                            data_pago.push(pago);
+                        }
+                    }
+
+                    if (data_pago.length > 0) {
+                        SrvDocumentos.InsertarAnticipos(data_pago).then(function (data) {
+                            ConsultarGridCapturaPagosPOS();
+                            ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
+                            ConsultarDocumentosPagoPos(data);
+                            cerrarModal('PuntoDeVenta_modal_anticipos');
+                            abrirModalNew("PuntoDeVenta_ModalPagoDocumento");
+
+                        }).catch(function (error) {
+                            cerrarModal('PuntoDeVenta_modal_anticipos');
+                            abrirModalNew("PuntoDeVenta_ModalPagoDocumento");
+                        })
+                    } else {
+                        cerrarModal('PuntoDeVenta_modal_anticipos');
+                        abrirModalNew("PuntoDeVenta_ModalPagoDocumento");
+                    }
+                },
+            });
+
+            //Botón Cancelar Anticipo
+            $("#PuntoDeVenta_BtnCancelar_Anticipo").dxButton({
+                icon: "close",
+                text: "Cancelar",
+                type: "danger",
+                onClick: function (e) {
+                    cerrarModal('PuntoDeVenta_modal_anticipos');
+                    abrirModalNew("PuntoDeVenta_ModalPagoDocumento");
+                },
+            });
+        });
+
+
     }
 
     function PuntoDeVenta_pago_pendiente_Por_Actualizar() {
