@@ -1318,6 +1318,29 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Documentos/ConsultarAnticiposTercero")]
+		public HttpResponseMessage ConsultarCarteraTercero(string codigo_transaccion, string codigo_tercero)
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+				Ctrl_DocumentosPago docPago = new Ctrl_DocumentosPago(auth);
+
+
+				var datos = docPago.ConsultarResumenCarteraPago(auth, codigo_transaccion, codigo_tercero);
+
+				return Request.CreateResponse(HttpStatusCode.OK, datos);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 		#endregion Consulta
 
 		#region Insertar
