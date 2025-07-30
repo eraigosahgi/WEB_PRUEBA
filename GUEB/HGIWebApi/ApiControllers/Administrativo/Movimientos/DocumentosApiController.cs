@@ -1536,6 +1536,40 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+		
+		/// <summary>
+		/// Agrega múltiples pagos al documento
+		/// </summary>
+		/// <param name="lista_pagos"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/DocumentosPago/InsertarPagosAnticipo")]
+		public HttpResponseMessage InsertarPagosAnticipo(List<TblDocumentosPago> lista_pagos, bool valida_permiso = true)
+		{
+			try
+			{
+				// Actualizar permiso de la aplicación
+				ActualizarPermisoAplicacion();
+
+				// Obtener datos de autenticación
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Insertar, User);
+
+				// Instanciar el controlador de lógica
+				Ctrl_DocumentosPago _pagos = new Ctrl_DocumentosPago(auth);
+
+				// Acá le pasás la lista completa al método que se encarga de procesarla
+				var resultado = _pagos.InsertarPagosAnticipos(lista_pagos, auth);
+
+				// Devolver el resultado de ese proceso
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 		#endregion Insertar
 
 		#region Actualizar

@@ -335,6 +335,50 @@ namespace HGICtrlAdministrativo.Movimientos
 
 		}
 
+		public List<TblDocumentosPago> InsertarPagosAnticipos(List<TblDocumentosPago> lista_pagos, ModeloAutenticacion auth)
+		{
+			Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
+
+			var registrosInsertados = new List<TblDocumentosPago>();
+			var Tr = new Ctrl_Transacciones(autenticacion);
+
+			foreach (var pago in lista_pagos)
+			{
+				try
+				{
+					TblTransacciones Transaccion = Tr.Consultar(pago.IntTransaccion);
+
+					var nuevoPago = new TblDocumentosPago
+					{
+						IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+						IntTransaccion = pago.IntTransaccion,
+						IntDocumento = pago.IntDocumento,
+						IntForPago = Convert.ToInt16(Transaccion.StrFPAnticiposDef),
+						StrDocref = pago.StrDocref,
+						StrTransref = pago.StrTransref,
+						StrBanco = "0",
+						IntValor = pago.IntValor,
+						IdRegistro = ConsultarDocPagoConsecutivo(pago.IntTransaccion, pago.IntDocumento) + 1
+
+					};
+
+					var insertado = this.Add(nuevoPago);
+
+					registrosInsertados.Add(insertado);
+				}
+				catch (Exception ex)
+				{
+					throw ex;
+				}
+			}
+
+			return registrosInsertados;
+		}
+
+		private bool CrearPago(ModeloAutenticacion auth)
+		{
+			return true;
+		}
 		#endregion Insertar
 
 		#region Consultar
@@ -1512,6 +1556,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			var resultado = datos.Select(x => new
 			{
+				Guid = Guid.NewGuid(),
 				x.Tr,
 				x.Des,
 				x.Doc,
