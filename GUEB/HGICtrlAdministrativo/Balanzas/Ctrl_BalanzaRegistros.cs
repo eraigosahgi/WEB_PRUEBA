@@ -16,7 +16,6 @@ using HGICtrlGeneral.Localizacion;
 using HGICtrlAdministrativo.Movimientos;
 using System.Data.Entity;
 using System.Runtime.Remoting.Contexts;
-using FworkHgi;
 using System.Configuration;
 using System.Drawing.Text;
 
@@ -228,7 +227,7 @@ namespace HGICtrlAdministrativo.BalanzaRegistros
                                   .AsNoTracking()
                                   .FirstOrDefault(p => p.StrIdProducto == codProducto.ToString());
 
-                if (producto is null)
+                if (producto == null)
                 {
                     throw new ApplicationException($"El producto con el código {codProducto} no existe.");
                 }
