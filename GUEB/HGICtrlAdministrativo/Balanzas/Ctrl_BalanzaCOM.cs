@@ -115,6 +115,10 @@ namespace HGICtrlAdministrativo.BalanzaCOM
                     peso = datos.IntPeso;
                     Eliminar(datos);
                 }
+                else
+                {
+                    return -1;
+                }
 
                 return peso;
             }
