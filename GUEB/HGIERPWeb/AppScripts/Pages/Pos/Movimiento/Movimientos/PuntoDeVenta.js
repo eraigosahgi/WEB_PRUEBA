@@ -9779,8 +9779,34 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     allowAdding: false,
                     allowDeleting: false
                 },
+                onEditorPreparing: function (e) {
+                    if (e.parentType === "dataRow" && e.dataField === "Aplicar") {
+                        const grid = e.component;
+                        const isSelected = grid.isRowSelected(e.row.data.Guid);
+
+                        if (!isSelected) {
+                            e.editorOptions.readOnly = true;
+                        }
+                    }
+                },
                 onSelectionChanged(e) {
-                    e.component.refresh(true);
+                    const grid = e.component;
+
+                    e.currentSelectedRowKeys.forEach(guid => {
+                        const row = grid.getDataSource().items().find(x => x.Guid === guid);
+                        if (row) {
+                            row.Aplicar = row.Valor * -1;
+                        }
+                    });
+
+                    e.currentDeselectedRowKeys.forEach(guid => {
+                        const row = grid.getDataSource().items().find(x => x.Guid === guid);
+                        if (row) {
+                            row.Aplicar = 0;
+                        }
+                    });
+
+                    grid.refresh();
                 },
                 onRowDblClick: function (e) {
                     const rowData = e.data;
