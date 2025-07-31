@@ -14,6 +14,8 @@ using HGIData.HGIServiciosWeb;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades.Recursos;
 using HGICtrlGeneral.ImpuestosUnidades;
+using FworkHgi;
+using System.Configuration;
 
 namespace HGICtrlAdministrativo
 {
@@ -160,6 +162,27 @@ namespace HGICtrlAdministrativo
         #endregion
 
         #region Consultar
+
+        /// <summary>
+        /// Obtiene la cantidad por presentacion del producto por el id y la unidad de medida.
+        /// </summary>
+        /// <param name="producto"></param>
+        /// <param name="unidad"></param>
+        /// <returns></returns>
+        public decimal GetPresentacionCantidad(string producto, string unidad)
+        {
+            try
+            {
+                return context.TblPresentacion.Where(p => p.StrProducto == producto && p.StrUnidad == unidad)
+                            .Select(p => (decimal?)p.IntCantidad)
+                            .FirstOrDefault() ?? 1m;
+            }
+            catch (Exception)
+            {
+                return 1;
+            }
+        }
+
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
@@ -265,13 +288,13 @@ namespace HGICtrlAdministrativo
                 short.TryParse(producto_movil, out movil);
 
                 var datos_presentaciones = (from presentacion in context.TblPresentacion
-                                      join producto in context.TblProductos on presentacion.StrProducto equals producto.StrIdProducto
-                                      where (producto.StrIdProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
-                                      && (producto.IntVigente == id_estado || estado.Equals("*"))
-                                      && (producto.IntHabilitarProd == ecommerce || producto_ecommerce.Equals("*"))
-                                      && (producto.IntKardex == id_kardex || kardex.Equals("*"))
-                                      && (producto.IntMovil == movil || producto_movil.Equals("*"))
-                                      select presentacion).ToList();
+                                            join producto in context.TblProductos on presentacion.StrProducto equals producto.StrIdProducto
+                                            where (producto.StrIdProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                            && (producto.IntVigente == id_estado || estado.Equals("*"))
+                                            && (producto.IntHabilitarProd == ecommerce || producto_ecommerce.Equals("*"))
+                                            && (producto.IntKardex == id_kardex || kardex.Equals("*"))
+                                            && (producto.IntMovil == movil || producto_movil.Equals("*"))
+                                            select presentacion).ToList();
 
                 return datos_presentaciones;
             }
@@ -305,7 +328,7 @@ namespace HGICtrlAdministrativo
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Agrega la lista a la base de datos.
@@ -403,13 +426,13 @@ namespace HGICtrlAdministrativo
                     }
 
                     //Producto
-                    Ctrl_Productos producto_bd = new Ctrl_Productos(autenticacion);                   
+                    Ctrl_Productos producto_bd = new Ctrl_Productos(autenticacion);
                     TblProductos tbl_linea = producto_bd.Consultar(datos.Producto);
                     if (tbl_linea == null)
                         throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el Producto", datos.Producto));
-                    
+
                     //Unidad
-                    Ctrl_Unidades unidad_bd = new Ctrl_Unidades(autenticacion);                   
+                    Ctrl_Unidades unidad_bd = new Ctrl_Unidades(autenticacion);
                     TblUnidades tbl_unidad = unidad_bd.Consultar(datos.Unidad);
                     if (tbl_unidad == null)
                         throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la Unidad", datos.Unidad));

@@ -16,6 +16,9 @@ using HGICtrlGeneral.Localizacion;
 using HGICtrlAdministrativo.Movimientos;
 using System.Data.Entity;
 using System.Runtime.Remoting.Contexts;
+using FworkHgi;
+using System.Configuration;
+using System.Drawing.Text;
 
 namespace HGICtrlAdministrativo.BalanzaRegistros
 {
@@ -52,6 +55,18 @@ namespace HGICtrlAdministrativo.BalanzaRegistros
             return objeto_retorno;
         }
 
+        /// <summary>
+        /// Inserta los detalles de un ticket de balanza en el documento ERP.
+        /// </summary>
+        /// <param name="codigoEanDoc"></param>
+        /// <param name="bodega"></param>
+        /// <param name="transaccion"></param>
+        /// <param name="documento"></param>
+        /// <param name="tercero"></param>
+        /// <param name="vinculado"></param>
+        /// <param name="porcDescDoc"></param>
+        /// <param name="usuario"></param>
+        /// <returns></returns>
         public string InsertarDetalleBalanzaProceso(string codigoEanDoc, string bodega, string transaccion, int documento, string tercero, string vinculado, decimal porcDescDoc, string usuario)
         {
 
@@ -97,8 +112,8 @@ namespace HGICtrlAdministrativo.BalanzaRegistros
                     from r in context.TblBalanzaRegistros
                     join p in context.TblProductos
                          on r.StrProducto equals p.StrIdProducto into pj
-                    from p in pj.DefaultIfEmpty()               
-                    where p != null                             
+                    from p in pj.DefaultIfEmpty()
+                    where p != null
                        && r.IntBodega == bodega
                        && r.StrEANDoc == codigoEanDoc
                        && DbFunctions.TruncateTime(r.DatFecha) == hoy.Date
@@ -128,8 +143,6 @@ namespace HGICtrlAdministrativo.BalanzaRegistros
                     if (datos == null)
                     {
                         mensaje += ($"  \n\n Vendedor no existe. Verifique.\n\nRegistro: {linea}\nVendedor: {it.Vendedor}\nProducto: {it.Producto}");
-                        // Asignamos los valores del registro de balanza
-                        idsSeguridadAFacturar.Add(it.IdSeguridad);
                     }
                     else
                     {
@@ -185,6 +198,93 @@ namespace HGICtrlAdministrativo.BalanzaRegistros
                 throw ex;
             }
         }
+
+
+
+
+        /// <summary>
+        /// Lee el código de barra del ticket, calcula cantidades / descuentos
+        /// y crea el renglón en DetalleDocumentos.
+        /// </summary>
+        public string LeerTicket(string codigo, string transaccion, int documento, string bodega, string tercero, string dependencia, decimal descuentoDoc)
+        {
+            try
+            {
+
+                var hoy = DateTime.Today;
+
+                Cl_FuncionesBDErp _ctrl_bd = new Cl_FuncionesBDErp(autenticacion);
+
+                // -----------------------------------------------------------------
+                // 1. Parseo del código de barras: 5 dígitos de producto y 5 de peso
+                // -----------------------------------------------------------------
+                int codProducto = int.Parse(codigo.Substring(2, 5));   // Mid(3,5)
+                int pesoProducto = int.Parse(codigo.Substring(7, 5));   // Mid(8,5)
+
+                // -----------------------------------------------------------------
+                // 2. Producto
+                // -----------------------------------------------------------------
+                var producto = context.TblProductos
+                                  .AsNoTracking()
+                                  .FirstOrDefault(p => p.StrIdProducto == codProducto.ToString());
+
+                if (producto is null)
+                {
+                    throw new ApplicationException($"El producto con el código {codProducto} no existe.");
+                }
+
+                // -----------------------------------------------------------------
+                // 3. ¿La unidad se expresa en kilos? (IntDivideLecturaTicket = 1)
+                // -----------------------------------------------------------------
+                bool manejaKilos = context.TblUnidades
+                                      .Where(u => u.StrIdUnidad == producto.StrUnidad)
+                                      .Select(u => u.IntDivideLecturaTicket == 1)
+                                      .FirstOrDefault();
+
+                decimal cantidad = manejaKilos
+                                  ? pesoProducto / 1000   // gramos → kilos
+                                  : pesoProducto;
+
+                // -----------------------------------------------------------------
+                // 4. Precio, descuento y existencias
+                // -----------------------------------------------------------------
+                decimal precio = _ctrl_bd.GetProductoPrecio(bodega, "", codProducto.ToString(), 0, DateTime.Now, "0");
+
+                decimal descuento = _ctrl_bd.GetPorcentajeDescuentoAplicar(tercero, dependencia, codProducto.ToString(), transaccion, descuentoDoc, 0, bodega);
+
+                Ctrl_ProductosPresentacion _ctrlpresentacion = new Ctrl_ProductosPresentacion(autenticacion);
+                decimal cantidadInv = cantidad == 0 ? 0 : cantidad * _ctrlpresentacion.GetPresentacionCantidad(codProducto.ToString(), producto.StrUnidad);
+
+
+                TblDetalleDocumentos det = new TblDetalleDocumentos();
+                det.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                det.IntTransaccion = transaccion;
+                det.IntDocumento = documento;
+                det.StrProducto = codProducto.ToString();
+                //det.StrUnidad = it.Unidad;
+                det.IntBodega = bodega;
+                det.IntCantidadDoc = cantidad;
+                det.IntCantidad = cantidad;
+                det.IntValorUnitario = precio;
+                det.DatFecha1 = hoy;
+                det.DatFecha2 = hoy;
+
+                det.StrTercero = tercero;
+
+                det.IntPorDescuento = descuento;
+                //det.IntValorTotal = it.Cantidad * precio - descuento;
+                Ctrl_DocumentosDetalle _detalleDocumento = new Ctrl_DocumentosDetalle(autenticacion);
+                _detalleDocumento.Insertar(det, false);
+
+
+                return "OK";
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
 
         #endregion
 

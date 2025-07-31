@@ -66,13 +66,42 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
-
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
                 Ctrl_BalanzaRegistros ctrl = new Ctrl_BalanzaRegistros(auth);
 
-                string resultado = ctrl.InsertarDetalleBalanzaProceso(codigoEanDoc, bodega, transaccion, documento, tercero, vinculado, porcDescDoc, auth.App_Usuario);
+                string nuevoCodigoEanDoc = codigoEanDoc.Substring(0, codigoEanDoc.Length - 1);
+
+                string resultado = ctrl.InsertarDetalleBalanzaProceso(nuevoCodigoEanDoc, bodega, transaccion, documento, tercero, vinculado, porcDescDoc, auth.App_Usuario);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Balanzas/InsertarTicket")]
+        public HttpResponseMessage InsertarTicket(string codigoEanDoc, string bodega, string transaccion, int documento, string tercero, string vinculado, decimal porcDescDoc)
+        {
+            try
+            {
+                if(codigoEanDoc.Length!=13)
+                {
+                    throw new ApplicationException("El Ticket no tiene la longitud de 13 caracteres");
+                }
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                Ctrl_BalanzaRegistros ctrl = new Ctrl_BalanzaRegistros(auth);
+                
+                string resultado = ctrl.LeerTicket(codigoEanDoc, transaccion, documento, bodega, tercero, vinculado, porcDescDoc);
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

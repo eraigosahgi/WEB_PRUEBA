@@ -432,10 +432,13 @@ var FormatoHgi = {
 function LoadSwalBasic(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton) {
 	$('#wait').hide();
 
+	// Sustituye CR/LF y LF por <br>
+	const htmlMensaje = mensaje_alerta.replace(/\r?\n/g, '<br>');
+
 	swal.fire({
 		type: tipo_alerta,
 		title: titulo_alerta,
-		html: mensaje_alerta,
+		html: htmlMensaje,
 		buttonsStyling: false,
 		confirmButtonClass: clase_boton,
 		confirmButtonText: texto_boton,
