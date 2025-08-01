@@ -151,6 +151,7 @@ namespace HGIWebApi.ApiControllers
                     StrNombre = d.StrNombre,
                     StrTerceroSmart = d.StrTerceroSmart,
                     StrVendedor = d.StrVendedor,
+                    TipoLecturaTicket = d.IntTipoLecturaTicket,
                 });
 
 
@@ -331,6 +332,7 @@ namespace HGIWebApi.ApiControllers
                             Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(Usuario.ColorUsuario).R, System.Drawing.Color.FromArgb(Usuario.ColorUsuario).G, System.Drawing.Color.FromArgb(Usuario.ColorUsuario).B, System.Drawing.Color.FromArgb(Usuario.ColorUsuario).A) + ")",
                             Usuario.StrMail,
                             Usuario.StrVendedor,
+                            Usuario.IntTipoLecturaTicket,
                             Usuario.IntEstadoUsuario,
                             Usuario.OtrosUsuarios,
                         })
@@ -530,6 +532,7 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.StrClave = TblUsuarios.StrClave;
                 tabla_real.StrMail = TblUsuarios.StrMail;
                 tabla_real.StrVendedor = TblUsuarios.StrVendedor;
+                tabla_real.IntTipoLecturaTicket = TblUsuarios.IntTipoLecturaTicket;
                 tabla_real.IntEstadoUsuario = (short)TblUsuarios.IntEstadoUsuario;
                 tabla_real.OtrosUsuarios = (short)TblUsuarios.OtrosUsuarios;
 
@@ -602,6 +605,7 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.StrClave = TblUsuarios.StrClave;
                 tabla_real.StrMail = TblUsuarios.StrMail;
                 tabla_real.StrVendedor = TblUsuarios.StrVendedor;
+                tabla_real.IntTipoLecturaTicket = TblUsuarios.IntTipoLecturaTicket;
                 tabla_real.IntEstadoUsuario = (short)TblUsuarios.IntEstadoUsuario;
                 tabla_real.OtrosUsuarios = (short)TblUsuarios.OtrosUsuarios;
 
@@ -860,6 +864,7 @@ namespace HGIWebApi.ApiControllers
                 Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.ColorUsuario).R, System.Drawing.Color.FromArgb(res.ColorUsuario).G, System.Drawing.Color.FromArgb(res.ColorUsuario).B, System.Drawing.Color.FromArgb(res.ColorUsuario).A) + ")",
                 res.StrMail,
                 res.StrVendedor,
+                res.IntTipoLecturaTicket,
                 res.IntEstadoUsuario,
                 res.OtrosUsuarios,
             });
@@ -884,6 +889,7 @@ namespace HGIWebApi.ApiControllers
                 Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.ColorUsuario).R, System.Drawing.Color.FromArgb(res.ColorUsuario).G, System.Drawing.Color.FromArgb(res.ColorUsuario).B, System.Drawing.Color.FromArgb(res.ColorUsuario).A) + ")",
                 res.StrMail,
                 res.StrVendedor,
+                res.IntTipoLecturaTicket,
                 res.IntEstadoUsuario,
                 res.OtrosUsuarios,
             };
@@ -907,6 +913,7 @@ namespace HGIWebApi.ApiControllers
             public string StrVendedor { get; set; }
             public int IntEstadoUsuario { get; set; }
             public int OtrosUsuarios { get; set; }
+            public short IntTipoLecturaTicket { get; set; }
         }
 
         private retorno_objeto validarColor(string color)

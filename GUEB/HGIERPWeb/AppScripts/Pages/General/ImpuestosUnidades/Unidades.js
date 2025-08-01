@@ -207,6 +207,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
     var Datos_Unidad_StrIdUnidad,
 		Datos_Unidad_StrDescripcion,
 		Datos_Unidad_StrCodigoDIAN,
+        Datos_IntDivideLecturaTicket,
 		Proceso = "Nuevo";
 
     var ValidarGestionUnidades = "ValidarGestionUnidades";
@@ -327,9 +328,22 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
         ]
     });
 
+    $("#TxtParametrosGenerales_General_IntDivideLecturaTicket").dxCheckBox({
+        text: "Manejo en Kilos",
+        tabIndex: 23101473,
+        disabled: true,
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+            Datos_IntDivideLecturaTicket = data.value;
+        }
+    });
+
     //Botón guardar
     $("#BtnGuardarUnidad").dxButton({
-        tabIndex: 23101473,
+        tabIndex: 23101474,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -392,7 +406,8 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
             var ObjUnidades = ({
                 StrIdUnidad: Datos_Unidad_StrIdUnidad,
                 StrDescripcion: Datos_Unidad_StrDescripcion,
-                StrCodigoDIAN: Datos_Unidad_StrCodigoDIAN
+                StrCodigoDIAN: Datos_Unidad_StrCodigoDIAN,
+                IntDivideLecturaTicket: Datos_IntDivideLecturaTicket,
             });
 
             var existe_unidad = MaestroExiste(AlmacenUnidades, "StrIdUnidad", "StrDescripcion", Datos_Unidad_StrIdUnidad);
@@ -404,6 +419,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
                         StrIdUnidad: data.StrIdUnidad,
                         StrDescripcion: data.StrDescripcion,
                         StrCodigoDIAN: data.StrCodigoDIAN,
+                        IntDivideLecturaTicket: data.IntDivideLecturaTicket,
                     }];
                     CodigoUnidadGlobal = data.StrIdUnidad;
                     $rootScope.cargarUnidades(NuevaUnidad);
@@ -424,7 +440,8 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
             var ObjUnidades = ({
                 StrIdUnidad: Datos_Unidad_StrIdUnidad,
                 StrDescripcion: Datos_Unidad_StrDescripcion,
-                StrCodigoDIAN: Datos_Unidad_StrCodigoDIAN
+                StrCodigoDIAN: Datos_Unidad_StrCodigoDIAN,
+                IntDivideLecturaTicket: Datos_IntDivideLecturaTicket,
             });
 
             SrvUnidades.Editar(ObjUnidades, CodigoUnidadGlobal).then(function (data) {
@@ -433,6 +450,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
                     StrIdUnidad: data.StrIdUnidad,
                     StrDescripcion: data.StrDescripcion,
                     StrCodigoDIAN: data.StrCodigoDIAN,
+                    IntDivideLecturaTicket: data.IntDivideLecturaTicket,
                 };
 
                 //Validamos si cambio la clave primaria del Maestro
@@ -505,6 +523,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
         CodigoUnidadGlobal = data.StrIdUnidad;
         $("#txtUnidad_Id").dxTextBox({ value: data.StrIdUnidad, disabled: true });
         $("#txtUnidad_Descripcion").dxTextBox({ value: data.StrDescripcion, disabled: solo_ver });
+        $("#TxtParametrosGenerales_General_IntDivideLecturaTicket").dxCheckBox({ value: data.IntDivideLecturaTicket, disabled: solo_ver });
 
         try {
             $("#txtUnidad_Codigo_DIAN").dxLookup({ value: data.StrCodigoDIAN, disabled: solo_ver });
@@ -528,6 +547,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
     limpiarUnidad = function () {
         $("#txtUnidad_Id").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtUnidad_Descripcion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#TxtParametrosGenerales_General_IntDivideLecturaTicket").dxCheckBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         try {
             $("#txtUnidad_Codigo_DIAN").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         } catch (e) {

@@ -35,6 +35,7 @@ namespace HGIData.HGIServiciosWeb
         public short ClicsConsulta { get; set; }
         public string Dato1 { get; set; }
         public int ListaPrecio { get; set; }
+        public short TipoLecturaTicket { get; set; }
 
         /// <summary>
 		/// Convierte un objeto de base de datos a objeto de servicios
@@ -65,6 +66,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.IdToken = (objeto_bd.IdToken.HasValue) ? objeto_bd.IdToken.Value : Guid.Empty;
                 retorno.FechaToken = (objeto_bd.DatFechaToken.HasValue) ? objeto_bd.DatFechaToken.Value : new DateTime(1900, 1, 1);
                 retorno.ClicsConsulta = objeto_bd.IntClick;
+                retorno.TipoLecturaTicket = objeto_bd.IntTipoLecturaTicket;
 
                 return retorno;
             }
@@ -107,6 +109,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.IdToken = objeto_ws.IdToken;
                 retorno.DatFechaToken = objeto_ws.FechaToken;
                 retorno.IntClick = objeto_ws.ClicsConsulta;
+                retorno.IntTipoLecturaTicket = objeto_ws.TipoLecturaTicket;
 
                 return retorno;
             }

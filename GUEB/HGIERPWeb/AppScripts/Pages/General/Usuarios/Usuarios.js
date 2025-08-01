@@ -22,6 +22,7 @@ var txt_hgi_usuario_id,
     Datos_Usuarios_Color,
 	txt_hgi_usuario_activo,
     txt_hgi_usuario_MuestraUsuarios,
+    Datos_us_IntTipoLecturaTicket,
 	txt_hgi_usuario_Proceso = "Nuevo",
 	txt_hgi_usuario_IdSeguridad;
 
@@ -532,9 +533,24 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         }
     });
 
+    CargarListaLookupC("", "txtUsuarios_IntTipoLecturaTicket", "", "ID", "Descripcion");
+    $("#txtUsuarios_IntTipoLecturaTicket").dxLookup({
+        label: "Tipo Lectura de Ticket",
+        dataSource: new DevExpress.data.ArrayStore({
+            key: "ID",
+            data: datos_IntTipoLecturaTicket
+        }),
+        displayExpr: "Descripcion",
+        valueExpr: "ID",
+        tabIndex: 10511009,
+        onValueChanged: function (data) {
+            Datos_us_IntTipoLecturaTicket = data.value;
+        }
+    });
+
     //Botón guardar
     $("#BtnGuardarUsuario").dxButton({
-        tabIndex: 10511009,
+        tabIndex: 10511010,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -620,6 +636,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 Color: Datos_Usuarios_Color,
                 IntEstadoUsuario: (txt_hgi_usuario_activo) ? 1 : 0,
                 OtrosUsuarios: (txt_hgi_usuario_MuestraUsuarios) ? 1 : 0,
+                IntTipoLecturaTicket: Datos_us_IntTipoLecturaTicket,
             });
 
             SrvUsuarios.Guardar(ObjUsuarios).then(function (data) {
@@ -636,6 +653,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     StrMail: data.StrMail,
                     IntEstadoUsuario: data.IntEstadoUsuario,
                     OtrosUsuarios: data.OtrosUsuarios,
+                    IntTipoLecturaTicket: data.IntTipoLecturaTicket,
                     Permiso: {
                         Agregar: Agregar,
                         Editar: Editar,
@@ -684,6 +702,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 Color: Datos_Usuarios_Color,
                 IntEstadoUsuario: (txt_hgi_usuario_activo) ? 1 : 0,
                 OtrosUsuarios: (txt_hgi_usuario_MuestraUsuarios) ? 1 : 0,
+                IntTipoLecturaTicket: Datos_us_IntTipoLecturaTicket,
             });
 
             SrvUsuarios.Editar(ObjUsuarios, CodigoUsuarioGlobal).then(function (data) {
@@ -699,6 +718,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     Color: data.Color,
                     IntEstadoUsuario: data.IntEstadoUsuario,
                     OtrosUsuarios: data.OtrosUsuarios,
+                    IntTipoLecturaTicket: data.IntTipoLecturaTicket,
                     Permiso: {
                         Agregar: Agregar,
                         Editar: Editar,
@@ -803,7 +823,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         $("#txtUsuarios_StrClave").dxTextBox({ value: data.StrClave, disabled: solo_ver });
         $("#txtUsuarios_Color").dxColorBox({ value: data.Color, disabled: solo_ver });
         $("#txtUsuario_MuestraUsuarios").dxCheckBox({ value: data.OtrosUsuarios, disabled: solo_ver });
-
+        Set_Usuarios_TipoLecturaTicket(data.IntTipoLecturaTicket, solo_ver);
         txt_hgi_usuario_Proceso = "Editar";
 
         $('input[accesskey="StrIdUsuario"]').attr('id', 'txtStrIdUsuario');
@@ -840,6 +860,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         $("#txtUsuarios_Color").dxColorBox({ value: "rgba(255, 255, 255, 1)" });
         $("#txtUsuario_Activo").dxCheckBox({ value: "" });
         $("#txtUsuario_MuestraUsuarios").dxCheckBox({ value: "" });
+        Set_Usuarios_TipoLecturaTicket('', false);
         Set_Usuarios_StrArea('', false);
         Set_Usuarios_StrVendedor('', false);
         txt_hgi_usuario_Proceso = "Nuevo";
@@ -856,7 +877,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
     // Botón Cerrar
     $("#BtnCancelarUsuario").dxButton({
-        tabIndex: 10511010,
+        tabIndex: 10511011,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -1073,6 +1094,15 @@ function Set_Usuarios_StrArea(StrArea_Usuarios, deshabilitado) {
 function Set_Usuarios_StrVendedor(StrVendedor_Usuarios, deshabilitado) {
     $('#Usuarios_Vendedor').dxLookup({ value: StrVendedor_Usuarios, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
+
+function Set_Usuarios_TipoLecturaTicket(TipoLecturaTicket_Usuarios, deshabilitado) {
+    $('#txtUsuarios_IntTipoLecturaTicket').dxLookup({ value: TipoLecturaTicket_Usuarios, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+var datos_IntTipoLecturaTicket = [
+    { ID: 0, Descripcion: "Servicio Balanza" },
+    { ID: 1, Descripcion: "Solo Ticket" },
+];
 
 // Mostrar/ocultar grid/formulario de gestión Usuarios.
 function UsuariosIrAConsulta() {

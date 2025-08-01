@@ -5,16 +5,22 @@
 		<div class="card">
 			<div class="dx-fieldset">
                 <div class="row">
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <div class="editor_personalizado" id="txtUnidad_Id"></div>
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <div class="editor_personalizado" id="txtUnidad_Descripcion"></div>
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">                  
                         <div class="editor_personalizado" id="txtUnidad_Codigo_DIAN"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div ng-show="Edicion>1">
+                            <div id="TxtParametrosGenerales_General_IntDivideLecturaTicket"></div>
+                        </div>                     
 
                         <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
                             <div id="BtnCancelarUnidad"></div>

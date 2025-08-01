@@ -828,6 +828,7 @@ namespace HGICtrlGeneral.Usuarios
                 objeto_retorno.ColorUsuario = objeto.ColorUsuario;
                 objeto_retorno.IntEstadoUsuario = objeto.IntEstadoUsuario;
                 objeto_retorno.OtrosUsuarios = objeto.OtrosUsuarios;
+                objeto_retorno.IntTipoLecturaTicket = objeto.IntTipoLecturaTicket;
 
                 //Si la clave cifrada es distinta a la clave actual, entonces tomamos la clave actual y la ciframos.
                 if (objeto_retorno.StrClave != objeto.StrClave)
@@ -1154,6 +1155,7 @@ namespace HGICtrlGeneral.Usuarios
                 objeto.IntEstadoAdmWeb = 0;
                 objeto.StrEstacionAd = "0";
                 objeto.IdToken = Guid.NewGuid();
+                objeto.IntTipoLecturaTicket = objeto.IntTipoLecturaTicket;
 
                 TblUsuarios usuario = new TblUsuarios();
                 usuario = Consultar(autenticacion.App_Usuario);
@@ -1222,6 +1224,7 @@ namespace HGICtrlGeneral.Usuarios
                                     CodigoPerfil = perfil.IdPerfil,
                                     TiempoSeguimientoGps = usuario.IntTiempo,
                                     UsuarioExterno = usuario.IntUsuarioExterno,
+                                    TipoLecturaTicket = usuario.IntTipoLecturaTicket,
                                     MuestraUsuarios = usuario.OtrosUsuarios,
                                     TerceroSmart = usuario.StrTerceroSmart,
                                     IdToken = (usuario.IdToken.HasValue) ? usuario.IdToken.Value : Guid.Empty,
@@ -1323,6 +1326,7 @@ namespace HGICtrlGeneral.Usuarios
                                               NombrePerfil = perfil.Descripcion,
                                               TiempoSeguimientoGps = usuario.IntTiempo,
                                               UsuarioExterno = usuario.IntUsuarioExterno,
+                                              TipoLecturaTicket = usuario.IntTipoLecturaTicket,
                                               MuestraUsuarios = usuario.OtrosUsuarios,
                                               TerceroSmart = usuario.StrTerceroSmart,
                                               IdToken = (usuario.IdToken.HasValue) ? usuario.IdToken.Value : Guid.Empty,
@@ -1398,6 +1402,7 @@ namespace HGICtrlGeneral.Usuarios
                     NombrePerfil = x.perfil?.Descripcion ?? "",
                     TiempoSeguimientoGps = x.usuario.IntTiempo,
                     UsuarioExterno = x.usuario.IntUsuarioExterno,
+                    TipoLecturaTicket = x.usuario.IntTipoLecturaTicket,
                     MuestraUsuarios = x.usuario.OtrosUsuarios,
                     TerceroSmart = x.usuario.StrTerceroSmart,
                     IdToken = x.usuario.IdToken ?? Guid.Empty,

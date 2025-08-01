@@ -73,8 +73,9 @@ namespace HGIWebApi.ApiControllers
 							d.StrIdUnidad,
 							d.StrDescripcion,
 							d.StrCodigoDIAN,
+                            d.IntDivideLecturaTicket,
 
-						})
+                        })
 					};
 				}
 				else
@@ -126,7 +127,8 @@ namespace HGIWebApi.ApiControllers
 						datos.StrIdUnidad,
 						datos.StrDescripcion,
 						datos.StrCodigoDIAN,
-					}
+                        datos.IntDivideLecturaTicket,
+                    }
 				};
 
 
@@ -266,7 +268,8 @@ namespace HGIWebApi.ApiControllers
 						datos.StrIdUnidad,
 						datos.StrDescripcion,
 						datos.StrCodigoDIAN,
-					}
+                        datos.IntDivideLecturaTicket,
+                    }
 				};
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -304,7 +307,8 @@ namespace HGIWebApi.ApiControllers
 						datos.StrIdUnidad,
 						datos.StrDescripcion,
 						datos.StrCodigoDIAN,
-					}
+                        datos.IntDivideLecturaTicket,
+                    }
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -345,7 +349,8 @@ namespace HGIWebApi.ApiControllers
 						datos.StrIdUnidad,
 						datos.StrDescripcion,
 						datos.StrCodigoDIAN,
-					}
+                        datos.IntDivideLecturaTicket,
+                    }
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
