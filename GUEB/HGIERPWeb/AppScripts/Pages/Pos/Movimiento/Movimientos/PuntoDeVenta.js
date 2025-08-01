@@ -2540,7 +2540,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                                 }, 10);
                                             }
                                         }
-                                    } else if ( prod_maneja_peso_pv){
+                                    } else if (prod_maneja_peso_pv) {
 
                                         $.ajax({
                                             url: sessionStorage.getItem("RutaServicios") + 'api/Balanzas/ConsultarPeso', type: 'GET',
@@ -3435,7 +3435,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                                             $("#txtPuntoDeVenta_Detalle_Cantidad_cursor_" + index).focus();
                                                             break;
                                                         default:
-                                                            // code block
+                                                        // code block
                                                     }
                                                 }, 500);
                                                 throw "Salir del forEach";
@@ -4614,6 +4614,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         inputAttr: {
             style: "width: 100%; text-align: right; font-weight: bold; padding: 3px 5px;",
         },
+        buttons: [{
+            name: "loader",
+            location: "after",
+            options: {
+                stylingMode: "text",
+                template: () =>
+                    $("<div>").dxLoadIndicator({
+                        width: 22,
+                        height: 22
+                    }),
+                visible: false
+            }
+        }]
     });
 
     //Botón guardar
@@ -5566,22 +5579,27 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     function CickBtnPago() {
-        // Validar si el documento está vacío
-        if (txt_hgi_PuntoDeVenta_Documento == "" || txt_hgi_PuntoDeVenta_Documento == null) {
-            DevExpress.ui.notify("El documento no puede estar vacío.", 'error', 3000);
+        if (!$("#PuntoDeVenta_Total").dxNumberBox('instance').option('buttons')[0].options.visible) {
+            // Validar si el documento está vacío
+            if (txt_hgi_PuntoDeVenta_Documento == "" || txt_hgi_PuntoDeVenta_Documento == null) {
+                DevExpress.ui.notify("El documento no puede estar vacío.", 'error', 3000);
+                return;
+            }
+
+            // Abrir modal Documentos pago
+            abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
+            ConsultarGridCapturaPagosPOS();
+            ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
+
+            imagen_de_carga = false;
+            SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
+                ConsultarDocumentosPagoPos(data);
+                imagen_de_carga = true;
+            });
+        } else {
+            DevExpress.ui.notify("Espere un momento: el sistema aún está registrando el último producto. Vuelva a intentar el pago cuando el proceso haya finalizado", 'error', 3000);
             return;
         }
-
-        // Abrir modal Documentos pago
-        abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
-        ConsultarGridCapturaPagosPOS();
-        ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
-
-        imagen_de_carga = false;
-        SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
-            ConsultarDocumentosPagoPos(data);
-            imagen_de_carga = true;
-        });
     }
 
     $("#PuntoDeVenta_BtnAjuste").dxButton({
@@ -6777,7 +6795,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             imagen_de_carga = false;
             const detalle_enviar = { ...detalle };
             limpiarFila_PuntoDeVentaCaptura();
+            //Muestra el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
+            MuestraIndicadorEnTotal();
             SrvDocumentos.GuardarDetalle(detalle_enviar, bandera_obtiene_detalle).then(function (data) {
+                OcultaIndicadorEnTotal();
+
                 guardando_detalle_en_proceso_PuntoVenta = false;
                 bandera_vr_unitario_pv = false;
 
@@ -6796,6 +6818,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 });
 
             }, function (response) {
+                OcultaIndicadorEnTotal();
                 bandera_vr_unitario_pv = false;
                 guardando_detalle_en_proceso_PuntoVenta = false;
             });
@@ -6814,9 +6837,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             imagen_de_carga = false;
             const detalle_editar = { ...detalle };
-
             limpiarFila_PuntoDeVentaCaptura();
+            MuestraIndicadorEnTotal
             SrvDocumentos.EditarDetalle(detalle_editar).then(function (data) {
+                OcultaIndicadorEnTotal();
                 guardando_detalle_en_proceso_PuntoVenta = false;
 
                 if (puntoDeVenta_valorTope != 0) {
@@ -6837,6 +6861,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 ConsultarDetalleProductos_PuntoVenta(data);
 
             }, function (response) {
+                OcultaIndicadorEnTotal();
                 guardando_detalle_en_proceso_PuntoVenta = false;
             });
         }
@@ -6850,6 +6875,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             disabled: false
         });
     }
+
+
+    function MuestraIndicadorEnTotal() {
+        //Oculta el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
+        $("#PuntoDeVenta_Total").dxNumberBox('instance').option('buttons')[0].options.visible = true;
+        $("#PuntoDeVenta_Total").dxNumberBox('instance').repaint();
+    }
+
+    function OcultaIndicadorEnTotal() {
+        //Oculta el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
+        $("#PuntoDeVenta_Total").dxNumberBox('instance').option('buttons')[0].options.visible = false;
+        $("#PuntoDeVenta_Total").dxNumberBox('instance').repaint();
+    }
+
 
     function focusProducto() {
         $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus();
@@ -11295,23 +11334,30 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     function F3abrirmodalPagoPuntoVenta() {
-        // Validar si el documento está vacío
-        if (txt_hgi_PuntoDeVenta_Documento == "" || txt_hgi_PuntoDeVenta_Documento == null) {
-            DevExpress.ui.notify("El documento no puede estar vacío.", 'error', 3000);
+
+        if (!$("#PuntoDeVenta_Total").dxNumberBox('instance').option('buttons')[0].options.visible) {
+            // Validar si el documento está vacío
+            if (txt_hgi_PuntoDeVenta_Documento == "" || txt_hgi_PuntoDeVenta_Documento == null) {
+                DevExpress.ui.notify("El documento no puede estar vacío.", 'error', 3000);
+                return;
+            }
+
+            if ($("#PuntoDeVenta_BtnPago").is(":visible")) {
+                abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
+                ConsultarGridCapturaPagosPOS();
+                ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
+
+                imagen_de_carga = false;
+                SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
+                    ConsultarDocumentosPagoPos(data);
+                    imagen_de_carga = true;
+                });
+            }
+        } else {
+            DevExpress.ui.notify("Espere un momento: el sistema aún está registrando el último producto. Vuelva a intentar el pago cuando el proceso haya finalizado", 'error', 3000);
             return;
         }
 
-        if ($("#PuntoDeVenta_BtnPago").is(":visible")) {
-            abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
-            ConsultarGridCapturaPagosPOS();
-            ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
-
-            imagen_de_carga = false;
-            SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
-                ConsultarDocumentosPagoPos(data);
-                imagen_de_carga = true;
-            });
-        }
     }
 
 });
