@@ -218,7 +218,7 @@ namespace HGICtrlAdministrativo.BalanzaRegistros
                 // 1. Parseo del código de barras: 5 dígitos de producto y 5 de peso
                 // -----------------------------------------------------------------
                 int codProducto = int.Parse(codigo.Substring(2, 5));   // Mid(3,5)
-                int pesoProducto = int.Parse(codigo.Substring(7, 5));   // Mid(8,5)
+                decimal pesoProducto = decimal.Parse(codigo.Substring(7, 5));   // Mid(8,5)
 
                 // -----------------------------------------------------------------
                 // 2. Producto
@@ -240,9 +240,7 @@ namespace HGICtrlAdministrativo.BalanzaRegistros
                                       .Select(u => u.IntDivideLecturaTicket == 1)
                                       .FirstOrDefault();
 
-                decimal cantidad = manejaKilos
-                                  ? pesoProducto / 1000   // gramos → kilos
-                                  : pesoProducto;
+                decimal cantidad = manejaKilos ? pesoProducto / 1000m : pesoProducto;
 
                 // -----------------------------------------------------------------
                 // 4. Precio, descuento y existencias
