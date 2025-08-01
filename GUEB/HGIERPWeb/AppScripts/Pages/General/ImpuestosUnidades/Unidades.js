@@ -315,8 +315,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
             });
         },
         onClosed: function (data) {
-            var index = $("#txtUnidad_Codigo_DIAN").dxLookup("instance").option().tabIndex;
-            envia_foco_al_siguiente_campo(Number(index));
+            TeclaEnterUnidades("txtUnidad_Codigo_DIAN");
         },
     }).dxValidator({
         validationGroup: ValidarGestionUnidades,
@@ -570,6 +569,22 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
             UnidadesIrAConsulta();
         }
     });
+
+    function TeclaEnterUnidades(campo) {
+        var intervalo_cambio = 100;
+        switch (campo) {
+
+            case "txtUnidad_Codigo_DIAN":
+                if ($rootScope.Edicion > 1) {
+                    setTimeout(function () { $('#TxtParametrosGenerales_General_IntDivideLecturaTicket').focus(); }, intervalo_cambio);
+                    break;
+                } else {
+                    setTimeout(function () { $('#BtnGuardarUnidad').focus(); }, intervalo_cambio);
+                    break;
+                }
+        }
+
+    }
 
     document.addEventListener('keyup', function (evt) {
         //Validamos tecla F2 para actualizar

@@ -545,6 +545,9 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         tabIndex: 10511009,
         onValueChanged: function (data) {
             Datos_us_IntTipoLecturaTicket = data.value;
+        },
+        onClosed: function (data) {
+            TeclaEnterUsuarios("txtUsuarios_IntTipoLecturaTicket");
         }
     });
 
@@ -919,6 +922,10 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     setTimeout(function () { $('#BtnGuardarUsuario').focus(); }, intervalo_cambio);
                     break;
                 }
+
+            case "txtUsuarios_IntTipoLecturaTicket":
+                setTimeout(function () { $('#BtnGuardarUsuario').focus(); }, intervalo_cambio);
+                break;
         }
 
     }
