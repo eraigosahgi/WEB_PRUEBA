@@ -133,7 +133,8 @@ var configuracion_transaccion_puntoventa = {
     defecto_concepto_doc_adicional: "",
     mensaje_control_rangos: "",
     temporal_usuario: "",
-    crea_encabezado_doc: 0
+    crea_encabezado_doc: 0,
+    det_ingreso_ticket: false
 };
 
 var documento_maneja_consecutivo = false;
@@ -281,6 +282,109 @@ var valor_descuento_max = 0;
 
 // Controlador de gestión de Punto de venta
 app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales, SrvFormasPago, SrvMovimientosCaja, SrvOpcionesPorUsuario, SrvDenominaciones, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvListaGenerica) {
+
+
+    //MODAL LECTURA DE TICKET
+    const popup_leer_ticket_puntoVenta = $('#popup_leer_ticket_puntoVenta').dxPopup({
+        width: 400,
+        height: 100,
+        container: '.content-wrapper',
+        showTitle: true,
+        title: 'Leer Ticket',
+        visible: false,
+        dragEnabled: false,
+        hideOnOutsideClick: false,
+        showCloseButton: true,
+        onShown(e) {
+
+            $('#Producto_ticket_puntoVenta').dxNumberBox({
+                value: '',
+                label: "EAN",
+                inputAttr: {
+                    id: "Producto_ticket_puntoVenta_cursor_1",
+                },
+                onKeyDown(e) {
+                    if (e.event.key === 'Enter') {
+                        e.event.preventDefault();
+
+                        var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+                        var TipoLectura = datos_usuario[0].IntTipoLecturaTicket;
+                        var urlticket = '';
+
+                        if (TipoLectura == 0) {
+                            ///Lectura de registros de balanza con cliente de balanza
+                            urlticket = '/api/Balanzas/InsertarDetallebalanzas?';
+                        } else if (TipoLectura == 1) {
+                            ///Lectura de ticket sin cliente de balazas
+                            urlticket = 'api/Balanzas/InsertarTicket?';
+                        }
+
+                        if (urlticket == 0) {
+                            LoadSwalBasic('error', 'Proceso', "Configuració de lectura de balanzas de usuario no detectada", 'btn btn-danger', 'Aceptar');
+                            return false;
+                        }
+                        const params = {
+                            codigoEanDoc: $("#Producto_ticket_puntoVenta_cursor_1").val(),
+                            bodega: $("#PuntoDeVenta_Bodega").dxLookup('instance').option('value'),
+                            transaccion: $("#PuntoDeVenta_Transaccion").dxLookup('instance').option('value'),
+                            documento: $('#txtPuntoDeVenta_DocumentoNew').dxNumberBox('instance').option('value'),
+                            tercero: $("#PuntoDeVenta_Tercero").dxLookup('instance').option('value'),
+                            vinculado: 0,
+                            porcDescDoc: 0
+                        };
+
+                        const query = $.param(params);
+
+                        $('#wait').show();
+
+                        $.ajax({
+                            type: "GET",
+                            url: sessionStorage.getItem("RutaServicios") + urlticket + query,
+                            headers:
+                            {
+                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                            },
+                            success: function (resultado) {
+                                $('#wait').hide();
+                                PuntoDeVenta_ConsultarDocumento($('#txtPuntoDeVenta_DocumentoNew').dxNumberBox('instance').option('value'));
+                                if (resultado != "OK") {
+                                    LoadSwalBasic('error', 'Proceso', resultado, 'btn btn-danger', 'Aceptar');
+                                } else {
+                                    $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus();
+                                }
+
+                                popup_leer_ticket_puntoVenta.hide();
+                            },
+                            error: function (xhr, status, err) {
+                                $('#wait').hide();
+                                const mensaje = xhr.responseText || err;
+                                DevExpress.ui.notify(mensaje, 'error', 9000);
+                            }
+                        });
+
+                    }
+                }
+            });
+
+            $("#BtnCancelar_Ticket_puntoVenta").dxButton({
+                text: "Cancelar",
+                type: "normal",
+                onClick: function (e) {
+                    popup_leer_ticket_puntoVenta.hide();
+                    $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus();
+                }
+            });
+
+            $("#Producto_ticket_puntoVenta_cursor_1").focus();
+        }
+    }).dxPopup('instance');
+
+
+
+
+
+
+
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
@@ -1618,7 +1722,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         }
                     }
 
-                    if (data.key === "Escape" || data.key == 'F1') {
+                    if (data.key === "Escape") {
 
                         data.preventDefault();
 
@@ -1631,6 +1735,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         //if (!rowData.IdSeguridad || rowData.IdSeguridad === "") {
                         limpiarFila_PuntoDeVenta(0);
                         //}
+                    }
+                    if (data.key == 'F1') {
+                        data.preventDefault();
+                        popup_leer_ticket_puntoVenta.show();
                     }
                 });
             },
@@ -2432,6 +2540,21 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                                 }, 10);
                                             }
                                         }
+                                    } else if ( prod_maneja_peso_pv){
+
+                                        $.ajax({
+                                            url: sessionStorage.getItem("RutaServicios") + 'api/Balanzas/ConsultarPeso', type: 'GET',
+                                            headers:
+                                            {
+                                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                            },
+                                            success: function (peso) {
+                                                if (peso > 0) {
+                                                    $('#txtPuntoDeVenta_Detalle_Cantidad_1').dxNumberBox({ value: peso });
+                                                }
+                                            }
+                                        });
+
                                     }
                                 }
                             },
@@ -3312,7 +3435,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                                             $("#txtPuntoDeVenta_Detalle_Cantidad_cursor_" + index).focus();
                                                             break;
                                                         default:
-                                                        // code block
+                                                            // code block
                                                     }
                                                 }, 500);
                                                 throw "Salir del forEach";
@@ -4777,8 +4900,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //});
 
     /**
- * Estado caja
- */
+    * Estado caja
+    */
     // Base
     $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({
         readOnly: true,
@@ -5594,6 +5717,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //        $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
                 //    }
                 //}, 1000);
+            }
+
+            // Enfocar fila vacía de la grid de productos
+            if (configuracion_transaccion_puntoventa.det_ingreso_ticket) {
+                if (data.detalles.length == 0) {
+                    popup_leer_ticket_puntoVenta.show();
+                } else {
+                    $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus();
+                }
+            } else {
+                $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus();
             }
 
         }).catch(function (data) {

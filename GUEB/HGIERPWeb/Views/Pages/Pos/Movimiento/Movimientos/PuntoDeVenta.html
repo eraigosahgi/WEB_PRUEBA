@@ -5,25 +5,25 @@
         overflow-y: auto !important;
     }
 
-    #PuntoDeVenta_GridProductosConsulta .dx-datagrid-rowsview {
-        overflow-y: auto !important;
-        max-height: calc(100vh - 440px);
-    }
+        #PuntoDeVenta_GridProductosConsulta .dx-datagrid-rowsview {
+            overflow-y: auto !important;
+            max-height: calc(100vh - 440px);
+        }
 
-    #PuntoDeVenta_GridProductosConsulta > div > div.dx-datagrid-rowsview.dx-datagrid-nowrap.dx-scrollable.dx-visibility-change-handler.dx-scrollable-both.dx-scrollable-simulated.dx-last-row-border > div > div > div.dx-scrollable-content > div > table > tbody > tr.dx-row.dx-data-row.dx-row-lines.dx-column-lines {
-        border-bottom: 1px #dadada solid !important;
-    }
+        #PuntoDeVenta_GridProductosConsulta > div > div.dx-datagrid-rowsview.dx-datagrid-nowrap.dx-scrollable.dx-visibility-change-handler.dx-scrollable-both.dx-scrollable-simulated.dx-last-row-border > div > div > div.dx-scrollable-content > div > table > tbody > tr.dx-row.dx-data-row.dx-row-lines.dx-column-lines {
+            border-bottom: 1px #dadada solid !important;
+        }
 
-    #PuntoDeVenta_GridProductosConsulta .dx-datagrid-total-footer > .dx-datagrid-content {
-        padding: 0px !important;
-    }
+        #PuntoDeVenta_GridProductosConsulta .dx-datagrid-total-footer > .dx-datagrid-content {
+            padding: 0px !important;
+        }
 
-    #PuntoDeVenta_GridProductosConsulta .dx-datagrid-total-footer {
-        position: sticky;
-        bottom: 0;
-        z-index: 10;
-        background: white;
-    }
+        #PuntoDeVenta_GridProductosConsulta .dx-datagrid-total-footer {
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+            background: white;
+        }
 
     .detalle_caja_puntoVenta span {
         float: right;
@@ -145,14 +145,14 @@
         padding: 0;
     }
 
-    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
-    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
-        border: none;
-        border-radius: 0;
-        background-color: transparent;
-        border-style: none !important;
-        text-align: right !important;
-    }
+        #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+        #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+            border: none;
+            border-radius: 0;
+            background-color: transparent;
+            border-style: none !important;
+            text-align: right !important;
+        }
 
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
@@ -1206,5 +1206,25 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
+
+<div id="popup_leer_ticket_puntoVenta">
+    <div class="popup-content">
+        <br />
+        <div class="row">
+            <div class="col-9">
+                <div class="dx-field">
+                    <div class="editor_personalizado" id="Producto_ticket_puntoVenta"></div>
+                </div>
+            </div>
+            <div class="col-3" style="display: flex; flex-wrap: nowrap; justify-content: end">
+                <div class="dx-field">
+                    <div id="BtnCancelar_Ticket_puntoVenta"></div>
+                </div>
+            </div>
+        </div>
+
+        
     </div>
 </div>
