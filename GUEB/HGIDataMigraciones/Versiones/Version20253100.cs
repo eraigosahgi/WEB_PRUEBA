@@ -233,5 +233,40 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+
+        /// <summary>
+        /// Script versión 2025.3 Rev1
+        /// Código Versión: 20253101
+        /// </summary>
+        /// <returns></returns>
+        public static string GetScript_20253101(ObjAutenticacion auth)
+        {
+            string sql = @"
+				/**************************************** VERSIÓN 2025.3 REV1 ****************************************/
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblTerceros DISABLE TRIGGER ALL;
+
+				UPDATE TblTerceros
+				SET    IntTipoCuenta = '3'
+				WHERE  LEFT(StrCuenta, 1) = '3'
+				  AND  LEN(StrCuenta)    = 10
+				  AND  StrEntidad        = '51'
+				  AND  IntTipoCuenta='2';
+
+				UPDATE TblTerceros
+				SET    IntTipoCuenta = '2'        
+				WHERE  IntTipoCuenta = '3'
+				  AND NOT (
+						LEFT(StrCuenta, 1) = '3'
+					AND LEN(StrCuenta)    = 10
+					AND StrEntidad        = '51'
+				  );
+
+				/*Se Habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblTerceros ENABLE TRIGGER ALL;";
+
+            return sql;
+        }
     }
 }
