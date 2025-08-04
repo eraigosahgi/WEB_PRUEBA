@@ -172,14 +172,30 @@ namespace HGIDataMigraciones
 					ADD IntHoraFin varchar(5) NOT NULL default('21:00');
 				END
 
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblTerceros DISABLE TRIGGER ALL;
+
 				UPDATE TblTerceros
-				SET IntTipoCuenta = CASE 
-					WHEN IntTipoCuenta = '2' THEN '3'
-					WHEN IntTipoCuenta = '1' THEN '2'
-					WHEN IntTipoCuenta = '0' THEN '1'
-					ELSE IntTipoCuenta
-				END
-				WHERE IntTipoCuenta IN ('3', '2', '1','0');
+				SET    IntTipoCuenta = '3'
+				WHERE  LEFT(StrCuenta, 1) = '3'
+				  AND  LEN(StrCuenta)    = 10
+				  AND  StrEntidad        = '51'
+				  AND  IntTipoCuenta='2';
+
+				UPDATE TblTerceros
+				SET    IntTipoCuenta = '2'        
+				WHERE  IntTipoCuenta = '3'
+				  AND NOT (
+						LEFT(StrCuenta, 1) = '3'
+					AND LEN(StrCuenta)    = 10
+					AND StrEntidad        = '51'
+				  );
+
+				/*Se Habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblTerceros ENABLE TRIGGER ALL;
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblBancos DISABLE TRIGGER ALL;
 
 				UPDATE TblBancos
 				SET IntTipoCuenta = CASE 
@@ -190,11 +206,14 @@ namespace HGIDataMigraciones
 				END
 				WHERE IntTipoCuenta IN ('0', '1', '2');
 
+				/*Se Habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblBancos ENABLE TRIGGER ALL;
+
 
 				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;"
 
-				+ GestionPermisos.PermisosAdministrativo(auth)
+                + GestionPermisos.PermisosAdministrativo(auth)
 				+ GestionPermisos.PermisosPos(auth)
 				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
 				+ GestionPermisos.PermisosHappgiPos(auth)
@@ -214,5 +233,5 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
-	}
+    }
 }
