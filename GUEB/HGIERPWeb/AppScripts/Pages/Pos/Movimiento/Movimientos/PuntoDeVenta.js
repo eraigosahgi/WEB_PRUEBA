@@ -10313,7 +10313,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     const popup_estadocaja = $('#popup_estadocaja_puntoVenta').dxPopup({
         width: 500,
         height: 250,
-        container: '.dx-item-selected',
+        container: '.content-wrapper',
         showTitle: true,
         title: 'Estado Caja',
         visible: false,
