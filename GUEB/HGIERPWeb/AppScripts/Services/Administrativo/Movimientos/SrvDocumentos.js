@@ -141,6 +141,16 @@
             });
         }
 
+        //Validar Documentos
+        this.ValidarDocRef = function (transaccion_ref, documento_ref, transaccion, tipoDoc, reversaCartera, tercero) {
+            return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ValidarDocRef?transaccion_ref=' + transaccion_ref + '&documento_ref=' + documento_ref + '&transaccion=' + transaccion + '&tipoDoc=' + tipoDoc + '&reversaCartera=' + reversaCartera + '&tercero=' + tercero).then(function (response) {
+                return response.data;
+            }, function (response) {
+                ErrorGeneral(response.data);
+                return $q.reject(response.data);
+            });
+        }
+
         //**********************************************************************************************************************************************************
         this.ObtenerAnticipos = function (codigo_transaccion, codigo_tercero) {
             return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarAnticiposTercero?codigo_transaccion=' + codigo_transaccion + '&codigo_tercero=' + codigo_tercero).then(function (response) {
@@ -255,6 +265,16 @@
         //Validar Cantidad
         this.ValidarCantidad = function (transaccion, producto, bodega, lote, talla, color, cantidad) {
             return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ValidarCantidad?transaccion=' + transaccion + '&producto=' + producto + '&bodega=' + bodega + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&cantidad=' + cantidad).then(function (response) {
+                return response.data;
+            }, function (response) {
+                ErrorGeneral(response.data);
+                return $q.reject(response.data);
+            });
+        }
+
+        //Cargar detalle en nota credito
+        this.CargarNotaCredito = function (transaccion, documento, tercero, transaccion_ref, documento_ref, caja) {
+            return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/CargarNotaCredito?transaccion=' + transaccion + '&documento=' + documento + '&tercero=' + tercero + '&transaccion_ref=' + transaccion_ref + '&documento_ref=' + documento_ref + '&caja=' + caja).then(function (response) {
                 return response.data;
             }, function (response) {
                 ErrorGeneral(response.data);

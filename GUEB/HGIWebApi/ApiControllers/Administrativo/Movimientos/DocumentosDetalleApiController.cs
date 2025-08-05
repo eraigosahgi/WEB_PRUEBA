@@ -4,6 +4,7 @@ using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -78,7 +79,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
-                var resultado = Convertir(documento, habilitar_documento, auth);
+                var resultado = DocumentosApiController.Convertir(documento, "", auth, habilitar_documento);
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -129,7 +130,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 }
                 var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
-                var resultado = Convertir(documento, habilitar_documento, auth);
+                var resultado = DocumentosApiController.Convertir(documento, "", auth, habilitar_documento);
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -247,7 +248,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //		auth.App_Opcion_Usuario.Imprimir,
                 //	}
                 //};
-                var resultado = Convertir(documento, habilitar_documento, auth);
+                var resultado = DocumentosApiController.Convertir(documento, "", auth, habilitar_documento);
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -379,7 +380,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //		auth.App_Opcion_Usuario.Imprimir,
                 //	}
                 //};
-                var resultado = Convertir(documento, habilitar_documento, auth);
+                var resultado = DocumentosApiController.Convertir(documento, "", auth, habilitar_documento);
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -541,144 +542,116 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         }
         #endregion
 
-        private static object Convertir(TblDocumentos documento, bool habilitar_documento, ModeloAutenticacion auth)
+
+        #region NotaCredito
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DocumentosDetalle/CargarNotaCredito")]
+        public HttpResponseMessage CargarNotaCredito(string transaccion, int documento, string tercero, string transaccion_ref, int documento_ref, string caja)
         {
-
-            //Se agrega validacion del documento si esta en un estado pausado por la DIAN para que no lo puedan modificar y solo se pueda enviar
-            HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docFe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
-            TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
-
-            var habilitar_btndian = true;
-            if (documento_fe != null && documento_fe.IntProceso.Equals(94))
+            try
             {
-                if (habilitar_documento == true)
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                //Consultamos el documento
+                Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+                TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion_ref, documento_ref);
+
+                if (tdocumento != null)
                 {
-                    habilitar_documento = false;
+                    Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(auth);
+
+                    foreach (TblDetalleDocumentos item in tdocumento.TblDetalleDocumentos)
+                    {
+                        TblDetalleDocumentos det_nota = new TblDetalleDocumentos();
+
+                        //
+                        det_nota.IntTransaccion = transaccion;
+                        det_nota.IntDocumento = documento;
+                        det_nota.IdSeguridad = Guid.NewGuid();
+                        //
+                        det_nota.DatFecha1 = item.DatFecha1;
+                        det_nota.DatFecha2 = item.DatFecha2;
+                        det_nota.IntBienCubierto = item.IntBienCubierto;
+                        det_nota.IntBodega = item.IntBodega;
+                        det_nota.IntCantidad = item.IntCantidad;
+                        det_nota.IntCantidadDoc = item.IntCantidadDoc;
+                        det_nota.IntCostoAgregado = item.IntCostoAgregado;
+                        det_nota.IntDocRefD = item.IntDocRefD;
+
+                        det_nota.IntEmpresa = item.IntEmpresa;
+                        det_nota.IntFactor = item.IntFactor;
+
+                        det_nota.IntGratis = item.IntGratis;
+                        det_nota.IntId = item.IntId;
+
+                        det_nota.IntImpresion = item.IntImpresion;
+                        det_nota.IntPorDescuento = item.IntPorDescuento;
+                        det_nota.IntRegistroTransporte = item.IntRegistroTransporte;
+
+                        det_nota.IntReteFte = item.IntReteFte;
+                        det_nota.IntSaldoF = item.IntSaldoF;
+                        det_nota.IntSaldoI = item.IntSaldoI;
+                        det_nota.IntTipo = item.IntTipo;
+
+                        det_nota.IntValorCosto = item.IntValorCosto;
+                        det_nota.IntValorDescuento = item.IntValorDescuento;
+                        det_nota.IntValorImpPlastico = item.IntValorImpPlastico;
+                        det_nota.IntValorIva = item.IntValorIva;
+                        det_nota.IntValorTotal = item.IntValorTotal;
+                        det_nota.IntValorUnitario = item.IntValorUnitario;
+                        det_nota.IntValorUnitarioW = item.IntValorUnitarioW;
+                        det_nota.IntVlrBaseImpto = item.IntVlrBaseImpto;
+                        det_nota.IntVrImpuesto1 = item.IntVrImpuesto1;
+                        det_nota.IntVrImpuesto2 = item.IntVrImpuesto2;
+                        det_nota.IntVUSaldoF = item.IntVUSaldoF;
+                        det_nota.IntVUSaldoI = item.IntVUSaldoI;
+                        det_nota.StrActivoFijo = item.StrActivoFijo;
+                        det_nota.StrCCosto = item.StrCCosto;
+                        det_nota.StrColor = item.StrColor;
+                        det_nota.StrDescripcion1 = item.StrDescripcion1;
+                        det_nota.StrLote = item.StrLote;
+                        det_nota.StrProducto = item.StrProducto;
+                        det_nota.StrSerie = item.StrSerie;
+                        det_nota.StrSerie1 = item.StrSerie1;
+                        det_nota.StrSerie2 = item.StrSerie2;
+                        det_nota.StrSerie3 = item.StrSerie3;
+                        det_nota.StrSubCCosto = item.StrSubCCosto;
+                        det_nota.StrSucursal = item.StrSucursal;
+                        det_nota.StrTalla = item.StrTalla;
+                        det_nota.StrTercero = item.StrTercero;
+                        det_nota.StrUbicacion = item.StrUbicacion;
+                        det_nota.StrUnidad = item.StrUnidad;
+                        det_nota.StrVendedor = item.StrVendedor;
+                        det_nota.StrVinculado = item.StrVinculado;
+
+                        _detalle.Insertar(det_nota);
+                    }
+
+                    TblDocumentos Nota_documento = _documento.ConsultarPorCodigo(transaccion, documento);
+
+                    var habilitar_documento = (Nota_documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo || Nota_documento.DatFecha.Year != auth.App_Parametros.UsuarioAnyo) ? false : true;
+
+                    var resultado = DocumentosApiController.Convertir(Nota_documento, "", auth, habilitar_documento);
+
+                    return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                }
+                else
+                {
+                    throw new ApplicationException("No se encontraron datos.");
                 }
             }
-            else
+            catch (Exception e)
             {
-                if (habilitar_documento == false)
-                {
-                    habilitar_btndian = false;
-                }
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
-            object resultado = new
-            {
-                habilitar_documento,
-                habilitar_btndian,
-                documento.IntTransaccion,
-                documento.IntDocumento,
-                documento.StrTercero,
-                documento.IntVinculado,
-                documento.StrTerceroAux,
-                documento.DatFecha,
-                documento.IntTranAux,
-                documento.IntDocRef,
-                documento.DatVencimiento,
-                documento.StrPlazo,
-                documento.StrFormaDePagoDian,
-                documento.IntPorDescuento,
-                documento.IntValor,
-                documento.IntSubtotal,
-                documento.IntDDescuento,
-                documento.IntIva,
-                documento.IntVrImpuesto1,
-                documento.IntTotal,
-                documento.IntRetFte,
-                documento.IntRetIva,
-                documento.IntRetCree,
-                documento.IntRetIca,
-                documento.IntNeto,
-                documento.IdSeguridad,
-                documento.StrObservaciones,
-                documento.intPorIntereses,
-                documento.IntIntereses,
-                documento.StrMoneda,
-                documento.IntConceptoNotasDian,
-                documento.StrConceptoDocAdicional,
-                documento.DatFecha1,
-                documento.DatFecha2,
-                documento.DatFecha3,
-                documento.DatFecha4,
-                documento.IntBodega,
-                documento.IntBodegaDes,
-                documento.IntPedido,
-                documento.IntCartera,
-                documento.StrSucursal,
-                documento.StrCCosto,
-                documento.StrSubCCosto,
-                documento.IntCuotas,
-                documento.IntIntervaloCuotas,
-                documento.StrReferencia1,
-                documento.IntTotalesManual,
-                documento.StrDVendedor,
-                documento.StrClase,
-                documento.IntPuntos,
-                detalles = documento.TblDetalleDocumentos.Select(det => new
-                {
-                    det.IntTransaccion,
-                    det.IntDocumento,
-                    det.StrProducto,
-                    det.TblProductos.StrDescripcion,
-                    det.IntGratis,
-                    det.IntBienCubierto,
-                    det.IntBodega,
-                    det.IntCantidad,
-                    det.IntValorUnitario,
-                    det.IntValorIva,
-                    det.IntValorTotal,
-                    IntPorDescuento = det.IntPorDescuento,
-                    det.IntValorDescuento,
-                    det.IntVrImpuesto1,
-                    det.IntVrImpuesto2,
-                    det.IntValorImpPlastico,
-                    det.IntValorCosto,
-                    det.IntVlrBaseImpto,
-                    det.IdSeguridad,
-                    det.IntId,
-                    det.StrSucursal,
-                    det.StrCCosto,
-                    det.StrSubCCosto,
-                    det.StrLote,
-                    det.StrColor,
-                    det.StrTalla,
-                    det.IntFactor,
-                    det.StrSerie,
-                    det.StrSerie1,
-                    det.StrSerie2,
-                    det.StrSerie3,
-                    det.DatFecha1,
-                    det.DatFecha2,
-                    det.IntDocRefD,
-                    IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
-                }).OrderBy(d => d.IntId),
-                facturae = new
-                {
-                    IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
-                    descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
-                    StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
-                    StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
-                    IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
-                    IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
-                    StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
-                    StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
-                },
-                Permiso = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
-                }
-            };
-
-            return resultado;
         }
+        #endregion
 
-
-        //WMS
         [JwtAuthentication]
         [HttpGet]
         [Route("api/DocumentosDetalle/ConsultarDetalleDocumento")]

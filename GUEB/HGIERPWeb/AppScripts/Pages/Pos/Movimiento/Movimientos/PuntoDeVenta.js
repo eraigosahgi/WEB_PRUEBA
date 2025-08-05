@@ -1400,7 +1400,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 });
 
                 // Enfocar Transacción de Referencia
-                listaDocumentoTransaccionR.focus();
+                PuntoDeVenta_TransaccionR.focus();
             } else {
                 //$scope.TeclaEnterDocumentoTransaccionAuxCtrl(txt_hgi_PuntoDeVenta_transaccion_ref);
 
@@ -1427,9 +1427,61 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         },
         onKeyDown: function (data) {
             if (data.event.key == "Enter") {
-                TeclaEnterDocumento_PuntoVenta("PuntoDeVenta_documento_ref");
+                setTimeout(function () {
+                    let docRef = data.component.option("value");
+                    imagen_de_carga = false;
+                    SrvDocumentos.ValidarDocRef(txt_hgi_PuntoDeVenta_transaccion_ref, docRef, txt_hgi_PuntoDeVenta_Transaccion, configuracion_transaccion_puntoventa.tipo_documento, configuracion_transaccion_puntoventa.transaccion_referencia, txt_hgi_PuntoDeVenta_Tercero).then(function (resp) {
+                        imagen_de_carga = true;
+
+                        if (resp == "OK") {
+                            TeclaEnterDocumento_PuntoVenta("PuntoDeVenta_documento_ref");
+                        } else if (resp == "No existe") {
+                            LoadSwalConfirm('warning', 'Notificación', '¿Documento no existe desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', CrearDocRef);
+                        } else {
+                            data.event.preventDefault();
+                            LoadSwalBasic('warning', 'Notificación', resp, 'btn btn-warning', 'Aceptar');
+                            $("#PuntoDeVenta_documento_ref").dxNumberBox("instance").focus()
+                        }
+
+                    });
+
+                }, 10);
+
             }
-        }
+        },
+        buttons: [{
+            name: 'PuntoDeVenta_documento_ref',
+            location: 'after',
+            options: {
+                icon: 'arrowdown',
+                width: 32,
+                hint: "Descargar detalle documento referencia",
+                elementAttr: {
+                    style: "background-color: #ededed;border-color: #ededed;margin-right: 3px;",
+                },
+                onClick() {
+                    if (txt_hgi_PuntodeVenta_DocRef != null && txt_hgi_PuntoDeVenta_transaccion_ref) {
+                        imagen_de_carga = false;
+                        SrvDocumentos.ValidarDocRef(txt_hgi_PuntoDeVenta_transaccion_ref, txt_hgi_PuntodeVenta_DocRef, txt_hgi_PuntoDeVenta_Transaccion, configuracion_transaccion_puntoventa.tipo_documento, configuracion_transaccion_puntoventa.transaccion_referencia, txt_hgi_PuntoDeVenta_Tercero).then(function (resp) {
+                            imagen_de_carga = true;
+
+                            if (resp == "OK") {
+                                var data_nota_credito = { documento_ref: txt_hgi_PuntodeVenta_DocRef, transaccion_ref: txt_hgi_PuntoDeVenta_transaccion_ref }
+                                LoadSwalConfirm('warning', 'Notificación', '¿Desea cargar el detalle del documento ' + txt_hgi_PuntoDeVenta_transaccion_ref + ' - ' + txt_hgi_PuntodeVenta_DocRef + '?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', CargarDetalleNotaCredito, data_nota_credito);
+                            } else if (resp == "No existe") {
+                                LoadSwalConfirm('warning', 'Notificación', '¿Documento no existe desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', CrearDocRef);
+                            } else {
+                                LoadSwalBasic('warning', 'Notificación', resp, 'btn btn-warning', 'Aceptar');
+                                $("#PuntoDeVenta_documento_ref").dxNumberBox("instance").focus();
+                            }
+
+                        });
+                    } else {
+                        DevExpress.ui.notify("Debe seleccionar Transacción y Documento referencia para poder descargar el detalle.", 'error', 3000);
+                    }
+                },
+            },
+        }],
     }).dxValidator({
         validationGroup: ValidarPuntoDeVenta,
         validationRules: [
@@ -1450,6 +1502,54 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
         ]
     });
+
+    function CrearDocRef() {
+
+        var ObjDocumento = ({
+            IntDocumento: txt_hgi_PuntodeVenta_DocRef,
+            IntTransaccion: txt_hgi_PuntoDeVenta_transaccion_ref,
+            StrTercero: txt_hgi_PuntoDeVenta_Tercero,
+            StrDVendedor: txt_hgi_PuntoDeVenta_Vendedor,
+            IntTranAux: 0,
+            IntDocRef: 0,
+            DatFecha: txt_hgi_PuntodeVenta_fecha,
+            DatVencimiento: txt_hgi_PuntodeVenta_fecha_vence,
+            IntBodega: txt_hgi_PuntoDeVenta_Bodega,
+            IntCartera: ($("#PuntoDeVenta_Cartera").dxCheckBox("instance").option().value) ? 1 : 0,
+            IntTurno: puntoDeVenta_turnoCaja,
+            IntCaja: Datos_PuntoDeVenta_StrIdCaja,
+        });
+
+        SrvDocumentos.Guardar(ObjDocumento, false).then(function () {
+            DevExpress.ui.notify("Documento creado con exito", 'success', 3000);
+        });
+
+    }
+
+    function CargarDetalleNotaCredito(data) {
+        SrvDocumentos.CargarNotaCredito(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_PuntoDeVenta_Tercero, data.transaccion_ref, data.documento_ref, Datos_PuntoDeVenta_StrIdCaja).then(function (resp) {
+            $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: resp.inactivar_btnimprimir });
+            $("#PuntoDeVenta_BtnPago").dxButton({ visible: resp.habilitar_btnpago, disabled: !resp.habilitar_btnpago });
+
+            if (resp.facturae.IntEstado == 0) {
+                $("#PuntoDeVenta_BtnDian").dxDropDownButton({
+                    items: opciones_btndian2,
+                    disabled: !resp.habilitar_btndian
+                });
+            } else {
+                $("#PuntoDeVenta_BtnDian").dxDropDownButton({
+                    items: opciones_btndian,
+                    visible: true,
+                    disabled: false
+                });
+            }
+
+            try {
+                LlenarEncabezado_Documento_PuntoVenta(resp)
+                ConsultarDetalleProductos_PuntoVenta(resp)
+            } catch (e) { }
+        })
+    }
 
 
     // Cartera
@@ -9566,7 +9666,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     // Función para mostrar y cargar datos al grid de pagos
     function ConsultarDocumentosPagoPos(data) {
-
         valor_cambio = $('#PuntoDeVenta_Total').dxNumberBox("instance").option().value * -1;
 
         data.habilitar_documento = true;
@@ -13617,7 +13716,7 @@ $(window).focus(function (e) {
                 angular.element('#PuntoDeVentaController').scope().ConsultarDocumentoPVCtrl();
                 Documento_impreso_pv = false;
                 $("#wait2").hide();
-            }, 4000);
+            }, 100);
 
         }
     } catch (e) {

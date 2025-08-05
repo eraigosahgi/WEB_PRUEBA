@@ -512,8 +512,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro
 				TblDocumentos documento = _documento.Insertar(TblDocumentos, valida_pv);
 
-
-
 				var resultado = Convertir(documento, "", auth, true);
 
 				//Respuesta correcta
@@ -692,7 +690,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		/// <param name="msg_excep"></param>
 		/// <param name="auth"></param>
 		/// <returns></returns>
-		private static object Convertir(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento, bool nuevo_doc = false)
+		public static object Convertir(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento, bool nuevo_doc = false)
 		{
 
 			if (documento == null)
@@ -1560,10 +1558,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_DocumentosPago _pagos = new Ctrl_DocumentosPago(auth);
 
 				// Acá le pasás la lista completa al método que se encarga de procesarla
-				var resultado = _pagos.InsertarPagosAnticipos(lista_pagos, auth);
+				var pagos_anticipos = _pagos.InsertarPagosAnticipos(lista_pagos, auth);
 
-				// Devolver el resultado de ese proceso
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+				var resultado = ConvertirDocumentoPago(pagos_anticipos[0].IntTransaccion, pagos_anticipos[0].IntDocumento, auth);
+
+                // Devolver el resultado de ese proceso
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (Exception e)
 			{
@@ -1824,10 +1824,38 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			return resultado;
 		}
-		#endregion Convertir
+        #endregion Convertir
 
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
+        #region validar documento
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ValidarDocRef")]
+        public HttpResponseMessage ValidarDocRef(string transaccion_ref, int documento_ref, string transaccion, int tipoDoc, bool reversaCartera, string tercero, bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+                string resultado = _documento.ValidaDocRef(transaccion_ref, documento_ref, transaccion, tipoDoc, reversaCartera, tercero);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        #endregion
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Documentos/AjusteDocumento")]
 		public HttpResponseMessage AjusteDocumento(Guid doc_idSeguridad)
@@ -2287,7 +2315,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 		#endregion
-
 
 		#region WMS
 		//WMS Alistamiento Pedidos

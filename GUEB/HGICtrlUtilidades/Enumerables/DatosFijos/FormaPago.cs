@@ -35,5 +35,11 @@ namespace HGICtrlUtilidades
 
 		[Description("Consignación")]
 		Consignacion = 9,
-	}
+
+        [Description("Domicilios")]
+        Domicilios = 10,
+
+        [Description("Devoluciones")]
+        Devoluciones = 11,
+    }
 }
