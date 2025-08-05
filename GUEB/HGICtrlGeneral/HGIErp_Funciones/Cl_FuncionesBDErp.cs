@@ -6274,6 +6274,10 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
+        
+		#endregion
+
+		#region insertar
 
 		#endregion
 	}

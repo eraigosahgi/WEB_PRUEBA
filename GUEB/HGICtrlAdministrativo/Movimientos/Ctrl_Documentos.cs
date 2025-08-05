@@ -451,7 +451,7 @@ namespace HGICtrlAdministrativo.Movimientos
 								documento_electronico = 1;
 							}
 
-							string sql_sp = string.Format("exec sp_TemporalADocumentoReal {0},'{1}',{2},{3},'{4}',{5}", autenticacion.App_Parametros.UsuarioCodigoEmpresa, trans.IntIdTransaccion, documento_temporal, doc_consecutivo.IntDocumento, doc_idSeguridad, documento_electronico);
+							string sql_sp = string.Format("exec sp_TemporalADocumentoReal {0},'{1}',{2},{3},'{4}',{5}, '{6}'", autenticacion.App_Parametros.UsuarioCodigoEmpresa, trans.IntIdTransaccion, documento_temporal, doc_consecutivo.IntDocumento, doc_idSeguridad, documento_electronico, trans.IntTipoReciboPago);
 							HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
 						}
 						catch (Exception)

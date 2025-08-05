@@ -140,6 +140,7 @@ namespace HGIWebApi.ApiControllers
 
                 //ACTUALIZA EL MOVIMIENTO DE CAJA
                 Ctrl_MovimientosCaja _ctrl = new Ctrl_MovimientosCaja(auth);
+                Ctrl_DocPagos ctrlDocPago = new Ctrl_DocPagos(auth);
                 var movcaja = _ctrl.Consultar(Objeto.StrIdCaja);
 
                 if (movcaja == null)
@@ -180,6 +181,8 @@ namespace HGIWebApi.ApiControllers
 
                 ///Proceso para pasar de documento Temporal a Documento Real                              
                 TblDocumentos result = _ctrl_doc.ConvertirTempAConsecutivo(documento);
+
+                ctrlDocPago.ValidarDetallePago(Objeto.IntTransaccion, result.IntDocumento);
 
                 TblFacturaE facturae = new TblFacturaE();
 

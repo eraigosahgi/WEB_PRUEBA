@@ -253,7 +253,7 @@ namespace HGICtrlUtilidades
 			}
 		}
 
-		#region Validaciones
+			#region Validaciones
 
 		private bool correo_invalido = false;
 
