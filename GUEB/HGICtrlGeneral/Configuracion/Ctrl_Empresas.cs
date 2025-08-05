@@ -633,6 +633,13 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntConcatenaNombreTercero = objeto.IntConcatenaNombreTercero;
                     objeto_retorno.IntSeguridadEnCampos = objeto.IntSeguridadEnCampos;
                     objeto_retorno.BitConsultaInactivos = objeto.BitConsultaInactivos;
+                    objeto_retorno.PhFacturaxInmueble = objeto.PhFacturaxInmueble;
+                    objeto_retorno.IntPhTerceroAux = objeto.IntPhTerceroAux;
+                    objeto_retorno.IntPhTiempoAsamblea = objeto.IntPhTiempoAsamblea;
+                    objeto_retorno.IntSepararIntereses = objeto.IntSepararIntereses;
+                    objeto_retorno.IntFacturaxIva = objeto.IntFacturaxIva;
+                    objeto_retorno.IntIncentivoModo = objeto.IntIncentivoModo;
+                    objeto_retorno.IntIncentivoPorDia = objeto.IntIncentivoPorDia;
 
                     //Campos pestaña Parametros
                     //Columna Terceros

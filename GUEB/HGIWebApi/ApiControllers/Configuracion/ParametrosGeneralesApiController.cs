@@ -626,6 +626,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.IntPh,
                 d.IntPhTerceroAux,
                 d.IntPhTiempoAsamblea,
+                d.IntSepararIntereses,
+                d.IntFacturaxIva,
                 d.IntPlantillaDefault,
                 d.IntPlantillaEcomerce,
                 d.IntPorPrecio2,
