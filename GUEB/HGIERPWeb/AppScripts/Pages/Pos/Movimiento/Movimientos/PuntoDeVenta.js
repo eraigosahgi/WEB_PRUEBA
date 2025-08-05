@@ -4786,7 +4786,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         icon: "fa fa-eye",
         text: "Totales",
         onClick: function (e) {
-            abrirModal("PuntoDeVenta_modal_detalle_totales_documento");
+            abrirModalNew("PuntoDeVenta_modal_detalle_totales_documento");
             document.querySelector('#PuntoDeVenta_modal_detalle_totales_documento .modal-dialog').style.marginRight = '0px';
         }
     });
