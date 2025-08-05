@@ -5991,6 +5991,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             },
         });
 
+        OcultaIndicadorEnTotal();
     }
 
     //LLenar Encabezado = Cargar documento
@@ -6897,8 +6898,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             limpiarFila_PuntoDeVentaCaptura();
             //Muestra el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
             MuestraIndicadorEnTotal();
-            SrvDocumentos.GuardarDetalle(detalle_enviar, bandera_obtiene_detalle,false).then(function (data) {
-                OcultaIndicadorEnTotal();
+            SrvDocumentos.GuardarDetalle(detalle_enviar, bandera_obtiene_detalle, false).then(function (data) {
 
                 guardando_detalle_en_proceso_PuntoVenta = false;
                 bandera_vr_unitario_pv = false;
@@ -6940,7 +6940,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             limpiarFila_PuntoDeVentaCaptura();
             MuestraIndicadorEnTotal
             SrvDocumentos.EditarDetalle(detalle_editar).then(function (data) {
-                OcultaIndicadorEnTotal();
                 guardando_detalle_en_proceso_PuntoVenta = false;
 
                 if (puntoDeVenta_valorTope != 0) {
@@ -11453,8 +11452,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 });
             }
         } else {
-            DevExpress.ui.notify("Espere un momento: el sistema aún está registrando el último producto. Vuelva a intentar el pago cuando el proceso haya finalizado", 'error', 3000);
-            return;
+            //Si el proceso aun no ha terminado, entonces espera medio segundo e intenta nuevamente
+            setTimeout(function () { F3abrirmodalPagoPuntoVenta() }, 500);
         }
 
     }
