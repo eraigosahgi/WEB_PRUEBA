@@ -94,7 +94,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         [JwtAuthentication]
         [HttpPost]
         [Route("api/DocumentosDetalle/Insertar")]
-        public HttpResponseMessage Insertar(TblDetalleDocumentos TblDocumentosDetalle, bool obtiene_detalle = true)
+        public HttpResponseMessage Insertar(TblDetalleDocumentos TblDocumentosDetalle, bool obtiene_detalle = true, bool totalizar_documento = true)
         {
 
             try
@@ -122,9 +122,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
                 TblDocumentos documento = _documento.ConsultarPorCodigo(TblDocumentosDetalle.IntTransaccion, TblDocumentosDetalle.IntDocumento);
-
-                //Proceso que hace ERP
-                if (auth.App_Codigo != 26) // Si es distinto de POS, que haga TotalesDocumento
+                
+                //Si esta variable viene en true, entonces totaliza el documento, esto se usa para poder agilizar el proceso desde el POS                
+                if (totalizar_documento) 
                 {
                     _documento.TotalesDocumento(ref documento);
                 }

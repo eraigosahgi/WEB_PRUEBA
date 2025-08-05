@@ -6897,7 +6897,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             limpiarFila_PuntoDeVentaCaptura();
             //Muestra el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
             MuestraIndicadorEnTotal();
-            SrvDocumentos.GuardarDetalle(detalle_enviar, bandera_obtiene_detalle).then(function (data) {
+            SrvDocumentos.GuardarDetalle(detalle_enviar, bandera_obtiene_detalle,false).then(function (data) {
                 OcultaIndicadorEnTotal();
 
                 guardando_detalle_en_proceso_PuntoVenta = false;
