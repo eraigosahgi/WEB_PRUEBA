@@ -895,3 +895,16 @@ function EsCaracterEspecial(key) {
 	return false;
 }
 
+function FormatoFecha(fecha) {
+    const fecha_formato = new Date(fecha);
+
+    const yyyy = fecha_formato.getFullYear();
+    const mm = String(fecha_formato.getMonth() + 1).padStart(2, '0');
+    const dd = String(fecha_formato.getDate()).padStart(2, '0');
+    const hh = String(fecha_formato.getHours()).padStart(2, '0');
+    const mi = String(fecha_formato.getMinutes()).padStart(2, '0');
+    const ss = String(fecha_formato.getSeconds()).padStart(2, '0');
+    const ms = String(fecha_formato.getMilliseconds()).padStart(3, '0');
+
+    return `${yyyy}-${mm}-${dd}T${hh}:${mi}:${ss}.${ms}`;
+}

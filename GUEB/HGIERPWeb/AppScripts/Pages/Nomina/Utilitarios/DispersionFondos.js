@@ -229,7 +229,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		displayFormat: "yyyy-MM-dd",
 		value: Datos_DispersionFondo_FechaElaboracion,
 		onValueChanged: function (data) {
-			Datos_DispersionFondo_FechaElaboracion = new Date(data.value).toISOString();
+		    Datos_DispersionFondo_FechaElaboracion = FormatoFecha(new Date(data.value));
 		}
 	});
 
@@ -241,7 +241,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		displayFormat: "yyyy-MM-dd",
 		value: Datos_DispersionFondo_FechaAplica,
 		onValueChanged: function (data) {
-			Datos_DispersionFondo_FechaAplica = new Date(data.value).toISOString();
+		    Datos_DispersionFondo_FechaAplica = FormatoFecha(new Date(data.value));
 		}
 	});
 
@@ -747,8 +747,8 @@ app.controller('DispersionFondosController', function DispersionFondosController
 			'PbolMatricula': Datos_DispersionFondo_MatricularCuentas,
 			'PEditar': Datos_DispersionFondo_EditarArchivo,        
 			'PArchivo': '',
-			'PFechaElab': Datos_DispersionFondo_FechaElaboracion,
-			'PFechaApl': Datos_DispersionFondo_FechaAplica,
+			'PFechaElab': FormatoFecha(Datos_DispersionFondo_FechaElaboracion),
+			'PFechaApl': FormatoFecha(Datos_DispersionFondo_FechaAplica),
 		}
 
 		// Invocar servicio para generar plano para la Dispersión de Fondos
@@ -775,8 +775,8 @@ app.controller('DispersionFondosController', function DispersionFondosController
 			'PbolMatricula': Datos_DispersionFondo_MatricularCuentas,
 			'PEditar': Datos_DispersionFondo_EditarArchivo,        
 			'PArchivo': '',
-			'PFechaElab': Datos_DispersionFondo_FechaElaboracion,
-			'PFechaApl': Datos_DispersionFondo_FechaAplica,
+			'PFechaElab': FormatoFecha(Datos_DispersionFondo_FechaElaboracion),
+			'PFechaApl': FormatoFecha(Datos_DispersionFondo_FechaAplica),
 		}
 
 		// Invocar servicio para generar plano para la Dispersión de Fondos
