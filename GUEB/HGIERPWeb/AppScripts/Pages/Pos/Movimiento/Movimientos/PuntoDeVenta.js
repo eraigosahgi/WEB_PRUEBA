@@ -3474,6 +3474,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         $('<span type="number"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtPuntoDeVenta_Detalle_totalF_1">' + FormatoHgi.monto(options.data.IntTotal, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
                     },
                 },
+                // Total
+                {
+                    caption: "Info",
+                    width: "35",
+                    allowFiltering: false,
+                    allowSorting: false,
+                    visible: configuracion_transaccion_puntoventa.existencia,
+                    cellTemplate: function (container, options) {
+
+                    },
+                },
                 //Botón Guardar
                 {
                     width: 35,
@@ -3987,6 +3998,41 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         type: "fixedPoint",
                         precision: ptro_gen_valor_decimales_d
                     },
+                },
+                //Botón Info
+                {
+                    width: 35,
+                    disabled: !data.habilitar_documento,
+                    visible: configuracion_transaccion_puntoventa.existencia,
+                    alignment: 'center',
+                    cellTemplate: function (container, options) {
+
+
+                        Info = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
+                        $("<div style='scale: 1.2;'>")
+                            .append($('<a style="visibility:' + Info + '; text-decoration: none;" title="Ver Existencias del Producto" class="dx-link dx-link-info dx-icon-info"></a>;').dxButton({
+                                onClick: function () {
+
+                                    $("#PuntoDeVenta_Modal_Existencias_Producto").text("");
+                                    $("#PuntoDeVenta_Modal_Existencias_Lote").text("");
+
+                                    SrvProductos.ConsultarExistencia(options.data.StrProducto, options.data.IntTransaccion, $("#PuntoDeVenta_Bodega").dxLookup("instance").option().value).then(function (data) {
+                                        var existencia = (data.inventario == undefined) ? '' : data.inventario;
+                                        $("#PuntoDeVenta_Modal_Existencias_Producto").text("Existencia Producto : " + existencia);
+                                    });
+
+                                    SrvProductos.ConsultarExistenciaxlotes(options.data.StrProducto, options.data.IntTransaccion, $("#PuntoDeVenta_Bodega").dxLookup("instance").option().value, options.data.StrLote, options.data.StrTalla, options.data.StrColor).then(function (data) {
+                                        var existencia = (data.inventario == undefined) ? '' : data.inventario;
+                                        $("#PuntoDeVenta_Modal_Existencias_Lote").text("Existencia Lote : " + existencia);
+                                    });
+
+                                    abrirModalNew("PuntoDeVenta_modal_detalle_Informacion_Existencias");
+                                    document.querySelector('#PuntoDeVenta_modal_detalle_Informacion_Existencias .modal-dialog').style.marginRight = '0px';
+
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                            ).appendTo(container);
+                    }
                 },
                 //Botón Editar
                 {
@@ -4798,6 +4844,16 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         type: "danger",
         onClick: function (e) {
             cerrarModal('PuntoDeVenta_modal_detalle_totales_documento');
+        },
+    });
+
+
+    $("#Btn_Detalle_Información_Existencias_Cerrar").dxButton({
+        icon: "close",
+        text: "Cerrar",
+        type: "danger",
+        onClick: function (e) {
+            cerrarModal('PuntoDeVenta_modal_detalle_Informacion_Existencias');
         },
     });
 
