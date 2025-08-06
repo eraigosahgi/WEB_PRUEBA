@@ -4002,6 +4002,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             .append($('<a style="visibility:' + Info + '; text-decoration: none;" title="Ver Existencias del Producto" class="dx-link dx-link-info dx-icon-info"></a>;').dxButton({
                                 onClick: function () {
 
+                                    console.log(options.data);
+                                    $("#PuntoDeVenta_Modal_Existencias_Descripcion_Producto").text(options.data.StrDescripcion);
                                     $("#PuntoDeVenta_Modal_Existencias_Producto").text("");
                                     $("#PuntoDeVenta_Modal_Existencias_Lote").text("");
 
@@ -4010,11 +4012,33 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                         $("#PuntoDeVenta_Modal_Existencias_Producto").text("Existencia Producto : " + existencia);
                                     });
 
-                                    SrvProductos.ConsultarExistenciaxlotes(options.data.StrProducto, options.data.IntTransaccion, $("#PuntoDeVenta_Bodega").dxLookup("instance").option().value, options.data.StrLote, options.data.StrTalla, options.data.StrColor).then(function (data) {
-                                        var existencia = (data.inventario == undefined) ? '' : data.inventario;
-                                        $("#PuntoDeVenta_Modal_Existencias_Lote").text("Existencia Lote : " + existencia);
-                                    });
 
+                                    if (configuracion_transaccion_puntoventa.det_mostrar_lote || configuracion_transaccion_puntoventa.det_mostrar_talla || configuracion_transaccion_puntoventa.det_mostrar_color) {
+
+                                        SrvProductos.ConsultarExistenciaxlotes(options.data.StrProducto, options.data.IntTransaccion, $("#PuntoDeVenta_Bodega").dxLookup("instance").option().value, options.data.StrLote, options.data.StrTalla, options.data.StrColor).then(function (data) {
+                                            var existencia = (data.inventario == undefined) ? '' : data.inventario;
+                                            var lote = "";
+                                            if (configuracion_transaccion_puntoventa.det_mostrar_lote) {
+                                                lote = "Lote : " + options.data.StrLote + " ";
+                                            }
+
+                                            var talla = "";
+                                            if (configuracion_transaccion_puntoventa.det_mostrar_talla) {
+                                                talla = "Talla : " + options.data.StrTalla + " ";
+                                            }
+
+                                            var color = "";
+                                            if (configuracion_transaccion_puntoventa.det_mostrar_color) {
+                                                color = "Color : " + options.data.StrColor + " ";
+                                            }
+
+                                            $("#PuntoDeVenta_Modal_Existencias_Lote")
+                                                .text(lote + talla + color);
+
+                                            $("#PuntoDeVenta_Modal_Existencias_Lote_Detalle")
+                                                .text("Existencia :" + existencia);
+                                        });
+                                    }
                                     abrirModalNew("PuntoDeVenta_modal_detalle_Informacion_Existencias");
                                     document.querySelector('#PuntoDeVenta_modal_detalle_Informacion_Existencias .modal-dialog').style.marginRight = '0px';
 
@@ -4477,7 +4501,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Eliminar Detalle
     function EliminarDetalle(IdSeguridad) {
-        $("#lblPuntoDeVenta_existencia").text("");
+
         SrvDocumentos.EliminarDetalle(IdSeguridad).then(function (data) {
             AlmacenDocumentos.push([{
                 type: "remove",
@@ -6607,7 +6631,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
          * Resetear valores campos formulario
          */
         txt_hgi_PuntodeVenta_idSeguridad = "";
-        $("#lblPuntoDeVenta_existencia").text("");
 
         // Resetar valores variables
         txt_hgi_PuntodeVenta_fecha = new Date().toDateString();
@@ -7010,9 +7033,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             });
         }
 
-        if (configuracion_transaccion_puntoventa.existencia) {
-            $("#lblPuntoDeVenta_existencia").text("Existencia ");
-        }
+
 
         $("#PuntoDeVenta_BtnPago").dxButton({
             visible: true,
@@ -7223,14 +7244,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             Set_PuntoDeVenta_Bodega_D(datos.defecto_bodega_d);
         }
 
-        $("#lblPuntoDeVenta_existencia").text("");
-        if (datos.existencia) {
-            $("#lblPuntoDeVenta_existencia").attr('style', 'display:block');
-            $("#lblPuntoDeVenta_existencia").text("Existencia");
-        } else {
-            $("#lblPuntoDeVenta_existencia").attr('style', 'display:none');
-            $("#lblPuntoDeVenta_existencia").text("");
-        }
+
 
         $("#PuntoDeVenta_Observaciones").dxTextArea(
             {
@@ -7911,16 +7925,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 imagen_de_carga = false;
                 SrvProductos.ConsultarExistencia(Producto, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Bodega).then(function (data) {
                     var existencia = (data.inventario == undefined) ? '' : data.inventario;
-                    $("#lblPuntoDeVenta_existencia").text("Existencia: " + existencia);
+
                     if (!focus) {
                         $rootScope.ActualizarCantidadMaxima_PuntoVenta(index, data.inventario);
                     }
                 });
-            } else {
-                $("#lblPuntoDeVenta_existencia").text("Existencia");
+
             }
-        } else {
-            $("#lblPuntoDeVenta_existencia").text("");
         }
 
 
@@ -7952,16 +7963,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 imagen_de_carga = false;
                 SrvProductos.ConsultarExistenciaxlotes(Producto, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Bodega, lote, talla, color).then(function (data) {
                     var existencia = (data.inventario == undefined) ? '' : data.inventario;
-                    $("#lblPuntoDeVenta_existencia").text("Existencia: " + existencia);
+
                     if (!focus) {
                         $rootScope.ActualizarCantidadMaxima_PuntoVenta(index, data.inventario);
                     }
                 });
-            } else {
-                $("#lblPuntoDeVenta_existencia").text("Existencia: ");
+
             }
-        } else {
-            $("#lblPuntoDeVenta_existencia").text("");
         }
 
         if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
@@ -10103,7 +10111,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         const estaSeleccionada = anticiposSeleccionados.has(guid);
 
                         if (!estaSeleccionada) {
-                            DevExpress.ui.notify("Para modificar el valor debes marcar el anticipo en la columna «Seleccionar».","warning", 3000);
+                            DevExpress.ui.notify("Para modificar el valor debes marcar el anticipo en la columna «Seleccionar».", "warning", 3000);
 
                             e.editorOptions.readOnly = true;
                         }
