@@ -10103,21 +10103,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         const estaSeleccionada = anticiposSeleccionados.has(guid);
 
                         if (!estaSeleccionada) {
+                            DevExpress.ui.notify("Para modificar el valor debes marcar el anticipo en la columna «Seleccionar».","warning", 3000);
+
                             e.editorOptions.readOnly = true;
-                            e.editorOptions.disabled = true;
                         }
                     }
-                },
-                onRowDblClick: function (e) {
-                    const rowData = e.data;
-                    const gridInstance = e.component;
-
-                    rowData.Aplicar = rowData.Valor * -1;
-
-                    gridInstance.getDataSource().store().update(rowData.Guid, rowData)
-                        .then(() => {
-                            gridInstance.refresh();
-                        });
                 },
                 columns: [
                     {
