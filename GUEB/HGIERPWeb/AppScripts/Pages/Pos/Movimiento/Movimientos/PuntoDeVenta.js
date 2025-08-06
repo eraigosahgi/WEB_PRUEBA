@@ -1773,17 +1773,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 if (registro_anterior != registro_actual) {
                     prod_maneja_lote_pv = true;
-                    if (registro_anterior > 0) {
-                        try {
-                            var datos = $("#txtPuntoDeVenta_Detalle_Boton_" + registro_anterior);
-                            setTimeout(function () {
-                                if (datos[0].accessKey == "si") {
-                                    ActualizarDocumentoDetalle_PuntoVenta(e.rows[e.prevRowIndex].data, registro_anterior);
-                                }
-                            }, 10);
-                        } catch (e) {
-                        }
-                    }
                 } else {
                     if (e.prevColumnIndex != e.newColumnIndex) {
                         if (dataField == 'StrProducto') {
@@ -10073,9 +10062,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     //Grid Anticipos
+    var lista_anticipo_descarga = [];
+
     function PuntoDeVenta_ConsultarAnticipos() {
         abrirModalNew("PuntoDeVenta_modal_anticipos");
-
+        var anticiposSeleccionados = new Set();
         SrvDocumentos.ObtenerAnticipos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Tercero).then(function (datos) {
             $('#PuntoDeVenta_GridAnticipos').dxDataGrid({
                 dataSource: new DevExpress.data.DataSource({
@@ -10088,9 +10079,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 showBorders: true,
                 showRowLines: true,
                 focusedRowEnabled: false,
-                selection: {
-                    mode: "multiple",
-                },
+                rowAlternationEnabled: true,
                 paging: {
                     pageSize: 1000,
                 },
@@ -10108,32 +10097,16 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 },
                 onEditorPreparing: function (e) {
                     if (e.parentType === "dataRow" && e.dataField === "Aplicar") {
-                        const grid = e.component;
-                        const isSelected = grid.isRowSelected(e.row.data.Guid);
 
-                        if (!isSelected) {
+                        const guid = e.row.data.Guid;
+
+                        const estaSeleccionada = anticiposSeleccionados.has(guid);
+
+                        if (!estaSeleccionada) {
                             e.editorOptions.readOnly = true;
+                            e.editorOptions.disabled = true;
                         }
                     }
-                },
-                onSelectionChanged(e) {
-                    const grid = e.component;
-
-                    e.currentSelectedRowKeys.forEach(guid => {
-                        const row = grid.getDataSource().items().find(x => x.Guid === guid);
-                        if (row) {
-                            row.Aplicar = row.Valor * -1;
-                        }
-                    });
-
-                    e.currentDeselectedRowKeys.forEach(guid => {
-                        const row = grid.getDataSource().items().find(x => x.Guid === guid);
-                        if (row) {
-                            row.Aplicar = 0;
-                        }
-                    });
-
-                    grid.refresh();
                 },
                 onRowDblClick: function (e) {
                     const rowData = e.data;
@@ -10147,6 +10120,33 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         });
                 },
                 columns: [
+                    {
+                        caption: "Seleccionar",
+                        width: 'auto',
+                        alignment: 'center',
+                        cellTemplate: function (container, options) {
+                            const gridInstance = $("#PuntoDeVenta_GridAnticipos").dxDataGrid("instance");
+                            const guid = options.data.Guid;
+                            const estaSeleccionado = anticiposSeleccionados.has(guid);
+
+                            $('<div id="chkAnticipo_' + options.rowIndex + '"></div>').dxCheckBox({
+                                name: "chkAnticipo_" + options.rowIndex,
+                                value: estaSeleccionado,
+                                onValueChanged: function (e) {
+                                    if (e.value) {
+                                        anticiposSeleccionados.add(guid);
+                                        options.data.Aplicar = options.data.Valor * -1;
+                                        gridInstance.cellValue(options.rowIndex, "Aplicar", options.data.Valor * -1);
+                                    } else {
+                                        anticiposSeleccionados.delete(guid);
+                                        options.data.Aplicar = 0;
+                                        gridInstance.cellValue(options.rowIndex, "Aplicar", 0);
+                                    }
+                                    validarSeleccion_Anticipo();
+                                }
+                            }).appendTo(container);
+                        }
+                    },
                     {
                         dataField: 'Tr',
                         caption: 'Transacción',
@@ -10217,6 +10217,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         ]
                     }],
                 summary: {
+                    recalculateWhileEditing: true,
                     totalItems: [
                         {
                             column: 'Valor',
@@ -10242,8 +10243,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 options.totalValue = 0;
                             }
                             if (options.summaryProcess === 'calculate') {
-                                if (options.component.isRowSelected(options.value.Guid)) {
-                                    options.totalValue += options.value.Aplicar;
+                                if (anticiposSeleccionados.has(options.value.Guid)) {
+                                    options.totalValue += options.value.Aplicar || 0;
                                 }
                             }
                         }
@@ -10259,7 +10260,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 type: "success",
                 onClick: function (e) {
                     var gridInstance = $('#PuntoDeVenta_GridAnticipos').dxDataGrid('instance');
-                    const datosSeleccionados = gridInstance.getSelectedRowsData();
+                    const datosSeleccionados = lista_anticipo_descarga;
 
                     var data_pago = [];
 
@@ -10278,6 +10279,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                     if (data_pago.length > 0) {
                         SrvDocumentos.InsertarAnticipos(data_pago).then(function (data) {
+                            lista_anticipo_descarga = [];
                             ConsultarGridCapturaPagosPOS();
                             ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
                             ConsultarDocumentosPagoPos(data);
@@ -10285,10 +10287,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             abrirModalNew("PuntoDeVenta_ModalPagoDocumento");
 
                         }).catch(function (error) {
+                            lista_anticipo_descarga = [];
                             cerrarModal('PuntoDeVenta_modal_anticipos');
                             abrirModalNew("PuntoDeVenta_ModalPagoDocumento");
                         })
                     } else {
+                        lista_anticipo_descarga = [];
                         cerrarModal('PuntoDeVenta_modal_anticipos');
                         abrirModalNew("PuntoDeVenta_ModalPagoDocumento");
                     }
@@ -10301,6 +10305,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 text: "Cancelar",
                 type: "danger",
                 onClick: function (e) {
+                    lista_anticipo_descarga = [];
                     cerrarModal('PuntoDeVenta_modal_anticipos');
                     abrirModalNew("PuntoDeVenta_ModalPagoDocumento");
                 },
@@ -10308,6 +10313,21 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
 
 
+    }
+
+    function validarSeleccion_Anticipo() {
+        var gridInstance = $("#PuntoDeVenta_GridAnticipos").dxDataGrid("instance");
+        var data = gridInstance.getDataSource().items();
+        lista_anticipo_descarga = [];
+
+        for (var i = 0; i < data.length; i++) {
+
+            var valor = $("#chkAnticipo_" + i).dxCheckBox("instance").option().value;
+
+            if (valor) {
+                lista_anticipo_descarga.push(data[i]);
+            }
+        }
     }
 
     function PuntoDeVenta_pago_pendiente_Por_Actualizar() {
