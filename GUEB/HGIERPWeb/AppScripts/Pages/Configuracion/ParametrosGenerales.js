@@ -70,7 +70,15 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntSepararIntereses,
         Datos_IntFacturaxIva,
         Datos_IntIncentivoModo,
-        Datos_IntIncentivoPorDia;
+        Datos_IntIncentivoPorDia,
+        Datos_IntIncentivoPorFestivo,
+        Datos_IntOperacionIncentivo,
+        Datos_TblIncentivoProducto,
+        Datos_IntDecimalesVotos,
+        Datos_IntPh,
+        Datos_IntDecimalesEnsamble,
+        Datos_IntInformacionXempresa;
+
         
 
 	//Campos Pestaña Parametros
@@ -185,7 +193,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	    Datos_IntManejaFactor,
 	    Datos_IntSaldos,
 	    Datos_IntValidaCosteoSalidas,
+        Datos_IntCostoSaldoNegativo,
 	    Datos_IntValuacionInventario,
+        //Datos_IntCostoBodega,
 	    Datos_IntKardexAut,
 	    Datos_IntIncluyeDescuento,
 	    Datos_IntPorDivision,
@@ -3094,6 +3104,23 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				}
 			});
 
+			$("#TxtParametrosGenerales_CostoSaldoNegativo").dxCheckBox({
+			    //tabIndex: opcion_permiso + 1007,
+			    text: '**Costo con Saldo Negativo**',
+			    disabled: true,
+			    value: datos.IntCostoSaldoNegativo,
+			    onValueChanged: function (data) {
+			        if (data.value == true)
+			            data.value = 1;
+			        else
+			            data.value = 0;
+			        Datos_IntCostoSaldoNegativo = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntCostoSaldoNegativo = datos.IntCostoSaldoNegativo;
+			    }
+			});
+
 			$("#TxtParametrosGenerales_Valuacion").dxRadioGroup({
 				items: datos_valuacion,
 				layout: "vertical",
@@ -3115,6 +3142,23 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					});
 				}
 			});
+
+			//$("#TxtParametrosGenerales_CostoBodega").dxCheckBox({
+			//    //tabIndex: opcion_permiso + 1007,
+			//    text: '**Costo por Bodega**',
+			//    disabled: true,
+			//    value: datos.IntCostoBodega,
+			//    onValueChanged: function (data) {
+			//        if (data.value == true)
+			//            data.value = 1;
+			//        else
+			//            data.value = 0;
+			//        Datos_IntCostoBodega = data.value;
+			//    },
+			//    onContentReady: function (data) {
+			//        Datos_IntCostoBodega = datos.IntCostoBodega;
+			//    }
+			//});
 
 			$("#TxtParametrosGenerales_Costeo").dxRadioGroup({
 				items: datos_costeo,
@@ -5622,6 +5666,126 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
+            $("#TxtTransaccion_IntIncentivoPorFestivo").dxNumberBox({
+                label: "**% Festivo**",
+                min: 0,
+                max: 1,
+                step: 0.01,
+                disabled: true,
+                value: datos.IntIncentivoPorFestivo,
+                format: {
+                    type: "percent",
+                    precision: ptro_gen_porcentaje_decimales,
+                },
+                tabIndex: 1018,
+                onValueChanged: function (data) {
+                    Datos_IntIncentivoPorFestivo = data.value;
+                }
+            });
+
+
+            $("#TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo").dxCheckBox({
+                text: '**Suma Incentivo**',
+                value: datos.IntOperacionIncentivo,
+                disabled: true,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntOperacionIncentivo = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntOperacionIncentivo = datos.IntOperacionIncentivo;
+                }
+            });
+
+            CargarListaLookupC("/api/Productos/Obtener?valida_permiso=false", "TxtParametros_General_TblIncentivoProducto", "", "StrIdProducto", "StrDescripcion");
+            $("#TxtParametros_General_TblIncentivoProducto").dxLookup({
+                label: "**Producto**",
+                disabled: true,
+                value: datos.TblIncentivoProducto,
+                placeholder: '',
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                onValueChanged: function (e) {
+                    Datos_TblIncentivoProducto = e.value;
+                },
+            });
+
+            $("#TxtParametrosGenerales_General_IntDecimalesVotos").dxNumberBox({
+                name: "TxtParametrosGenerales_General_IntDecimalesVotos",
+                label: "**Votos**",
+                accessKey: "TxtParametrosGenerales_General_IntDecimalesVotos",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntDecimalesVotos,
+                onValueChanged: function (data) {
+                    Datos_IntDecimalesVotos = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntDecimalesVotos = datos.IntDecimalesVotos;
+                }
+            });
+
+            CargarListaLookupC("", "txtParametrosGenerales_Gen_IntPh", "", "ID", "Descripcion");
+            $("#txtParametrosGenerales_Gen_IntPh").dxLookup({
+                label: "**Personalización**",
+                dataSource: new DevExpress.data.ArrayStore({
+                    key: "ID",
+                    data: datos_ParGen_IntPh
+                }),
+                value: datos.IntPh,
+                displayExpr: "Descripcion",
+                valueExpr: "ID",
+                disabled: true,
+                placeholder: '',
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                onValueChanged: function (data) {
+                    Datos_IntPh = data.value;
+                },
+            });
+
+            $("#TxtParametrosGenerales_General_IntDecimalesEnsamble").dxNumberBox({
+                name: "TxtParametrosGenerales_General_IntDecimalesEnsamble",
+                label: "**Cantidad**",
+                accessKey: "TxtParametrosGenerales_General_IntDecimalesEnsamble",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntDecimalesEnsamble,
+                onValueChanged: function (data) {
+                    Datos_IntDecimalesEnsamble = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntDecimalesEnsamble = datos.IntDecimalesEnsamble;
+                }
+            });
+
+            $("#TxtParametrosGenerales_GenMaestros_IntInformacionXempresa").dxCheckBox({
+                text: '**Información por Empresa**',
+                value: datos.IntInformacionXempresa,
+                disabled: true,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntInformacionXempresa = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntInformacionXempresa = datos.IntInformacionXempresa;
+                }
+            });
+
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({
 				text: 'Temporales por usuario',
 				value: datos.IntTempxUsuario,
@@ -5909,7 +6073,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: false });
+			$("#TxtParametrosGenerales_CostoSaldoNegativo").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: false });
+			//$("#TxtParametrosGenerales_CostoBodega").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: false });
 			$("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_PorDivision").dxCheckBox({ disabled: false });
@@ -5973,6 +6139,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_GenMaestros_IntFacturaxIva").dxCheckBox({ disabled: false });
 			$("#txtParametrosGenerales_Gen_IntIncentivoModo").dxLookup({ disabled: false });
 			$("#TxtParametros_IntIncentivoPorDia").dxNumberBox({ disabled: false });
+			$("#TxtTransaccion_IntIncentivoPorFestivo").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo").dxCheckBox({ disabled: false });
+			$("#TxtParametros_General_TblIncentivoProducto").dxLookup({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntDecimalesVotos").dxNumberBox({ disabled: false });
+			$("#txtParametrosGenerales_Gen_IntPh").dxLookup({ disabled: false });
+			$("#TxtParametrosGenerales_General_IntDecimalesEnsamble").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_GenMaestros_IntInformacionXempresa").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: false });
 			//$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: false });
@@ -6541,7 +6714,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: true });
+			$("#TxtParametrosGenerales_CostoSaldoNegativo").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: true });
+			//$("#TxtParametrosGenerales_CostoBodega").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: true });
 			$("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_PorDivision").dxCheckBox({ disabled: true });
@@ -6622,6 +6797,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_GenMaestros_IntFacturaxIva").dxCheckBox({ disabled: true });
 			$("#txtParametrosGenerales_Gen_IntIncentivoModo").dxLookup({ disabled: true });
 			$("#TxtParametros_IntIncentivoPorDia").dxNumberBox({ disabled: true });
+			$("#TxtTransaccion_IntIncentivoPorFestivo").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo").dxCheckBox({ disabled: true });
+			$("#TxtParametros_General_TblIncentivoProducto").dxLookup({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntDecimalesVotos").dxNumberBox({ disabled: true });
+			$("#txtParametrosGenerales_Gen_IntPh").dxLookup({ disabled: true });
+			$("#TxtParametrosGenerales_General_IntDecimalesEnsamble").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_GenMaestros_IntInformacionXempresa").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: true });
 			//$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: true });
@@ -6775,6 +6957,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 			}
 
+			//if (Datos_IntSaldos == 1) {
+			//    Datos_IntCostoBodega = 1
+            //    $("#TxtParametrosGenerales_CostoBodega").dxCheckBox({ value: 1 });
+			//}
+
 
 			//if (sessionStorage.getItem("AplicacionCodigo") == 23) {
 			//if (Datos_IntRedondear == undefined) {
@@ -6820,6 +7007,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				IntFacturaxIva: Datos_IntFacturaxIva,
 				IntIncentivoModo: Datos_IntIncentivoModo,
 				IntIncentivoPorDia: Datos_IntIncentivoPorDia,
+				IntIncentivoPorFestivo: Datos_IntIncentivoPorFestivo,
+				IntOperacionIncentivo: Datos_IntOperacionIncentivo,
+				TblIncentivoProducto: Datos_TblIncentivoProducto,
+				IntDecimalesVotos: Datos_IntDecimalesVotos,
+				IntPh: Datos_IntPh,
+				IntDecimalesEnsamble: Datos_IntDecimalesEnsamble,
+				IntInformacionXempresa: Datos_IntInformacionXempresa,
 
 				//Parametros
 				//Columna Terceros
@@ -6933,7 +7127,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				IntProcesaPEntradas: Datos_IntPrimeroEntradas,
 				IntSaldoCero: Datos_IntSaldos,
 				IntValidaCosteoSalidas: Datos_IntValidaCosteoSalidas,
+				IntCostoSaldoNegativo: Datos_IntCostoSaldoNegativo,
 				IntValuacionInventario: Datos_IntValuacionInventario,
+				//IntCostoBodega: Datos_IntCostoBodega,
 				IntKardexAut: Datos_IntKardexAut,
 				IntIncluyeDescuentoEnCosto: Datos_IntIncluyeDescuento,
 				IntFormaCosteo: Datos_IntPorDivision,
@@ -8838,6 +9034,12 @@ var datos_ParGen_IntPhTerceroAux = [
 var datos_ParGen_IntIncentivoModo = [
 { ID: 0, Descripcion: 'Día' },
 { ID: 1, Descripcion: 'Semana' },
+];
+
+var datos_ParGen_IntPh = [
+{ ID: 0, Descripcion: 'Ninguna' },
+{ ID: 1, Descripcion: 'PH' },
+{ ID: 2, Descripcion: 'EDS' },
 ];
 
 

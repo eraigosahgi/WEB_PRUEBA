@@ -879,11 +879,28 @@
                                                     <div class="dx-field">
                                                         <div class="editor_personalizado" id="TxtParametros_IntIncentivoPorDia"></div>
                                                     </div>
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="TxtParametros_General_TblIncentivoProducto"></div>
+                                                    </div>
                                                 </div>
-                                                <div class="col-md-6"></div>
+                                                <div class="col-md-6">
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo"></div>
+                                                    </div>
+                                                    <br />
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="TxtTransaccion_IntIncentivoPorFestivo"></div>
+                                                    </div>
+                                                </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-md-6"></div>
+                                                <div class="col-md-6">
+                                                <label class="font-weight-semibold">Decimales</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntDecimalesVotos"></div>
+                                                    </div>
+                                                </div>
                                                 <div class="col-md-6">
                                                     <div class="dx-field">
                                                         <div id="TxtParametrosGenerales_GenMaestros_IntSepararIntereses"></div>
@@ -893,9 +910,24 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                        </div>
+                                        <div class="col-md-6">
                                             <div class="row">
-                                                <div class="col-md-6"></div>
-                                                <div class="col-md-6"></div>
+                                                <div class="col-md-6">
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="txtParametrosGenerales_Gen_IntPh"></div>
+                                                    </div>
+                                                    <label class="font-weight-semibold">Decimales Ensamble</label>
+                                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                                    <div class="dx-field">
+                                                        <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntDecimalesEnsamble"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_GenMaestros_IntInformacionXempresa"></div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -925,6 +957,10 @@
                                                         <div id="TxtParametrosGenerales_ValidaCosteoSalidas"></div>
                                                     </div>
 
+                                                    <div class="dx-field" ng-show="Edicion>1">
+                                                        <div id="TxtParametrosGenerales_CostoSaldoNegativo"></div>
+                                                    </div>
+
                                                 </div>
 
                                                 <div class="col-md-4">
@@ -934,6 +970,11 @@
                                                     <div class="dx-field">
                                                         <div id="TxtParametrosGenerales_Valuacion"></div>
                                                     </div>
+
+                                                    <!--<div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_CostoBodega"></div>
+                                                    </div>-->
+
                                                 </div>
 
                                                 <div class="col-md-4">

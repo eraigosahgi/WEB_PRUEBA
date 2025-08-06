@@ -640,6 +640,15 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntFacturaxIva = objeto.IntFacturaxIva;
                     objeto_retorno.IntIncentivoModo = objeto.IntIncentivoModo;
                     objeto_retorno.IntIncentivoPorDia = objeto.IntIncentivoPorDia;
+                    objeto_retorno.IntIncentivoPorFestivo = objeto.IntIncentivoPorFestivo;
+                    objeto_retorno.IntOperacionIncentivo = objeto.IntOperacionIncentivo;
+                    objeto_retorno.TblIncentivoProducto = objeto.TblIncentivoProducto;
+                    objeto_retorno.IntDecimalesVotos = objeto.IntDecimalesVotos;
+                    objeto_retorno.IntPh = objeto.IntPh;
+                    objeto_retorno.IntDecimalesEnsamble = objeto.IntDecimalesEnsamble;
+                    objeto_retorno.IntInformacionXempresa = objeto.IntInformacionXempresa;
+                    objeto_retorno.IntCostoSaldoNegativo = objeto.IntCostoSaldoNegativo;
+                    objeto_retorno.IntCostoBodega = objeto.IntCostoBodega;
 
                     //Campos pestaña Parametros
                     //Columna Terceros
