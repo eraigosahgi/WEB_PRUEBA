@@ -8966,6 +8966,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
                         } else {
                             DevExpress.ui.notify(data[0].Strmensaje, 'error', 6000);
+                            sessionStorage.setItem("DocEdit", txt_hgi_Documento_idSeguridad);
+                            $rootScope.EditarDocumento();
                         }
 
                         $("#BtnDian").dxDropDownButton({
