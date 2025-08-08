@@ -4,6 +4,7 @@ using DevExtreme.AspNet.Mvc;
 using FworkHgi;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
@@ -63,6 +64,14 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
                     _ProcesosAdmin.CrearPagoxFormaPago(documento);
+                }
+
+                Ctrl_FormasPago FPago_obj = new Ctrl_FormasPago(autenticacion);
+                TblFormasdePago FPago_datos = FPago_obj.Consultar(objeto.IntForPago);
+
+                if (FPago_datos.IntFpGrupo == 5)
+                {
+                    GeneraCarteraFPago(objeto.IntTransaccion, objeto.IntDocumento);
                 }
 
             }
@@ -368,15 +377,15 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 if (transaccionPpalInfo.IntIdTransaccion == null)
                 {
-                    transaccionPpalInfo = ctrlTransacciones.Consultar(pago.IntTransaccion);                    
-                }                 
+                    transaccionPpalInfo = ctrlTransacciones.Consultar(pago.IntTransaccion);
+                }
 
                 if (formapagoInfo.IntConsulta == 0)
                 {
                     throw new ApplicationException(string.Format("La forma de pago [{0} - {1}] esta inactiva, valide la configuración. ", formapagoInfo.IntIdFormaPago, formapagoInfo.StrDescripcion));
                 }
             }
-                    
+
             foreach (var pago in lista_pagos)
             {
                 try
@@ -416,7 +425,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     id_registro++;
 
                     // Crea detalle de pago y lo añade a la lista
-                    var detPago = ConstruirDetallePagoAnticipo(transaccionPpalInfo, id_registro, pago, anticipo,documentoInfo,codConcepto,conceptoInfo);
+                    var detPago = ConstruirDetallePagoAnticipo(transaccionPpalInfo, id_registro, pago, anticipo, documentoInfo, codConcepto, conceptoInfo);
 
                     detalles.Add(detPago);
 
@@ -439,7 +448,7 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         private TblDetallePagos ConstruirDetallePagoAnticipo(TblTransacciones transaccionPpalInfo, int id_registro, TblDocumentosPago pago, ResumenCartera anticipo, TblDocumentos documentoInfo, string codConcepto, TblConceptosPago conceptoInfo)
-        {         
+        {
             return new TblDetallePagos
             {
                 IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
@@ -701,6 +710,14 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     }
 
+                    Ctrl_FormasPago FPago_obj = new Ctrl_FormasPago(autenticacion);
+                    TblFormasdePago FPago_datos = FPago_obj.Consultar(objeto.IntForPago);
+
+                    if (FPago_datos.IntFpGrupo == 5)
+                    {
+                        GeneraCarteraFPago(objeto.IntTransaccion, objeto.IntDocumento);
+                    }
+
                     //objeto_bd.IntForPago = objeto.IntForPago;
                     //objeto_bd.StrBanco = objeto.StrBanco;
                     //objeto_bd.StrDocref = objeto.StrDocref;
@@ -716,16 +733,16 @@ namespace HGICtrlAdministrativo.Movimientos
                 string mensaje_adicional = string.Empty;
 
                 /*if (string.IsNullOrEmpty(e.Excepcion.Message))
-				{
-					if (objeto != null)
-						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+                {
+                    if (objeto != null)
+                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
-				}
-				else
-				{
-					mensaje_adicional = e.Excepcion.Message;
-				}*/
+                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+                }
+                else
+                {
+                    mensaje_adicional = e.Excepcion.Message;
+                }*/
 
                 mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
                 Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
@@ -753,10 +770,23 @@ namespace HGICtrlAdministrativo.Movimientos
                 Ctrl_Documentos doc = new Ctrl_Documentos(autenticacion);
                 Ctrl_DetallePago det = new Ctrl_DetallePago(autenticacion);
                 Ctrl_Transacciones tr = new Ctrl_Transacciones(autenticacion);
+                Cl_FuncionesBDErp obj_bdErp = new Cl_FuncionesBDErp(autenticacion);
+
                 TblDocumentos documento = doc.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
                 if (doc.Validaciones_documento(documento, objeto.IntTransaccion, 2, 1) == true)
                 {
+                    var ventaCredito = obj_bdErp.GetSqlTotalDetallePagoDocumentoPos(documento.IntTransaccion, documento.IntDocumento, false);
+
+                    if (ventaCredito > 0)
+                    {
+                        Ctrl_DocumentosCuotas obj_DocCuotas = new Ctrl_DocumentosCuotas(autenticacion);
+
+                        var DocCuotas_Info = obj_DocCuotas.Consultar(documento.IntTransaccion, documento.IntDocumento);
+
+                        obj_DocCuotas.Eliminar(DocCuotas_Info[0]);
+                    }
+
                     this.Delete(objeto);
 
                     //Se valida si tiene habilitado el banco en la forma de pago del documento punto de venta
@@ -771,6 +801,10 @@ namespace HGICtrlAdministrativo.Movimientos
                         _ProcesosAdmin.CrearPagoxFormaPago(documento);
 
                     }
+
+                    //------------------------------------
+                    //Elima pagos creados por anticipo
+                    //------------------------------------
 
                     //Se eliminan los detalles del documento de pago realacionados.
                     var trInfo = tr.Consultar(objeto.IntTransaccion);
@@ -797,8 +831,8 @@ namespace HGICtrlAdministrativo.Movimientos
                                 det.Eliminar(detalleInfo[idx]);
                             }
                         }
-
                     }
+
                 }
 
             }
@@ -807,16 +841,16 @@ namespace HGICtrlAdministrativo.Movimientos
                 string mensaje_adicional = string.Empty;
 
                 /*if (string.IsNullOrEmpty(e.Excepcion.Message))
-				{
-					if (objeto != null)
-						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+                {
+                    if (objeto != null)
+                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-					Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
-				}
-				else
-				{
-					mensaje_adicional = e.Excepcion.Message;
-				}*/
+                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+                }
+                else
+                {
+                    mensaje_adicional = e.Excepcion.Message;
+                }*/
 
                 if (objeto != null)
                     mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
@@ -1743,6 +1777,64 @@ namespace HGICtrlAdministrativo.Movimientos
             }).ToList<dynamic>();
 
             return resultado;
+        }
+
+        public void GeneraCarteraFPago(string cod_transaccion, int cod_documento)
+        {
+            Ctrl_Transacciones obj_transaccion = new Ctrl_Transacciones(autenticacion);
+            Ctrl_Documentos obj_documento = new Ctrl_Documentos(autenticacion);
+            Cl_FuncionesBDErp obj_BdErp = new Cl_FuncionesBDErp(autenticacion);
+            Ctrl_DocumentosCuotas obj_DocCuotas = new Ctrl_DocumentosCuotas(autenticacion);
+
+            var transaccion_info = obj_transaccion.Consultar(cod_transaccion);
+            var documento_info = obj_documento.ConsultarPorCodigo(cod_transaccion, cod_documento);
+
+            decimal valorDocumento;
+            decimal valorCredito;
+
+            valorDocumento = documento_info.IntTotal - documento_info.IntInteres;
+
+            valorCredito = obj_BdErp.GetSqlTotalDetallePagoDocumentoPos(transaccion_info.IntIdTransaccion, documento_info.IntDocumento, false);
+
+            if (valorCredito > 0)
+            {
+                var nuevaCuota = new TblDocumentosCuotas
+                {
+                    IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                    IntTransaccion = documento_info.IntTransaccion,
+                    IntDocumento = documento_info.IntDocumento,
+                    DatVencimiento = documento_info.DatVencimiento,
+                    IntCuota = 1,
+                    IntPorcentaje = 1,
+                    IntValor = valorCredito,
+                    IntCapital = valorCredito,
+                    IntInteres = 0,
+                };
+
+                var resp = new TblDocumentosCuotas();
+
+                try
+                {
+                    resp = obj_DocCuotas.Insertar(nuevaCuota);
+                }
+                catch (Exception ex)
+                {
+                    if (ex.Message.ToLower().Contains("ya existe"))
+                    {
+                        var obj_DocCuota = obj_DocCuotas.Consultar(cod_transaccion, cod_documento);
+
+                        obj_DocCuotas.Eliminar(obj_DocCuota[0]);
+                    }
+
+                }
+
+                if (resp.IntDocumento == documento_info.IntDocumento)
+                {
+                    documento_info.IntCartera = 1;
+                    obj_documento.Actualizar(documento_info);
+                }
+            }
+
         }
         #endregion
 

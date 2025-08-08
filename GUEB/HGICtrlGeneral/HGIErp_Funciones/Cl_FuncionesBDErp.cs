@@ -4176,6 +4176,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
                 int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
                 int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+                decimal valorCredito = 0;
 
                 string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
@@ -4218,6 +4219,19 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                              .Select(joined => joined.doc)
                              .OrderBy(doc => doc.IdRegistro)
                              .ToList();
+
+                valorCredito = GetSqlTotalDetallePagoDocumentoPos(PstrTransaccion, Convert.ToInt32(PintDocumento));
+
+                if (valorCredito == 0)
+                {
+                    Strsql = "DELETE FROM TblDocumentosCuotas" + Environment.NewLine;
+                    Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                    Strsql += "AND IntTransaccion = '" + PstrTransaccion + "'" + Environment.NewLine;
+                    Strsql += "AND IntDocumento = " + PintDocumento + Environment.NewLine;
+
+                    Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                }
+
 
                 foreach (var item in dtpagos)
                 {
@@ -6322,8 +6336,45 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         #endregion
 
-        #region insertar
+        #region insertarFormasDePago
 
+        public decimal GetSqlTotalDetallePagoDocumentoPos(string PTransaccion, int PDoc, bool Diferentecredito = false, int FPago = 5)
+        {
+            string StrSql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            StrSql = "SELECT" + Environment.NewLine;
+            StrSql += " SUM(IntValor) as Valor" + Environment.NewLine;
+            StrSql += "FROM TblDocumentosPago doc" + Environment.NewLine;
+            StrSql += " INNER JOIN TblFormasdePago fp on doc.IntForPago = fp.IntIdFormaPago" + Environment.NewLine;
+            StrSql += "WHERE IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+            StrSql += "AND IntTransaccion = '" + PTransaccion + "'" + Environment.NewLine;
+            StrSql += "AND IntDocumento = " + PDoc + Environment.NewLine;
+
+            // Se valida para que tome las formas de pago diferentes a crédito
+            if (Diferentecredito)
+            {
+                StrSql += "AND fp.IntFpGrupo <> " + FPago + Environment.NewLine;
+            }
+            else
+            {
+                StrSql += "AND fp.IntFpGrupo = " + FPago + Environment.NewLine;
+            }
+
+            try
+            {
+                return Convert.ToInt32(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true));
+            }
+            catch (Exception ex)
+            {
+                if (ex.Message.Contains("DBNull"))
+                {
+                    return 0;
+                }
+
+                throw ex;
+            }
+        }
         #endregion
     }
 }
