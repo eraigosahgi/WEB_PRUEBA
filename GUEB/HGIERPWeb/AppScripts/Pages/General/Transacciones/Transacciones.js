@@ -3858,7 +3858,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     CargarListaLookupC("/api/Transacciones/ObtenerLista?valida_permiso=false", "TxtTransaccion_Cartera_Transaccion", "", "IntIdTransaccion", "StrDescripcion");
     $("#TxtTransaccion_Cartera_Transaccion").dxLookup({
-        label: "**Transacción**",
+        label: "Transacción",
         disabled: !Datos_Cartera_PermitePago,
         placeholder: '',
         dropDownOptions: {
@@ -3875,7 +3875,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     $("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({
-        text: '**Permite Pago**',
+        text: 'Permite Pago',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
