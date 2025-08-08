@@ -1511,6 +1511,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntValorImpPlastico" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntVrImpuesto2" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntPeso" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IdProductoPpal" Type="uniqueidentifier" />
         </EntityType>
         <EntityType Name="TblDetalleDocumentosGastos">
           <Key>
@@ -18983,6 +18984,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <NavigationProperty Name="TblSucursales" Relationship="ModelBD.FK_TblDetalleDocumentos_TblSucursales" FromRole="TblDetalleDocumentos" ToRole="TblSucursales" />
           <NavigationProperty Name="TblDetalleListaChequeo" Relationship="ModelBD.FK_TblDetalleListaChequeo_TblDetalleDocumentos" FromRole="TblDetalleDocumentos" ToRole="TblDetalleListaChequeo" />
           <Property Name="IntPeso" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IdProductoPpal" Type="Guid" />
         </EntityType>
         <EntityType Name="TblDetalleDocumentosGastos">
           <Key>
@@ -33100,6 +33102,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblDetalleDocumentos">
             <EntityTypeMapping TypeName="ModelBD.TblDetalleDocumentos">
               <MappingFragment StoreEntitySet="TblDetalleDocumentos">
+                <ScalarProperty Name="IdProductoPpal" ColumnName="IdProductoPpal" />
                 <ScalarProperty Name="IntPeso" ColumnName="IntPeso" />
                 <ScalarProperty Name="IntVrImpuesto2" ColumnName="IntVrImpuesto2" />
                 <ScalarProperty Name="IntValorImpPlastico" ColumnName="IntValorImpPlastico" />

@@ -541,11 +541,21 @@ namespace HGIDataMigraciones
 				@IntDocumentoTemporal INT,
 				@NuevoIntDocumento INT,
 				@IdSeguridad UNIQUEIDENTIFIER,
-				@DocumentoElectronico bit
+				@DocumentoElectronico bit,
+				@TransaccionPago NVARCHAR(50)
 			AS
 			BEGIN
 				SET NOCOUNT ON;
 				BEGIN TRY
+
+				ALTER TABLE dbo.TblFacturaE       DISABLE TRIGGER ALL; 
+				ALTER TABLE dbo.TblDocumentos       DISABLE TRIGGER ALL; 
+				ALTER TABLE dbo.TblDetalleDocumentos       DISABLE TRIGGER ALL; 
+				ALTER TABLE dbo.TblDocumentosPago       DISABLE TRIGGER ALL; 
+				ALTER TABLE dbo.TblDetallePagos       DISABLE TRIGGER ALL; 
+				ALTER TABLE dbo.TblForPagos       DISABLE TRIGGER ALL; 
+				ALTER TABLE dbo.TblDocPagos       DISABLE TRIGGER ALL; 
+
 					----------------------------
 					-- Copia de cabecera limpia
 					----------------------------
@@ -594,7 +604,8 @@ namespace HGIDataMigraciones
 						StrMsjSincronizado, IntDependenciaAux, StrTranCostos, StrDocCostos
 					FROM TblDocumentos
 					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
-
+					
+		
 					--------------------------
 					-- Copia de Detalles
 					--------------------------
@@ -622,6 +633,19 @@ namespace HGIDataMigraciones
 					FROM TblDetalleDocumentos
 					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
+					------------------------------------------
+					--- Cuotas Documento
+					------------------------------------------
+					INSERT INTO TblDocumentosCuotas (
+						IntEmpresa, IntTransaccion, IntDocumento, IntCuota, DatVencimiento,
+						IntPorcentaje, IntValor, IntInteres, IntCapital, IdSeguridad
+					)
+					SELECT
+						IntEmpresa, IntTransaccion, @NuevoIntDocumento, IntCuota, DatVencimiento,
+						IntPorcentaje, IntValor, IntInteres, IntCapital, NEWID()
+					FROM TblDocumentosCuotas
+					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal
+
 					--------------------------
 					-- Copia de Pagos
 					--------------------------
@@ -637,7 +661,7 @@ namespace HGIDataMigraciones
 					FROM TblDocumentosPago
 					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
-					 --------------------------
+					--------------------------
 					-- Copia de DocPagos
 					--------------------------
 					INSERT INTO dbo.TblDocPagos(
@@ -657,7 +681,22 @@ namespace HGIDataMigraciones
 						,IntCaja ,Impresiones ,IntActivacion ,StrParametroDoc 
 						,IntGestion
 					FROM TblDocPagos
-					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
+					WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
+
+
+					--Detalle Pago
+					INSERT INTO [dbo].[TblDetallePagos]    ( [IdSeguridad],      [IntEmpresa]           ,[IntTipoRecibo]           ,[IntRecibo]           ,[IntRegistro]           ,[IntTransaccion]
+						   ,[IntDocumento]           ,[IntCuota]           ,[StrConcepto]           ,[StrGrupo]           ,[StrTipoCartera]           ,[IntPago]           ,[IntGrupo]           ,[IntDocRef]
+						   ,[StrTercero]           ,[StrTercero2]           ,[IntNaturaleza]           ,[StrCuentaNIIF]           ,[StrCuentaPCGA]           ,[IntBase]           ,[IntBase2]           ,[StrSucursal]
+						   ,[StrCCosto]           ,[StrSubCCosto]           ,[StrDetalle]           )
+					 SELECT 
+						NEWID(), [IntEmpresa]      ,@TransaccionPago      ,@NuevoIntDocumento      ,[IntRegistro]      ,IntTransaccion,      
+					       IntDocumento ,[IntCuota]      ,[StrConcepto]      ,[StrGrupo]      ,[StrTipoCartera]      ,[IntPago]      ,[IntGrupo]      ,[IntDocRef]
+						  ,[StrTercero]      ,[StrTercero2]      ,[IntNaturaleza]     ,[StrCuentaNIIF]      ,[StrCuentaPCGA]      ,[IntBase]      ,[IntBase2]      ,[StrSucursal]
+						  ,[StrCCosto]      ,[StrSubCCosto]      ,[StrDetalle]      
+					  FROM [dbo].[TblDetallePagos]
+					  WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
+
 					 --------------------------
 					-- Copia de DocPagos
 					--------------------------
@@ -670,7 +709,7 @@ namespace HGIDataMigraciones
 						,IntForPago ,StrBanco ,StrDocumento ,IntValor ,IntSaldo
 						,IntConciliado ,IntNaturaleza ,StrCaja ,IntTurno 
 					 FROM TblForPagos
-					 WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
+					 WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
 					  --------------------------
 					-- Documento Electronico
 					--------------------------
@@ -716,7 +755,7 @@ namespace HGIDataMigraciones
 					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
 					DELETE TblDocPagos        
-					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
+					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
 
 					DELETE TblForPagos        
 					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;

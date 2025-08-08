@@ -73,6 +73,7 @@ namespace HGIData.Modelo
         public decimal IntValorImpPlastico { get; set; }
         public decimal IntVrImpuesto2 { get; set; }
         public decimal IntPeso { get; set; }
+        public Nullable<System.Guid> IdProductoPpal { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCCosto TblCCosto { get; set; }

@@ -7,16 +7,16 @@ using static HGIDataMigraciones.Migracion;
 
 namespace HGIDataMigraciones
 {
-	class Version20253100
-	{
-		/// <summary>
-		/// Script versión 2025.3
-		/// Código Versión: 20253100
-		/// </summary>
-		/// <returns></returns>
-		public static string GetScript_20253100(ObjAutenticacion auth)
-		{
-			string sql = @"
+    class Version20253100
+    {
+        /// <summary>
+        /// Script versión 2025.3
+        /// Código Versión: 20253100
+        /// </summary>
+        /// <returns></returns>
+        public static string GetScript_20253100(ObjAutenticacion auth)
+        {
+            string sql = @"
 				/**************************************** VERSIÓN 2025.3 ****************************************/
 
 				/********** CASO 809215 - Nueva Tabla TblBalanzaCOM  **********/
@@ -172,7 +172,7 @@ namespace HGIDataMigraciones
 					ADD IntHoraFin varchar(5) NOT NULL default('21:00');
 				END
 
-				/*Se Inahiblitan todos los trigger de la tabla*/
+                /*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblTerceros DISABLE TRIGGER ALL;
 
 				UPDATE TblTerceros
@@ -214,11 +214,11 @@ namespace HGIDataMigraciones
 				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;"
 
                 + GestionPermisos.PermisosAdministrativo(auth)
-				+ GestionPermisos.PermisosPos(auth)
-				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
-				+ GestionPermisos.PermisosHappgiPos(auth)
+                + GestionPermisos.PermisosPos(auth)
+                + GestionPermisos.PermisosHappgiAdministrativo(auth)
+                + GestionPermisos.PermisosHappgiPos(auth)
 
-				+ @"
+                + @"
 				UPDATE TblOpciones
 				SET OpcionPadre = '1092'
 				WHERE IdOpcion = '10637'
@@ -230,8 +230,8 @@ namespace HGIDataMigraciones
 				/*Se Habilitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
 
-			return sql;
-		}
+            return sql;
+        }
 
 
         /// <summary>
@@ -244,7 +244,7 @@ namespace HGIDataMigraciones
             string sql = @"
 				/**************************************** VERSIÓN 2025.3 REV1 ****************************************/
 
-				/*Se Inahiblitan todos los trigger de la tabla*/
+                /*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblTerceros DISABLE TRIGGER ALL;
 
 				UPDATE TblTerceros
@@ -264,7 +264,52 @@ namespace HGIDataMigraciones
 				  );
 
 				/*Se Habilitan todos los trigger de la tabla*/
-				ALTER TABLE TblTerceros ENABLE TRIGGER ALL;";
+				ALTER TABLE TblTerceros ENABLE TRIGGER ALL;
+
+                /*Se Inahiblitan todos los trigger de la tabla*/
+                ALTER TABLE TblBancos DISABLE TRIGGER ALL;
+
+                UPDATE TblBancos
+                SET    IntTipoCuenta = '3'
+                WHERE  LEFT(StrNumCuenta, 1) = '3'
+                  AND  LEN(StrNumCuenta)    = 10
+                  AND  StrEntidad        = '51'
+                  AND  IntTipoCuenta='2';
+
+                UPDATE TblBancos
+                SET    IntTipoCuenta = '2'        
+                WHERE  IntTipoCuenta = '3'
+                  AND NOT (
+		                LEFT(StrNumCuenta, 1) = '3'
+	                AND LEN(StrNumCuenta)    = 10
+	                AND StrEntidad        = '51'
+                  );
+
+                /*Se Habilitan todos los trigger de la tabla*/
+                ALTER TABLE TblBancos ENABLE TRIGGER ALL;
+
+
+                /********** CASO 820989 - Actualización Campos TblEmpresas **********/
+                /*Se Inahiblitan todos los trigger de la tabla*/
+                ALTER TABLE TblEmpresas DISABLE TRIGGER ALL;
+
+                update TblEmpresas
+                Set IntTerDireccionDef = 0,
+                IntTerTelefonoDef = 0,
+                IntTerCodPostalDef = 0,
+                IntTerMailDef = 0
+
+                /*Se Habilitan todos los trigger de la tabla*/
+                ALTER TABLE TblEmpresas ENABLE TRIGGER ALL;
+
+
+                /********** Nuevo Campo TblDetalleDocumentos **********/
+				IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE COLUMN_NAME = 'IdProductoPpal' AND TABLE_NAME = 'TblDetalleDocumentos')
+                BEGIN
+	                ALTER TABLE TblDetalleDocumentos
+	                ADD IdProductoPpal UNIQUEIDENTIFIER NULL;
+                END";
 
             return sql;
         }
