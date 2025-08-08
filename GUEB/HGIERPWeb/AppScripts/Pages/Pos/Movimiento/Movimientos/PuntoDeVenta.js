@@ -1,6 +1,7 @@
 ﻿//variables globales del documento
 var txt_hgi_PuntoDeVenta_Transaccion;
 var txt_hgi_PuntoDeVenta_Tercero;
+var txt_hgi_PuntoDeVenta_Tercero_RefCia;
 var txt_hgi_PuntoDeVenta_Bodega;
 var txt_hgi_PuntoDeVenta_Parametro1;
 var txt_hgi_PuntoDeVenta_Pedido = '0';
@@ -1258,6 +1259,47 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }, 500);
         LimpiarCamposTercero();
     }
+
+
+    // Cargar lista Terceros RefCia
+    var listaLookupTerceroRefCia = CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "PuntoDeVenta_Tercero_RefCia", "Terceros", "StrIdTercero", "StrNombre");
+    var listaDocumentoTerceroRefCia = $("#PuntoDeVenta_Tercero_RefCia").dxLookup({
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        label: 'Tercero RefCia',
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            txt_hgi_PuntoDeVenta_Tercero_RefCia = e.value;
+            var index = $("#PuntoDeVenta_Tercero_RefCia").dxLookup("instance").option().tabIndex;
+
+            if (txt_hgi_PuntoDeVenta_Tercero_RefCia == undefined || txt_hgi_PuntoDeVenta_Tercero_RefCia == '') {
+                // Agregar validación
+                $("#PuntoDeVenta_Tercero_RefCia").dxLookup({
+                    // ...
+                    validationMessagePosition: 'right'
+                }).dxValidator({
+                    validationGroup: ValidarPuntoDeVenta,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe seleccionar el tercero refcia"
+                    }]
+                });
+            } else {
+                $scope.TeclaEnterDocumentoTercerosCtrl(txt_hgi_PuntoDeVenta_Tercero_RefCia);
+            }
+
+            // Enfocar siguiente campo			
+            envia_foco_al_siguiente_campo(index);
+        },
+    });
+
+
+
+
+
+
 
     // Vendedores
     CargarListaLookup("api/Vendedores/ObtenerLista?valida_permiso=false", "PuntoDeVenta_Vendedor", "Vendedores", "StrIdVendedor", "StrNombre", PuntoDeVenta_TabIndex);
@@ -5847,6 +5889,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             //Se debe Validar si se va a colocar dentro del tecla enter del tercero
             txt_hgi_PuntoDeVenta_Tercero = data.StrTercero;
+            txt_hgi_PuntoDeVenta_Tercero_RefCia = data.StrTerceroAux;
             txt_hgi_PuntoDeVenta_Vendedor = data.StrDVendedor;
             txt_hgi_PuntoDeVenta_Parametro1 = data.StrParametroDoc;
             txt_hgi_PuntoDeVenta_Bodega = data.IntBodega;
@@ -6120,6 +6163,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: !data.habilitar_documento });
         }
 
+        $("#PuntoDeVenta_Tercero_RefCia").dxLookup({ value: data.StrTerceroAux });
+
         $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
             type: "date",
             displayFormat: "yyyy-MM-dd",
@@ -6365,6 +6410,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (!data.habilitar_documento) {
             // Bloquear campos pestaña General
             $('#PuntoDeVenta_Tercero').dxLookup({ disabled: true });
+            $('#PuntoDeVenta_Tercero_RefCia').dxLookup({ disabled: true });
             $("#PuntoDeVenta_Vendedor").dxLookup({ disabled: true });
             $("#PuntoDeVenta_Bodega").dxLookup({ disabled: true });
             $("#PuntoDeVenta_Bodega_D").dxLookup({ disabled: true });
@@ -6383,6 +6429,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         } else {
             // Desbloquear campos pestaña General
+            $('#PuntoDeVenta_Tercero_RefCia').dxLookup({ disabled: false });
             $("#PuntoDeVenta_Vendedor").dxLookup({ disabled: false });
             $("#PuntoDeVenta_Bodega").dxLookup({ disabled: false });
             $("#PuntoDeVenta_Bodega_D").dxLookup({ disabled: false });
@@ -6642,6 +6689,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         // Pestaña General
         Set_PuntoDeVenta_Tercero(configuracion_transaccion_puntoventa.defecto_tercero);
+        $("#PuntoDeVenta_Tercero_RefCia").dxLookup({ value: configuracion_transaccion_puntoventa.defecto_terceroAux });
         Set_PuntoDeVenta_Vendedor("0");
         Set_PuntoDeVenta_Parametro1Doc("0");
         Set_PuntoDeVenta_Bodega(configuracion_transaccion_puntoventa.defecto_bodega);
@@ -6837,6 +6885,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             IntDocumento: txt_hgi_PuntoDeVenta_Documento,
             IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
             StrTercero: txt_hgi_PuntoDeVenta_Tercero,
+            StrTerceroAux: txt_hgi_PuntoDeVenta_Tercero_RefCia,
             StrDVendedor: txt_hgi_PuntoDeVenta_Vendedor,
             StrParametroDoc: txt_hgi_PuntoDeVenta_Parametro1,
             IntTranAux: txt_hgi_PuntoDeVenta_transaccion_ref,
@@ -7281,6 +7330,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: false });
             }
         }
+
+
+
+        if (configuracion_transaccion_puntoventa.encabezado_maneja_terceroRfcia) {
+            $("#PuntoDeVenta_Tercero_RefCia").dxLookup({ disabled: false, visible: true, label: configuracion_transaccion_puntoventa.encabezado_nombre_terceroRfcia });
+        } else {
+            $("#PuntoDeVenta_Tercero_RefCia").dxLookup({ value: "0", disabled: true, visible: false });
+        }
+
 
 
         // Mostrar/ocultar Clase en encabezado documento según configuración de la transacción
@@ -7800,6 +7858,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         txt_hgi_PuntoDeVenta_Documento = documento.IntDocumento;
                         //Se debe Validar si se va a colocar dentro del tecla enter del tercero
                         txt_hgi_PuntoDeVenta_Tercero = documento.StrTercero;
+                        txt_hgi_PuntoDeVenta_Tercero_RefCia = documento.StrTerceroAux;
                         txt_hgi_PuntoDeVenta_Vendedor = documento.StrDVendedor;
                         txt_hgi_PuntoDeVenta_Parametro1 = documento.StrParametroDoc;
                         txt_hgi_PuntoDeVenta_Bodega = documento.IntBodega;
