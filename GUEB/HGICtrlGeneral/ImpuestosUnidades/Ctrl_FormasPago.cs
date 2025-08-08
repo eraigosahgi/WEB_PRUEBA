@@ -88,12 +88,25 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         /// <returns>objeto</returns>
         public TblFormasdePago ConsultarActivas(short codigo)
         {
-            if (codigo == null)
-                throw new ApplicationException("No se encontró el código.");
-
             var datos = (from item in context.TblFormasdePago
                          where item.IntIdFormaPago == codigo
                          && item.IntConsulta == 1
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene datos por código diferentes a credito
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblFormasdePago ConsultarActivasTercero(short codigo)
+        {
+            var datos = (from item in context.TblFormasdePago
+                         where item.IntIdFormaPago == codigo
+                         && item.IntConsulta == 1
+                         && item.IntFpGrupo != 5
                          select item).FirstOrDefault();
 
             return datos;

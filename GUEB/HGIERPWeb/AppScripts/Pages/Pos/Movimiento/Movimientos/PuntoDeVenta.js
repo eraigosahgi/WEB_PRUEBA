@@ -170,6 +170,8 @@ var detalle_pagoPos_en_blanco = {
 var guardando_doc_pago_en_proceso = false;
 var valor_cambio = 0;
 var valor_recibido = 0;
+var valor_cupo_dispo = 0;
+var TerceroNoBloqueaCupo = 0;
 
 
 var opciones_btndian = [
@@ -379,13 +381,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#Producto_ticket_puntoVenta_cursor_1").focus();
         }
     }).dxPopup('instance');
-
-
-
-
-
-
-
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
@@ -9269,6 +9264,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             },
                             onKeyDown: function (data) {
                                 if (data.event.key == "Enter") {
+                                    data.event.preventDefault();
                                     ValidarFormaPago_PuntoDeVenta();
                                 }
 
@@ -9435,7 +9431,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 if (data.event.key == "Enter") {
                                     setTimeout(function () {
                                         $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").trigger("dxclick");
-                                    }, 200);
+                                        $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
+                                    }, 100);
                                 }
 
                                 if (data.event.key == "F8") {
@@ -9444,11 +9441,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                         $("#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1").val(FormatoHgi.monto((cambio * -1), ptro_gen_valor_decimales));
                                         setTimeout(function () {
                                             $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").trigger("dxclick");
+                                            $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
                                         }, 100);
                                     } else {
                                         $("#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1").val(FormatoHgi.monto(0, ptro_gen_valor_decimales));
                                         setTimeout(function () {
                                             $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").trigger("dxclick");
+                                            $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
                                         }, 100);
                                     }
                                 }
@@ -9483,15 +9482,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             accessKey: "No",
                             onClick: function (e) {
                                 var result = e.validationGroup.validate();
+
                                 if (result.isValid) {
 
-                                    var index = (options.row.rowIndex + 1);
-
-                                    if ($("#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_" + index).val() == "" || $("#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_" + index).val() == undefined) {
+                                    if ($("#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_1").val() == "" || $("#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_1").val() == undefined) {
                                         DevExpress.ui.notify("Debe indicar la Forma de Pago", 'error', 6000);
                                         $("#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_1").focus();
                                     } else {
-                                        ActualizarDocumentoBancoPago_PuntoDeVenta(detalle_pago);
+                                        var valor = parseFloat($('#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1').val().replace(/\./g, '').replace(',', '.'))
+                                        var forma_pago = $('#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_1').val()
+
+                                        if (ValidarValorCredito(valor, forma_pago)) {
+                                            ActualizarDocumentoBancoPago_PuntoDeVenta(detalle_pago);
+                                        } else {
+                                            DevExpress.ui.notify("El valor supera el cupo disponible", 'error', 6000);
+                                            $("#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1").val(FormatoHgi.monto(0, ptro_gen_valor_decimales));
+
+                                            $("#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1").focus();
+                                        }
                                     }
 
                                 } else {
@@ -9501,7 +9509,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             onContentReady: function (e) {
                                 setTimeout(function () {
                                     $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
-                                }, 200);
+                                }, 100);
 
                             }
                         }).appendTo(container);
@@ -9540,6 +9548,31 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 },
             ],
         });
+    }
+
+    function ValidarValorCredito(valor, forma_pago) {
+        var existe = false;
+        var Grupo = 0;
+        Lista_FormasPago.forEach(function (d) {
+            if (d.Codigo == forma_pago) {
+                existe = true;
+                Grupo = d.Grupo;
+            }
+        });
+
+        if (existe == true && Grupo == 5) {
+            if (TerceroNoBloqueaCupo) {
+                return true;
+            } else {
+                if (valor > valor_cupo_dispo) {
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        } else {
+            return true;
+        }
     }
 
     // Consulta y muestra grid con lista de pagos por documento
@@ -10414,8 +10447,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     $rootScope.GuardarPagoPuntoDeVentaCtrl = function (detalle) {
+        $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
         limpiarFila_PuntoDeVentaCapturaPago();
-        imagen_de_carga = false;
+        //imagen_de_carga = false;
 
         if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
             SrvDocumentos.GuardarPago(detalle).then(function (data) {
@@ -13559,7 +13593,15 @@ app.controller('PuntoDeVenta_F4SubCcostoController', function PuntoDeVenta_F4Sub
 app.controller('PuntoDeVenta_F4FormaPagosController', function PuntoDeVenta_F4FormaPagosController($scope, $rootScope, $location, SrvFormasPago) {
     $rootScope.ConsultarFormaPagos_PuntoDeVenta = function () {
         imagen_de_carga = false;
-        SrvFormasPago.ObtenerActivas().then(function (data) {
+        SrvFormasPago.ObtenerActivasTercero(txt_hgi_PuntoDeVenta_Tercero).then(function (data) {
+
+            try {
+                TerceroNoBloqueaCupo = data[0].NoBloqueaxCupo;
+                valor_cupo_dispo = data[0].cupo_dispo;
+            } catch (e) {
+
+            }
+
             imagen_de_carga = true;
             Datos_F4_FormaPago_PuntoDeVenta = data;
 
@@ -13657,10 +13699,10 @@ app.controller('PuntoDeVenta_F4FormaPagosController', function PuntoDeVenta_F4Fo
 
         for (f = 0; f < fLen_fp; f++) {
             if (Datos_F4_FormaPago_PuntoDeVenta[f].Codigo == Codigo) {
-
                 $('#txtPuntoDeVentaPagoPos_Detalle_FPago_1').dxTextBox({ value: Codigo });
                 $('#txtPuntoDeVentaPagoPos_Detalle_Banco_cursor_1').val($rootScope.BuscarBancoDefecto(Codigo));
                 detalle_pago.IntForPago = Codigo
+                //FormaPagoExiste = true;
 
                 if (configuracion_transaccion_puntoventa.banco_en_pos) {
                     $('#txtPuntoDeVentaPagoPos_Detalle_Banco_cursor_1').focus();
@@ -13673,7 +13715,9 @@ app.controller('PuntoDeVenta_F4FormaPagosController', function PuntoDeVenta_F4Fo
 
         if (FormaPagoExiste == false) {
             imagen_de_carga = false;
-            SrvFormasPago.ConsultarPorCodigoActivas(Codigo).then(function (resp) {
+            SrvFormasPago.ConsultarPorCodigoActivasTercero(Codigo, txt_hgi_PuntoDeVenta_Tercero).then(function (resp) {
+                valor_cupo_dispo = resp.cupo_dispo;
+                TerceroNoBloqueaCupo = resp.NoBloqueaxCupo;
                 imagen_de_carga = true;
                 cant_busquedas += 1;
                 if (cant_busquedas < 2) {
@@ -13681,6 +13725,8 @@ app.controller('PuntoDeVenta_F4FormaPagosController', function PuntoDeVenta_F4Fo
                 }
 
             }).catch(function (resp) {
+                DevExpress.ui.notify("Forma de pago no existe o no se encuentra disponible.", 'error', 9000);
+
                 $('#txtPuntoDeVentaPagoPos_Detalle_FPago_1').dxTextBox({ value: null });
                 $('#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_1').val("");
 
@@ -13804,7 +13850,7 @@ app.controller('PuntoDeVenta_F4BancosController', function PuntoDeVenta_F4Bancos
             if (Datos_F4_Banco_PuntoDeVenta[b].Codigo == Codigo) {
                 $('#txtPuntoDeVentaPagoPos_Detalle_Banco_1').dxTextBox({ value: Codigo });
                 detalle_pago.StrBanco = Codigo;
-
+                BancoExiste = true;
                 setTimeout(function () {
                     $('#txtPuntoDeVentaPagoPos_Detalle_DocRef_cursor_1').focus();
                 }, 200);

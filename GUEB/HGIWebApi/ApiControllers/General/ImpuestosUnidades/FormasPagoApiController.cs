@@ -1,5 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlGeneral.ImpuestosUnidades;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -142,14 +144,14 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                         {
                             item.StrCodigoDIAN,
                             item.StrDescripcion,
-                            IntComision = item.IntComision,
+                            item.IntComision,
                             item.IntConsulta,
                             item.IntDescuento,
                             item.IntFpGrupo,
                             item.IntFpPuntosColombia,
                             item.IntIdFormaPago,
                             item.IntPos,
-                            IntRetencion = item.IntRetencion,
+                            item.IntRetencion,
                             item.StrIdBancoFPago
                         })
                     };
@@ -161,7 +163,8 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                     {
                         Codigo = item.IntIdFormaPago.ToString(),
                         Descripcion = item.StrDescripcion,
-                        Banco = item.StrIdBancoFPago
+                        Banco = item.StrIdBancoFPago,
+                        Grupo = item.IntFpGrupo
                     });
                 }
 
@@ -174,6 +177,102 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
+
+        /// <summary>
+        /// Consultar fomas de pago activas con cupo tercero
+        /// </summary>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormasPago/ConsultarActivasTercero")]
+        public HttpResponseMessage ConsultarActivasTercero(string tercero, bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_FormasPago _objeto = new Ctrl_FormasPago(auth);
+
+                decimal cupo_dispo = 0;
+                int NoBloqueaxCupo = 0;
+
+                List<TblFormasdePago> datos = null;
+
+                if (!string.IsNullOrWhiteSpace(tercero))
+                {
+                    Ctrl_Terceros _tercero = new Ctrl_Terceros(auth);
+                    TblTerceros tercero_obj = _tercero.ConsultarPorCodigo(tercero);
+
+                    Cl_FuncionesDocErp _cl_docerp = new Cl_FuncionesDocErp(auth);
+                    cupo_dispo = _cl_docerp.ValidaTerceroPuntoVenta(tercero, tercero_obj.IntCupo.Value);
+                    NoBloqueaxCupo = tercero_obj.IntNoBloqueaxCupo;
+
+                    if (cupo_dispo > 0 || NoBloqueaxCupo == 1)
+                    {
+                        datos = _objeto.Consultar().Where(x => x.IntConsulta == 1).ToList();
+                    }
+                    else
+                    {
+                        datos = _objeto.Consultar().Where(x => x.IntConsulta == 1 && x.IntFpGrupo != 5).ToList();
+                    }
+                }
+                else
+                {
+                    datos = _objeto.Consultar().Where(x => x.IntConsulta == 1).ToList();
+                }
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = datos.Select(item => new
+                        {
+                            item.StrCodigoDIAN,
+                            item.StrDescripcion,
+                            item.IntComision,
+                            item.IntConsulta,
+                            item.IntDescuento,
+                            item.IntFpGrupo,
+                            item.IntFpPuntosColombia,
+                            item.IntIdFormaPago,
+                            item.IntPos,
+                            item.IntRetencion,
+                            item.StrIdBancoFPago
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = datos.Select(item => new
+                    {
+                        Codigo = item.IntIdFormaPago.ToString(),
+                        Descripcion = item.StrDescripcion,
+                        Banco = item.StrIdBancoFPago,
+                        Grupo = item.IntFpGrupo,
+                        cupo_dispo,
+                        NoBloqueaxCupo
+                    });
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
 
         /// <summary>
 		/// Método para obtener la lista de Formas de Pago con paginación.
@@ -318,6 +417,82 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormasPago/ConsultarPorCodigoActivasTercero")]
+        public HttpResponseMessage ConsultarPorCodigoActivasTercero(short codigo_objeto, string tercero, bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
+
+                decimal cupo_dispo = 0;
+                int NoBloqueaxCupo = 0;
+
+                TblFormasdePago datos = null;
+
+                if (!string.IsNullOrWhiteSpace(tercero))
+                {
+                    Ctrl_Terceros _tercero = new Ctrl_Terceros(auth);
+                    TblTerceros tercero_obj = _tercero.ConsultarPorCodigo(tercero);
+
+                    Cl_FuncionesDocErp _cl_docerp = new Cl_FuncionesDocErp(auth);
+                    cupo_dispo = _cl_docerp.ValidaTerceroPuntoVenta(tercero, tercero_obj.IntCupo.Value);
+                    NoBloqueaxCupo = tercero_obj.IntNoBloqueaxCupo;
+
+                    if (cupo_dispo > 0 || NoBloqueaxCupo == 1)
+                    {
+                        datos = _objeto.ConsultarActivas(codigo_objeto);
+                    }
+                    else
+                    {
+                        datos = _objeto.ConsultarActivasTercero(codigo_objeto);
+                    }
+                }
+                else
+                {
+                    datos = _objeto.ConsultarActivas(codigo_objeto);
+                }
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    cupo_dispo,
+                    NoBloqueaxCupo,
+                    Datos = new
+                    {
+                        datos.IntComision,
+                        datos.IntConsulta,
+                        datos.IntDescuento,
+                        datos.IntFpGrupo,
+                        datos.IntFpPuntosColombia,
+                        IntIdFormaPago = datos.IntIdFormaPago.ToString(),
+                        datos.IntPos,
+                        datos.IntRetencion,
+                        datos.StrCodigoDIAN,
+                        datos.StrDescripcion,
+                        datos.StrIdBancoFPago
+                    }
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         #endregion
 
         #region Insertar
