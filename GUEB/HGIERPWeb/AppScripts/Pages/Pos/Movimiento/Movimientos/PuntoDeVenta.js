@@ -14400,6 +14400,37 @@ function PuntoDeVenta_AbrirModalDocumentoSucursales(control, tipo) {
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModal("PuntoDeVenta_modal_F4_Sucursales");
+
+        $("#gridF4Sucursales_PuntoDeVenta").dxDataGrid({
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            keyExpr: "Codigo",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 12
+            },
+            columns: [
+                {
+                    caption: "Código",
+                    dataField: "Codigo"
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "Descripcion"
+                },
+
+            ]
+        });
+
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigoPuntoDeVenta_F4Sucursales').val("");
 
@@ -14453,6 +14484,36 @@ function PuntoDeVenta_AbrirModalDocumentoCcosto(control, tipo) {
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModal("PuntoDeVenta_modal_F4_Ccosto");
+
+        $("#gridF4Ccosto_PuntoDeVenta").dxDataGrid({
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            keyExpr: "Codigo",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 12
+            },
+            columns: [
+                {
+                    caption: "Código",
+                    dataField: "Codigo"
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "Descripcion"
+                },
+            ]
+        });
+
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigoPuntoDeVenta_F4Ccosto').val("");
 
@@ -14506,6 +14567,36 @@ function PuntoDeVenta_AbrirModalDocumentoSubCcosto(control, tipo) {
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModal("PuntoDeVenta_modal_F4_SubCcosto");
+
+        $("#gridF4SubCcosto_PuntoDeVenta").dxDataGrid({
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            keyExpr: "Codigo",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 12
+            },
+            columns: [
+                {
+                    caption: "Código",
+                    dataField: "Codigo"
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "Descripcion"
+                },
+            ]
+        });
+
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigoPuntoDeVenta_F4SubCcosto').val("");
 
@@ -14559,6 +14650,63 @@ function PuntoDeVenta_AbrirModalDocumentoFormaPagos(control, tipo) {
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModalNew2("modal_F4_FormaPago_PuntoDeVenta");
+
+        $("#gridF4Bancos_PuntoDeVenta").dxDataGrid({
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            keyExpr: "Codigo",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 12
+            },
+            columns: [
+                {
+                    caption: "Código",
+                    dataField: "Codigo"
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "Descripcion"
+                }]
+        });
+
+        $("#gridF4FormaPagos_PuntoDeVenta").dxDataGrid({
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            keyExpr: "Codigo",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 12
+            },
+            columns: [
+                {
+                    caption: "Código",
+                    dataField: "Codigo"
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "Descripcion"
+                }]
+        });
+
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigoPuntoDeVenta_F4FormaPagos').val("");
 
@@ -14612,6 +14760,7 @@ function PuntoDeVenta_AbrirModalDocumentoBancos(control, tipo) {
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModalNew2("modal_F4_Banco_PuntoDeVenta");
+        
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigoPuntoDeVenta_F4Bancos').val("");
 

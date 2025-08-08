@@ -369,7 +369,6 @@ namespace HGICtrlAdministrativo
             var datos = (from item in context.TblDocumentosCuotas
                          where item.IntTransaccion == transaccion
                          && item.IntDocumento == documento
-                         && item.IntTransaccion == transaccion
                          select item).ToList();
 
             return datos;
