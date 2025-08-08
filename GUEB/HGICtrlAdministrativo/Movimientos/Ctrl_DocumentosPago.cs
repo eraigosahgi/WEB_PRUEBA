@@ -784,7 +784,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
                         var DocCuotas_Info = obj_DocCuotas.Consultar(documento.IntTransaccion, documento.IntDocumento);
 
-                        obj_DocCuotas.Eliminar(DocCuotas_Info[0]);
+                        if (DocCuotas_Info.Count > 0)
+                        {
+                            obj_DocCuotas.Eliminar(DocCuotas_Info[0]);
+                        }
                     }
 
                     this.Delete(objeto);
