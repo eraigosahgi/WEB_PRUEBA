@@ -7098,6 +7098,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_Total").dxNumberBox('instance').repaint();
     }
 
+    function MuestraIndicadorEnRecibido() {
+        //Oculta el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
+        $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox('instance').option('buttons')[0].options.visible = true;
+        $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox('instance').repaint();
+
+        $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox('instance').option('buttons')[0].options.visible = true;
+        $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox('instance').repaint();
+    }
+
+    function OcultaIndicadorEnRecibido() {
+        //Oculta el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
+        $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox('instance').option('buttons')[0].options.visible = false;
+        $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox('instance').repaint();
+
+        $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox('instance').option('buttons')[0].options.visible = false;
+        $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox('instance').repaint();
+
+    }
 
     function focusProducto() {
         $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus();
@@ -9164,12 +9182,16 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     //Grid Pagos del documento
-    function limpiarFila_PuntoDeVentaCapturaPago() {
+    function limpiarFila_PuntoDeVentaCapturaPago(Guardando) {
+        if (Guardando == undefined || Guardando == null) {
+            Guardando = false;
+        }
+
         const grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
         const rows = grid.getVisibleRows();
 
         // Si no hay registros visibles en la grid
-        if (rows.length === 0) {
+        if (rows.length === 0 && Guardando === false) {
             $('#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_1').val(Valores_Defecto.TblFormasDePAgoDef);
             $("#txtPuntoDeVentaPagoPos_Detalle_Banco_cursor_1").val(bancoForPagoDef)
             $("#txtPuntoDeVentaPagoPos_Detalle_DocRef_cursor_1").val("0")
@@ -9834,6 +9856,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 inputAttr: {
                     style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
                 },
+                buttons: [{
+                    name: "loader",
+                    location: "after",
+                    options: {
+                        stylingMode: "text",
+                        template: () =>
+                            $("<div>").dxLoadIndicator({
+                                width: 22,
+                                height: 22
+                            }),
+                        visible: false
+                    }
+                }]
             });
 
         valor_recibido = $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value;
@@ -9851,6 +9886,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 inputAttr: {
                     style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
                 },
+                buttons: [{
+                    name: "loader",
+                    location: "after",
+                    options: {
+                        stylingMode: "text",
+                        template: () =>
+                            $("<div>").dxLoadIndicator({
+                                width: 22,
+                                height: 22
+                            }),
+                        visible: false
+                    }
+                }]
             });
 
         // Total
@@ -10448,8 +10496,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     $rootScope.GuardarPagoPuntoDeVentaCtrl = function (detalle) {
         $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
-        limpiarFila_PuntoDeVentaCapturaPago();
-        //imagen_de_carga = false;
+        limpiarFila_PuntoDeVentaCapturaPago(true);
+        imagen_de_carga = false;
+
+        MuestraIndicadorEnRecibido();
 
         if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
             SrvDocumentos.GuardarPago(detalle).then(function (data) {
@@ -10457,14 +10507,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 ConsultarDocumentosPagoPos(data);
                 var grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
                 grid.refresh();
-            });
+            }).catch(function () {
+                OcultaIndicadorEnRecibido()
+});
         } else {
             SrvDocumentos.EditarPago(detalle).then(function (data) {
                 imagen_de_carga = true;
                 ConsultarDocumentosPagoPos(data);
                 var grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
                 grid.refresh();
-            });
+            }).catch(function () {
+                OcultaIndicadorEnRecibido()
+});
         }
     }
 
