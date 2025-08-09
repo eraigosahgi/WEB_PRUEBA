@@ -280,13 +280,18 @@ namespace HGICtrlGeneral.Usuarios
 
 				var Resultado = Menu + CerrarTagSubMenu();
 
-				string menu_ayuda = "";
-				//Se muestra solo si es happgi
+				string menu_ayuda = string.Empty;
+				//Sevalida la edición del aplicativo para cargar las opciones de ayuda.
 				if (authentication.App_Edicion_Codigo <= 1)
 				{
 					menu_ayuda = "</div></div></div></li><li class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a><div class='dropdown-menu dropdown-content'><div class='dropdown-content-body'><div class='row'><div class='col-md-3'><div class='line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div><div class='dropdown-divider mb-2'></div><div class='dropdown-item-group mb-3 mb-md-0'><ul class='list-unstyled'><li id='menu_2530421'><a id='link_2530421' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw' target='_blank'><i class='font-size-icon icon-youtube'></i><span style='margin: -10px; font-size: 12px !important'>Canal YouTube</span></a></li><li id='LinkManualUsuarioApp2'><a style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='https://www.happgi.com/conexion-remota/' target='_blank'><i class='font-size-icon icon-video-camera2'></i><span style='margin: -10px; font-size: 12px !important'>Soporte Remoto</span></a></li><li id='LinkManualUsuarioApp3'><a style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='https://ayuda.happgi.com/' target='_blank'><i class='font-size-icon icon-info22'></i><span style='margin: -10px; font-size: 12px !important'>Documentación</span></a></li></ul></div></div></div></div></div></div></div></li>";
 				}
-				Resultado = Menu + menu_ayuda + "</div></div></div></div></div></div></div></li></ul>";
+                else if (authentication.App_Edicion_Codigo > 1)
+                {
+                    menu_ayuda = "</div></div></div></li><li class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a><div class='dropdown-menu dropdown-content'><div class='dropdown-content-body'><div class='row'><div class='col-md-3'><div class='line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div><div class='dropdown-divider mb-2'></div><div class='dropdown-item-group mb-3 mb-md-0'><ul class='list-unstyled'><li id='LinkManualUsuarioApp2'><a style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='https://hgi.com.co/conexion-remota/' target='_blank'><i class='font-size-icon icon-video-camera2'></i><span style='margin: -10px; font-size: 12px !important'>Soporte Remoto</span></a></li><li id='LinkManualUsuarioApp3'><a style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='http://documentacionerpweb.hginet.co/' target='_blank'><i class='font-size-icon icon-info22'></i><span style='margin: -10px; font-size: 12px !important'>Documentación</span></a></li></ul></div></div></div></div></div></div></div></li>";
+                }
+
+                Resultado = Menu + menu_ayuda + "</div></div></div></div></div></div></div></li></ul>";
 
 				return Resultado;
 			}
