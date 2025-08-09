@@ -691,7 +691,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     objeto.IdRegistro = objeto_bd.IdRegistro;
                     objeto.IdSeguridad = objeto_bd.IdSeguridad;
-                    objeto.StrBanco = string.IsNullOrEmpty(objeto.StrBanco) ? objeto_bd.StrBanco : objeto.StrBanco;
+                    objeto.StrBanco = string.IsNullOrEmpty(objeto.StrBanco) ? objeto_bd.StrBanco : objeto.StrBanco;                                      
 
                     this.Delete(objeto_bd);
 
@@ -776,6 +776,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 if (doc.Validaciones_documento(documento, objeto.IntTransaccion, 2, 1) == true)
                 {
+                    //Se valida si existen ventas a credito
                     var ventaCredito = obj_bdErp.GetSqlTotalDetallePagoDocumentoPos(documento.IntTransaccion, documento.IntDocumento, false);
 
                     if (ventaCredito > 0)
@@ -783,10 +784,25 @@ namespace HGICtrlAdministrativo.Movimientos
                         Ctrl_DocumentosCuotas obj_DocCuotas = new Ctrl_DocumentosCuotas(autenticacion);
 
                         var DocCuotas_Info = obj_DocCuotas.Consultar(documento.IntTransaccion, documento.IntDocumento);
-
+                        
                         if (DocCuotas_Info.Count > 0)
                         {
-                            obj_DocCuotas.Eliminar(DocCuotas_Info[0]);
+                            //Se calcula el saldo restante a credito
+                            var saldoRestante = ventaCredito - objeto.IntValor;
+
+                            //Cuando aun hay valor a credito se actualiza, si no se elimina
+                            if (saldoRestante > 0)
+                            {
+                                DocCuotas_Info[0].IntValor = saldoRestante;
+                                DocCuotas_Info[0].IntCapital = saldoRestante;
+
+                                obj_DocCuotas.Actualizar(DocCuotas_Info[0]);
+                            }
+                            else
+                            {
+                                obj_DocCuotas.Eliminar(DocCuotas_Info[0]);
+
+                            }
                         }
                     }
 
@@ -1825,7 +1841,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     if (ex.Message.ToLower().Contains("ya existe"))
                     {
                         var obj_DocCuota = obj_DocCuotas.Consultar(cod_transaccion, cod_documento);
-
+                        
                         obj_DocCuotas.Eliminar(obj_DocCuota[0]);
                     }
 
