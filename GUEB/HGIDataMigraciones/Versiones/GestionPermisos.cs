@@ -2496,7 +2496,7 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(26, "264011505", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "2640115", 2, 0);
 				}*/
 
-				//script += GestionPermisoBD(26, "2640116", "Ensamble", "AEnsamble", "Ppal", 1, "Kits de Productos", "264011", 1, 1, "icon-puzzle3", "Ensamble");
+				script += GestionPermisoBD(26, "2640116", "Ensamble", "AEnsamble", "Ppal", 1, "Kits de Productos", "264011", 1, 1, "icon-puzzle3", "Ensamble");
 				script += GestionPermisoBD(26, "2640117", "Cajas", "ACajas", "Ppal", 1, "Maestro General Cajas", "264011", 1, 1, "icon-typewriter", "Cajas");
 				script += GestionPermisoBD(26, "2640118", "Estaciones", "AEstaciones", "Ppal", 1, "Maestro General Estaciones", "264011", 1, 1, "icon-laptop", "Estaciones");
 				script += GestionPermisoBD(26, "26401190", "Parámetro 1 Productos", "AProdParametro1", "Ppal", 3, "Maestro Parametro1 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro1");
