@@ -2761,24 +2761,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#TxtTransaccion_ImpresionLote").dxCheckBox({
         text: '**Impresión en lote**',
         onValueChanged: function (data) {
-
-            if (data.value == true) {
-                if (Datos_Transaccion_TipoDocElectronico == '0' || Datos_Transaccion_TipoDocElectronico == '') {
-                    data.value = 1;
-                    Datos_ImpresionLote = data.value;
-                } else {
-                    Datos_ImpresionLote = 0;
-
-                    // Mostrar notificación
-                    LoadSwalBasic('error', 'Notificación', 'No se puede habilitar la impresion por lote para documentos electrónicos.', 'btn btn-danger', 'Aceptar');
-
-                    // Deshabilitar valor del campo
-                    $("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: false });
-                }
-            } else {
-                data.value = 0;
-                Datos_ImpresionLote = data.value;
-            }
+            Datos_ImpresionLote = data.value ? 1 : 0;
         }
     });
 
@@ -8672,8 +8655,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_IntPosicionTextoFormatoMovil").dxRadioGroup({ value: datos_IntPosicionTextoFormatoMovil[SeleccionarItem(datos_IntPosicionTextoFormatoMovil, data.IntPosicionTextoFormatoMovil)].Codigo, disabled: solo_ver });
 
         $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxLookup({ value: data.IntOpcionEnvioDianPos, disabled: solo_ver });
-
-        //$("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: data.IntImpresionLote }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 
         //Deshabilitamos el control de cogido
         AlmacenImpuestos.clear();
