@@ -244,51 +244,6 @@ namespace HGIDataMigraciones
             string sql = @"
 				/**************************************** VERSIÓN 2025.3 REV1 ****************************************/
 
-                /*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE TblTerceros DISABLE TRIGGER ALL;
-
-				UPDATE TblTerceros
-				SET    IntTipoCuenta = '3'
-				WHERE  LEFT(StrCuenta, 1) = '3'
-				  AND  LEN(StrCuenta)    = 10
-				  AND  StrEntidad        = '51'
-				  AND  IntTipoCuenta='2';
-
-				UPDATE TblTerceros
-				SET    IntTipoCuenta = '2'        
-				WHERE  IntTipoCuenta = '3'
-				  AND NOT (
-						LEFT(StrCuenta, 1) = '3'
-					AND LEN(StrCuenta)    = 10
-					AND StrEntidad        = '51'
-				  );
-
-				/*Se Habilitan todos los trigger de la tabla*/
-				ALTER TABLE TblTerceros ENABLE TRIGGER ALL;
-
-                /*Se Inahiblitan todos los trigger de la tabla*/
-                ALTER TABLE TblBancos DISABLE TRIGGER ALL;
-
-                UPDATE TblBancos
-                SET    IntTipoCuenta = '3'
-                WHERE  LEFT(StrNumCuenta, 1) = '3'
-                  AND  LEN(StrNumCuenta)    = 10
-                  AND  StrEntidad        = '51'
-                  AND  IntTipoCuenta='2';
-
-                UPDATE TblBancos
-                SET    IntTipoCuenta = '2'        
-                WHERE  IntTipoCuenta = '3'
-                  AND NOT (
-		                LEFT(StrNumCuenta, 1) = '3'
-	                AND LEN(StrNumCuenta)    = 10
-	                AND StrEntidad        = '51'
-                  );
-
-                /*Se Habilitan todos los trigger de la tabla*/
-                ALTER TABLE TblBancos ENABLE TRIGGER ALL;
-
-
                 /********** CASO 820989 - Actualización Campos TblEmpresas **********/
                 /*Se Inahiblitan todos los trigger de la tabla*/
                 ALTER TABLE TblEmpresas DISABLE TRIGGER ALL;

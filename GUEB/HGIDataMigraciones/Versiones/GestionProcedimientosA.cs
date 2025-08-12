@@ -673,7 +673,7 @@ namespace HGIDataMigraciones
 						,IntCaja ,Impresiones ,IntActivacion ,StrParametroDoc 
 						,IntGestion)
 					SELECT 
-						NEWID(),IntEmpresa, IntTipoRecibo
+						NEWID(),IntEmpresa, @TransaccionPago
 						,@NuevoIntDocumento ,DatFecha ,StrTercero ,IntVinculado ,StrVendedor
 						,StrMoneda ,IntRecibido ,StrObservaciones ,IntEstado ,IntAno
 						,IntPeriodo ,DatFechaPago ,IntPosFechado ,StrBeneficiario ,IntPago
@@ -681,7 +681,7 @@ namespace HGIDataMigraciones
 						,IntCaja ,Impresiones ,IntActivacion ,StrParametroDoc 
 						,IntGestion
 					FROM TblDocPagos
-					WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
+					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
 
 
 					--Detalle Pago
@@ -695,7 +695,7 @@ namespace HGIDataMigraciones
 						  ,[StrTercero]      ,[StrTercero2]      ,[IntNaturaleza]     ,[StrCuentaNIIF]      ,[StrCuentaPCGA]      ,[IntBase]      ,[IntBase2]      ,[StrSucursal]
 						  ,[StrCCosto]      ,[StrSubCCosto]      ,[StrDetalle]      
 					  FROM [dbo].[TblDetallePagos]
-					  WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
+					  WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
 
 					 --------------------------
 					-- Copia de DocPagos
@@ -705,11 +705,11 @@ namespace HGIDataMigraciones
 						,IntForPago ,StrBanco ,StrDocumento ,IntValor ,IntSaldo
 						,IntConciliado ,IntNaturaleza ,StrCaja ,IntTurno)
 					 SELECT 		
-						NEWID() ,IntEmpresa ,IntTipoRecibo ,@NuevoIntDocumento ,IntRegistro
+						NEWID() ,IntEmpresa ,@TransaccionPago ,@NuevoIntDocumento ,IntRegistro
 						,IntForPago ,StrBanco ,StrDocumento ,IntValor ,IntSaldo
 						,IntConciliado ,IntNaturaleza ,StrCaja ,IntTurno 
 					 FROM TblForPagos
-					 WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
+					 WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
 					  --------------------------
 					-- Documento Electronico
 					--------------------------
@@ -758,7 +758,7 @@ namespace HGIDataMigraciones
 					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
 
 					DELETE TblForPagos        
-					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @Transaccion AND IntRecibo = @IntDocumentoTemporal;
+					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
 
 				END TRY
 				BEGIN CATCH
