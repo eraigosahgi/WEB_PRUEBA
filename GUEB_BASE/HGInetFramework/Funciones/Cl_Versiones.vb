@@ -4288,12 +4288,15 @@ Public Class Cl_Versiones
 			'obj_variables_globales.IntPersonalizacion = Empresa.Rows(0)("IntPh")
 			obj_variables_globales.ModoIncentivo = Empresa.Rows(0)("IntIncentivoModo")
 			obj_variables_globales.IncentivoPorcentajeDia = Empresa.Rows(0)("IntIncentivoPorDia")
-			obj_variables_globales.IncentivoPorcentajeFestivo = Empresa.Rows(0)("IntIncentivoPorFestivo")
-			obj_variables_globales.IncentivoProducto = Empresa.Rows(0)("TblIncentivoProducto")
+            obj_variables_globales.IncentivoPorcentajeFestivo = Empresa.Rows(0)("IntIncentivoPorFestivo")
 
+            Try
+                obj_variables_globales.IncentivoProducto = Empresa.Rows(0)("TblIncentivoProducto")
+            Catch ex As Exception
+                obj_variables_globales.IncentivoProducto = "0"
+            End Try
 
-
-			obj_variables_globales.StrUrlRutaCloudServices = Cl_FuncionesBD.GetParametroCiaCampoString("StrUrlPlataformaServicios", obj_variables_globales)
+            obj_variables_globales.StrUrlRutaCloudServices = Cl_FuncionesBD.GetParametroCiaCampoString("StrUrlPlataformaServicios", obj_variables_globales)
 
 			obj_variables_globales.TipoPuntos = Cl_FuncionesBD.GetSql(String.Format("Select IntTipoPuntos from tblempresas where IntIdEmpresa={0}", obj_variables_globales.EmpresaActual), obj_variables_globales)
 
