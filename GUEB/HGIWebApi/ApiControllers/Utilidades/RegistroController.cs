@@ -139,6 +139,7 @@ namespace HGIWebApi.ApiControllers.Utilidades
                 res.IdSeguridad,
                 res.StrSerial,
                 res.StrFechaC,
+                res.IntClienteTramitado,
             });
 
             return resultado;

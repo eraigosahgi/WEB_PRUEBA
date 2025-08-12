@@ -649,6 +649,11 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntInformacionXempresa = objeto.IntInformacionXempresa;
                     objeto_retorno.IntCostoSaldoNegativo = objeto.IntCostoSaldoNegativo;
                     objeto_retorno.IntCostoBodega = objeto.IntCostoBodega;
+                    objeto_retorno.IntInvUbicacion = objeto.IntInvUbicacion;
+                    objeto_retorno.IntUbicacionLote = objeto.IntUbicacionLote;
+                    objeto_retorno.IntUltUbicacionLote = objeto.IntUltUbicacionLote;
+                    objeto_retorno.IntUsuarioLote = objeto.IntUsuarioLote;
+                    objeto_retorno.IntPesoLote = objeto.IntPesoLote;
 
                     //Campos pestaña Parametros
                     //Columna Terceros

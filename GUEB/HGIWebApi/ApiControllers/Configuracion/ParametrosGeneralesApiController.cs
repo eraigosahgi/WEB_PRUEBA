@@ -629,6 +629,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.IntInformacionXempresa,
                 d.IntDecimalesEnsamble,
                 d.IntCostoSaldoNegativo,
+                d.IntInvUbicacion,
                 d.IntCostoBodega,
                 d.IntPhTerceroAux,
                 d.IntPhTiempoAsamblea,

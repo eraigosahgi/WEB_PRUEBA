@@ -194,6 +194,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	    Datos_IntSaldos,
 	    Datos_IntValidaCosteoSalidas,
         Datos_IntCostoSaldoNegativo,
+        Datos_IntInvUbicacion,
 	    Datos_IntValuacionInventario,
         //Datos_IntCostoBodega,
 	    Datos_IntKardexAut,
@@ -220,6 +221,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_StrDescSerie3,
         Datos_StrIvaGeneral,
         Datos_IntFechaLote,
+        Datos_IntUbicacionLote,
+        Datos_IntUltUbicacionLote,
+        Datos_IntUsuarioLote,
+        Datos_IntPesoLote,
         Datos_IntCostoLote,
         Datos_IntFactorLote,
 		Datos_IntFormatoTerceroPuntos;
@@ -3121,6 +3126,22 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			    }
 			});
 
+			$("#TxtParametrosGenerales_GenInv_IntInvUbicacion").dxCheckBox({
+			    text: '**Ubicación**',
+			    value: datos.IntInvUbicacion,
+			    disabled: true,
+			    onValueChanged: function (data) {
+			        if (data.value == true)
+			            data.value = 1;
+			        else
+			            data.value = 0;
+			        Datos_IntInvUbicacion = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntInvUbicacion = datos.IntInvUbicacion;
+			    }
+			});
+
 			$("#TxtParametrosGenerales_Valuacion").dxRadioGroup({
 				items: datos_valuacion,
 				layout: "vertical",
@@ -3336,6 +3357,70 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					});
 				}
 			});
+
+            $("#TxtParametrosGenerales_GenInv_IntUbicacionLote").dxCheckBox({
+                text: '**Ubicación**',
+                value: datos.IntUbicacionLote,
+                disabled: true,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntUbicacionLote = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntUbicacionLote = datos.IntUbicacionLote;
+                }
+            });
+
+            $("#TxtParametrosGenerales_GenInv_IntUltUbicacionLote").dxCheckBox({
+                text: '**Ultima Ubicación**',
+                value: datos.IntUltUbicacionLote,
+                disabled: true,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntUltUbicacionLote = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntUltUbicacionLote = datos.IntUltUbicacionLote;
+                }
+            });
+
+            $("#TxtParametrosGenerales_GenInv_IntUsuarioLote").dxCheckBox({
+                text: '**Usuario Ubicación**',
+                value: datos.IntUsuarioLote,
+                disabled: true,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntUsuarioLote = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntUsuarioLote = datos.IntUsuarioLote;
+                }
+            });
+
+            $("#TxtParametrosGenerales_GenInv_IntPesoLote").dxCheckBox({
+                text: '**Peso**',
+                value: datos.IntPesoLote,
+                disabled: true,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntPesoLote = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntPesoLote = datos.IntPesoLote;
+                }
+            });
 
 			$("#TxtParametrosGenerales_IntCostoLote").dxCheckBox({
 				text: 'Costo x Lote',
@@ -6074,6 +6159,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_CostoSaldoNegativo").dxCheckBox({ disabled: false });
+            $("#TxtParametrosGenerales_GenInv_IntInvUbicacion").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: false });
 			//$("#TxtParametrosGenerales_CostoBodega").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: false });
@@ -6091,6 +6177,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_StrInvDesTalla").dxTextBox({ disabled: false });
 			$("#TxtParametrosGenerales_StrInvDesColor").dxTextBox({ disabled: false });
 			$("#TxtParametrosGenerales_IntFechaLote").dxCheckBox({ disabled: false });
+			$("#TxtParametrosGenerales_GenInv_IntUbicacionLote").dxCheckBox({ disabled: false });
+			$("#TxtParametrosGenerales_GenInv_IntUltUbicacionLote").dxCheckBox({ disabled: false });
+			$("#TxtParametrosGenerales_GenInv_IntUsuarioLote").dxCheckBox({ disabled: false });
+			$("#TxtParametrosGenerales_GenInv_IntPesoLote").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_IntCostoLote").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_IntFactorLote").dxCheckBox({ disabled: false });
 
@@ -6715,6 +6805,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_ValidaCosteoSalidas").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_CostoSaldoNegativo").dxCheckBox({ disabled: true });
+            $("#TxtParametrosGenerales_GenInv_IntInvUbicacion").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: true });
 			//$("#TxtParametrosGenerales_CostoBodega").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: true });
@@ -6734,6 +6825,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_StrInvDesTalla").dxTextBox({ disabled: true });
 			$("#TxtParametrosGenerales_StrInvDesColor").dxTextBox({ disabled: true });
 			$("#TxtParametrosGenerales_IntFechaLote").dxCheckBox({ disabled: true });
+			$("#TxtParametrosGenerales_GenInv_IntUbicacionLote").dxCheckBox({ disabled: true });
+			$("#TxtParametrosGenerales_GenInv_IntUltUbicacionLote").dxCheckBox({ disabled: true });
+			$("#TxtParametrosGenerales_GenInv_IntUsuarioLote").dxCheckBox({ disabled: true });
+			$("#TxtParametrosGenerales_GenInv_IntPesoLote").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_IntCostoLote").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_IntFactorLote").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ disabled: true });
@@ -7128,6 +7223,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				IntSaldoCero: Datos_IntSaldos,
 				IntValidaCosteoSalidas: Datos_IntValidaCosteoSalidas,
 				IntCostoSaldoNegativo: Datos_IntCostoSaldoNegativo,
+                IntInvUbicacion: Datos_IntInvUbicacion,
 				IntValuacionInventario: Datos_IntValuacionInventario,
 				//IntCostoBodega: Datos_IntCostoBodega,
 				IntKardexAut: Datos_IntKardexAut,
@@ -7152,6 +7248,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				StrDescSerie3: Datos_StrDescSerie3,
 				StrIvaGeneral: Datos_StrIvaGeneral,
 				IntFechaLote: Datos_IntFechaLote,
+				IntUbicacionLote: Datos_IntUbicacionLote,
+				IntUltUbicacionLote: Datos_IntUltUbicacionLote,
+				IntUsuarioLote: Datos_IntUsuarioLote,
+				IntPesoLote: Datos_IntPesoLote,
 				IntCostoLote: Datos_IntCostoLote,
 				IntFactorLote: Datos_IntFactorLote,
 				IntFormatoTerceroPuntos: Datos_IntFormatoTerceroPuntos,
