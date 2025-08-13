@@ -513,6 +513,27 @@ namespace HGICtrlAdministrativo.Movimientos
             return datos;
         }
 
+        public TblDocPagos Insertar(TblDocPagos objeto)
+        {
+            TblDocPagos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
         #region Servicios Web 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
