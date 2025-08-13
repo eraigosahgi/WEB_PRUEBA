@@ -627,6 +627,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                         det_nota.StrUnidad = item.StrUnidad;
                         det_nota.StrVendedor = item.StrVendedor;
                         det_nota.StrVinculado = item.StrVinculado;
+                        det_nota.IdProductoPpal = item.IdProductoPpal;
 
                         _detalle.Insertar(det_nota);
                     }
@@ -712,6 +713,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.DatFecha2,
                     det.IntDocRefD,
                     det.StrDescripcion1,
+                    det.IdProductoPpal,
                     IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
                 });
 

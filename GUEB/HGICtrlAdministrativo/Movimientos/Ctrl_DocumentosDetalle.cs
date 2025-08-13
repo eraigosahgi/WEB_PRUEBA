@@ -24,6 +24,8 @@ using HGICtrlUtilidades.Recursos;
 using HGIData.HGIServiciosWeb.Objetos.Productos;
 using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades.Enumerables.DatosFijos;
+using System.Data;
+using System.Diagnostics;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -49,7 +51,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2) == true)
                 {
-                    objeto = Convertir(objeto);
+                    Guid isEnsamble = Guid.Empty;
+
+                    objeto = Convertir(objeto, ref isEnsamble);
                     objeto = CalcularValores(objeto);
                     objeto.IdSeguridad = Guid.NewGuid();
 
@@ -98,7 +102,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2) == true)
                 {
-                    objeto = Convertir(objeto, obtiene_detalle);
+                    Guid isEnsamble = Guid.Empty;
+                    objeto = Convertir(objeto, ref isEnsamble, obtiene_detalle);
                     objeto = CalcularValores(objeto);
                     objeto.IdSeguridad = Guid.NewGuid();
 
@@ -152,20 +157,35 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     }
 
-                    //** PROCESO DEL ERP **//
-                    //TblProductos producto = new TblProductos();
+                    if (isEnsamble != Guid.Empty)
+                    {
+                        // Ejecuta SP de ensamble
+                        //string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+                        //string sql_sp = string.Format("exec sp_AgregarSecundariosDeEnsambleADetalle '{0}', {1}, '{2}', {3}, '{4}', '{5}', '{6}', '{7}', '{8}', '{9}', '{10}', '{11}', '{12}', '{13}', {14}, {15}, {16}, '{17}', '{18}', {19}", 
+                        //    objeto_retorno.StrProducto,                         //0 - Producto
+                        //    autenticacion.App_Parametros.UsuarioCodigoEmpresa,  //1 - Empresa
+                        //    objeto_retorno.IntTransaccion,                      //2 - Transacción
+                        //    objeto_retorno.IntDocumento,                        //3 - Documento
+                        //    isEnsamble,                                         //4 - ProductoPpal
+                        //    '0',                                                //5 - Lote
+                        //    '0',                                                //6 - Talla
+                        //    '0',                                                //7 - Color
+                        //    '0',                                                //8 - Sucursal
+                        //    '0',                                                //9 - Ccosto
+                        //    '0',                                                //10 - SubCcosto
+                        //    objeto_retorno.StrTercero,                          //11 - Tercero
+                        //    objeto_retorno.StrVinculado,                        //12 - Vinculado
+                        //    objeto_retorno.StrVendedor,                         //13 - Vendedor
+                        //    0,                                                  //14 - Impresion
+                        //    0,                                                  //15 - Gratis
+                        //    0,                                                  //16 - Bien Cubierto
+                        //    '0',                                                //17 - Ubicación
+                        //    '0',                                                //18 - Activo Fijo
+                        //    0                                                   //19 - Registro Transporte
+                        //);
 
-                    //Ctrl_Productos _producto = new Ctrl_Productos(autenticacion);
-                    //producto = _producto.Consultar(objeto.StrProducto);
-
-                    //objeto.StrUnidad = producto.StrUnidad;
-                    //objeto.DatFecha1 = (objeto.DatFecha1.HasValue) ? objeto.DatFecha1.Value : DateTime.Now;
-                    //objeto.DatFecha2 = (objeto.DatFecha2.HasValue) ? objeto.DatFecha2.Value : DateTime.Now;
-
-                    //string mensaje = "";
-                    //Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
-                    //proceso_admin.CreaDetalleDocumentos(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero, Convert.ToDouble(objeto.IntCantidadDoc), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, false, Convert.ToDouble(objeto.IntValorDescuento), Convert.ToDouble(objeto.IntPorDescuento), objeto.StrVinculado, objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, Convert.ToByte(objeto.IntTipo), Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto.IntGratis, Convert.ToDouble(objeto.IntVlrBaseImpto), Convert.ToDouble(objeto.IntReteFte), 0);
-                    //** FIN PROCESO ERP **//
+                        //HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
+                    }
 
                     Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
                     Task envio = proceso_admin.ProcesosInventario(objeto.StrProducto, documento);
@@ -181,7 +201,7 @@ namespace HGICtrlAdministrativo.Movimientos
             return objeto_retorno;
         }
 
-        public TblDetalleDocumentos Convertir(TblDetalleDocumentos detalle, bool obtiene_detalle = true)
+        public TblDetalleDocumentos Convertir(TblDetalleDocumentos detalle, ref Guid isEnsamble, bool obtiene_detalle = true)
         {
 
             TblDetalleDocumentos objeto = new TblDetalleDocumentos();
@@ -204,6 +224,15 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 Ctrl_Productos _producto = new Ctrl_Productos(autenticacion);
                 producto = _producto.Consultar(objeto.StrProducto);
+
+                if (producto.TblEnsamble.Count > 0)
+                {
+                    isEnsamble = producto.IdSeguridad;
+                }
+                else
+                {
+                    isEnsamble = Guid.Empty;
+                }
 
                 objeto.StrUnidad = producto.StrUnidad;
 
@@ -531,7 +560,9 @@ namespace HGICtrlAdministrativo.Movimientos
                     objeto_bd.StrSubCCosto = codigo_subcosto;
                 }
 
-                objeto_bd = Convertir(objeto_bd);
+                Guid isEnsamble = Guid.Empty;
+
+                objeto_bd = Convertir(objeto_bd, ref isEnsamble, true);
 
                 objeto_bd = CalcularValores(objeto_bd);
 
@@ -657,6 +688,34 @@ namespace HGICtrlAdministrativo.Movimientos
             {
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
+
+                string Strsql = "SELECT TOP 1 *" + Environment.NewLine +
+                                "FROM TblEnsamble" + Environment.NewLine +
+                                "WHERE StrProductoPPal = '" + objeto.StrProducto + "'";
+
+                DataTable dt = new DataTable();
+                var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+                dt = CMD.SelectSqlDataSet(Strsql, "TB1").Tables["TB1"];
+
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+                    // Ejecuta SP de ensamble
+                    string strsqlIdSeguridad = "SELECT TOP 1 IdSeguridad" + Environment.NewLine +
+                           "FROM TblProductos" + Environment.NewLine +
+                           "WHERE StrIdProducto = '" + objeto.StrProducto + "'";
+
+                    var IdSeguridadProd = Convert.ToString(HGICtrlUtilidades.Funciones.Cl_FuncionesBD.RetornaSql(strsqlIdSeguridad, conexion_sql, true));
+
+                    string strsqlDelete = "DELETE FROM TblDetalleDocumentos" + Environment.NewLine +
+                      "WHERE IdProductoPpal = '" + IdSeguridadProd + "'" + Environment.NewLine +
+                      "AND IntEmpresa = " + objeto.IntEmpresa + Environment.NewLine +
+                      "AND IntTransaccion = '" + objeto.IntTransaccion + "'" + Environment.NewLine +
+                      "AND IntDocumento = " + objeto.IntDocumento;
+
+                    HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(strsqlDelete, 1, conexion_sql);
+                }
 
                 this.Delete(objeto);
                 objeto_retorno = objeto;

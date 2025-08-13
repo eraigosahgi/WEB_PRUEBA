@@ -383,14 +383,16 @@ namespace HGICtrlGeneral.Configuracion
             catch (Exception e)
             {
 
-
-                if (e.InnerException.InnerException.Message.Contains("PK_TblRetRegimen"))
+                if (e.InnerException != null)
                 {
-                    throw new ApplicationException("Impuesto duplicado");
-                }
-                else
-                {
-                    throw new ApplicationException(e.Message, e.InnerException);
+                    if (e.InnerException.InnerException.Message.Contains("PK_TblRetRegimen"))
+                    {
+                        throw new ApplicationException("Impuesto duplicado");
+                    }
+                    else
+                    {
+                        throw new ApplicationException(e.Message, e.InnerException);
+                    } 
                 }
             }
 
