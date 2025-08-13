@@ -2118,7 +2118,7 @@ Public Class FrmDocumentos
 			'CargarDetallePedido(TblTransaccion.TxtClave.Text, TxtDocumento.Text, Cl_FuncionesBD.GetTransaccionCampoString(TblTransaccion.TxtClave.Text, "intTransaccionPedido"))
 			'End If
 
-			If IdAplicativo = 23 Then 'Si es happgi, debe ingresar a cargar estos datos
+			If Not IsNothing(obj_variables_globales) Then 'Si es WEB, debe ingresar a cargar estos datos
 				Dim Trn As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", Transaccion, 0, obj_variables_globales)
 				'convierte el DataTable al objeto
 				TransaccionG = Trn.DataTableToList(Of TblTransacciones)().FirstOrDefault()
