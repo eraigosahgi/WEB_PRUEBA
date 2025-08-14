@@ -1971,7 +1971,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 StrSql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
                 StrSql += "WHERE TblFacturaE.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
                 StrSql += "And TblFacturaE.IdSeguridad IN (" + lista_guids + ")" + Environment.NewLine;
-                StrSql += "And (TblFacturaE.IntProceso <= 2 or TblFacturaE.IntProceso = 92 or TblFacturaE.IntProceso = 93 or TblFacturaE.IntProceso = 94)" + Environment.NewLine;
+                StrSql += "And (TblFacturaE.IntProceso <= 2 or TblFacturaE.IntProceso = 92 or TblFacturaE.IntProceso = 93 or TblFacturaE.IntProceso = 94 or TblFacturaE.IntProceso = 95)" + Environment.NewLine;
                 StrSql += "And TblFacturaE.IntEstado = 0" + Environment.NewLine;
                 StrSql += "Order By TblFacturaE.IntDocumento Desc";
 
