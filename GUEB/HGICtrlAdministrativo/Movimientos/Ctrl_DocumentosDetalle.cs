@@ -160,31 +160,42 @@ namespace HGICtrlAdministrativo.Movimientos
                     if (isEnsamble != Guid.Empty)
                     {
                         // Ejecuta SP de ensamble
-                        //string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-                        //string sql_sp = string.Format("exec sp_AgregarSecundariosDeEnsambleADetalle '{0}', {1}, '{2}', {3}, '{4}', '{5}', '{6}', '{7}', '{8}', '{9}', '{10}', '{11}', '{12}', '{13}', {14}, {15}, {16}, '{17}', '{18}', {19}", 
-                        //    objeto_retorno.StrProducto,                         //0 - Producto
-                        //    autenticacion.App_Parametros.UsuarioCodigoEmpresa,  //1 - Empresa
-                        //    objeto_retorno.IntTransaccion,                      //2 - Transacción
-                        //    objeto_retorno.IntDocumento,                        //3 - Documento
-                        //    isEnsamble,                                         //4 - ProductoPpal
-                        //    '0',                                                //5 - Lote
-                        //    '0',                                                //6 - Talla
-                        //    '0',                                                //7 - Color
-                        //    '0',                                                //8 - Sucursal
-                        //    '0',                                                //9 - Ccosto
-                        //    '0',                                                //10 - SubCcosto
-                        //    objeto_retorno.StrTercero,                          //11 - Tercero
-                        //    objeto_retorno.StrVinculado,                        //12 - Vinculado
-                        //    objeto_retorno.StrVendedor,                         //13 - Vendedor
-                        //    0,                                                  //14 - Impresion
-                        //    0,                                                  //15 - Gratis
-                        //    0,                                                  //16 - Bien Cubierto
-                        //    '0',                                                //17 - Ubicación
-                        //    '0',                                                //18 - Activo Fijo
-                        //    0                                                   //19 - Registro Transporte
-                        //);
+                        string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+                        string sql_sp = string.Format("exec sp_AgregarSecundariosDeEnsambleADetalle " +
+                            "@StrProductoPPal = '{0}'," +
+                            "@IntEmpresa = {1}, " +
+                            "@IntTransaccion = '{2}', " +
+                            "@IntDocumento = {3}, " +
+                            "@IdEnsamble = '{4}'," +
+                            "@StrTercero = '{5}', " +
+                            "@StrVinculado = '{6}', " +
+                            "@StrVendedor = '{7}', " +
+                            "@IntImpresion = {8}, " +
+                            "@IntGratis = {9}, " +
+                            "@IntBienCubierto = {10}, " +
+                            "@StrUbicacion = '{11}', " +
+                            "@IntRegistroTransporte = {12}," +
+                            "@StrBodegaDefault = '{13}'," +
+                            "@PIntCantidadProducto = {14}",
 
-                        //HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
+                            objeto_retorno.StrProducto,                         //0 - Producto
+                            autenticacion.App_Parametros.UsuarioCodigoEmpresa,  //1 - Empresa
+                            objeto_retorno.IntTransaccion,                      //2 - Transacción
+                            objeto_retorno.IntDocumento,                        //3 - Documento
+                            isEnsamble,                                         //4 - ProductoPpal
+                            objeto_retorno.StrTercero,                          //5 - Tercero
+                            objeto_retorno.StrVinculado,                        //6 - Vinculado
+                            objeto_retorno.StrVendedor,                         //7 - Vendedor
+                            0,                                                  //8 - Impresion
+                            1,                                                  //9 - Gratis
+                            0,                                                  //10 - Bien Cubierto
+                            '0',                                                //11 - Ubicación
+                            0,                                                  //12 - Registro Transporte
+                            objeto_retorno.IntBodega,                           //13 - Bodega
+                            objeto_retorno.IntCantidad                          //14 - Cantidad
+                        );
+
+                        HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
                     }
 
                     Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
@@ -337,7 +348,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     else
                     {
                         objeto.IntValorCosto = detalle.IntValorCosto;
-                    }                       
+                    }
 
                     decimal saldo = 0;
                     Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
@@ -1593,7 +1604,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 foreach (var item in lista_documentos)
                 {
                     TblTransacciones transaccion_item = lista_transacciones.Where(x => x.IntIdTransaccion.Equals(item.IntTransaccion)).FirstOrDefault();
-                    
+
                     if (transaccion_item != null)
                         clase_documento.ProcesoDocumento(item, true, 0, transaccion_item);
                 }
@@ -1846,7 +1857,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             //valida si el documento ya se encuentra sincronizado a la dian.
                             clase_documento.ValidarEstadoDian(datos_documento.IntTransaccion, datos_documento.IntDocumento, datos_documento.IntAno, datos_documento.IntPeriodo);
                         }
-                                               
+
                         this.Delete(obj);
 
                         respuesta = true;
