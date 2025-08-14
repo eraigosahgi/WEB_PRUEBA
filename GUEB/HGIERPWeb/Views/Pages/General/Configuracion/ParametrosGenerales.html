@@ -19,6 +19,12 @@
                 border-color: gainsboro;
             }
         }
+
+        @media (min-width: 768px) {
+            .margen_def_ter {
+                margin-top: 37px !important;
+            }
+        }
     </style>
 
     <form id="frmParametrosGenerales">
@@ -212,7 +218,7 @@
 
                                             <div class="dx-field">
                                                 <div id="TxtParametrosGenerales_Params_BitTerceroConsultaDato1" class="mr-3"></div>
-                                                <div id="TxtParametrosGenerales_Params_IntMaestrosMemoria"></div>                                              
+                                                <div id="TxtParametrosGenerales_Params_IntMaestrosMemoria"></div>
                                             </div>
 
                                         </div>
@@ -663,7 +669,7 @@
                                                     <div id="TxtPrm_General_IntModoGral" style="margin-bottom: 12px;"></div>
                                                 </div>
                                             </div>
-                                            
+
                                         </div>
 
                                         <div class="col-md-2">
@@ -818,7 +824,7 @@
                                                         <div class="editor_personalizado" id="txtParametrosGenerales_GenMaestros_intMesesEliminacionAu"></div>
                                                     </div>
                                                 </div>
-                                            </div>                                           
+                                            </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="dx-field">
@@ -895,8 +901,8 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-6">
-                                                <label class="font-weight-semibold">Decimales</label>
-                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                                    <label class="font-weight-semibold">Decimales</label>
+                                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                                     <div class="dx-field">
                                                         <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntDecimalesVotos"></div>
                                                     </div>
@@ -1583,61 +1589,48 @@
                         <!--Pestaña Defecto, campos agregados para valores por defecto en maestros Terceros y Productos-->
                         <div class="tab-pane p-0" id="tabs_parametros_content_Defecto">
                             <div class="row">
-                                <div class="col-md-5">
+                                <div class="col-md-4">
                                     <label class="font-weight-semibold">Tercero</label>
                                     <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-                                    <div class="dx-field" style="position: relative">
-                                        <div data-hgi-combo="txtPG_TipoTercero"></div>
-                                        <label style="position: absolute; top: -9px; left: 6px; background-color: white; padding-left: 2px; padding-right: 2px">Tipo de tercero</label>
+                                    <div class="dx-field">
+                                        <div class="editor_personalizado" id="PG_TerceroDef"></div>
                                     </div>
+
                                     <div class="dx-field" style="position: relative">
                                         <div data-hgi-combo="PG_TipoIdDefecto"></div>
                                         <label style="position: absolute; top: -9px; left: 6px; background-color: white; padding-left: 2px; padding-right: 2px">Tipo de identificación</label>
                                     </div>
 
                                     <div class="dx-field">
-                                        <div class="row">
-                                            <div class="col-sm-10">
-                                                <div class="editor_personalizado" id="PG_TelefonoDef"></div>
-                                            </div>
-                                            <div class="col-sm-2">
-                                                <div id="TxtParametrosGenerales_IntTerTelefonoDef" style="margin-top: 5px;"></div>
-                                            </div>
-                                        </div>
+                                        <div class="editor_personalizado" id="PG_DireccionDef"></div>
                                     </div>
 
                                     <div class="dx-field">
-                                        <div class="row">
-                                            <div class="col-sm-10">
-                                                <div class="editor_personalizado" id="PG_DireccionDef"></div>
-                                            </div>
-                                            <div class="col-sm-2">
-                                                <div id="TxtParametrosGenerales_IntTerDireccionDef" style="margin-top: 5px;"></div>
-                                            </div>
-                                        </div>
+                                        <div class="editor_personalizado" id="txtPG_EmailFE"></div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="editor_personalizado" id="PG_TelefonoDef"></div>
                                     </div>
 
                                     <div class="dx-field" style="position: relative">
-                                        <div class="row">
-                                            <div class="col-sm-10">
-                                                <div data-hgi-combo="txtPG_CodPostalDIANDef"></div>
-                                                <label style="position: absolute; top: -9px; left: 15px; background-color: white; padding-left: 2px; padding-right: 2px">Código postal</label>
-                                            </div>
-                                            <div class="col-sm-2">
-                                                <div id="TxtParametrosGenerales_IntTerCodPostalDef" style="margin-top: 5px;"></div>
-                                            </div>
-                                        </div>
+                                        <div data-hgi-combo="txtPG_CodPostalDIANDef"></div>
+                                        <label style="position: absolute; top: -9px; left: 15px; background-color: white; padding-left: 2px; padding-right: 2px">Código postal</label>
                                     </div>
 
                                     <div class="dx-field">
-                                        <div class="row">
-                                            <div class="col-sm-10">
-                                                <div class="editor_personalizado" id="txtPG_EmailFE"></div>
-                                            </div>
-                                            <div class="col-sm-2">
-                                                <div id="TxtParametrosGenerales_IntTerMailDef" style="margin-top: 5px;"></div>
-                                            </div>
-                                        </div>
+                                        <div class="editor_personalizado" id="PG_RegimenDef"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 margen_def_ter">
+                                    <div class="dx-field">
+                                        <div class="editor_personalizado" id="PG_TipoPersonaDef"></div>
+                                    </div>
+
+                                    <div class="dx-field" style="position: relative">
+                                        <div data-hgi-combo="txtPG_TipoTercero"></div>
+                                        <label style="position: absolute; top: -9px; left: 6px; background-color: white; padding-left: 2px; padding-right: 2px">Tipo de tercero</label>
                                     </div>
 
                                     <div class="dx-field" style="position: relative">
@@ -1666,10 +1659,9 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-1"></div>
 
-                                <div class="col-md-5">
-                                    <label class="font-weight-semibold" style="color:white">.</label>
+                                <div class="col-md-4">
+                                    <label class="font-weight-semibold">General</label>
                                     <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
                                     <div class="dx-field" style="position: relative">
@@ -1716,13 +1708,13 @@
                                     </div>
 
                                     <!--<div class="dx-field">
-                                        <div class="dx-field-label">
-                                            Retención Fte.
-                                        </div>
-                                        <div class="dx-field-value">
-                                            <div data-hgi-combo="txtTercero_RetencionFte"></div>
-                                        </div>
-                                    </div>-->
+            <div class="dx-field-label">
+                Retención Fte.
+            </div>
+            <div class="dx-field-value">
+                <div data-hgi-combo="txtTercero_RetencionFte"></div>
+            </div>
+        </div>-->
 
                                 </div>
                             </div>

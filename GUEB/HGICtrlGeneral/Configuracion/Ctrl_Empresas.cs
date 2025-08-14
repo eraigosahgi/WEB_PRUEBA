@@ -387,17 +387,17 @@ namespace HGICtrlGeneral
                 //objeto.TblSectoresDef = "0";
                 //objeto.TblSubCCostoDef = "0";
                 //objeto.TblSucursalesDef = "0";
-                objeto.TblTercerosDef = "0";
+                //objeto.TblTercerosDef = "0";
                 objeto.TblTerParametro1Def = "0";
                 objeto.TblTerParametro2Def = "0";
-                //objeto.TblTiposDef = "0";
+                objeto.TblTiposDef = "0";
                 //objeto.TblTiposEventoDef = "0";
-                objeto.TblTiposTerceroDef = "0";
+                //objeto.TblTiposTerceroDef = "0";
                 objeto.TblTransportadoresDef = "0";
                 //objeto.TblUnidadesDef = "0";
                 //objeto.TblVendedoresDef = "0";
-                objeto.IntTipoPersonaDef = 1;
-                objeto.IntRegimenDef = 1;
+                //objeto.IntTipoPersonaDef = 1;
+                //objeto.IntRegimenDef = 1;
                 objeto.TblTiposDocDef = "01";
                 objeto.IntPermiteDatoCero = 1;
                 objeto.IntPermiteDatoCeroTbl = 1;
@@ -859,6 +859,7 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntFormatoRetiroPos = objeto.IntFormatoRetiroPos;
 
                     //Campos pestaña Defecto
+                    objeto_retorno.TblTiposTerceroDef = objeto.TblTiposTerceroDef;
                     objeto_retorno.TblTiposDef = objeto.TblTiposDef;
                     objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
                     objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
@@ -890,6 +891,9 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
                     objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
                     objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
+                    objeto_retorno.TblTercerosDef = objeto.TblTercerosDef;
+                    objeto_retorno.IntRegimenDef = objeto.IntRegimenDef;
+                    objeto_retorno.IntTipoPersonaDef = objeto.IntTipoPersonaDef;
                 }
                 else
                 {
@@ -910,6 +914,7 @@ namespace HGICtrlGeneral
                         //objeto_retorno.StrIvaGeneral = objeto.StrIvaGeneral;
 
                         ////Campos pestaña Defecto
+                        objeto_retorno.TblTiposTerceroDef = objeto.TblTiposTerceroDef;
                         objeto_retorno.TblTiposDef = objeto.TblTiposDef;
                         objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
                         objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
@@ -932,6 +937,9 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
                         objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
                         objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
+                        objeto_retorno.TblTercerosDef = objeto.TblTercerosDef;
+                        objeto_retorno.IntRegimenDef = objeto.IntRegimenDef;
+                        objeto_retorno.IntTipoPersonaDef = objeto.IntTipoPersonaDef;
 
                         //#region Happgi Plus
 
@@ -966,6 +974,7 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
 
                         ////Campos pestaña Defecto
+                        objeto_retorno.TblTiposTerceroDef = objeto.TblTiposTerceroDef;
                         objeto_retorno.TblTiposDef = objeto.TblTiposDef;
                         objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
                         objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
@@ -988,6 +997,9 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
                         objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
                         objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
+                        objeto_retorno.TblTercerosDef = objeto.TblTercerosDef;
+                        objeto_retorno.IntRegimenDef = objeto.IntRegimenDef;
+                        objeto_retorno.IntTipoPersonaDef = objeto.IntTipoPersonaDef;
 
                         if (autenticacion.App_Edicion_Codigo >= 1)
                         {
@@ -1111,6 +1123,7 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntFormatoRetiroPos = objeto.IntFormatoRetiroPos;
 
                         ////Campos pestaña Defecto
+                        objeto_retorno.TblTiposTerceroDef = objeto.TblTiposTerceroDef;
                         objeto_retorno.TblTiposDef = objeto.TblTiposDef;
                         objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
                         objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
@@ -1134,6 +1147,9 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
                         objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
                         objeto_retorno.TblFormasDePAgoDef = objeto.TblFormasDePAgoDef;
+                        objeto_retorno.TblTercerosDef = objeto.TblTercerosDef;
+                        objeto_retorno.IntRegimenDef = objeto.IntRegimenDef;
+                        objeto_retorno.IntTipoPersonaDef = objeto.IntTipoPersonaDef;
                     }
                 }
 

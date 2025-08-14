@@ -174,7 +174,8 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                     new SqlParameter("@IntRetencion", objeto.IntRetencion),
                     new SqlParameter("@IntConsulta", objeto.IntConsulta),
                     new SqlParameter("@IntPos", objeto.IntPos),
-                    new SqlParameter("@StrCodigoDIAN", objeto.StrCodigoDIAN)
+                    new SqlParameter("@StrCodigoDIAN", objeto.StrCodigoDIAN),
+                    new SqlParameter("@StrIdBancoFPago", objeto.StrIdBancoFPago)
                 };
 
                 string cambio_codigo = (codigo != objeto.IntIdFormaPago) ? "IntIdFormaPago = @IntIdFormaPago," : string.Empty;
@@ -187,7 +188,8 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                     + "IntRetencion = @IntRetencion,"
                     + "IntConsulta = @IntConsulta,"
                     + "IntPos = @IntPos,"
-                    + "StrCodigoDIAN = @StrCodigoDIAN "
+                    + "StrCodigoDIAN = @StrCodigoDIAN, "
+                    + "StrIdBancoFPago = @StrIdBancoFPago "
                     + "WHERE IntIdFormaPago = @codigo", cambio_codigo);
 
                 var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
@@ -380,7 +382,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// *******MÉTODO SERVICIOS WEB *******
         /// Elimina las formas de pago
@@ -451,7 +453,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
             return objeto_retorno;
         }
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de las formas de pago o uno especifico por código
@@ -486,9 +488,9 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         public TblForPagos Consultar(short empresa, string codigo_transaccion, int numero_documento, int registro)
         {
             try
-            {               
+            {
                 var forma_pago = (from documento in context.TblForPagos
-                                  join transaccion in context.TblTransacciones 
+                                  join transaccion in context.TblTransacciones
                                   on documento.IntTipoRecibo equals transaccion.IntIdTransaccion.ToString()
                                   where (documento.IntEmpresa == empresa)
                                   && (documento.IntTipoRecibo.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
@@ -503,7 +505,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// *******MÉTODO SERVICIOS WEB *******
         /// Obtiene los documentos de pagos

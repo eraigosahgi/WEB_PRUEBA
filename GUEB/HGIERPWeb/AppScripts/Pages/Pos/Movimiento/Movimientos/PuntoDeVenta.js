@@ -260,6 +260,9 @@ var direccion_tercero_defecto = '';
 var direccion_tercero_requerido_defecto = false;
 var telefono_tercero_defecto = 0;
 var telefono_tercero_requerido_defecto = false;
+var tipotercero_tercero_defecto = '';
+var ciudad_tercero_defecto = '';
+var vendedor_tercero_defecto = '';
 
 // Variables modal crear tercereo
 var Datos_Tercero_Codigo_PV,
@@ -275,6 +278,9 @@ var Datos_Tercero_Codigo_PV,
     Datos_Tercero_TipoPersona_PV,
     Datos_Tercero_TipoIden_PV,
     Datos_Tercero_RegimenV_PV,
+    Datos_Tercero_TipoTercero_PV,
+    Datos_Tercero_Vendedor_PV,
+    Datos_Tercero_Ciudad_PV,
     Datos_Tercero_EmailFE_PV;
 
 var GrupoValidarTerceroPV = "GrupoValidarTerceroPV";
@@ -441,6 +447,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         bancoForPagoDef = 0;
     }
 
+    console.log(Valores_Defecto)
+
     crea_maestro_doc = Valores_Defecto.IntCreaMaestroPV;
     tipoIdentificacion_defecto = Valores_Defecto.StrTerTipoIdDef;
     tipoPersona_defecto = (Valores_Defecto.IntTipoPersonaDef).toString();
@@ -451,6 +459,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     telefono_tercero_defecto = Valores_Defecto.StrTerTelefonoDef;
     telefono_tercero_requerido_defecto = Valores_Defecto.IntTerTelefonoDef;
     regimenVentas_defecto = Valores_Defecto.IntRegimenDef;
+    tipotercero_tercero_defecto = Valores_Defecto.TblTiposTerceroDef;
+    ciudad_tercero_defecto = Valores_Defecto.TblCiudadesDef;
+    vendedor_tercero_defecto = Valores_Defecto.TblVendedoresDef;
     //Termina valores defecto parametros generales ****
 
     var url_pdf = '';
@@ -1110,99 +1121,62 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             hideOnOutsideClick: true,
             showTitle: true,
             titleTemplate: function (container, options) {
-                if (crea_maestro_doc) {
-                    $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 26px'>")
-                        .append(
-                            $("<p style='font-size:18px;'>Terceros</p>")
-                        )
-                        .append(
-                            //$("<p>Icono</p>")
-                            $("<a style='display: inline-block; text-decoration: none; visibility:visible; margin: 2px 0px 0px 2px;'></a>").dxButton({
-                                elementAttr: { title: "Crear Tercero" },
-                                icon: "plus",
-                                text: "",
-                                type: "success",
-                                onClick: function () {
-                                    const valorDigitado = $('.dx-overlay-wrapper .dx-searchbox .dx-texteditor-input').val().trim();
+                $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 26px'>")
+                    .append(
+                        $("<p style='font-size:18px;'>Terceros</p>")
+                    )
+                    .append(
+                        //$("<p>Icono</p>")
+                        $("<a style='display: inline-block; text-decoration: none; visibility:visible; margin: 2px 0px 0px 2px;'></a>").dxButton({
+                            elementAttr: { title: "Crear Tercero" },
+                            icon: "plus",
+                            text: "",
+                            type: "success",
+                            onClick: function () {
+                                const valorDigitado = $('.dx-overlay-wrapper .dx-searchbox .dx-texteditor-input').val().trim();
 
-                                    $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
-                                    abrirModal("PuntoDeVenta_ModalCrearTerceros");
-                                    setTimeout(function () {
-                                        $("#PuntoDeVenta_CrearTercero_Identificacion").dxTextBox("instance").focus()
-                                        $("#PuntoDeVenta_CrearTercero_Identificacion").dxTextBox({ value: valorDigitado })
-                                    }, 200);
-                                    LimpiarCamposTercero();
-                                }
-                            })
-                        )
-                        .appendTo(container);
-                } else {
-                    $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 26px'>")
-                        .append(
-                            $("<p style='font-size:18px;'>Terceros</p>")
-                        )
-                        .append(
-                            //$("<p>Icono</p>")
-                            $("<a style='display: inline-block; text-decoration: none; visibility:hidden; margin: 2px 0px 0px 2px;'></a>").dxButton({
-                                elementAttr: { title: "Crear Tercero" },
-                                icon: "plus",
-                                text: "",
-                                type: "success",
-                                onClick: function () {
-                                    $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
-                                    //abrirModal("PuntoDeVenta_ModalCrearTerceros");
-                                    //setTimeout(function () {
-                                    //    $("#PuntoDeVenta_CrearTercero_Identificacion").dxTextBox("instance").focus()
-                                    //}, 200);
-                                    //LimpiarCamposTercero();
-                                }
-                            })
-                        )
-                        .appendTo(container);
-                }
-
+                                $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
+                                abrirModalNew("PuntoDeVenta_ModalCrearTerceros");
+                                setTimeout(function () {
+                                    $("#PuntoDeVenta_CrearTercero_Identificacion").dxTextBox("instance").focus()
+                                    $("#PuntoDeVenta_CrearTercero_Identificacion").dxTextBox({ value: valorDigitado })
+                                }, 200);
+                                LimpiarCamposTercero();
+                            }
+                        })
+                    )
+                    .appendTo(container);
             }
         },
         onOpened: function (e) {
-            if (crea_maestro_doc) {
-                setTimeout(function () {
-                    const input = $('.dx-overlay-content .dx-texteditor-input');
-                    input.off('keyup.enterDetector');
-                    input.on('keyup.enterDetector', function (ev) {
+            setTimeout(function () {
+                const input = $('.dx-overlay-content .dx-texteditor-input');
+                input.off('keyup.enterDetector');
+                input.on('keyup.enterDetector', function (ev) {
 
-                        if (ev.key === "Enter") {
+                    if (ev.key === "Enter") {
 
-                            const valorDigitado = $(this).val().trim();
+                        const valorDigitado = $(this).val().trim();
 
-                            if (valorDigitado === "") {
-                                $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
-                            }
-
-                            const resultados = $('.dx-overlay-content .dx-list-item');
-                            const hayCoincidencias = resultados.filter(function () {
-                                return $(this).text().toLowerCase().includes(valorDigitado.toLowerCase());
-                            }).length > 0;
-
-                            if (!hayCoincidencias && valorDigitado !== "") {
-                                $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
-                                setTimeout(function () {
-                                    LoadSwalConfirm('warning', 'Tercero no encontrado', '¿Desea crear el tercero con número: ' + valorDigitado + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CrearTerceroDocPV, valorDigitado);
-                                }, 200);
-                            }
-                        }
-                    });
-                }, 200);
-            } else {
-                setTimeout(function () {
-                    const input = $('.dx-overlay-content .dx-texteditor-input');
-                    input.off('keyup.enterDetector');
-                    input.on('keyup.enterDetector', function (ev) {
-                        if (ev.key === "Enter") {
+                        if (valorDigitado === "") {
                             $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
                         }
-                    });
-                }, 200);
-            }
+
+                        const resultados = $('.dx-overlay-content .dx-list-item');
+                        const hayCoincidencias = resultados.filter(function () {
+                            return $(this).text().toLowerCase().includes(valorDigitado.toLowerCase());
+                        }).length > 0;
+
+                        if (!hayCoincidencias && valorDigitado !== "") {
+                            $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
+                            setTimeout(function () {
+                                LoadSwalConfirm('warning', 'Tercero no encontrado', '¿Desea crear el tercero con número: ' + valorDigitado + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CrearTerceroDocPV, valorDigitado);
+                            }, 200);
+                        }
+                    }
+                });
+            }, 200);
+
         },
         onClosed: function (e) {
             const input = $('.dx-overlay-content .dx-texteditor-input');
@@ -8362,21 +8336,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             Datos_Tercero_Codigo_PV = data.value;
 
             // Validar campo
-            if (Datos_Tercero_Codigo_PV == '' || Datos_Tercero_Codigo_PV == null || Datos_Tercero_Codigo_PV.length > 50 || Datos_Tercero_Codigo_PV.length < 6) {
-                $('#PuntoDeVenta_CrearTercero_Identificacion').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "La Identificación es requerida."
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 6,
-                        message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
-                    }]
-                });
-            }
+            $('#PuntoDeVenta_CrearTercero_Identificacion').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "required",
+                    message: "La Identificación es requerida."
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 6,
+                    message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
+                }]
+            });
             if (Datos_Tercero_Codigo_PV != "" && Datos_Tercero_Codigo_PV != undefined) {
                 CalcularDV();
                 $("#BtnTercero_ConsultaDatosDian_PuntoDeVenta").dxButton({ visible: true, disabled: false })
@@ -8435,15 +8407,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         onValueChanged: function (e) {
             Datos_Tercero_TipoIden_PV = e.value;
 
-            if (Datos_Tercero_TipoIden_PV == '' || Datos_Tercero_TipoIden_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_TipoIden').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "Campo Tipo de Identificación requerido."
-                    }]
-                });
-            }
+            $('#PuntoDeVenta_CrearTercero_TipoIden').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "required",
+                    message: "Campo Tipo de Identificación requerido."
+                }]
+            });
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroPV,
@@ -8453,64 +8423,30 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }]
     });
 
-    // Tipo de Persona
-    CargarListaLookup("/api/DatosFijos/TipoPersonaNew/", "PuntoDeVenta_CrearTercero_TipoPersona", "", "Codigo", "Descripcion", 4021303);
-    $("#PuntoDeVenta_CrearTercero_TipoPersona").dxLookup({
-        label: "Tipo Persona",
-        placeholder: '',
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        onValueChanged: function (e) {
-            Datos_Tercero_TipoPersona_PV = e.value;
-
-            PuntoDeVenta_TeclaEnterTerceroTipoPersona();
-
-            if (Datos_Tercero_TipoPersona_PV == '' || Datos_Tercero_TipoPersona_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_TipoPersona').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "Campo Tipo Persona requerido."
-                    }]
-                });
-            }
-        },
-    }).dxValidator({
-        validationGroup: GrupoValidarTerceroPV,
-        validationRules: [{
-            type: "required",
-            message: "Campo Tipo Persona requerido."
-        }]
-    });
-
     // Primer apellido
     $("#PuntoDeVenta_CrearTercero_PrimerApellido").dxTextBox({
-        label: "Primer Apellido",
-        tabIndex: 4021304,
+        label: "Primer Apellido/Razón Social",
+        tabIndex: 4021303,
         name: "PuntoDeVenta_CrearTercero_PrimerApellido",
         onValueChanged: function (data) {
             Datos_Tercero_PApellido_PV = data.value;
             Concatenar();
 
             // Validar campo
-            if (Datos_Tercero_PApellido_PV == '' || Datos_Tercero_PApellido_PV == null || Datos_Tercero_PApellido_PV.length > 150) {
-                $('#PuntoDeVenta_CrearTercero_PrimerApellido').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "El primer Apellido/Razón Social es requerido."
-                    },
-                    {
-                        type: "stringLength",
-                        max: 150,
-                        min: 0,
-                        message: "El primer apellido/Razón Social no puede ser mayor a los 150 caracteres"
+            $('#PuntoDeVenta_CrearTercero_PrimerApellido').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "required",
+                    message: "El primer Apellido/Razón Social es requerido."
+                },
+                {
+                    type: "stringLength",
+                    max: 150,
+                    min: 0,
+                    message: "El primer apellido/Razón Social no puede ser mayor a los 150 caracteres"
 
-                    }]
-                });
-            }
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: GrupoValidarTerceroPV,
@@ -8530,23 +8466,21 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     // Segundo apellido
     $("#PuntoDeVenta_CrearTercero_SegundoApellido").dxTextBox({
         label: "Segundo Apellido",
-        tabIndex: 4021305,
+        tabIndex: 4021304,
         name: "PuntoDeVenta_CrearTercero_SegundoApellido",
         onValueChanged: function (data) {
             Datos_Tercero_SApellido_PV = data.value;
             Concatenar();
             // Validar campo
-            if (Datos_Tercero_SApellido_PV.length > 50) {
-                $('#PuntoDeVenta_CrearTercero_SegundoApellido').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "stringLength",
-                        max: 50,
-                        min: 0,
-                        message: "El segundo apellido no puede ser mayor a los 50 caracteres"
-                    }]
-                });
-            }
+            $('#PuntoDeVenta_CrearTercero_SegundoApellido').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: "El segundo apellido no puede ser mayor a los 50 caracteres"
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: GrupoValidarTerceroPV,
@@ -8561,29 +8495,27 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     // Primer nombre
     $("#PuntoDeVenta_CrearTercero_PrimerNombre").dxTextBox({
         label: "Primer Nombre",
-        tabIndex: 4021306,
+        tabIndex: 4021305,
         name: "PuntoDeVenta_CrearTercero_PrimerNombre",
         onValueChanged: function (data) {
             Datos_Tercero_PNombre_PV = data.value;
             Concatenar();
 
             // Validar campo
-            if (Datos_Tercero_PNombre_PV == '' || Datos_Tercero_PNombre_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_PrimerNombre').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: 'custom', validationCallback: function (options) {
-                            var nombre = $('input:text[name=PuntoDeVenta_CrearTercero_PrimerNombre]').val();
-                            if ((Datos_Tercero_TipoPersona_PV == '1') && (nombre == '')) {
-                                options.rule.message = "Campo Primer Nombre requerido.";
-                                return false;
-                            } else {
-                                return true;
-                            }
+            $('#PuntoDeVenta_CrearTercero_PrimerNombre').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: 'custom', validationCallback: function (options) {
+                        var nombre = $('input:text[name=PuntoDeVenta_CrearTercero_PrimerNombre]').val();
+                        if ((Datos_Tercero_TipoPersona_PV == '1') && (nombre == '')) {
+                            options.rule.message = "Campo Primer Nombre requerido.";
+                            return false;
+                        } else {
+                            return true;
                         }
-                    }]
-                });
-            }
+                    }
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: GrupoValidarTerceroPV,
@@ -8602,24 +8534,22 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     // Segundo nombre
     $("#PuntoDeVenta_CrearTercero_SegundoNombre").dxTextBox({
         label: "Segundo Nombre",
-        tabIndex: 4021307,
+        tabIndex: 4021306,
         name: "PuntoDeVenta_CrearTercero_SegundoNombre",
         onValueChanged: function (data) {
             Datos_Tercero_SNombre_PV = data.value;
             Concatenar();
 
             // Validar campo
-            if (Datos_Tercero_SNombre_PV.length > 50) {
-                $('#PuntoDeVenta_CrearTercero_SegundoNombre').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "stringLength",
-                        max: 50,
-                        min: 0,
-                        message: "El segundo nombre no puede ser mayor a los 50 caracteres"
-                    }]
-                });
-            }
+            $('#PuntoDeVenta_CrearTercero_SegundoNombre').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: "El segundo nombre no puede ser mayor a los 50 caracteres"
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: GrupoValidarTerceroPV,
@@ -8631,421 +8561,381 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }]
     });
 
-    // Nombre comercial
-    $("#PuntoDeVenta_CrearTercero_NombreComercial").dxTextBox({
-        label: "Nombre Comercial",
-        tabIndex: 4021308,
-        name: "PuntoDeVenta_CrearTercero_NombreComercial",
+    // Correo Facturación Electrónica
+    $("#PuntoDeVenta_CrearTercero_EmailFE").dxTextBox({
+        label: "Email Fac. E",
+        tabIndex: 4021307,
+        name: "PuntoDeVenta_CrearTercero_EmailFE",
+        //value: emailFE_tercero_defecto,
         onValueChanged: function (data) {
-            Datos_Tercero_NombreCom_PV = data.value;
-
+            Datos_Tercero_EmailFE_PV = data.value;
             // Validar campo
-            if (Datos_Tercero_NombreCom_PV.length > 150) {
-                $('#PuntoDeVenta_CrearTercero_NombreComercial').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
+            $('#PuntoDeVenta_CrearTercero_EmailFE').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                    {
+                        type: "email",
+                        message: "El Email de Factura Electrónica no tiene el formato correcto"
+                    }, {
+
                         type: "stringLength",
-                        max: 150,
-                        min: 0,
-                        message: "El nombre comercial no puede ser mayor a los 150 caracteres"
+                        max: 200,
+                        message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+
                     }]
-                });
-            }
+            });
         }
     }).dxValidator({
         validationGroup: GrupoValidarTerceroPV,
-        validationRules: [{
-            type: "stringLength",
-            max: 150,
-            min: 0,
-            message: "El nombre comercial no puede ser mayor a los 150 caracteres"
-        }]
+        validationRules: [
+            {
+                type: "email",
+                message: "El Email de Factura Electrónica no tiene el formato correcto"
+            }, {
+
+                type: "stringLength",
+                max: 200,
+                message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+
+            }]
     });
 
-    // Teléfono
-    if (telefono_tercero_requerido_defecto) {
-        $("#PuntoDeVenta_CrearTercero_Telefono").dxTextBox({
-            label: "Teléfono",
-            tabIndex: 4021309,
-            //value: telefono_tercero_defecto,
-            name: "PuntoDeVenta_CrearTercero_Telefono",
-            onValueChanged: function (data) {
-                Datos_Tercero_StrTelefono_PV = data.value;
+    $("#PuntoDeVenta_CrearTercero_DatosExtras").dxAccordion({
+        items: [
+            {
+                title: "Datos opcionales",
+                template: function (itemData, itemIndex, itemElement) {
+                    itemElement.append(`
+                    <div class="row mt-2">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="PuntoDeVenta_CrearTercero_TipoPersona"></div>
+                            </div>
+                        </div>
 
-                // Validar campo
-                if (Datos_Tercero_StrTelefono_PV == '' || Datos_Tercero_StrTelefono_PV == null || Datos_Tercero_StrTelefono_PV.length > 80) {
-                    $('#PuntoDeVenta_CrearTercero_Telefono').dxTextBox({}).dxValidator({
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="PuntoDeVenta_CrearTercero_RegimenV"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="PuntoDeVenta_CrearTercero_NombreComercial"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="PuntoDeVenta_CrearTercero_Telefono"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="PuntoDeVenta_CrearTercero_Direccion"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="PuntoDeVenta_CrearTercero_Ciudad"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="PuntoDeVenta_CrearTercero_TipoTercero"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="PuntoDeVenta_CrearTercero_Vendedor"></div>
+                            </div>
+                        </div>
+                    </div>
+                `);
+
+                    // ---- Tipo de Persona
+                    CargarListaLookup("/api/DatosFijos/TipoPersonaNew/", "PuntoDeVenta_CrearTercero_TipoPersona", "", "Codigo", "Descripcion", 4021309);
+                    $("#PuntoDeVenta_CrearTercero_TipoPersona").dxLookup({
+                        label: "Tipo Persona",
+                        placeholder: '',
+                        dropDownOptions: {
+                            hideOnOutsideClick: true,
+                            showTitle: true,
+                        },
+                        onValueChanged: function (e) {
+                            Datos_Tercero_TipoPersona_PV = e.value;
+
+                            PuntoDeVenta_TeclaEnterTerceroTipoPersona();
+
+                            $('#PuntoDeVenta_CrearTercero_TipoPersona').dxLookup({}).dxValidator({
+                                validationGroup: GrupoValidarTerceroPV,
+                                validationRules: [{
+                                    type: "required",
+                                    message: "Campo Tipo Persona requerido."
+                                }]
+                            });
+                        },
+                    }).dxValidator({
                         validationGroup: GrupoValidarTerceroPV,
-                        validationRules: [
-                            {
-                                type: "required",
-                                message: "El teléfono es requerido."
-                            },
-                            {
-                                type: "stringLength",
-                                max: 80,
-                                message: "El teléfono no puede ser mayor a los 80 caracteres."
-                            }]
+                        validationRules: [{
+                            type: "required",
+                            message: "Campo Tipo Persona requerido."
+                        }]
+                    });
+
+                    // ---- Régimen de Ventas
+                    CargarListaLookup("/api/RegimenVentas/ConsultarNew?valida_permiso=false", "PuntoDeVenta_CrearTercero_RegimenV", "", "IntIdRegimen", "StrDescripcion", 4021310);
+                    $("#PuntoDeVenta_CrearTercero_RegimenV").dxLookup({
+                        label: "Régimen V.",
+                        placeholder: '',
+                        dropDownOptions: {
+                            hideOnOutsideClick: true,
+                            showTitle: true,
+                        },
+                        onValueChanged: function (e) {
+                            Datos_Tercero_RegimenV_PV = e.value;
+
+                            $('#PuntoDeVenta_CrearTercero_RegimenV').dxLookup({}).dxValidator({
+                                validationGroup: GrupoValidarTerceroPV,
+                                validationRules: [{
+                                    type: "required",
+                                    message: "Campo Régimen Venta requerido."
+                                }]
+                            });
+                        },
+                    }).dxValidator({
+                        validationGroup: GrupoValidarTerceroPV,
+                        validationRules: [{
+                            type: "required",
+                            message: "Campo Régimen Venta requerido."
+                        }]
+                    });
+
+                    // ---- Nombre comercial
+                    $("#PuntoDeVenta_CrearTercero_NombreComercial").dxTextBox({
+                        label: "Nombre Comercial",
+                        tabIndex: 4021311,
+                        name: "PuntoDeVenta_CrearTercero_NombreComercial",
+                        onValueChanged: function (data) {
+                            Datos_Tercero_NombreCom_PV = data.value;
+
+                            $('#PuntoDeVenta_CrearTercero_NombreComercial').dxTextBox({}).dxValidator({
+                                validationGroup: GrupoValidarTerceroPV,
+                                validationRules: [{
+                                    type: "stringLength",
+                                    max: 150,
+                                    min: 0,
+                                    message: "El nombre comercial no puede ser mayor a los 150 caracteres"
+                                }]
+                            });
+                        }
+                    }).dxValidator({
+                        validationGroup: GrupoValidarTerceroPV,
+                        validationRules: [{
+                            type: "stringLength",
+                            max: 150,
+                            min: 0,
+                            message: "El nombre comercial no puede ser mayor a los 150 caracteres"
+                        }]
+                    });
+
+                    // ---- Teléfono
+                    $("#PuntoDeVenta_CrearTercero_Telefono").dxTextBox({
+                        label: "Teléfono",
+                        tabIndex: 4021312,
+                        name: "PuntoDeVenta_CrearTercero_Telefono",
+                        onValueChanged: function (data) {
+                            Datos_Tercero_StrTelefono_PV = data.value;
+
+                            $('#PuntoDeVenta_CrearTercero_Telefono').dxTextBox({}).dxValidator({
+                                validationGroup: GrupoValidarTerceroPV,
+                                validationRules: [{
+                                    type: "stringLength",
+                                    max: 80,
+                                    message: "El teléfono no puede ser mayor a los 80 caracteres."
+                                }]
+                            });
+                        }
+                    }).dxValidator({
+                        validationGroup: GrupoValidarTerceroPV,
+                        validationRules: [{
+                            type: "stringLength",
+                            max: 80,
+                            message: "El teléfono no puede ser mayor a los 80 caracteres."
+                        }]
+                    });
+
+                    // ---- Dirección
+                    $("#PuntoDeVenta_CrearTercero_Direccion").dxTextBox({
+                        label: "Dirección",
+                        tabIndex: 4021313,
+                        name: "PuntoDeVenta_CrearTercero_Direccion",
+                        onValueChanged: function (data) {
+                            Datos_Tercero_Direccion_PV = data.value;
+
+                            $('#PuntoDeVenta_CrearTercero_Direccion').dxTextBox({}).dxValidator({
+                                validationGroup: GrupoValidarTerceroPV,
+                                validationRules: [{
+                                    type: "stringLength",
+                                    max: 80,
+                                    message: "La dirección no puede ser mayor a los 80 caracteres."
+                                }]
+                            });
+                        }
+                    }).dxValidator({
+                        validationGroup: GrupoValidarTerceroPV,
+                        validationRules: [{
+                            type: "stringLength",
+                            max: 80,
+                            message: "La dirección no puede ser mayor a los 80 caracteres."
+                        }]
+                    });
+
+                    // ---- Ciudad
+                    CargarListaLookup("/api/Ciudades/ConsultarNew?valida_permiso=false", "PuntoDeVenta_CrearTercero_Ciudad", "", "StrIdCiudad", "StrDescripcion", 4021314);
+                    $("#PuntoDeVenta_CrearTercero_Ciudad").dxLookup({
+                        label: "Ciudad",
+                        placeholder: '',
+                        dropDownOptions: {
+                            hideOnOutsideClick: true,
+                            showTitle: true,
+                        },
+                        onValueChanged: function (e) {
+                            Datos_Tercero_Ciudad_PV = e.value;
+                        },
+                    });
+
+                    // ---- Tipo Tercero
+                    CargarListaLookup("/api/TiposTerceros/ConsultarNew?valida_permiso=false", "PuntoDeVenta_CrearTercero_TipoTercero", "", "IntIdTipoTercero", "StrDescripcion", 4021315);
+                    $("#PuntoDeVenta_CrearTercero_TipoTercero").dxLookup({
+                        label: "Tipo Tercero",
+                        placeholder: '',
+                        dropDownOptions: {
+                            hideOnOutsideClick: true,
+                            showTitle: true,
+                        },
+                        onValueChanged: function (e) {
+                            Datos_Tercero_TipoTercero_PV = e.value;
+                        },
+                    });
+
+                    // ---- Vendedor
+                    CargarListaLookup("/api/Vendedores/ObtenerListaActivos", "PuntoDeVenta_CrearTercero_Vendedor", "", "StrIdVendedor", "StrNombre", 4021316);
+                    $("#PuntoDeVenta_CrearTercero_Vendedor").dxLookup({
+                        label: "Vendedor",
+                        placeholder: '',
+                        dropDownOptions: {
+                            hideOnOutsideClick: true,
+                            showTitle: true,
+                        },
+                        onValueChanged: function (e) {
+                            Datos_Tercero_Vendedor_PV = e.value;
+                        },
+                        onClosed: function(e) {
+                            envia_foco_al_siguiente_campo(4021307);
+                        }
                     });
                 }
             }
-        }).dxValidator({
-            validationGroup: GrupoValidarTerceroPV,
-            validationRules: [
-                {
-                    type: "stringLength",
-                    max: 80,
-                    message: "El teléfono no puede ser mayor a los 80 caracteres."
-                }]
-        });
-    } else {
-        $("#PuntoDeVenta_CrearTercero_Telefono").dxTextBox({
-            label: "Teléfono",
-            tabIndex: 4021309,
-            //value: telefono_tercero_defecto,
-            name: "PuntoDeVenta_CrearTercero_Telefono",
-            onValueChanged: function (data) {
-                Datos_Tercero_StrTelefono_PV = data.value;
-
-                // Validar campo
-                if (Datos_Tercero_StrTelefono_PV.length > 80) {
-                    $('#PuntoDeVenta_CrearTercero_Telefono').dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarTerceroPV,
-                        validationRules: [
-                            {
-                                type: "stringLength",
-                                max: 80,
-                                message: "El teléfono no puede ser mayor a los 80 caracteres."
-                            }]
-                    });
-                }
-            }
-        }).dxValidator({
-            validationGroup: GrupoValidarTerceroPV,
-            validationRules: [
-                {
-                    type: "stringLength",
-                    max: 80,
-                    message: "El teléfono no puede ser mayor a los 80 caracteres."
-                }]
-        });
-    }
-
-    // Dirección
-    if (direccion_tercero_requerido_defecto) {
-        $("#PuntoDeVenta_CrearTercero_Direccion").dxTextBox({
-            label: "Dirección",
-            tabIndex: 4021310,
-            //value: direccion_tercero_defecto,
-            name: "PuntoDeVenta_CrearTercero_Direccion",
-            onValueChanged: function (data) {
-                Datos_Tercero_Direccion_PV = data.value;
-                // Validar campo
-                if (Datos_Tercero_Direccion_PV == '' || Datos_Tercero_Direccion_PV == null || Datos_Tercero_Direccion_PV.length > 80) {
-                    $('#PuntoDeVenta_CrearTercero_Direccion').dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarTerceroPV,
-                        validationRules: [
-                            {
-                                type: "required",
-                                message: "La dirección es requerida."
-                            },
-                            {
-                                type: "stringLength",
-                                max: 80,
-                                message: "La dirección no puede ser mayor a los 80 caracteres."
-                            }]
-                    });
-                }
-            }
-        }).dxValidator({
-            validationGroup: GrupoValidarTerceroPV,
-            validationRules: [
-                {
-                    type: "stringLength",
-                    max: 80,
-                    message: "La dirección no puede ser mayor a los 80 caracteres."
-                },
-                {
-                    type: "required",
-                    message: "La dirección es requerida."
-                }]
-        });
-    } else {
-        $("#PuntoDeVenta_CrearTercero_Direccion").dxTextBox({
-            label: "Dirección",
-            tabIndex: 4021310,
-            //value: direccion_tercero_defecto,
-            name: "PuntoDeVenta_CrearTercero_Direccion",
-            onValueChanged: function (data) {
-                Datos_Tercero_Direccion_PV = data.value;
-                // Validar campo
-                if (Datos_Tercero_Direccion_PV.length > 80) {
-                    $('#PuntoDeVenta_CrearTercero_Direccion').dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarTerceroPV,
-                        validationRules: [
-                            {
-                                type: "stringLength",
-                                max: 80,
-                                message: "La dirección no puede ser mayor a los 80 caracteres."
-                            }]
-                    });
-                }
-            }
-        }).dxValidator({
-            validationGroup: GrupoValidarTerceroPV,
-            validationRules: [
-                {
-                    type: "stringLength",
-                    max: 80,
-                    message: "La dirección no puede ser mayor a los 80 caracteres."
-                }]
-        });
-    }
-
-    // Correo Facturación Electrónica
-    if (emailFE_tercero_requerido_defecto) {
-        $("#PuntoDeVenta_CrearTercero_EmailFE").dxTextBox({
-            label: "Email Fac. E",
-            tabIndex: 4021311,
-            name: "PuntoDeVenta_CrearTercero_EmailFE",
-            //value: emailFE_tercero_defecto,
-            onValueChanged: function (data) {
-                Datos_Tercero_EmailFE_PV = data.value;
-
-                // Validar campo
-                if (Datos_Tercero_EmailFE_PV == '' || Datos_Tercero_EmailFE_PV == null || Datos_Tercero_EmailFE_PV.length > 200) {
-                    $('#PuntoDeVenta_CrearTercero_EmailFE').dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarTerceroPV,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                            {
-                                type: "required",
-                                message: "El Email de Factura Electrónica es requerido."
-                            }, {
-                                type: "email",
-                                message: "El Email de Factura Electrónica no tiene el formato correcto"
-                            }, {
-
-                                type: "stringLength",
-                                max: 200,
-                                message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
-
-                            }]
-                    });
-                }
-            }
-        }).dxValidator({
-            validationGroup: GrupoValidarTerceroPV,
-            validationRules: [
-                {
-                    type: "required",
-                    message: "El Email de Factura Electrónica es requerido."
-                }, {
-                    type: "email",
-                    message: "El Email de Factura Electrónica no tiene el formato correcto"
-                }, {
-
-                    type: "stringLength",
-                    max: 200,
-                    message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
-
-                }]
-        });
-    } else {
-        $("#PuntoDeVenta_CrearTercero_EmailFE").dxTextBox({
-            label: "Email Fac. E",
-            tabIndex: 4021311,
-            name: "PuntoDeVenta_CrearTercero_EmailFE",
-            //value: emailFE_tercero_defecto,
-            onValueChanged: function (data) {
-                Datos_Tercero_EmailFE_PV = data.value;
-                // Validar campo
-                if (Datos_Tercero_EmailFE_PV == '' || Datos_Tercero_EmailFE_PV == null || Datos_Tercero_EmailFE_PV.length > 200) {
-                    $('#PuntoDeVenta_CrearTercero_EmailFE').dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarTerceroPV,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                            {
-                                type: "email",
-                                message: "El Email de Factura Electrónica no tiene el formato correcto"
-                            }, {
-
-                                type: "stringLength",
-                                max: 200,
-                                message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
-
-                            }]
-                    });
-                }
-            }
-        }).dxValidator({
-            validationGroup: GrupoValidarTerceroPV,
-            validationRules: [
-                {
-                    type: "email",
-                    message: "El Email de Factura Electrónica no tiene el formato correcto"
-                }, {
-
-                    type: "stringLength",
-                    max: 200,
-                    message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
-
-                }]
-        });
-    }
-
-    // Régimen de Ventas
-    CargarListaLookup("/api/RegimenVentas/ConsultarNew?valida_permiso=false", "PuntoDeVenta_CrearTercero_RegimenV", "", "IntIdRegimen", "StrDescripcion", 4021312);
-    $("#PuntoDeVenta_CrearTercero_RegimenV").dxLookup({
-        label: "Régimen V.",
-        placeholder: '',
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        onValueChanged: function (e) {
-            Datos_Tercero_RegimenV_PV = e.value;
-
-            if (Datos_Tercero_RegimenV_PV == '' || Datos_Tercero_RegimenV_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_RegimenV').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "Campo Régimen Venta requerido."
-                    }]
-                });
-            }
-        },
-    }).dxValidator({
-        validationGroup: GrupoValidarTerceroPV,
-        validationRules: [{
-            type: "required",
-            message: "Campo Régimen Venta requerido."
-        }]
+        ],
+        collapsible: true,
+        multiple: false,
+        animationDuration: 300,
+        deferRendering: false,
+        onContentReady: e => {
+            e.component.collapseItem(0);
+        }
     });
 
     // Botón aceptar crear terceros
     $("#PuntoDeVenta_ModalCrearTerceros_BtnAceptar").dxButton({
-        tabIndex: 4021313,
+        tabIndex: 4021308,
         text: "Guardar",
         type: "success",
         validationGroup: GrupoValidarTerceroPV,
         onClick: function (e) {
 
             // Identificación
-            if (Datos_Tercero_Codigo_PV == '' || Datos_Tercero_Codigo_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_Identificacion').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "La Identificación es requerida."
-                    }]
-                });
-            }
+            $('#PuntoDeVenta_CrearTercero_Identificacion').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "required",
+                    message: "La Identificación es requerida."
+                }]
+            });
 
             // Tipo de identificación
-            if (Datos_Tercero_TipoIden_PV == '' || Datos_Tercero_TipoIden_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_TipoIden').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "Campo Tipo de Identificación requerido."
-                    }]
-                });
-            }
+            $('#PuntoDeVenta_CrearTercero_TipoIden').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "required",
+                    message: "Campo Tipo de Identificación requerido."
+                }]
+            });
 
             // Tipo de Persona
-            if (Datos_Tercero_TipoPersona_PV == '' || Datos_Tercero_TipoPersona_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_TipoPersona').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "Campo Tipo Persona requerido."
-                    }]
-                });
-            }
+            $('#PuntoDeVenta_CrearTercero_TipoPersona').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "required",
+                    message: "Campo Tipo Persona requerido."
+                }]
+            });
 
             // Primer apellido
-            if (Datos_Tercero_PApellido_PV == '' || Datos_Tercero_PApellido_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_PrimerApellido').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "El primer Apellido/Razón Social es requerido."
-                    }]
-                });
-            }
+            $('#PuntoDeVenta_CrearTercero_PrimerApellido').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "required",
+                    message: "El primer Apellido/Razón Social es requerido."
+                }]
+            });
 
             // Primer nombre
-            if (Datos_Tercero_PNombre_PV == '' || Datos_Tercero_PNombre_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_PrimerNombre').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: 'custom', validationCallback: function (options) {
-                            var nombre = $('input:text[name=PuntoDeVenta_CrearTercero_PrimerNombre]').val();
-                            if ((Datos_Tercero_TipoPersona_PV == '1') && (nombre == '')) {
-                                options.rule.message = "Campo Primer Nombre requerido.";
-                                return false;
-                            } else {
-                                return true;
-                            }
+            $('#PuntoDeVenta_CrearTercero_PrimerNombre').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: 'custom', validationCallback: function (options) {
+                        var nombre = $('input:text[name=PuntoDeVenta_CrearTercero_PrimerNombre]').val();
+                        if ((Datos_Tercero_TipoPersona_PV == '1') && (nombre == '')) {
+                            options.rule.message = "Campo Primer Nombre requerido.";
+                            return false;
+                        } else {
+                            return true;
                         }
-                    }]
-                });
-            }
-
-            // Teléfono
-            if (telefono_tercero_requerido_defecto) {
-                if (Datos_Tercero_StrTelefono_PV == '' || Datos_Tercero_StrTelefono_PV == null) {
-                    $('#PuntoDeVenta_CrearTercero_Telefono').dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarTerceroPV,
-                        validationRules: [
-                            {
-                                type: "required",
-                                message: "El teléfono es requerido."
-                            }]
-                    });
-                }
-            }
-
-            // Dirección
-            if (direccion_tercero_requerido_defecto) {
-                if (Datos_Tercero_Direccion_PV == '' || Datos_Tercero_Direccion_PV == null) {
-                    $('#PuntoDeVenta_CrearTercero_Direccion').dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarTerceroPV,
-                        validationRules: [
-                            {
-                                type: "required",
-                                message: "La dirección es requerida."
-                            }]
-                    });
-                }
-            }
+                    }
+                }]
+            });
 
             // Correo Facturación Electrónica
-            if (emailFE_tercero_requerido_defecto) {
-                if (Datos_Tercero_EmailFE_PV == '' || Datos_Tercero_EmailFE_PV == null) {
-                    $('#PuntoDeVenta_CrearTercero_EmailFE').dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarTerceroPV,
-                        validationRules: [
-                            {
-                                type: "required",
-                                message: "El Email de Factura Electrónica es requerido."
-                            }]
-                    });
-                }
-            }
+            $('#PuntoDeVenta_CrearTercero_EmailFE').dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [
+                    {
+                        type: "required",
+                        message: "El Email de Factura Electrónica es requerido."
+                    }]
+            });
 
             // Régimen de Ventas
-            if (Datos_Tercero_RegimenV_PV == '' || Datos_Tercero_RegimenV_PV == null) {
-                $('#PuntoDeVenta_CrearTercero_RegimenV').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarTerceroPV,
-                    validationRules: [{
-                        type: "required",
-                        message: "Campo Régimen Venta requerido."
-                    }]
-                });
-            }
+            $('#PuntoDeVenta_CrearTercero_RegimenV').dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarTerceroPV,
+                validationRules: [{
+                    type: "required",
+                    message: "Campo Régimen Venta requerido."
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -9123,7 +9013,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_CrearTercero_TipoPersona").dxLookup({ value: tipoPersona_defecto }).dxValidator({ validationRules: [] });
         $("#PuntoDeVenta_CrearTercero_TipoIden").dxLookup({ value: tipoIdentificacion_defecto }).dxValidator({ validationRules: [] });
         $("#PuntoDeVenta_CrearTercero_RegimenV").dxLookup({ value: regimenVentas_defecto }).dxValidator({ validationRules: [] });
+        $("#PuntoDeVenta_CrearTercero_TipoTercero").dxLookup({ value: tipotercero_tercero_defecto }).dxValidator({ validationRules: [] });
+        $("#PuntoDeVenta_CrearTercero_Ciudad").dxLookup({ value: ciudad_tercero_defecto }).dxValidator({ validationRules: [] });
+        $("#PuntoDeVenta_CrearTercero_Vendedor").dxLookup({ value: vendedor_tercero_defecto }).dxValidator({ validationRules: [] });
+
         $("#BtnTercero_ConsultaDatosDian_PuntoDeVenta").dxButton({ visible: true, disabled: true })
+
+        $("#PuntoDeVenta_CrearTercero_DatosExtras").dxAccordion("instance").collapseItem(0);
     }
 
     function Concatenar() {
@@ -9166,12 +9062,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             StrTipoId: Datos_Tercero_TipoIden_PV,
             IntRegimen: Datos_Tercero_RegimenV_PV,
             StrMailFE: Datos_Tercero_EmailFE_PV,
-            IntTipoTercero: Valores_Defecto.TblTiposDef,
-            StrCiudad: Valores_Defecto.TblCiudadesDef,
+            IntTipoTercero: Datos_Tercero_TipoTercero_PV,
+            StrCiudad: Datos_Tercero_Ciudad_PV,
             StrSector: Valores_Defecto.TblSectoresDef,
             StrSucursal: Valores_Defecto.TblSucursalesDef,
             StrBarrio: Valores_Defecto.TblBarriosDef,
-            StrVendedor: Valores_Defecto.TblVendedoresDef,
+            StrVendedor: Datos_Tercero_Vendedor_PV,
             StrEntidad: Valores_Defecto.TblEntidadesDef,
             StrCiudadBanco: Valores_Defecto.TblCiudadesDef,
             StrProvTecnologico: '0',
@@ -10552,7 +10448,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 grid.refresh();
             }).catch(function () {
                 OcultaIndicadorEnRecibido()
-});
+            });
         } else {
             SrvDocumentos.EditarPago(detalle).then(function (data) {
                 imagen_de_carga = true;
@@ -10561,7 +10457,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 grid.refresh();
             }).catch(function () {
                 OcultaIndicadorEnRecibido()
-});
+            });
         }
     }
 
@@ -14803,7 +14699,7 @@ function PuntoDeVenta_AbrirModalDocumentoBancos(control, tipo) {
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModalNew2("modal_F4_Banco_PuntoDeVenta");
-        
+
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigoPuntoDeVenta_F4Bancos').val("");
 

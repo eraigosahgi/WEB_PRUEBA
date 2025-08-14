@@ -276,7 +276,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_TblNivelEventoDef,
         Datos_TblEstadosDef,
         Datos_TblReferenciasDef,
-        Datos_TblEstadosCierre;
+		Datos_TblEstadosCierre,
+		Datos_TblTercerosDef,
+		Datos_IntTipoPersonaDef,
+		Datos_IntRegimenDef;
+		
 
 	function SeleccionarItem(miArray, ID) {
 		for (var i = 0; i < miArray.length; i += 1) {
@@ -4266,7 +4270,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 			//Campos combo tabla de pestaña Defecto
 			Bloquear_PG_TipoTercero();
-			Set_PG_TipoTercero(datos.TblTiposDef);
+			Set_PG_TipoTercero(datos.TblTiposTerceroDef);
 			setTimeout(function () {
 				Bloquear_PG_TipoTercero();
 			}, 1400);
@@ -4670,6 +4674,64 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				}
 			});
 
+			Datos_TblTercerosDef = datos.TblTercerosDef;
+			CargarListaLookup("/api/Terceros/ConsultarNew?valida_permiso=false", "PG_TerceroDef", "", "StrIdTercero", "StrNombre");
+			$("#PG_TerceroDef").dxLookup({
+				label: "Tercero",
+				dropDownOptions: {
+					hideOnOutsideClick: true,
+					showTitle: true,
+				},
+				disabled: true,
+				value: datos.TblTercerosDef,
+				onContentReady: function (data) {
+					Datos_TblTercerosDef = datos.TblTercerosDef;
+				},
+				onValueChanged: function (e) {
+					Datos_TblTercerosDef = e.value;
+					TeclaEnterParametrosGenerales("PG_TerceroDef");
+				}
+			});
+
+			Datos_IntTipoPersonaDef = datos.IntTipoPersonaDef;
+			CargarListaLookup("/api/DatosFijos/TipoPersonaNew/", "PG_TipoPersonaDef", "", "Codigo", "Descripcion");
+			$("#PG_TipoPersonaDef").dxLookup({
+				label: "Tipo Persona",
+				dropDownOptions: {
+					hideOnOutsideClick: true,
+					showTitle: true,
+				},
+				disabled: true,
+				value: datos.IntTipoPersonaDef.toString(),
+				onContentReady: function (data) {
+					Datos_IntTipoPersonaDef = datos.IntTipoPersonaDef;
+				},
+				onValueChanged: function (e) {
+					Datos_IntTipoPersonaDef = e.value;
+					TeclaEnterParametrosGenerales("PG_TerceroDef");
+				},
+			});
+
+
+			Datos_IntRegimenDef = datos.IntRegimenDef;
+			CargarListaLookup("/api/RegimenVentas/ConsultarNew?valida_permiso=false", "PG_RegimenDef", "", "IntIdRegimen", "StrDescripcion");
+			$("#PG_RegimenDef").dxLookup({
+				label: "Régimen",
+				dropDownOptions: {
+					hideOnOutsideClick: true,
+					showTitle: true,
+				},
+				disabled: true,
+				value: datos.IntRegimenDef,
+				onContentReady: function (data) {
+					Datos_IntRegimenDef = datos.IntRegimenDef;
+				},
+				onValueChanged: function (e) {
+					Datos_IntRegimenDef = e.value;
+					TeclaEnterParametrosGenerales("PG_TerceroDef");
+				},
+			});
+
 			//***********************************
 
 			//}
@@ -4831,7 +4893,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			//Campos combo tabla de pestaña Defecto
 			//SE COMENTA YA QUE COMO NO VALIDA APLICATIVO NO ES NECESARIO REPETIR
 			//Bloquear_PG_TipoTercero();
-			//Set_PG_TipoTercero(datos.TblTiposDef);
+			//Set_PG_TipoTercero(datos.TblTiposTerceroDef);
 			//setTimeout(function () {
 			//    Bloquear_PG_TipoTercero();
 			//}, 1400);
@@ -6557,6 +6619,22 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_IntTerMailDef").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_IntTerTelefonoDef").dxCheckBox({ disabled: false });
 
+			$("#PG_TipoPersonaDef").dxLookup({ disabled: false });
+			setTimeout(function () {
+				$("#PG_TipoPersonaDef").dxLookup({ disabled: false });
+			}, 1400);
+
+			$("#PG_TerceroDef").dxLookup({ disabled: false });
+			setTimeout(function () {
+				$("#PG_TerceroDef").dxLookup({ disabled: false });
+			}, 1400);
+
+			$("#PG_RegimenDef").dxLookup({ disabled: false });
+			setTimeout(function () {
+				$("#PG_RegimenDef").dxLookup({ disabled: false });
+			}, 1400);
+
+
 			//} else if (sessionStorage.getItem("AplicacionCodigo") == 26) {
 			//Desbloquear los campos de la pestaña Defecto
 			Desbloquear_PG_TipoTercero();
@@ -7257,7 +7335,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				IntFormatoTerceroPuntos: Datos_IntFormatoTerceroPuntos,
 
 				//Campos Defecto
-				TblTiposDef: txt_hgi_PG_TipoTercero,
+				TblTiposTerceroDef: txt_hgi_PG_TipoTercero,
 				TblVendedoresDef: txt_hgi_PG_Vendedor,
 				TblCiudadesDef: txt_hgi_PG_Ciudad,
 				TblSectoresDef: txt_hgi_PG_Sector,
@@ -7289,6 +7367,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				IntTerMailDef: Datos_PGIntTerMailDef,
 				IntTerTelefonoDef: Datos_PGIntTerTelefonoDef,
 				IntTerCodPostalDef: Datos_PGIntTerCodPostalDef,
+				TblTercerosDef: Datos_TblTercerosDef,
+				IntTipoPersonaDef: Datos_IntTipoPersonaDef,
+				IntRegimenDef: Datos_IntRegimenDef,
 
 				//Contable
 				IntInterfazLinea: Datos_IntInterfazLinea,

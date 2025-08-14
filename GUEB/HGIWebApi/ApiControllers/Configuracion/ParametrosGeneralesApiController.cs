@@ -927,7 +927,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.TblNivelEventoDef,
                 d.TblEstadosDef,
                 d.TblReferenciasDef,
-                d.TblEstadosCierre
+                d.TblEstadosCierre,
+                d.TblTiposTerceroDef,
+                d.TblTercerosDef
             };
             return resultado;
         }
