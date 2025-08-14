@@ -320,8 +320,12 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                     saldo = Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql));
                     cupoDisponible = Cupo - saldo;
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
+                    if(ex.Message.ToLower().Contains("dbnull"))
+                    {
+                        return Cupo;
+                    }
                     cupoDisponible = 0;
                 }
 
@@ -4211,7 +4215,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
-        public void GrabaPagoxFormaPago(string PstrTransaccion, long PintDocumento, string PstrTercero, DateTime datFecha, string Pstrvendedor, string caja, TblTransacciones obj_transaccion, string tr_auxiliar, string doc_ref,int ManejaTipoCartera)
+        public void GrabaPagoxFormaPago(string PstrTransaccion, long PintDocumento, string PstrTercero, DateTime datFecha, string Pstrvendedor, string caja, TblTransacciones obj_transaccion, string tr_auxiliar, string doc_ref,int ManejaTipoCartera, short grupo_Fpago, string tercero_aux)
         {
             try
             {
@@ -4222,6 +4226,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 decimal valorCredito = 0;
                 decimal valorNota = 0;
                 int IntNaturaleza = 1;
+                string Tercero;
 
                 string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
@@ -4233,6 +4238,15 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                     .Select(x => x.IntCambio).FirstOrDefault();
 
                 valorNota = GetSqlTotalDetallePagoDocumentoPos(PstrTransaccion, Convert.ToInt32(PintDocumento), false, 11);
+
+                if(grupo_Fpago == 10)
+                {
+                    Tercero = tercero_aux;
+                }
+                else
+                {
+                    Tercero = PstrTercero;
+                }
 
                 if (valorNota == 0)
                 {
@@ -4249,7 +4263,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                     Strsql += "," + PintDocumento;
                     Strsql += ",'" + datFecha + "'";
                     Strsql += ",'" + datFecha + "'";
-                    Strsql += ",'" + PstrTercero + "'";
+                    Strsql += ",'" + Tercero + "'";
                     Strsql += "," + AgnoActual;
                     Strsql += "," + PeriodoActual;
                     Strsql += ",'" + Pstrvendedor + "'";
@@ -4292,7 +4306,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                         Strsql += "," + PintDocumento;
                         Strsql += ",'" + datFecha + "'";
                         Strsql += ",'" + datFecha + "'";
-                        Strsql += ",'" + PstrTercero + "'";
+                        Strsql += ",'" + Tercero + "'";
                         Strsql += "," + AgnoActual;
                         Strsql += "," + PeriodoActual;
                         Strsql += ",'" + Pstrvendedor + "'";
@@ -4300,18 +4314,18 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                         Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
 
                         Strsql = "INSERT INTO TblDetallePagos ( IntEmpresa, intTipoRecibo,IntRecibo, IntRegistro, IntTransaccion,IntDocumento, IntCuota, StrConcepto, StrTipoCartera,IntPago,StrTercero, IntNaturaleza ) ";
-                        Strsql += "Select " + EmpresaActual + Environment.NewLine; 
-                        Strsql += ",'" + PstrTransaccion + "'" + Environment.NewLine; 
-                        Strsql += "," + PintDocumento + Environment.NewLine; 
-                        Strsql += "," + 1 + Environment.NewLine; 
-                        Strsql += ",'" + tr_auxiliar + "'" + Environment.NewLine; 
-                        Strsql += "," + doc_ref + Environment.NewLine; 
-                        Strsql += "," + 1 + Environment.NewLine; 
-                        Strsql += ",'" + obj_transaccion.StrConceptoPago + "'" + Environment.NewLine; 
-                        Strsql += "," + 3 + Environment.NewLine; 
-                        Strsql += "," + valorNota + Environment.NewLine; 
-                        Strsql += ",'" + PstrTercero + "'" + Environment.NewLine; 
-                        Strsql += "," + 1 + Environment.NewLine; 
+                        Strsql += "Select " + EmpresaActual + Environment.NewLine;
+                        Strsql += ",'" + PstrTransaccion + "'" + Environment.NewLine;
+                        Strsql += "," + PintDocumento + Environment.NewLine;
+                        Strsql += "," + 1 + Environment.NewLine;
+                        Strsql += ",'" + tr_auxiliar + "'" + Environment.NewLine;
+                        Strsql += "," + doc_ref + Environment.NewLine;
+                        Strsql += "," + 1 + Environment.NewLine;
+                        Strsql += ",'" + obj_transaccion.StrConceptoPago + "'" + Environment.NewLine;
+                        Strsql += "," + 3 + Environment.NewLine;
+                        Strsql += "," + valorNota + Environment.NewLine;
+                        Strsql += ",'" + Tercero + "'" + Environment.NewLine;
+                        Strsql += "," + 1 + Environment.NewLine;
 
                         Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
                     }
