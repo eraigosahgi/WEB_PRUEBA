@@ -476,7 +476,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 				}
 
 				//Guardar Documento
-				documento = _documento.Insertar(documento);
+				documento = _documento.Insertar(documento, false);
 
 				if (documento != null)
 				{
@@ -493,7 +493,7 @@ namespace HGICtrlAdministrativo.Ecommerce
 						detalle.StrCCosto = parametros_empresa.TblCCostoDef;
 						detalle.StrSubCCosto = parametros_empresa.TblSubCCostoDef;
 						detalle.StrSucursal = parametros_empresa.TblSucursalesDef;
-						_detalleDocumento.Insertar(detalle);
+						_detalleDocumento.Insertar(detalle, false, false);
 					}
 
 					context.Configuration.LazyLoadingEnabled = true;

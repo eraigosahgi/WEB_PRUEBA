@@ -167,7 +167,7 @@ namespace HGICtrlAdministrativo.BalanzaRegistros
                         det.StrVinculado = vinculado;
                         det.IntPorDescuento = descuento;
                         //det.IntValorTotal = it.Cantidad * precio - descuento;                    
-                        _detalleDocumento.Insertar(det, false);
+                        _detalleDocumento.Insertar(det, false, false);
 
                         TblBalanzaRegistros registro = new TblBalanzaRegistros();
 
@@ -271,7 +271,7 @@ namespace HGICtrlAdministrativo.BalanzaRegistros
                 det.IntPorDescuento = descuento;
                 //det.IntValorTotal = it.Cantidad * precio - descuento;
                 Ctrl_DocumentosDetalle _detalleDocumento = new Ctrl_DocumentosDetalle(autenticacion);
-                _detalleDocumento.Insertar(det, false);
+                _detalleDocumento.Insertar(det, false, false);
 
 
                 return "OK";

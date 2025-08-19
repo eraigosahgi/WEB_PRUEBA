@@ -2913,12 +2913,12 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_Descuento6").dxNumberBox({ value: "", disabled: false });
             $("#txtMaestroProductos_Descuento7").dxNumberBox({ value: "", disabled: false });
             $("#txtMaestroProductos_Descuento8").dxNumberBox({ value: "", disabled: false });
-            $("#txtMaestroProductos_Kardex").dxCheckBox({ value: "", disabled: false });
+            $("#txtMaestroProductos_Kardex").dxCheckBox({ value: Valores_Defecto.KardexDef, disabled: false });
             $("#txtMaestroProductos_Movil").dxCheckBox({ value: "", disabled: false });
             //$("#txtMaestroProductos_Marcado").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_ReteIca").dxCheckBox({ value: "" });
-            $("#txtMaestroProductos_Vigente").dxCheckBox({ value: "", disabled: false });
+            $("#txtMaestroProductos_Vigente").dxCheckBox({ value: 1, disabled: false });
             $("#txtMaestroProductos_ManejaLote").dxCheckBox({ value: "", disabled: false });
             //$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: "" });

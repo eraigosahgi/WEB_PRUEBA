@@ -21,6 +21,11 @@ var modo_contable;
 
 app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos, SrvUsuarios, SrvCalendario) {
 
+	ValidarPuntoDeVenta = "GrupoValidarParametrosGenerales";
+	$("#summary_ParametrosGenerales").dxValidationSummary({
+		validationGroup: GrupoValidarParametrosGenerales
+	});
+
 	$("#tabs_parametros_Admin").addClass("active");
 	$("#tabs_parametros_Admin").click();
 
@@ -1029,7 +1034,35 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		name: "controlPG_EmailFEDef",
 		onValueChanged: function (data) {
 			Datos_PG_EmailFEDef = data.value;
+
+			$('#txtPG_EmailFE').dxTextBox({}).dxValidator({
+				validationGroup: GrupoValidarParametrosGenerales,
+				validationRules: [
+					{
+						type: "email",
+						message: "El Email de Factura Electrónica no tiene el formato correcto"
+					}, {
+
+						type: "stringLength",
+						max: 200,
+						message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+
+					}]
+			});
 		}
+	}).dxValidator({
+		validationGroup: GrupoValidarParametrosGenerales,
+		validationRules: [
+			{
+				type: "email",
+				message: "El Email de Factura Electrónica no tiene el formato correcto"
+			}, {
+
+				type: "stringLength",
+				max: 200,
+				message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+
+			}]
 	});
 
 
@@ -6050,21 +6083,21 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				text: "Guardar",
 				type: "default",
 				visible: false,
-				//validationGroup: GrupoValidarParametrosGenerales,
+				validationGroup: GrupoValidarParametrosGenerales,
 				onClick: function (e) {
 
-					GuardarParametros();
-
-					$("#ParametrosGeneralesCorreos").dxDataGrid("instance").saveEditData();
-
-					$("#gridParametrosGeneralesPlantillas").dxDataGrid("instance").saveEditData();
-
-					$("#Grid_ParametrosGenerales_Pos_Pendientes").dxDataGrid("instance").saveEditData();
-
-					/*var result = e.validationGroup.validate();
+					var result = e.validationGroup.validate();
 					if (result.isValid) {
 						GuardarParametros();
-					}*/
+
+						$("#ParametrosGeneralesCorreos").dxDataGrid("instance").saveEditData();
+
+						$("#gridParametrosGeneralesPlantillas").dxDataGrid("instance").saveEditData();
+
+						$("#Grid_ParametrosGenerales_Pos_Pendientes").dxDataGrid("instance").saveEditData();
+					} else {
+						abrirModal("modal_paramgenerales_validacion");
+					}
 				}
 			});
 
@@ -6074,6 +6107,22 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				type: "default",
 				visible: data.Editar,
 				onClick: function (e) {
+
+					$("#txtPG_EmailFE").dxTextBox({}).dxValidator({
+						validationGroup: GrupoValidarParametrosGenerales,
+						validationRules: [
+							{
+								type: "email",
+								message: "El Email de Factura Electrónica no tiene el formato correcto"
+							}, {
+
+								type: "stringLength",
+								max: 200,
+								message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+
+							}]
+					});
+
 					var result = e.validationGroup.validate();
 					if (result.isValid) {
 						HabilitarCampos();

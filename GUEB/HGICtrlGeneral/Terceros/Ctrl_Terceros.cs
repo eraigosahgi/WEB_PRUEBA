@@ -610,6 +610,7 @@ namespace HGICtrlGeneral.Terceros
                 objeto.DatFechaUNegocio = (DateTime)Cl_Fecha.GetFecha();
                 objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
                 objeto.StrCategoriaPuntos = "0";
+                objeto.IntCupo = objeto.IntCupo != null ? objeto.IntCupo : 0;
 
             }
             catch (Exception e)

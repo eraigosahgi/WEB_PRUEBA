@@ -89,7 +89,7 @@ namespace HGICtrlAdministrativo.Movimientos
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
-        public TblDetalleDocumentos Insertar(TblDetalleDocumentos objeto, bool obtiene_detalle = true)
+        public TblDetalleDocumentos Insertar(TblDetalleDocumentos objeto, bool obtiene_detalle = true, bool nota_credito = false)
         {
             TblDetalleDocumentos objeto_retorno = null;
 
@@ -100,7 +100,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(autenticacion);
                 TblDocumentos documento = _documento.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
-                if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2) == true)
+                if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2, nota_credito) == true)
                 {
                     Guid isEnsamble = Guid.Empty;
                     objeto = Convertir(objeto, ref isEnsamble, obtiene_detalle);
@@ -157,7 +157,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     }
 
-                    if (isEnsamble != Guid.Empty)
+                    if (isEnsamble != Guid.Empty && nota_credito == false)
                     {
                         // Ejecuta SP de ensamble
                         string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
@@ -192,7 +192,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             '0',                                                //11 - Ubicación
                             0,                                                  //12 - Registro Transporte
                             objeto_retorno.IntBodega,                           //13 - Bodega
-                            objeto_retorno.IntCantidad                          //14 - Cantidad
+                            objeto_retorno.IntCantidad.ToString().Replace(',','.')                           //14 - Cantidad
                         );
 
                         HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
@@ -1318,7 +1318,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         objeto.DatFecha1 = item.FechaHora;
                         objeto.DatFecha2 = item.FechaHora;
 
-                        Insertar(objeto);
+                        Insertar(objeto, false, false);
                     }
                 }
             }

@@ -69,7 +69,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //Guardamos registro
                 TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
                 //TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
-                _detalle.Insertar(TblDocumentosDetalle);
+                _detalle.Insertar(TblDocumentosDetalle, false, false);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
                 TblDocumentos documento = _documento.ConsultarPorCodigo(TblDocumentosDetalle.IntTransaccion, TblDocumentosDetalle.IntDocumento);
@@ -116,7 +116,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 //Guardamos registro
                 TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
-                _detalle.Insertar(TblDocumentosDetalle, obtiene_detalle);
+                _detalle.Insertar(TblDocumentosDetalle, obtiene_detalle, false);
 
                 //_detalle.ConsultarPorCodigo();
 
@@ -564,7 +564,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 {
                     Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(auth);
 
-                    foreach (TblDetalleDocumentos item in tdocumento.TblDetalleDocumentos)
+                    foreach (TblDetalleDocumentos item in tdocumento.TblDetalleDocumentos.OrderBy(x => x.IntId))
                     {
                         TblDetalleDocumentos det_nota = new TblDetalleDocumentos();
 
@@ -629,7 +629,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                         det_nota.StrVinculado = item.StrVinculado;
                         det_nota.IdProductoPpal = item.IdProductoPpal;
 
-                        _detalle.Insertar(det_nota);
+                        _detalle.Insertar(det_nota, false, true);
                     }
 
                     TblDocumentos Nota_documento = _documento.ConsultarPorCodigo(transaccion, documento);

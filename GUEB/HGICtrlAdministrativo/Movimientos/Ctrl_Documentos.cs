@@ -51,7 +51,7 @@ namespace HGICtrlAdministrativo.Movimientos
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
-        public TblDocumentos Insertar(TblDocumentos objeto, bool valida_pv = false)
+        public TblDocumentos Insertar(TblDocumentos objeto, bool valida_pv = false, bool new_doc_temp = false)
         {
             TblDocumentos objeto_retorno = null;
 
@@ -66,9 +66,14 @@ namespace HGICtrlAdministrativo.Movimientos
                 TblDocumentos documento = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
                 if (documento != null)
                 {
-                    if (documento.IntDocumento > 0)
+                    if (documento.IntDocumento > 0 && valida_pv == false)
                     {
                         throw new ApplicationException("Documento ya Existe.");
+                    }
+                    else
+                    {
+                        objeto_retorno = this.Actualizar(objeto);
+                        return objeto_retorno;
                     }
                 }
 
@@ -84,7 +89,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 objeto = Convertir(objeto, valida_pv);
 
-                if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1) == true)
+                if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1, new_doc_temp) == true)
                 {
                     objeto_retorno = this.Add(objeto);
 
@@ -790,7 +795,10 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (objeto != null)
                     mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-                Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+                if (e.InnerException != null && e.InnerException.Message != null)
+                {
+                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message); 
+                }
 
                 throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
             }
@@ -1573,7 +1581,7 @@ namespace HGICtrlAdministrativo.Movimientos
         /// <param name="operacion">Proceso que se va hacer: 0 - Insertar, 1 - Editar, 2 - Eliminar</param>
         /// <param name="seccion">1 - Encabezado, 2 - Detalle</param>
         /// <returns></returns>
-        public bool Validaciones_documento(TblDocumentos documento, string transaccion_doc, int operacion, int seccion)
+        public bool Validaciones_documento(TblDocumentos documento, string transaccion_doc, int operacion, int seccion, bool nuevo_doc_temp = false)
         {
 
             try
@@ -1669,7 +1677,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     }
 
                     //Validacion de la Factura
-                    if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode())
+                    if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCredito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDebito.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
                     {
                         //Valida que si se va eliminar no tenga una nota credito o debito asociada
                         if (seccion == 1 && operacion == 2)
@@ -1697,31 +1705,31 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     }
 
-                    if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+                    if (!nuevo_doc_temp)
                     {
-
-                        if (string.IsNullOrEmpty(documento.IntTranAux) || documento.IntTranAux.Equals("0"))
-                            throw new ApplicationException(string.Format("Transacción {0} no valida", documento.IntTranAux));
-
-                        TblDocumentos doc_auxiliar = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
-
-                        if (doc_auxiliar == null)
-                            throw new ApplicationException(string.Format("El documento {0} no existe", documento.IntDocRef));
-
-                        if (!documento.StrTercero.Equals(doc_auxiliar.StrTercero))
-                            throw new ApplicationException(string.Format("El documento {0} no corresponde al tercero", documento.IntDocRef));
-
-                        //Si va eliminar el documento se elimina el pago cuando sea un nota
-                        if (seccion == 1 && operacion == 2)
+                        if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode() && transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() && transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
                         {
-                            //Ctrl_DocPagos _pago = new Ctrl_DocPagos(autenticacion);
-                            //_pago.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
+                            //Si va eliminar el documento se elimina el pago cuando sea un nota
+                            if (seccion == 1 && operacion == 2)
+                            {
+                                Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+                                Task cartera_nota = proceso_admin.ProcesoReversaCartera(documento, true);
+                            }
+                            else
+                            {
+                                if (string.IsNullOrEmpty(documento.IntTranAux) || documento.IntTranAux.Equals("0"))
+                                    throw new ApplicationException(string.Format("Transacción {0} no valida", documento.IntTranAux));
 
-                            Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
-                            Task cartera_nota = proceso_admin.ProcesoReversaCartera(documento, true);
+                                TblDocumentos doc_auxiliar = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
 
-                        }
+                                if (doc_auxiliar == null)
+                                    throw new ApplicationException(string.Format("El documento {0} no existe", documento.IntDocRef));
 
+                                if (!documento.StrTercero.Equals(doc_auxiliar.StrTercero))
+                                    throw new ApplicationException(string.Format("El documento {0} no corresponde al tercero", documento.IntDocRef));
+                            }
+
+                        } 
                     }
 
                 }

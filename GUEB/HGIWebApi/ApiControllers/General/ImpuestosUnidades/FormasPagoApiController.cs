@@ -206,6 +206,8 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                     Ctrl_Terceros _tercero = new Ctrl_Terceros(auth);
                     TblTerceros tercero_obj = _tercero.ConsultarPorCodigo(tercero);
 
+                    tercero_obj.IntCupo = tercero_obj.IntCupo == null ? 0 : tercero_obj.IntCupo.Value;
+
                     Cl_FuncionesDocErp _cl_docerp = new Cl_FuncionesDocErp(auth);
                     cupo_dispo = _cl_docerp.ValidaTerceroPuntoVenta(tercero, tercero_obj.IntCupo.Value);
                     NoBloqueaxCupo = tercero_obj.IntNoBloqueaxCupo;
