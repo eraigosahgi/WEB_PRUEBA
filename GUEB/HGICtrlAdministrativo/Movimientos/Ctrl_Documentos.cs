@@ -442,7 +442,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             doc_consecutivo.IntDocumento = 1;
                         }
                     }
-
+                    
 
                     doc_consecutivo.IdSeguridad = doc_idSeguridad;
 
@@ -471,7 +471,18 @@ namespace HGICtrlAdministrativo.Movimientos
                                 transaccion_revcar = trans.IntTipoReciboPago;
                             }
 
-                            string sql_sp = string.Format("exec sp_TemporalADocumentoReal {0},'{1}',{2},{3},'{4}',{5}, '{6}'", autenticacion.App_Parametros.UsuarioCodigoEmpresa, trans.IntIdTransaccion, documento_temporal, doc_consecutivo.IntDocumento, doc_idSeguridad, documento_electronico, transaccion_revcar);
+                            //Se agrega para cuando un documento no genere tr auxiliar o no menaje pagos a domicilio envie en 0 la tr auxiliar
+                            string transaccion_aux;
+                            if((trans.IntDocumentoAuxTerceroAux == 1 && trans.IntGenDocumentoCar == 1) || trans.IntGenDocumento == 1)
+                            {
+                                transaccion_aux = trans.IntTransaccionGenDocumento;
+                            }
+                            else 
+                            {
+                                transaccion_aux = "0";
+                            }
+
+                            string sql_sp = string.Format("exec sp_TemporalADocumentoReal {0},'{1}',{2},{3},'{4}',{5}, '{6}', '{7}'", autenticacion.App_Parametros.UsuarioCodigoEmpresa, trans.IntIdTransaccion, documento_temporal, doc_consecutivo.IntDocumento, doc_idSeguridad, documento_electronico, transaccion_revcar, transaccion_aux);
                             HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
                         }
                         catch (Exception)
@@ -1874,6 +1885,29 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     }
 
+                    //Cuando se tiene manejo de documento Aux. para cartera de domicilios se elimina el documento auxiliar.
+                    if (transaccion.IntDocumentoAuxTerceroAux == 1 && transaccion.IntGenDocumentoCar == 1 && transaccion.IntGenDocumento == 0)
+                    {
+                        Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+                        try
+                        {
+                            TblDocumentos documento_aux = ConsultarPorCodigo(transaccion.IntTransaccionGenDocumento, objeto.IntDocumento);
+
+                            if (documento_aux != null)
+                            {
+                                this.Delete(documento_aux);
+                            }
+                            else
+                            {
+                                mensaje = "No se encontró documento Auxiliar";
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento auxiliar", e.Message, e.InnerException.Message);
+                        }
+                    }
+
                 }
 
             }
@@ -2784,7 +2818,7 @@ namespace HGICtrlAdministrativo.Movimientos
             TotalesDocumento(ref objeto);
 
             //Cuando el documento ya tiene pago no se vuelve a generar el proceso de cartera
-            var valorPagos = BdErp_obj.GetSqlTotalDetallePagoDocumentoPos(objeto.IntTransaccion, Convert.ToInt32(objeto.IntDocumento), false, 0);
+            var valorPagos = Convert.ToDecimal(BdErp_obj.GetSqlTotalDetallePagoDocumentoPos(objeto.IntTransaccion, Convert.ToInt32(objeto.IntDocumento), false, 0));
 
             if(valorPagos == 0)
             {

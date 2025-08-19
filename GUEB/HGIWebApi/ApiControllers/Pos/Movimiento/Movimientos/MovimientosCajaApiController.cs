@@ -184,7 +184,7 @@ namespace HGIWebApi.ApiControllers
                 TblDocumentos result = _ctrl_doc.ConvertirTempAConsecutivo(documento);
 
                 ctrlDocPago.ValidarDetallePago(Objeto.IntTransaccion, result.IntDocumento);
-                obj_DocumentosPago.GeneraCarteraFPago(Objeto.IntTransaccion, result.IntDocumento);
+                obj_DocumentosPago.GeneraCarteraFPago(Objeto.IntTransaccion, result.IntDocumento,"0",5);
 
                 TblFacturaE facturae = new TblFacturaE();
 
