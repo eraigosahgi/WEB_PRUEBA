@@ -68,21 +68,21 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntDiasCopia,
         Datos_IntGridAltoTit,
         Datos_IntGridAltoFila,
-        Datos_IntGridAltoAnchar,
-        Datos_PhFacturaxInmueble,
-        Datos_IntPhTerceroAux,
-        Datos_IntPhTiempoAsamblea,
-        Datos_IntSepararIntereses,
-        Datos_IntFacturaxIva,
-        Datos_IntIncentivoModo,
-        Datos_IntIncentivoPorDia,
-        Datos_IntIncentivoPorFestivo,
-        Datos_IntOperacionIncentivo,
-        Datos_TblIncentivoProducto,
-        Datos_IntDecimalesVotos,
-        Datos_IntPh,
-        Datos_IntDecimalesEnsamble,
-        Datos_IntInformacionXempresa;
+        Datos_IntGridAltoAnchar;
+        //Datos_PhFacturaxInmueble,
+        //Datos_IntPhTerceroAux,
+        //Datos_IntPhTiempoAsamblea,
+        //Datos_IntSepararIntereses,
+        //Datos_IntFacturaxIva,
+        //Datos_IntIncentivoModo,
+        //Datos_IntIncentivoPorDia,
+        //Datos_IntIncentivoPorFestivo,
+        //Datos_IntOperacionIncentivo,
+        //Datos_TblIncentivoProducto,
+        //Datos_IntDecimalesVotos,
+        //Datos_IntPh,
+        //Datos_IntDecimalesEnsamble,
+        //Datos_IntInformacionXempresa;
 
         
 
@@ -5723,248 +5723,248 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
-            $("#TxtParametrosGenerales_GenMaestros_PhFacturaxInmueble").dxCheckBox({
-                text: '**Factura por Inmueble Doc**',
-                value: datos.PhFacturaxInmueble,
-                disabled: true,
-                onValueChanged: function (data) {
-                    if (data.value == true)
-                        data.value = 1;
-                    else
-                        data.value = 0;
-                    Datos_PhFacturaxInmueble = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_PhFacturaxInmueble = datos.PhFacturaxInmueble;
-                }
-            });
+            //$("#TxtParametrosGenerales_GenMaestros_PhFacturaxInmueble").dxCheckBox({
+            //    text: '**Factura por Inmueble Doc**',
+            //    value: datos.PhFacturaxInmueble,
+            //    disabled: true,
+            //    onValueChanged: function (data) {
+            //        if (data.value == true)
+            //            data.value = 1;
+            //        else
+            //            data.value = 0;
+            //        Datos_PhFacturaxInmueble = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_PhFacturaxInmueble = datos.PhFacturaxInmueble;
+            //    }
+            //});
 
-            CargarListaLookupC("", "txtParametrosGenerales_Gen_IntPhTerceroAux", "", "ID", "Descripcion");
-            $("#txtParametrosGenerales_Gen_IntPhTerceroAux").dxLookup({
-                label: "**Tercero Aux**",
-                dataSource: new DevExpress.data.ArrayStore({
-                    key: "ID",
-                    data: datos_ParGen_IntPhTerceroAux
-                }),
-                value: datos.IntPhTerceroAux,
-                displayExpr: "Descripcion",
-                valueExpr: "ID",
-                disabled: true,
-                placeholder: '',
-                dropDownOptions: {
-                    hideOnOutsideClick: true,
-                    showTitle: true,
-                },
-                onValueChanged: function (data) {
-                    Datos_IntPhTerceroAux = data.value;
-                },
-            });
+            //CargarListaLookupC("", "txtParametrosGenerales_Gen_IntPhTerceroAux", "", "ID", "Descripcion");
+            //$("#txtParametrosGenerales_Gen_IntPhTerceroAux").dxLookup({
+            //    label: "**Tercero Aux**",
+            //    dataSource: new DevExpress.data.ArrayStore({
+            //        key: "ID",
+            //        data: datos_ParGen_IntPhTerceroAux
+            //    }),
+            //    value: datos.IntPhTerceroAux,
+            //    displayExpr: "Descripcion",
+            //    valueExpr: "ID",
+            //    disabled: true,
+            //    placeholder: '',
+            //    dropDownOptions: {
+            //        hideOnOutsideClick: true,
+            //        showTitle: true,
+            //    },
+            //    onValueChanged: function (data) {
+            //        Datos_IntPhTerceroAux = data.value;
+            //    },
+            //});
 
-            $("#TxtParametrosGenerales_General_IntPhTiempoAsamblea").dxNumberBox({
-                name: "TxtParametrosGenerales_General_IntPhTiempoAsamblea",
-                label: "**Tiempo Asamblea**",
-                accessKey: "TxtParametrosGenerales_General_IntPhTiempoAsamblea",
-                showSpinButtons: true,
-                min: 0,
-                //width: "70%",
-                disabled: true,
-                value: datos.IntPhTiempoAsamblea,
-                onValueChanged: function (data) {
-                    Datos_IntPhTiempoAsamblea = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_IntPhTiempoAsamblea = datos.IntPhTiempoAsamblea;
-                }
-            });
+            //$("#TxtParametrosGenerales_General_IntPhTiempoAsamblea").dxNumberBox({
+            //    name: "TxtParametrosGenerales_General_IntPhTiempoAsamblea",
+            //    label: "**Tiempo Asamblea**",
+            //    accessKey: "TxtParametrosGenerales_General_IntPhTiempoAsamblea",
+            //    showSpinButtons: true,
+            //    min: 0,
+            //    //width: "70%",
+            //    disabled: true,
+            //    value: datos.IntPhTiempoAsamblea,
+            //    onValueChanged: function (data) {
+            //        Datos_IntPhTiempoAsamblea = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_IntPhTiempoAsamblea = datos.IntPhTiempoAsamblea;
+            //    }
+            //});
 
-            $("#TxtParametrosGenerales_GenMaestros_IntSepararIntereses").dxCheckBox({
-                text: '**Separar Intereses**',
-                value: datos.IntSepararIntereses,
-                disabled: true,
-                onValueChanged: function (data) {
-                    if (data.value == true)
-                        data.value = 1;
-                    else
-                        data.value = 0;
-                    Datos_IntSepararIntereses = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_IntSepararIntereses = datos.IntSepararIntereses;
-                }
-            });
+            //$("#TxtParametrosGenerales_GenMaestros_IntSepararIntereses").dxCheckBox({
+            //    text: '**Separar Intereses**',
+            //    value: datos.IntSepararIntereses,
+            //    disabled: true,
+            //    onValueChanged: function (data) {
+            //        if (data.value == true)
+            //            data.value = 1;
+            //        else
+            //            data.value = 0;
+            //        Datos_IntSepararIntereses = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_IntSepararIntereses = datos.IntSepararIntereses;
+            //    }
+            //});
 
-            $("#TxtParametrosGenerales_GenMaestros_IntFacturaxIva").dxCheckBox({
-                text: '**Factura por Tarifa de IVA**',
-                value: datos.IntFacturaxIva,
-                disabled: true,
-                onValueChanged: function (data) {
-                    if (data.value == true)
-                        data.value = 1;
-                    else
-                        data.value = 0;
-                    Datos_IntFacturaxIva = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_IntFacturaxIva = datos.IntFacturaxIva;
-                }
-            });
+            //$("#TxtParametrosGenerales_GenMaestros_IntFacturaxIva").dxCheckBox({
+            //    text: '**Factura por Tarifa de IVA**',
+            //    value: datos.IntFacturaxIva,
+            //    disabled: true,
+            //    onValueChanged: function (data) {
+            //        if (data.value == true)
+            //            data.value = 1;
+            //        else
+            //            data.value = 0;
+            //        Datos_IntFacturaxIva = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_IntFacturaxIva = datos.IntFacturaxIva;
+            //    }
+            //});
 
-            CargarListaLookupC("", "txtParametrosGenerales_Gen_IntIncentivoModo", "", "ID", "Descripcion");
-            $("#txtParametrosGenerales_Gen_IntIncentivoModo").dxLookup({
-                label: "**Modo**",
-                dataSource: new DevExpress.data.ArrayStore({
-                    key: "ID",
-                    data: datos_ParGen_IntIncentivoModo
-                }),
-                value: datos.IntIncentivoModo,
-                displayExpr: "Descripcion",
-                valueExpr: "ID",
-                disabled: true,
-                placeholder: '',
-                dropDownOptions: {
-                    hideOnOutsideClick: true,
-                    showTitle: true,
-                },
-                onValueChanged: function (data) {
-                    Datos_IntIncentivoModo = data.value;
-                },
-            });
+            //CargarListaLookupC("", "txtParametrosGenerales_Gen_IntIncentivoModo", "", "ID", "Descripcion");
+            //$("#txtParametrosGenerales_Gen_IntIncentivoModo").dxLookup({
+            //    label: "**Modo**",
+            //    dataSource: new DevExpress.data.ArrayStore({
+            //        key: "ID",
+            //        data: datos_ParGen_IntIncentivoModo
+            //    }),
+            //    value: datos.IntIncentivoModo,
+            //    displayExpr: "Descripcion",
+            //    valueExpr: "ID",
+            //    disabled: true,
+            //    placeholder: '',
+            //    dropDownOptions: {
+            //        hideOnOutsideClick: true,
+            //        showTitle: true,
+            //    },
+            //    onValueChanged: function (data) {
+            //        Datos_IntIncentivoModo = data.value;
+            //    },
+            //});
 
-            $("#TxtParametros_IntIncentivoPorDia").dxNumberBox({
-                label: "**% Día**",
-                min: 0,
-                max: 1,
-                step: 0.01,
-                disabled: true,
-                value: datos.IntIncentivoPorDia,
-                format: {
-                    type: "percent",
-                    precision: ptro_gen_porcentaje_decimales,
-                },
-                onValueChanged: function (data) {
-                    Datos_IntIncentivoPorDia = data.value;
-                }
-            });
+            //$("#TxtParametros_IntIncentivoPorDia").dxNumberBox({
+            //    label: "**% Día**",
+            //    min: 0,
+            //    max: 1,
+            //    step: 0.01,
+            //    disabled: true,
+            //    value: datos.IntIncentivoPorDia,
+            //    format: {
+            //        type: "percent",
+            //        precision: ptro_gen_porcentaje_decimales,
+            //    },
+            //    onValueChanged: function (data) {
+            //        Datos_IntIncentivoPorDia = data.value;
+            //    }
+            //});
 
-            $("#TxtTransaccion_IntIncentivoPorFestivo").dxNumberBox({
-                label: "**% Festivo**",
-                min: 0,
-                max: 1,
-                step: 0.01,
-                disabled: true,
-                value: datos.IntIncentivoPorFestivo,
-                format: {
-                    type: "percent",
-                    precision: ptro_gen_porcentaje_decimales,
-                },
-                tabIndex: 1018,
-                onValueChanged: function (data) {
-                    Datos_IntIncentivoPorFestivo = data.value;
-                }
-            });
+            //$("#TxtTransaccion_IntIncentivoPorFestivo").dxNumberBox({
+            //    label: "**% Festivo**",
+            //    min: 0,
+            //    max: 1,
+            //    step: 0.01,
+            //    disabled: true,
+            //    value: datos.IntIncentivoPorFestivo,
+            //    format: {
+            //        type: "percent",
+            //        precision: ptro_gen_porcentaje_decimales,
+            //    },
+            //    tabIndex: 1018,
+            //    onValueChanged: function (data) {
+            //        Datos_IntIncentivoPorFestivo = data.value;
+            //    }
+            //});
 
 
-            $("#TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo").dxCheckBox({
-                text: '**Suma Incentivo**',
-                value: datos.IntOperacionIncentivo,
-                disabled: true,
-                onValueChanged: function (data) {
-                    if (data.value == true)
-                        data.value = 1;
-                    else
-                        data.value = 0;
-                    Datos_IntOperacionIncentivo = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_IntOperacionIncentivo = datos.IntOperacionIncentivo;
-                }
-            });
+            //$("#TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo").dxCheckBox({
+            //    text: '**Suma Incentivo**',
+            //    value: datos.IntOperacionIncentivo,
+            //    disabled: true,
+            //    onValueChanged: function (data) {
+            //        if (data.value == true)
+            //            data.value = 1;
+            //        else
+            //            data.value = 0;
+            //        Datos_IntOperacionIncentivo = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_IntOperacionIncentivo = datos.IntOperacionIncentivo;
+            //    }
+            //});
 
-            CargarListaLookupC("/api/Productos/Obtener?valida_permiso=false", "TxtParametros_General_TblIncentivoProducto", "", "StrIdProducto", "StrDescripcion");
-            $("#TxtParametros_General_TblIncentivoProducto").dxLookup({
-                label: "**Producto**",
-                disabled: true,
-                value: datos.TblIncentivoProducto,
-                placeholder: '',
-                dropDownOptions: {
-                    hideOnOutsideClick: true,
-                    showTitle: true,
-                },
-                onValueChanged: function (e) {
-                    Datos_TblIncentivoProducto = e.value;
-                },
-            });
+            //CargarListaLookupC("/api/Productos/Obtener?valida_permiso=false", "TxtParametros_General_TblIncentivoProducto", "", "StrIdProducto", "StrDescripcion");
+            //$("#TxtParametros_General_TblIncentivoProducto").dxLookup({
+            //    label: "**Producto**",
+            //    disabled: true,
+            //    value: datos.TblIncentivoProducto,
+            //    placeholder: '',
+            //    dropDownOptions: {
+            //        hideOnOutsideClick: true,
+            //        showTitle: true,
+            //    },
+            //    onValueChanged: function (e) {
+            //        Datos_TblIncentivoProducto = e.value;
+            //    },
+            //});
 
-            $("#TxtParametrosGenerales_General_IntDecimalesVotos").dxNumberBox({
-                name: "TxtParametrosGenerales_General_IntDecimalesVotos",
-                label: "**Votos**",
-                accessKey: "TxtParametrosGenerales_General_IntDecimalesVotos",
-                showSpinButtons: true,
-                min: 0,
-                //width: "70%",
-                disabled: true,
-                value: datos.IntDecimalesVotos,
-                onValueChanged: function (data) {
-                    Datos_IntDecimalesVotos = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_IntDecimalesVotos = datos.IntDecimalesVotos;
-                }
-            });
+            //$("#TxtParametrosGenerales_General_IntDecimalesVotos").dxNumberBox({
+            //    name: "TxtParametrosGenerales_General_IntDecimalesVotos",
+            //    label: "**Votos**",
+            //    accessKey: "TxtParametrosGenerales_General_IntDecimalesVotos",
+            //    showSpinButtons: true,
+            //    min: 0,
+            //    //width: "70%",
+            //    disabled: true,
+            //    value: datos.IntDecimalesVotos,
+            //    onValueChanged: function (data) {
+            //        Datos_IntDecimalesVotos = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_IntDecimalesVotos = datos.IntDecimalesVotos;
+            //    }
+            //});
 
-            CargarListaLookupC("", "txtParametrosGenerales_Gen_IntPh", "", "ID", "Descripcion");
-            $("#txtParametrosGenerales_Gen_IntPh").dxLookup({
-                label: "**Personalización**",
-                dataSource: new DevExpress.data.ArrayStore({
-                    key: "ID",
-                    data: datos_ParGen_IntPh
-                }),
-                value: datos.IntPh,
-                displayExpr: "Descripcion",
-                valueExpr: "ID",
-                disabled: true,
-                placeholder: '',
-                dropDownOptions: {
-                    hideOnOutsideClick: true,
-                    showTitle: true,
-                },
-                onValueChanged: function (data) {
-                    Datos_IntPh = data.value;
-                },
-            });
+            //CargarListaLookupC("", "txtParametrosGenerales_Gen_IntPh", "", "ID", "Descripcion");
+            //$("#txtParametrosGenerales_Gen_IntPh").dxLookup({
+            //    label: "**Personalización**",
+            //    dataSource: new DevExpress.data.ArrayStore({
+            //        key: "ID",
+            //        data: datos_ParGen_IntPh
+            //    }),
+            //    value: datos.IntPh,
+            //    displayExpr: "Descripcion",
+            //    valueExpr: "ID",
+            //    disabled: true,
+            //    placeholder: '',
+            //    dropDownOptions: {
+            //        hideOnOutsideClick: true,
+            //        showTitle: true,
+            //    },
+            //    onValueChanged: function (data) {
+            //        Datos_IntPh = data.value;
+            //    },
+            //});
 
-            $("#TxtParametrosGenerales_General_IntDecimalesEnsamble").dxNumberBox({
-                name: "TxtParametrosGenerales_General_IntDecimalesEnsamble",
-                label: "**Cantidad**",
-                accessKey: "TxtParametrosGenerales_General_IntDecimalesEnsamble",
-                showSpinButtons: true,
-                min: 0,
-                //width: "70%",
-                disabled: true,
-                value: datos.IntDecimalesEnsamble,
-                onValueChanged: function (data) {
-                    Datos_IntDecimalesEnsamble = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_IntDecimalesEnsamble = datos.IntDecimalesEnsamble;
-                }
-            });
+            //$("#TxtParametrosGenerales_General_IntDecimalesEnsamble").dxNumberBox({
+            //    name: "TxtParametrosGenerales_General_IntDecimalesEnsamble",
+            //    label: "**Cantidad**",
+            //    accessKey: "TxtParametrosGenerales_General_IntDecimalesEnsamble",
+            //    showSpinButtons: true,
+            //    min: 0,
+            //    //width: "70%",
+            //    disabled: true,
+            //    value: datos.IntDecimalesEnsamble,
+            //    onValueChanged: function (data) {
+            //        Datos_IntDecimalesEnsamble = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_IntDecimalesEnsamble = datos.IntDecimalesEnsamble;
+            //    }
+            //});
 
-            $("#TxtParametrosGenerales_GenMaestros_IntInformacionXempresa").dxCheckBox({
-                text: '**Información por Empresa**',
-                value: datos.IntInformacionXempresa,
-                disabled: true,
-                onValueChanged: function (data) {
-                    if (data.value == true)
-                        data.value = 1;
-                    else
-                        data.value = 0;
-                    Datos_IntInformacionXempresa = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_IntInformacionXempresa = datos.IntInformacionXempresa;
-                }
-            });
+            //$("#TxtParametrosGenerales_GenMaestros_IntInformacionXempresa").dxCheckBox({
+            //    text: '**Información por Empresa**',
+            //    value: datos.IntInformacionXempresa,
+            //    disabled: true,
+            //    onValueChanged: function (data) {
+            //        if (data.value == true)
+            //            data.value = 1;
+            //        else
+            //            data.value = 0;
+            //        Datos_IntInformacionXempresa = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_IntInformacionXempresa = datos.IntInformacionXempresa;
+            //    }
+            //});
 
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({
 				text: 'Temporales por usuario',
@@ -6333,20 +6333,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_General_IntGridAltoTit").dxNumberBox({ disabled: false });
 			$("#TxtParametrosGenerales_General_IntGridAltoFila").dxNumberBox({ disabled: false });
             $("#TxtParametrosGenerales_GenMaestros_IntGridAltoAnchar").dxCheckBox({ disabled: false });
-			$("#TxtParametrosGenerales_GenMaestros_PhFacturaxInmueble").dxCheckBox({ disabled: false });
-			$("#txtParametrosGenerales_Gen_IntPhTerceroAux").dxLookup({ disabled: false });
-			$("#TxtParametrosGenerales_General_IntPhTiempoAsamblea").dxNumberBox({ disabled: false });
-			$("#TxtParametrosGenerales_GenMaestros_IntSepararIntereses").dxCheckBox({ disabled: false });
-			$("#TxtParametrosGenerales_GenMaestros_IntFacturaxIva").dxCheckBox({ disabled: false });
-			$("#txtParametrosGenerales_Gen_IntIncentivoModo").dxLookup({ disabled: false });
-			$("#TxtParametros_IntIncentivoPorDia").dxNumberBox({ disabled: false });
-			$("#TxtTransaccion_IntIncentivoPorFestivo").dxNumberBox({ disabled: false });
-			$("#TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo").dxCheckBox({ disabled: false });
-			$("#TxtParametros_General_TblIncentivoProducto").dxLookup({ disabled: false });
-			$("#TxtParametrosGenerales_General_IntDecimalesVotos").dxNumberBox({ disabled: false });
-			$("#txtParametrosGenerales_Gen_IntPh").dxLookup({ disabled: false });
-			$("#TxtParametrosGenerales_General_IntDecimalesEnsamble").dxNumberBox({ disabled: false });
-			$("#TxtParametrosGenerales_GenMaestros_IntInformacionXempresa").dxCheckBox({ disabled: false });
+			//$("#TxtParametrosGenerales_GenMaestros_PhFacturaxInmueble").dxCheckBox({ disabled: false });
+			//$("#txtParametrosGenerales_Gen_IntPhTerceroAux").dxLookup({ disabled: false });
+			//$("#TxtParametrosGenerales_General_IntPhTiempoAsamblea").dxNumberBox({ disabled: false });
+			//$("#TxtParametrosGenerales_GenMaestros_IntSepararIntereses").dxCheckBox({ disabled: false });
+			//$("#TxtParametrosGenerales_GenMaestros_IntFacturaxIva").dxCheckBox({ disabled: false });
+			//$("#txtParametrosGenerales_Gen_IntIncentivoModo").dxLookup({ disabled: false });
+			//$("#TxtParametros_IntIncentivoPorDia").dxNumberBox({ disabled: false });
+			//$("#TxtTransaccion_IntIncentivoPorFestivo").dxNumberBox({ disabled: false });
+			//$("#TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo").dxCheckBox({ disabled: false });
+			//$("#TxtParametros_General_TblIncentivoProducto").dxLookup({ disabled: false });
+			//$("#TxtParametrosGenerales_General_IntDecimalesVotos").dxNumberBox({ disabled: false });
+			//$("#txtParametrosGenerales_Gen_IntPh").dxLookup({ disabled: false });
+			//$("#TxtParametrosGenerales_General_IntDecimalesEnsamble").dxNumberBox({ disabled: false });
+			//$("#TxtParametrosGenerales_GenMaestros_IntInformacionXempresa").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: false });
 			//$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: false });
@@ -7012,20 +7012,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_General_IntGridAltoTit").dxNumberBox({ disabled: true });
 			$("#TxtParametrosGenerales_General_IntGridAltoFila").dxNumberBox({ disabled: true });
 			$("#TxtParametrosGenerales_GenMaestros_IntGridAltoAnchar").dxCheckBox({ disabled: true });
-			$("#TxtParametrosGenerales_GenMaestros_PhFacturaxInmueble").dxCheckBox({ disabled: true });
-			$("#txtParametrosGenerales_Gen_IntPhTerceroAux").dxLookup({ disabled: true });
-			$("#TxtParametrosGenerales_General_IntPhTiempoAsamblea").dxNumberBox({ disabled: true });
-			$("#TxtParametrosGenerales_GenMaestros_IntSepararIntereses").dxCheckBox({ disabled: true });
-			$("#TxtParametrosGenerales_GenMaestros_IntFacturaxIva").dxCheckBox({ disabled: true });
-			$("#txtParametrosGenerales_Gen_IntIncentivoModo").dxLookup({ disabled: true });
-			$("#TxtParametros_IntIncentivoPorDia").dxNumberBox({ disabled: true });
-			$("#TxtTransaccion_IntIncentivoPorFestivo").dxNumberBox({ disabled: true });
-			$("#TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo").dxCheckBox({ disabled: true });
-			$("#TxtParametros_General_TblIncentivoProducto").dxLookup({ disabled: true });
-			$("#TxtParametrosGenerales_General_IntDecimalesVotos").dxNumberBox({ disabled: true });
-			$("#txtParametrosGenerales_Gen_IntPh").dxLookup({ disabled: true });
-			$("#TxtParametrosGenerales_General_IntDecimalesEnsamble").dxNumberBox({ disabled: true });
-			$("#TxtParametrosGenerales_GenMaestros_IntInformacionXempresa").dxCheckBox({ disabled: true });
+			//$("#TxtParametrosGenerales_GenMaestros_PhFacturaxInmueble").dxCheckBox({ disabled: true });
+			//$("#txtParametrosGenerales_Gen_IntPhTerceroAux").dxLookup({ disabled: true });
+			//$("#TxtParametrosGenerales_General_IntPhTiempoAsamblea").dxNumberBox({ disabled: true });
+			//$("#TxtParametrosGenerales_GenMaestros_IntSepararIntereses").dxCheckBox({ disabled: true });
+			//$("#TxtParametrosGenerales_GenMaestros_IntFacturaxIva").dxCheckBox({ disabled: true });
+			//$("#txtParametrosGenerales_Gen_IntIncentivoModo").dxLookup({ disabled: true });
+			//$("#TxtParametros_IntIncentivoPorDia").dxNumberBox({ disabled: true });
+			//$("#TxtTransaccion_IntIncentivoPorFestivo").dxNumberBox({ disabled: true });
+			//$("#TxtParametrosGenerales_GenMaestros_IntOperacionIncentivo").dxCheckBox({ disabled: true });
+			//$("#TxtParametros_General_TblIncentivoProducto").dxLookup({ disabled: true });
+			//$("#TxtParametrosGenerales_General_IntDecimalesVotos").dxNumberBox({ disabled: true });
+			//$("#txtParametrosGenerales_Gen_IntPh").dxLookup({ disabled: true });
+			//$("#TxtParametrosGenerales_General_IntDecimalesEnsamble").dxNumberBox({ disabled: true });
+			//$("#TxtParametrosGenerales_GenMaestros_IntInformacionXempresa").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: true });
 			//$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: true });
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: true });
@@ -7222,20 +7222,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				IntGridAltoTit: Datos_IntGridAltoTit,
 				IntGridAltoFila: Datos_IntGridAltoFila,
                 IntGridAltoAnchar: Datos_IntGridAltoAnchar,
-				PhFacturaxInmueble: Datos_PhFacturaxInmueble,
-				IntPhTerceroAux: Datos_IntPhTerceroAux,
-				IntPhTiempoAsamblea: Datos_IntPhTiempoAsamblea,
-				IntSepararIntereses: Datos_IntSepararIntereses,
-				IntFacturaxIva: Datos_IntFacturaxIva,
-				IntIncentivoModo: Datos_IntIncentivoModo,
-				IntIncentivoPorDia: Datos_IntIncentivoPorDia,
-				IntIncentivoPorFestivo: Datos_IntIncentivoPorFestivo,
-				IntOperacionIncentivo: Datos_IntOperacionIncentivo,
-				TblIncentivoProducto: Datos_TblIncentivoProducto,
-				IntDecimalesVotos: Datos_IntDecimalesVotos,
-				IntPh: Datos_IntPh,
-				IntDecimalesEnsamble: Datos_IntDecimalesEnsamble,
-				IntInformacionXempresa: Datos_IntInformacionXempresa,
+				//PhFacturaxInmueble: Datos_PhFacturaxInmueble,
+				//IntPhTerceroAux: Datos_IntPhTerceroAux,
+				//IntPhTiempoAsamblea: Datos_IntPhTiempoAsamblea,
+				//IntSepararIntereses: Datos_IntSepararIntereses,
+				//IntFacturaxIva: Datos_IntFacturaxIva,
+				//IntIncentivoModo: Datos_IntIncentivoModo,
+				//IntIncentivoPorDia: Datos_IntIncentivoPorDia,
+				//IntIncentivoPorFestivo: Datos_IntIncentivoPorFestivo,
+				//IntOperacionIncentivo: Datos_IntOperacionIncentivo,
+				//TblIncentivoProducto: Datos_TblIncentivoProducto,
+				//IntDecimalesVotos: Datos_IntDecimalesVotos,
+				//IntPh: Datos_IntPh,
+				//IntDecimalesEnsamble: Datos_IntDecimalesEnsamble,
+				//IntInformacionXempresa: Datos_IntInformacionXempresa,
 
 				//Parametros
 				//Columna Terceros
@@ -9253,24 +9253,24 @@ var datos_ParGen_intMesesEliminacionAu = [
 1, 2, 3, 4, 5, 6
 ];
 
-var datos_ParGen_IntPhTerceroAux = [
-{ ID: 0, Descripcion: 'Propietario' },
-{ ID: 1, Descripcion: 'Arrendatario' },
-{ ID: 2, Descripcion: 'Administrador' },
-{ ID: 3, Descripcion: 'Representante' },
-{ ID: 4, Descripcion: 'Delegado' },
-];
+//var datos_ParGen_IntPhTerceroAux = [
+//{ ID: 0, Descripcion: 'Propietario' },
+//{ ID: 1, Descripcion: 'Arrendatario' },
+//{ ID: 2, Descripcion: 'Administrador' },
+//{ ID: 3, Descripcion: 'Representante' },
+//{ ID: 4, Descripcion: 'Delegado' },
+//];
 
-var datos_ParGen_IntIncentivoModo = [
-{ ID: 0, Descripcion: 'Día' },
-{ ID: 1, Descripcion: 'Semana' },
-];
+//var datos_ParGen_IntIncentivoModo = [
+//{ ID: 0, Descripcion: 'Día' },
+//{ ID: 1, Descripcion: 'Semana' },
+//];
 
-var datos_ParGen_IntPh = [
-{ ID: 0, Descripcion: 'Ninguna' },
-{ ID: 1, Descripcion: 'PH' },
-{ ID: 2, Descripcion: 'EDS' },
-];
+//var datos_ParGen_IntPh = [
+//{ ID: 0, Descripcion: 'Ninguna' },
+//{ ID: 1, Descripcion: 'PH' },
+//{ ID: 2, Descripcion: 'EDS' },
+//];
 
 
 
