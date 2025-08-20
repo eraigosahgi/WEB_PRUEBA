@@ -10240,6 +10240,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     ConsultarPuntosPuntoVenta()
                 }
 
+                valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
+                // Validar si la factura fue pagada totalmente
+                if (valor_cambio < 0) {
+                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
+                    $("#PuntoDeVenta_BtnDian").dxDropDownButton({ disabled: true });
+                }
+
                 $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                 // Cerrar ventana de Pagos
                 cerrarModal('PuntoDeVenta_ModalPagoDocumento');
