@@ -436,6 +436,10 @@ namespace HGICtrlAdministrativo.Movimientos
                     string codConcepto = parametros.TblConceptosPagoDef;
                     var conceptoInfo = ctrlConceptoPago.Consultar(codConcepto);
 
+                    //Se valida que la transacción de pago no venga vacia.
+                    if (transaccionPpalInfo.IntTipoReciboPago == string.Empty)
+                        throw new ApplicationException(string.Format("La transacción {0} no tiene transacción de pago asociada, valide la configuración", pago.IntTransaccion));
+
                     if (id_registro == 0)
                         id_registro = ctrlDetPago.ConsultarConsecutivo(transaccionPpalInfo.IntTipoReciboPago, pago.IntDocumento);
 
@@ -2063,11 +2067,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
             if (docAux_info == null)
             {
-                // Fechas seguras 
-                DateTime fecha = (doc_info.DatFecha == default) ? DateTime.Now : doc_info.DatFecha;
-                DateTime venc = (doc_info.DatVencimiento == default) ? fecha : doc_info.DatVencimiento;
-                DateTime vencePts = (doc_info.DatVencimientoPuntos == default) ? fecha : doc_info.DatVencimientoPuntos;
-
                 var doc = new TblDocumentos
                 {
                     IntEmpresa = doc_info.IntEmpresa,
@@ -2076,8 +2075,8 @@ namespace HGICtrlAdministrativo.Movimientos
                     IntDocRef = doc_info.IntDocRef,
                     IntAno = doc_info.IntAno,
                     IntPeriodo = doc_info.IntPeriodo,
-                    DatFecha = fecha,
-                    DatVencimiento = venc,
+                    DatFecha = doc_info.DatFecha,
+                    DatVencimiento = doc_info.DatVencimiento,
                     StrTercero = doc_info.StrTerceroAux,
                     DatFechaGra = DateTime.Now,
                     StrUsuarioGra = autenticacion.App_Parametros.UsuarioNombre,
@@ -2085,7 +2084,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     IntVinculado = string.IsNullOrEmpty(doc_info.IntVinculado) ? "0" : doc_info.IntVinculado,
                     StrTipoCartera = tipoCartera,
                     IntTipoDoc = doc_info.IntTipoDoc,
-                    DatVencimientoPuntos = vencePts,
+                    DatVencimientoPuntos = doc_info.DatVencimientoPuntos,
                     IntCartera = 1
                 };
 
