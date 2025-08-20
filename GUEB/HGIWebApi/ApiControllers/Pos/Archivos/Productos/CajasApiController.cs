@@ -331,6 +331,8 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Documentos _doc = new Ctrl_Documentos(auth);
 
+                //_ctrl.SetEstadoCaja(StrIdCaja, 1);
+
                 try
                 {
 
@@ -358,6 +360,7 @@ namespace HGIWebApi.ApiControllers
                     {
                         datos.IntRetiros = 0;
                         datos.IntVentas = 0;
+                        datos.IntRecaudos = 0;
                         datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
 
                         datos = _ctrl.Edit(datos);
@@ -375,9 +378,12 @@ namespace HGIWebApi.ApiControllers
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(datos)
+                    Datos = Convertir(datos),
+                    NotaDebito = 0,
+                    VentaCredito = 23200,
+                    NotaCredito = 0,
                 };
-
+                
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
