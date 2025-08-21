@@ -858,6 +858,13 @@ namespace HGICtrlGeneral
                     objeto_retorno.StrPOSParametro2 = objeto.StrPOSParametro2;
                     objeto_retorno.IntFormatoRetiroPos = objeto.IntFormatoRetiroPos;
 
+                    objeto_retorno.IntPBalanza = objeto.IntPBalanza;
+                    objeto_retorno.IntPBalanzaBS = objeto.IntPBalanzaBS;
+                    objeto_retorno.IntPBalanzaBDatos = objeto.IntPBalanzaBDatos;
+                    objeto_retorno.IntPBalanzaParidad = objeto.IntPBalanzaParidad;
+                    objeto_retorno.IntPBalanzaBParada = objeto.IntPBalanzaBParada;
+
+
                     //Campos pestaña Defecto
                     objeto_retorno.TblTiposTerceroDef = objeto.TblTiposTerceroDef;
                     objeto_retorno.TblTiposDef = objeto.TblTiposDef;
