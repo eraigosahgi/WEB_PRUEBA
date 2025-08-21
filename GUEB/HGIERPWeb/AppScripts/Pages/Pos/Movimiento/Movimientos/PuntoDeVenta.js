@@ -5218,35 +5218,63 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     // Recaudos
-    //$(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({
-    //    readOnly: true,
-    //    value: 0,
-    //    format: {
-    //        type: "fixedPoint",
-    //        precision: ptro_gen_valor_decimales
-    //    },
-    //    inputAttr: {
-    //        style: "padding: 0; text-align:right; font-size: 16px;",
-    //        class: 'text-green',
-    //    },
-    //});
+    $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 16px;",
+            class: 'text-green',
+        },
+    });
+
+    // Notas Debito
+    $(".EstadoMovimientosCaja_NotaDebito_puntoVenta").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 16px;",
+            class: 'text-green',
+        },
+    });
 
     // Ventas crédito
-    //$(".EstadoMovimientosCaja_VentasCredito_puntoVenta").dxNumberBox({
-    //    readOnly: true,
-    //    value: 0,
-    //    format: {
-    //        type: "fixedPoint",
-    //        precision: ptro_gen_valor_decimales
-    //    },
-    //    inputAttr: {
-    //        style: "padding: 0; text-align:right; font-size: 16px;",
-    //        class: 'text-danger',
-    //    },
-    //});
+    $(".EstadoMovimientosCaja_VentasCredito_puntoVenta").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 16px;",
+            class: 'text-danger',
+        },
+    });
 
     // Retiros
     $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 16px;",
+            class: 'text-danger',
+        },
+    });
+
+    // Notas crédito
+    $(".EstadoMovimientosCaja_NotaCredito_puntoVenta").dxNumberBox({
         readOnly: true,
         value: 0,
         format: {
@@ -5399,7 +5427,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     $('.AbrirCaja_Observaciones_puntoVenta').dxTextArea({
                         label: "Observaciones",
                         tabIndex: 402126,
-                        height: 50,
+                        height: 100,
                         onValueChanged: function (data) {
                             Datos_PuntoDeVenta_Detalle_Observaciones = data.value;
                         },
@@ -10663,7 +10691,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     const popup_estadocaja = $('#popup_estadocaja_puntoVenta').dxPopup({
         width: 500,
-        height: 250,
+        height: 400,
         container: '.content-wrapper',
         showTitle: true,
         title: 'Estado Caja',
@@ -10684,7 +10712,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     const popup_cerrarcaja = $('#popup_cerrarcaja_puntoVenta').dxPopup({
         width: 700,
-        height: 500,
+        height: 600,
         container: '.content-wrapper',
         showTitle: true,
         title: 'Cerrar Caja',
@@ -10705,7 +10733,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     const popup_retirocaja = $('#popup_retirocaja_puntoVenta').dxPopup({
         width: 700,
-        height: 500,
+        height: 600,
         container: '.content-wrapper',
         showTitle: true,
         title: 'Retiro Parcial',
@@ -10953,7 +10981,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     StrIdUsuarioC: Datos_PuntoDeVenta_StrIdUsuario,
                     IntBase: $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox("instance").option().value,
                     IntVentas: $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox("instance").option().value,
-                    //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
                     IntRetiros: $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value,
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value,
                     IntEstado: estado_caja
@@ -10966,7 +10994,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     StrIdUsuarioC: Datos_PuntoDeVenta_StrIdUsuario,
                     IntBase: $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value,
                     IntVentas: 0,
-                    //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
                     IntRetiros: 0,
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value,
                 });
@@ -11403,7 +11431,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
                         IntBase: $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox("instance").option().value,
                         IntVentas: $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox("instance").option().value,
-                        //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
+                        IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
                         IntRetiros: $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value,
                         IntSaldo: $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value,
                     });
@@ -11412,7 +11440,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
                         IntBase: $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox("instance").option().value,
                         IntVentas: $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox("instance").option().value,
-                        //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
+                        IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
                         IntRetiros: $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value,
                         IntSaldo: $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value,
                     });
@@ -11746,7 +11774,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 IntBase: 0,
                 IntVentas: 0,
                 IntRecaudos: 0,
+                NotaDebito: 0,
+                VentaCredito: 0,
                 IntRetiros: 0,
+                NotaCredito: 0,
                 IntSaldo: 0,
             };
         }
@@ -11756,11 +11787,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
          */
         // Estado caja
         $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: estadoCaja.IntBase });
-        $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: estadoCaja.IntVentas });
-        //$(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({ value: estadoCaja.IntRecaudos });
-        //$(".EstadoMovimientosCaja_VentasCredito_puntoVenta").dxNumberBox({ value: 0 });
-        $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({ value: estadoCaja.IntRetiros });
         $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({ value: estadoCaja.IntSaldo });
+        // (+)
+        $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: estadoCaja.IntVentas });
+        $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({ value: estadoCaja.IntRecaudos });
+        $(".EstadoMovimientosCaja_NotaDebito_puntoVenta").dxNumberBox({ value: estadoCaja.NotaDebito });
+        // (-)
+        $(".EstadoMovimientosCaja_VentasCredito_puntoVenta").dxNumberBox({ value: estadoCaja.VentaCredito });
+        $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({ value: estadoCaja.IntRetiros });
+        $(".EstadoMovimientosCaja_NotaCredito_puntoVenta").dxNumberBox({ value: estadoCaja.NotaCredito });
     }
 
     $("#PuntoDeVentaController").on("keydown", function (e) {

@@ -536,35 +536,63 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     });
 
     // Recaudos
-    //$(".EstadoMovimientosCaja_Recaudos").dxNumberBox({
-    //    readOnly: true,
-    //    value: 0,
-    //    format: {
-    //        type: "fixedPoint",
-    //        precision: ptro_gen_valor_decimales
-    //    },
-    //    inputAttr: {
-    //        style: "padding: 0; text-align:right; font-size: 16px;",
-    //        class: 'text-green',
-    //    },
-    //});
+    $(".EstadoMovimientosCaja_Recaudos").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 16px;",
+            class: 'text-green',
+        },
+    });
+
+    // Notas Debito
+    $(".EstadoMovimientosCaja_NotaDebito").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 16px;",
+            class: 'text-green',
+        },
+    });
 
     // Ventas crédito
-    //$(".EstadoMovimientosCaja_VentasCredito").dxNumberBox({
-    //    readOnly: true,
-    //    value: 0,
-    //    format: {
-    //        type: "fixedPoint",
-    //        precision: ptro_gen_valor_decimales
-    //    },
-    //    inputAttr: {
-    //        style: "padding: 0; text-align:right; font-size: 16px;",
-    //        class: 'text-danger',
-    //    },
-    //});
+    $(".EstadoMovimientosCaja_VentasCredito").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 16px;",
+            class: 'text-danger',
+        },
+    });
 
     // Retiros
     $(".EstadoMovimientosCaja_Retiros").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 16px;",
+            class: 'text-danger',
+        },
+    });
+
+    // Notas Credito
+    $(".EstadoMovimientosCaja_NotaCredito").dxNumberBox({
         readOnly: true,
         value: 0,
         format: {
@@ -689,7 +717,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             $('.AbrirCaja_Observaciones').dxTextArea({
                 label: "Observaciones",
                 tabIndex: 402126,
-                height: 50,
+                height: 100,
                 onValueChanged: function (data) {
                     Datos_MovimientosCaja_Detalle_Observaciones = data.value;
                 },
@@ -825,7 +853,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 $('.AbrirCaja_Observaciones').dxTextArea({
                     label: "Observaciones",
                     tabIndex: 402126,
-                    height: 50,
+                    height: 100,
                     onValueChanged: function (data) {
                         Datos_MovimientosCaja_Detalle_Observaciones = data.value;
                     },
@@ -969,7 +997,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             $('.AbrirCaja_Observaciones').dxTextArea({
                 label: "Observaciones",
                 tabIndex: 402126,
-                height: 50,
+                height: 100,
                 onValueChanged: function (data) {
                     Datos_MovimientosCaja_Detalle_Observaciones = data.value;
                 },
@@ -1055,7 +1083,10 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 IntBase: 0,
                 IntVentas: 0,
                 IntRecaudos: 0,
+                NotaDebito: 0,
+                VentaCredito: 0,
                 IntRetiros: 0,
+                NotaCredito: 0,
                 IntSaldo: 0,
             };
         }
@@ -1073,11 +1104,16 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
         // Estado caja
         $(".EstadoMovimientosCaja_Base").dxNumberBox({ value: estadoCaja.IntBase });
-        $(".EstadoMovimientosCaja_Ventas").dxNumberBox({ value: estadoCaja.IntVentas });
-        //$(".EstadoMovimientosCaja_Recaudos").dxNumberBox({ value: estadoCaja.IntRecaudos });
-        //$(".EstadoMovimientosCaja_VentasCredito").dxNumberBox({ value: 0 });
-        $(".EstadoMovimientosCaja_Retiros").dxNumberBox({ value: estadoCaja.IntRetiros });
         $(".EstadoMovimientosCaja_Saldo").dxNumberBox({ value: estadoCaja.IntSaldo });
+        // (+)
+        $(".EstadoMovimientosCaja_Ventas").dxNumberBox({ value: estadoCaja.IntVentas });
+        $(".EstadoMovimientosCaja_Recaudos").dxNumberBox({ value: estadoCaja.IntRecaudos });
+        $(".EstadoMovimientosCaja_NotaDebito").dxNumberBox({ value: estadoCaja.NotaDebito });
+        // (-)
+        $(".EstadoMovimientosCaja_VentasCredito").dxNumberBox({ value: estadoCaja.VentaCredito });
+        $(".EstadoMovimientosCaja_Retiros").dxNumberBox({ value: estadoCaja.IntRetiros });
+        $(".EstadoMovimientosCaja_NotaCredito").dxNumberBox({ value: estadoCaja.NotaCredito });
+
     }
 
     // Consultar los movimientos de la caja
@@ -1323,7 +1359,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     const popup_abrircaja = $('#popup_abrircaja').dxPopup({
         width: 700,
-        height: 500,
+        height: 600,
         container: '.content-wrapper',
         showTitle: true,
         title: 'Abrir Caja',
@@ -1344,7 +1380,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     const popup_cerrarcaja = $('#popup_cerrarcaja').dxPopup({
         width: 700,
-        height: 500,
+        height: 600,
         container: '.content-wrapper',
         showTitle: true,
         title: 'Cerrar Caja',
@@ -1365,7 +1401,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     const popup_retirocaja = $('#popup_retirocaja').dxPopup({
         width: 700,
-        height: 500,
+        height: 600,
         container: '.content-wrapper',
         showTitle: true,
         title: 'Retiro Parcial',
@@ -1549,7 +1585,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     StrIdUsuarioC: null,
                     IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
                     IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-                    //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
                     IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                     IntEstado: estado_caja
@@ -1566,7 +1602,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         StrIdUsuarioC: null,
                         IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
                         IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-                        //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                        IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
                         IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
                         IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                         Intturno: data.Datos.IntIdRegistroCaja,
@@ -2039,7 +2075,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     StrIdUsuarioC: datos_usuario[0].StrIdUsuario,
                     IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
                     IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-                    //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
                     IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                     IntEstado: estado_caja
@@ -2052,7 +2088,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     StrIdUsuarioC: datos_usuario[0].StrIdUsuario,
                     IntBase: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                     IntVentas: 0,
-                    //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
                     IntRetiros: 0,
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                 });
@@ -2505,7 +2541,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
                         IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
                         IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-                        //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                        IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
                         IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
                         IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                     });
@@ -2514,7 +2550,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
                         IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
                         IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-                        //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                        IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
                         IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
                         IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                     });
