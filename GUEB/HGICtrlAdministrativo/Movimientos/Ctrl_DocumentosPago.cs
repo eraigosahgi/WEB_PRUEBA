@@ -765,7 +765,6 @@ namespace HGICtrlAdministrativo.Movimientos
                     //En esta forma de pago no se debe manejar en la tr Genera Doc Aux pero si Genera Cartera tercero aux y Tercero Aux
                     if (FPago_datos.IntFpGrupo == 10 && tr_info.IntDocumentoAuxTerceroAux == 1 && tr_info.IntGenDocumentoCar == 1 && tr_info.IntGenDocumento == 0)
                     {
-
                         GeneraCarteraDomicilio(tr_info, documento, objeto, datos_empresa.IntTipoCartera, Convert.ToInt16(FPago_datos.IntFpGrupo));
                     }
 
@@ -1993,13 +1992,23 @@ namespace HGICtrlAdministrativo.Movimientos
                 //Se consulta si existe algun pago con la forma de pago
                 valorCredito = Convert.ToDecimal(obj_BdErp.GetSqlTotalDetallePagoDocumentoPos(transaccion_info.IntIdTransaccion, documento_info.IntDocumento, false, grupo_FPago));
 
-                if (grupo_FPago == 10)
-                {
-                    transaccion = tr_aux;
-                }
 
                 if (valorCredito <= 0)
                     return;
+
+                if (grupo_FPago == 10)
+                {
+                    transaccion = tr_aux;
+                    documentoAux_info.IntCartera = 1;
+                    documentoAux_info.StrTercero = documento_info.StrTerceroAux;
+                    obj_documento.Actualizar(documentoAux_info);
+                }
+
+                if(grupo_FPago == 5)
+                {
+                    documento_info.IntCartera = 1;
+                    obj_documento.Actualizar(documento_info);
+                }
 
                 var nuevaCuota = new TblDocumentosCuotas
                 {
@@ -2030,24 +2039,9 @@ namespace HGICtrlAdministrativo.Movimientos
                     }
 
                 }
-
-                if (resp.IntDocumento == documento_info.IntDocumento)
-                {
-                    if (grupo_FPago == 5)
-                    {
-                        documento_info.IntCartera = 1;
-                        obj_documento.Actualizar(documento_info);
-                    }
-                    else
-                    {
-                        documentoAux_info.IntCartera = 1;
-                        obj_documento.Actualizar(documentoAux_info);
-                    }
-                }
             }
             catch (Exception)
             {
-
                 throw;
             }
 
