@@ -5256,7 +5256,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_IntBtnTerminar").dxCheckBox({
         tabIndex: 1015,
-        text: '**Bton Terminar**',
+        text: '**Botón Terminar**',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
