@@ -192,7 +192,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             '0',                                                //11 - Ubicación
                             0,                                                  //12 - Registro Transporte
                             objeto_retorno.IntBodega,                           //13 - Bodega
-                            objeto_retorno.IntCantidad.ToString().Replace(',','.')                           //14 - Cantidad
+                            objeto_retorno.IntCantidad.ToString().Replace(',', '.')                           //14 - Cantidad
                         );
 
                         HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
@@ -1097,7 +1097,31 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 #endregion
 
+                #region LoteProximoVencer
 
+                if (transaccion.IntLotexVencimiento == 1)
+                {
+                    Ctrl_ProcesosAdmin ctrl_admin = new Ctrl_ProcesosAdmin(autenticacion);
+                    var lote = new object();
+
+                    try
+                    {
+                        lote = ctrl_admin.LoteProximoVencer(objeto.StrProducto, objeto.IntBodega, 0);
+
+                    }
+                    catch (Exception ex)
+                    {
+
+                        throw ex;
+                    }
+
+                    if (lote == null)
+                        lote = "0";
+
+                    objeto.StrLote = lote.ToString();
+                }
+
+                #endregion
             }
             catch (Exception e)
             {
