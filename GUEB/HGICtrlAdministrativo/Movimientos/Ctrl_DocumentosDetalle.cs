@@ -207,7 +207,7 @@ namespace HGICtrlAdministrativo.Movimientos
                                 objeto_retorno.IntCantidad.ToString().Replace(',', '.')  //14 - Cantidad
                             );
 
-                            HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql); 
+                            HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
                         }
                     }
 
@@ -652,6 +652,53 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_script, 1, conexion_sql);
 
+                if (isEnsamble && transaccion.IntManEnsamble == 1)
+                {
+                    string strsqlDelete = "DELETE FROM TblDetalleDocumentos" + Environment.NewLine +
+                    "WHERE IdProductoPpal = '" + objeto_bd.IdSeguridad + "'" + Environment.NewLine +
+                    "AND IntEmpresa = " + objeto_bd.IntEmpresa + Environment.NewLine +
+                    "AND IntTransaccion = '" + objeto_bd.IntTransaccion + "'" + Environment.NewLine +
+                    "AND IntDocumento = " + objeto_bd.IntDocumento;
+
+                    HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(strsqlDelete, 1, conexion_sql);
+
+                    // Ejecuta SP de ensamble
+                    string sql_sp = string.Format("exec sp_AgregarSecundariosDeEnsambleADetalle " +
+                        "@StrProductoPPal = '{0}'," +
+                        "@IntEmpresa = {1}, " +
+                        "@IntTransaccion = '{2}', " +
+                        "@IntDocumento = {3}, " +
+                        "@IdEnsamble = '{4}'," +
+                        "@StrTercero = '{5}', " +
+                        "@StrVinculado = '{6}', " +
+                        "@StrVendedor = '{7}', " +
+                        "@IntImpresion = {8}, " +
+                        "@IntGratis = {9}, " +
+                        "@IntBienCubierto = {10}, " +
+                        "@StrUbicacion = '{11}', " +
+                        "@IntRegistroTransporte = {12}," +
+                        "@StrBodegaDefault = '{13}'," +
+                        "@PIntCantidadProducto = {14}",
+
+                        objeto_bd.StrProducto,                              //0 - Producto
+                        autenticacion.App_Parametros.UsuarioCodigoEmpresa,  //1 - Empresa
+                        objeto_bd.IntTransaccion,                           //2 - Transacción
+                        objeto_bd.IntDocumento,                             //3 - Documento
+                        objeto_bd.IdSeguridad,                              //4 - ProductoPpal
+                        objeto_bd.StrTercero,                               //5 - Tercero
+                        objeto_bd.StrVinculado,                             //6 - Vinculado
+                        objeto_bd.StrVendedor,                              //7 - Vendedor
+                        0,                                                  //8 - Impresion
+                        1,                                                  //9 - Gratis
+                        0,                                                  //10 - Bien Cubierto
+                        '0',                                                //11 - Ubicación
+                        0,                                                  //12 - Registro Transporte
+                        objeto_bd.IntBodega,                                //13 - Bodega
+                        objeto_bd.IntCantidad.ToString().Replace(',', '.')  //14 - Cantidad
+                    );
+
+                    HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
+                }
             }
             catch (Exception e)
             {

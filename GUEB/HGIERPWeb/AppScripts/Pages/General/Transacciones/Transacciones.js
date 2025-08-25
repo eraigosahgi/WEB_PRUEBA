@@ -4748,7 +4748,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_Ensamble").dxCheckBox({
         tabIndex: 1015,
-        text: '**Ensamble**',
+        text: 'Ensamble',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -4759,22 +4759,22 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    CargarListaLookup("/api/Transacciones/ObtenerLista?valida_permiso=false", "TxtTransaccion_TransaccionEnsamble", "", "IntIdTransaccion", "StrDescripcion");
-    $("#TxtTransaccion_TransaccionEnsamble").dxLookup({
-        label: "**Transacción**",
-        placeholder: '',
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        onValueChanged: function (e) {
-            Datos_Transaccion_Inventario = e.value;
-        },
-    });
+    //CargarListaLookup("/api/Transacciones/ObtenerLista?valida_permiso=false", "TxtTransaccion_TransaccionEnsamble", "", "IntIdTransaccion", "StrDescripcion");
+    //$("#TxtTransaccion_TransaccionEnsamble").dxLookup({
+    //    label: "**Transacción**",
+    //    placeholder: '',
+    //    dropDownOptions: {
+    //        hideOnOutsideClick: true,
+    //        showTitle: true,
+    //    },
+    //    onValueChanged: function (e) {
+    //        Datos_Transaccion_Inventario = e.value;
+    //    },
+    //});
 
     //Tipo ensamble
     $("#TxtTransaccion_TipoEnsamble").dxNumberBox({
-        label: "**Tipo**",
+        label: "Tipo",
         tabIndex: 1015,
         showSpinButtons: true,
         onValueChanged: function (data) {
@@ -4782,22 +4782,22 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    $("#TxtTransaccion_IncluyeProductoEnsamble").dxCheckBox({
-        tabIndex: 1015,
-        text: '**Incluye Producto**',
-        onValueChanged: function (data) {
-            if (data.value == true)
-                data.value = 1;
-            else
-                data.value = 0;
+    //$("#TxtTransaccion_IncluyeProductoEnsamble").dxCheckBox({
+    //    tabIndex: 1015,
+    //    text: '**Incluye Producto**',
+    //    onValueChanged: function (data) {
+    //        if (data.value == true)
+    //            data.value = 1;
+    //        else
+    //            data.value = 0;
 
-            Datos_IncluyeProducto_Ensamble = data.value;
-        }
-    });
+    //        Datos_IncluyeProducto_Ensamble = data.value;
+    //    }
+    //});
 
     $("#TxtTransaccion_IntEnsamblexBodega").dxCheckBox({
         tabIndex: 1015,
-        text: '**Por Bodega**',
+        text: 'Por Bodega',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -7286,9 +7286,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntRegrabaDoc: Datos_Regraba_Doc,
                 IntPromocionxCantidad: Datos_Promocion_Cantidad,
                 IntManEnsamble: Datos_Ensamble,
-                IntTrEnsamble: Datos_Transaccion_Inventario,
+                //IntTrEnsamble: Datos_Transaccion_Inventario,
                 IntTipoEnsamble: Datos_TipoEnsamble_Inventario,
-                IntIncluyeProductoEnsamble: Datos_IncluyeProducto_Ensamble,
+                //IntIncluyeProductoEnsamble: Datos_IncluyeProducto_Ensamble,
                 IntEnsamblexBodega: Datos_PorBodega_Ensamble,
                 IntMuestraCosto: Datos_Muestra_Costo,
                 IntCapturaCosto: Datos_Captura_Costo,
@@ -7691,9 +7691,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntRegrabaDoc: Datos_Regraba_Doc,
                 IntPromocionxCantidad: Datos_Promocion_Cantidad,
                 IntManEnsamble: Datos_Ensamble,
-                IntTrEnsamble: Datos_Transaccion_Inventario,
+                //IntTrEnsamble: Datos_Transaccion_Inventario,
                 IntTipoEnsamble: Datos_TipoEnsamble_Inventario,
-                IntIncluyeProductoEnsamble: Datos_IncluyeProducto_Ensamble,
+                //IntIncluyeProductoEnsamble: Datos_IncluyeProducto_Ensamble,
                 IntEnsamblexBodega: Datos_PorBodega_Ensamble,
                 IntMuestraCosto: Datos_Muestra_Costo,
                 IntCapturaCosto: Datos_Captura_Costo,
@@ -8478,9 +8478,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Regraba_Doc").dxCheckBox({ value: data.IntRegrabaDoc, disabled: solo_ver });
         $("#TxtTransaccion_Promocion_Cantidad").dxCheckBox({ value: data.IntPromocionxCantidad, disabled: solo_ver });
         $("#TxtTransaccion_Ensamble").dxCheckBox({ value: data.IntManEnsamble, disabled: solo_ver });
-        $("#TxtTransaccion_TransaccionEnsamble").dxLookup({ value: data.IntTrEnsamble, disabled: solo_ver });
+        //$("#TxtTransaccion_TransaccionEnsamble").dxLookup({ value: data.IntTrEnsamble, disabled: solo_ver });
         $("#TxtTransaccion_TipoEnsamble").dxNumberBox({ value: data.IntTipoEnsamble, disabled: solo_ver });
-        $("#TxtTransaccion_IncluyeProductoEnsamble").dxCheckBox({ value: data.IntIncluyeProductoEnsamble, disabled: solo_ver });
+        //$("#TxtTransaccion_IncluyeProductoEnsamble").dxCheckBox({ value: data.IntIncluyeProductoEnsamble, disabled: solo_ver });
         $("#TxtTransaccion_IntEnsamblexBodega").dxCheckBox({ value: data.IntEnsamblexBodega, disabled: solo_ver });
         $("#TxtTransaccion_MuestraCosto").dxCheckBox({ value: data.IntMuestraCosto, disabled: solo_ver });
         $("#TxtTransaccion_CapturaCosto").dxCheckBox({ value: data.IntCapturaCosto, disabled: solo_ver });
@@ -8962,9 +8962,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Regraba_Doc").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_Promocion_Cantidad").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_Ensamble").dxCheckBox({ value: 0, disabled: false });
-        $("#TxtTransaccion_TransaccionEnsamble").dxLookup({ value: "0", disabled: false });
+        //$("#TxtTransaccion_TransaccionEnsamble").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_TipoEnsamble").dxNumberBox({ value: "0", disabled: false });
-        $("#TxtTransaccion_IncluyeProductoEnsamble").dxCheckBox({ value: 0, disabled: false });
+        //$("#TxtTransaccion_IncluyeProductoEnsamble").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_IntEnsamblexBodega").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_MuestraCosto").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_CapturaCosto").dxCheckBox({ value: 0, disabled: false });
