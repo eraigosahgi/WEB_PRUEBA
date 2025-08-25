@@ -51,7 +51,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2) == true)
                 {
-                    Guid isEnsamble = Guid.Empty;
+                    bool isEnsamble = false;
 
                     objeto = Convertir(objeto, ref isEnsamble);
                     objeto = CalcularValores(objeto);
@@ -102,7 +102,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2, nota_credito) == true)
                 {
-                    Guid isEnsamble = Guid.Empty;
+                    bool isEnsamble = false;
                     objeto = Convertir(objeto, ref isEnsamble, obtiene_detalle);
                     objeto = CalcularValores(objeto);
                     objeto.IdSeguridad = Guid.NewGuid();
@@ -157,46 +157,60 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     }
 
-                    if (isEnsamble != Guid.Empty && nota_credito == false)
+
+                    if (isEnsamble && nota_credito == false)
                     {
-                        // Ejecuta SP de ensamble
                         string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-                        string sql_sp = string.Format("exec sp_AgregarSecundariosDeEnsambleADetalle " +
-                            "@StrProductoPPal = '{0}'," +
-                            "@IntEmpresa = {1}, " +
-                            "@IntTransaccion = '{2}', " +
-                            "@IntDocumento = {3}, " +
-                            "@IdEnsamble = '{4}'," +
-                            "@StrTercero = '{5}', " +
-                            "@StrVinculado = '{6}', " +
-                            "@StrVendedor = '{7}', " +
-                            "@IntImpresion = {8}, " +
-                            "@IntGratis = {9}, " +
-                            "@IntBienCubierto = {10}, " +
-                            "@StrUbicacion = '{11}', " +
-                            "@IntRegistroTransporte = {12}," +
-                            "@StrBodegaDefault = '{13}'," +
-                            "@PIntCantidadProducto = {14}",
 
-                            objeto_retorno.StrProducto,                         //0 - Producto
-                            autenticacion.App_Parametros.UsuarioCodigoEmpresa,  //1 - Empresa
-                            objeto_retorno.IntTransaccion,                      //2 - Transacción
-                            objeto_retorno.IntDocumento,                        //3 - Documento
-                            isEnsamble,                                         //4 - ProductoPpal
-                            objeto_retorno.StrTercero,                          //5 - Tercero
-                            objeto_retorno.StrVinculado,                        //6 - Vinculado
-                            objeto_retorno.StrVendedor,                         //7 - Vendedor
-                            0,                                                  //8 - Impresion
-                            1,                                                  //9 - Gratis
-                            0,                                                  //10 - Bien Cubierto
-                            '0',                                                //11 - Ubicación
-                            0,                                                  //12 - Registro Transporte
-                            objeto_retorno.IntBodega,                           //13 - Bodega
-                            objeto_retorno.IntCantidad.ToString().Replace(',', '.')                           //14 - Cantidad
-                        );
+                        string query_manensamble =
+                            "SELECT IntManEnsamble" + Environment.NewLine +
+                            "FROM TblTransacciones" + Environment.NewLine +
+                            "WHERE IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine +
+                            "AND IntIdTransaccion = '" + objeto_retorno.IntTransaccion + "'";
 
-                        HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
+                        bool transaccion_maneja_ensamble = Convert.ToBoolean(HGICtrlUtilidades.Funciones.Cl_FuncionesBD.RetornaSql(query_manensamble, conexion_sql));
+
+                        if (transaccion_maneja_ensamble)
+                        {
+                            // Ejecuta SP de ensamble
+                            string sql_sp = string.Format("exec sp_AgregarSecundariosDeEnsambleADetalle " +
+                                "@StrProductoPPal = '{0}'," +
+                                "@IntEmpresa = {1}, " +
+                                "@IntTransaccion = '{2}', " +
+                                "@IntDocumento = {3}, " +
+                                "@IdEnsamble = '{4}'," +
+                                "@StrTercero = '{5}', " +
+                                "@StrVinculado = '{6}', " +
+                                "@StrVendedor = '{7}', " +
+                                "@IntImpresion = {8}, " +
+                                "@IntGratis = {9}, " +
+                                "@IntBienCubierto = {10}, " +
+                                "@StrUbicacion = '{11}', " +
+                                "@IntRegistroTransporte = {12}," +
+                                "@StrBodegaDefault = '{13}'," +
+                                "@PIntCantidadProducto = {14}",
+
+                                objeto_retorno.StrProducto,                             //0 - Producto
+                                autenticacion.App_Parametros.UsuarioCodigoEmpresa,      //1 - Empresa
+                                objeto_retorno.IntTransaccion,                          //2 - Transacción
+                                objeto_retorno.IntDocumento,                            //3 - Documento
+                                objeto_retorno.IdSeguridad,                             //4 - ProductoPpal
+                                objeto_retorno.StrTercero,                              //5 - Tercero
+                                objeto_retorno.StrVinculado,                            //6 - Vinculado
+                                objeto_retorno.StrVendedor,                             //7 - Vendedor
+                                0,                                                      //8 - Impresion
+                                1,                                                      //9 - Gratis
+                                0,                                                      //10 - Bien Cubierto
+                                '0',                                                    //11 - Ubicación
+                                0,                                                      //12 - Registro Transporte
+                                objeto_retorno.IntBodega,                               //13 - Bodega
+                                objeto_retorno.IntCantidad.ToString().Replace(',', '.')  //14 - Cantidad
+                            );
+
+                            HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql); 
+                        }
                     }
+
 
                     Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
                     Task envio = proceso_admin.ProcesosInventario(objeto.StrProducto, documento);
@@ -212,7 +226,7 @@ namespace HGICtrlAdministrativo.Movimientos
             return objeto_retorno;
         }
 
-        public TblDetalleDocumentos Convertir(TblDetalleDocumentos detalle, ref Guid isEnsamble, bool obtiene_detalle = true)
+        public TblDetalleDocumentos Convertir(TblDetalleDocumentos detalle, ref bool isEnsamble, bool obtiene_detalle = true)
         {
 
             TblDetalleDocumentos objeto = new TblDetalleDocumentos();
@@ -238,11 +252,11 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 if (producto.TblEnsamble.Count > 0)
                 {
-                    isEnsamble = producto.IdSeguridad;
+                    isEnsamble = true;
                 }
                 else
                 {
-                    isEnsamble = Guid.Empty;
+                    isEnsamble = false;
                 }
 
                 objeto.StrUnidad = producto.StrUnidad;
@@ -571,7 +585,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     objeto_bd.StrSubCCosto = codigo_subcosto;
                 }
 
-                Guid isEnsamble = Guid.Empty;
+                bool isEnsamble = false;
 
                 objeto_bd = Convertir(objeto_bd, ref isEnsamble, true);
 
@@ -712,15 +726,8 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-                    // Ejecuta SP de ensamble
-                    string strsqlIdSeguridad = "SELECT TOP 1 IdSeguridad" + Environment.NewLine +
-                           "FROM TblProductos" + Environment.NewLine +
-                           "WHERE StrIdProducto = '" + objeto.StrProducto + "'";
-
-                    var IdSeguridadProd = Convert.ToString(HGICtrlUtilidades.Funciones.Cl_FuncionesBD.RetornaSql(strsqlIdSeguridad, conexion_sql, true));
-
                     string strsqlDelete = "DELETE FROM TblDetalleDocumentos" + Environment.NewLine +
-                      "WHERE IdProductoPpal = '" + IdSeguridadProd + "'" + Environment.NewLine +
+                      "WHERE IdProductoPpal = '" + objeto.IdSeguridad + "'" + Environment.NewLine +
                       "AND IntEmpresa = " + objeto.IntEmpresa + Environment.NewLine +
                       "AND IntTransaccion = '" + objeto.IntTransaccion + "'" + Environment.NewLine +
                       "AND IntDocumento = " + objeto.IntDocumento;

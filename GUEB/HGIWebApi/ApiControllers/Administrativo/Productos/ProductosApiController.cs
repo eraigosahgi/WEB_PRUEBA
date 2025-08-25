@@ -460,6 +460,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				decimal inventario = 0;
 				decimal saldo = 0;
+				bool maneja_kardex = false;
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -473,8 +474,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				{
 					if (productos.IntKardex == 1)
 					{
-
-						Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
+						maneja_kardex = true;
+                        Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
 						Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(auth);
 
 						try
@@ -491,7 +492,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				object respuesta = new
 				{
 					inventario,
-					saldo
+					saldo,
+					maneja_kardex,
 				};
 
 

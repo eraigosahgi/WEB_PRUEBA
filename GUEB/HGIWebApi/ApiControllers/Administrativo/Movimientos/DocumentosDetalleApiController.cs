@@ -103,6 +103,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = null;
+                string mensaje = "";
                 try
                 {
                     auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
@@ -116,7 +117,24 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 //Guardamos registro
                 TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
-                _detalle.Insertar(TblDocumentosDetalle, obtiene_detalle, false);
+                try
+                {
+                    _detalle.Insertar(TblDocumentosDetalle, obtiene_detalle, false);
+                }
+                catch (Exception e)
+                {
+                    if (e.Message != null)
+                    {
+                        if (e.Message.Contains("Saldo inexistente en componentes del ensamble"))
+                        {
+                            mensaje = e.Message;
+                        }
+                        else
+                        {
+                            return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                        }
+                    }
+                }
 
                 //_detalle.ConsultarPorCodigo();
 
@@ -130,7 +148,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 }
                 var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
-                var resultado = DocumentosApiController.Convertir(documento, "", auth, habilitar_documento);
+                var resultado = DocumentosApiController.Convertir(documento, mensaje, auth, habilitar_documento);
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

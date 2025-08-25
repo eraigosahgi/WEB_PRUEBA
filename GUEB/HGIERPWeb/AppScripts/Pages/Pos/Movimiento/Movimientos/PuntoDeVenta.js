@@ -2693,8 +2693,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                     detalle.IntCantidad = data.component._parsedValue;
                                     options.value = data.component._parsedValue;
                                     Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
-                                    $rootScope.validaExistencia_PuntoVenta(detalle.StrProducto, options.row.rowIndex + 1);
+                                    //$rootScope.validaExistencia_PuntoVenta(detalle.StrProducto, options.row.rowIndex + 1);
                                 }
+                                $rootScope.validaCantidad_PuntoVenta(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntCantidad, options.row.rowIndex + 1, false)
+
                             },
                             onFocusOut: function (data) {
                                 if (options.value != data.component._parsedValue) {
@@ -2703,6 +2705,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                     options.value = data.component._parsedValue;
                                     Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
                                 }
+                                $rootScope.validaCantidad_PuntoVenta(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntCantidad, options.row.rowIndex + 1, false)
                             },
                             onFocusIn: function (data) {
                                 if (options.data.IdSeguridad == "" && $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').val() != "") {
@@ -3602,12 +3605,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                         result.brokenRules.forEach(function (v) {
                                             if (configuracion_transaccion_puntoventa.control_existencias == 2 && v.message == "Saldo Inexistente") {
                                                 permite_guardar = false;
-                                                DevExpress.ui.notify(v.message, 'error', 3000);
-                                                setTimeout(function () {
-                                                    $("#txtPuntoDeVenta_Detalle_Cantidad_cursor_" + index).focus();
-                                                }, 500);
+                                                SrvDocumentos.ValidarCantidad(txt_hgi_PuntoDeVenta_Transaccion, options.data.StrProducto, txt_hgi_PuntoDeVenta_Bodega, options.data.StrLote, options.data.StrTalla, options.data.StrColor, options.data.IntCantidad).then(function (data) {
+                                                    DevExpress.ui.notify(data.Mensaje, 'error', 3000);
+                                                    setTimeout(function () {
+                                                        $("#txtPuntoDeVenta_Detalle_Cantidad_cursor_1").focus();
+                                                        $("#txtPuntoDeVenta_Detalle_Boton_1").show();
+                                                    }, 300);
+                                                });
+
                                                 throw "Salir del forEach";
+
                                             }
+
                                             if ((configuracion_transaccion_puntoventa.control_costo == 2 && v.message == " Precio por Debajo Del costo")) {//Bloqueo
                                                 permite_guardar = false;
                                                 DevExpress.ui.notify(v.message, 'error', 3000);
@@ -3619,21 +3628,21 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                                 setTimeout(function () {
                                                     switch (v.message) {
                                                         case "Precio por debajo del costo":
-                                                            $("#txtPuntoDeVenta_Detalle_ValorUnitario_cursor_" + index).focus();
+                                                            $("#txtPuntoDeVenta_Detalle_ValorUnitario_cursor_1").focus();
                                                             break;
                                                         case " Precio por Debajo Del costo":
-                                                            $("#txtPuntoDeVenta_Detalle_ValorUnitario_cursor_" + index).focus();
+                                                            $("#txtPuntoDeVenta_Detalle_ValorUnitario_cursor_1").focus();
                                                             break;
                                                         case "Precio por debajo del Registrado al Producto":
-                                                            $("#txtPuntoDeVenta_Detalle_ValorUnitario_cursor_" + index).focus();
+                                                            $("#txtPuntoDeVenta_Detalle_ValorUnitario_cursor_1").focus();
                                                             break;
                                                         case "Saldo Inexistente":
-                                                            $("#txtPuntoDeVenta_Detalle_Cantidad_cursor_" + index).focus();
+                                                            $("#txtPuntoDeVenta_Detalle_Cantidad_cursor_1").focus();
                                                             break;
                                                         default:
                                                         // code block
                                                     }
-                                                }, 500);
+                                                }, 300);
                                                 throw "Salir del forEach";
                                             }
                                         });
@@ -3645,7 +3654,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             },
                             onContentReady: function (e) {
                                 setTimeout(function () {
-                                    $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+                                    $("#txtPuntoDeVenta_Detalle_Boton_1").hide();
                                 }, 200);
                             }
                         }).appendTo(container);
@@ -4098,7 +4107,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             .append($('<a style="visibility:' + Info + '; text-decoration: none;" title="Ver Existencias del Producto" class="dx-link dx-link-info dx-icon-info"></a>;').dxButton({
                                 onClick: function () {
 
-                                    console.log(options.data);
                                     $("#PuntoDeVenta_Modal_Existencias_Descripcion_Producto").text(options.data.StrDescripcion);
                                     $("#PuntoDeVenta_Modal_Existencias_Producto").text("");
                                     $("#PuntoDeVenta_Modal_Existencias_Lote").text("");
@@ -4306,7 +4314,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#txtPuntoDeVenta_Detalle_Descripcion_1").text("");
         $("#txtPuntoDeVenta_Detalle_Producto_Gratis_1").dxCheckBox({ value: 0 });
         $("#txtPuntoDeVenta_Detalle_Producto_Cubierto_1").dxCheckBox({ value: 0 });
-        $("#txtPuntoDeVenta_Detalle_Cantidad_1").dxNumberBox({ value: 1 });
+        $("#txtPuntoDeVenta_Detalle_Cantidad_1").dxNumberBox({ value: 1 }).dxValidator({ validationRules: [] });
         $("#txtPuntoDeVenta_Detalle_ValorUnitario_1").dxNumberBox({ value: 0 });
         $("#txtPuntoDeVenta_Detalle_ValorUnitario_Sin_1").dxNumberBox({ value: 0 });
         $("#txtPuntoDeVenta_Detalle_total_1").text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
@@ -7104,7 +7112,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //Muestra el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
             MuestraIndicadorEnTotal();
             SrvDocumentos.GuardarDetalle(detalle_enviar, bandera_obtiene_detalle, false).then(function (data) {
-
                 guardando_detalle_en_proceso_PuntoVenta = false;
                 bandera_vr_unitario_pv = false;
 
@@ -7112,6 +7119,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     if (saldo_caja > puntoDeVenta_valorTope) {
                         LoadSwalConfirm2('warning', 'Notificación', 'Esta sobrepasando el tope de la caja', 'btn btn-warning', 'Aceptar', focusProducto);
                     }
+                }
+
+                if (data.mensaje_contable != "") {
+                    DevExpress.ui.notify(data.mensaje_contable, 'warning', 3000);
                 }
 
                 ConsultarDetalleProductos_PuntoVenta(data);
@@ -8075,7 +8086,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
     }
 
-    $rootScope.ActualizarCantidadMaxima_PuntoVenta = function (index, cantidad) {
+    $rootScope.ActualizarCantidadMaxima_PuntoVenta = function (index, cantidad, mensaje, alerta) {
         if (configuracion_transaccion_puntoventa.control_existencias > 0 && configuracion_transaccion_puntoventa.det_valida_cantidad) { //Bloquea y Alerta
             if (cantidad != undefined) {
                 $('#txtPuntoDeVenta_Detalle_Cantidad_' + index).dxNumberBox().dxValidator({
@@ -8093,7 +8104,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         min: 1,
                         message: "Debe indicar la cantidad del producto"
                     },
-                    {
+                        {
+
                         type: "range",
                         max: cantidad,
                         message: "Saldo Inexistente"
@@ -8101,16 +8113,45 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     ]
                 });
 
+                if (mensaje == null || mensaje == "" || mensaje == undefined) {
+                    mensaje = "Saldo Inexistente"
+                }
+
                 if (configuracion_transaccion_puntoventa.control_existencias == 1) {//Alerta
-                    if ($("#txtPuntoDeVenta_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
-                        DevExpress.ui.notify("Cantidad Inexistente", 'warning', 3000);
+                    if ($("#txtPuntoDeVenta_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad && alerta) {
+                        DevExpress.ui.notify(mensaje, 'warning', 3000);
                     }
                 }
                 if (configuracion_transaccion_puntoventa.control_existencias == 2) {//Bloqueo
-                    if ($("#txtPuntoDeVenta_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
-                        DevExpress.ui.notify("Cantidad Inexistente", 'error', 3000);
+                    if ($("#txtPuntoDeVenta_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad && alerta) {
+
+                        $("#txtPuntoDeVenta_Detalle_Cantidad_" + index).dxNumberBox("instance").option({
+                            isValid: false,
+                            validationError: { message: mensaje }
+                        });
+
+                        DevExpress.ui.notify(mensaje, 'error', 3000);
                     }
                 }
+
+                if (configuracion_transaccion_puntoventa.control_existencias == 3) {//Bloqueo Saldo - Pedidos
+                    if ($("#txtPuntoDeVenta_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad && alerta) {
+                        DevExpress.ui.notify(mensaje, 'error', 3000);
+                    }
+                }
+            }
+        }
+    }
+
+    $rootScope.validaCantidad_PuntoVenta = function (Producto, Lote, Talla, Color, Cantidad, index, focus) {
+        if (configuracion_transaccion_puntoventa.det_valida_cantidad) {
+            if (Producto != "") {
+                imagen_de_carga = false;
+                SrvDocumentos.ValidarCantidad(txt_hgi_PuntoDeVenta_Transaccion, Producto, txt_hgi_PuntoDeVenta_Bodega, Lote, Talla, Color, Cantidad).then(function (data) {
+                    if (!focus) {
+                        $rootScope.ActualizarCantidadMaxima_PuntoVenta(index, data.Saldo, data.Mensaje, true);
+                    }
+                });
             }
         }
     }
@@ -8122,8 +8163,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 SrvProductos.ConsultarExistencia(Producto, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Bodega).then(function (data) {
                     var existencia = (data.inventario == undefined) ? '' : data.inventario;
 
-                    if (!focus) {
-                        $rootScope.ActualizarCantidadMaxima_PuntoVenta(index, data.inventario);
+                    if (!focus && data.maneja_kardex) {
+                        $rootScope.ActualizarCantidadMaxima_PuntoVenta(index, data.inventario, "", false);
                     }
                 });
 
@@ -8160,8 +8201,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 SrvProductos.ConsultarExistenciaxlotes(Producto, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Bodega, lote, talla, color).then(function (data) {
                     var existencia = (data.inventario == undefined) ? '' : data.inventario;
 
-                    if (!focus) {
-                        $rootScope.ActualizarCantidadMaxima_PuntoVenta(index, data.inventario);
+                    if (!focus && data.maneja_kardex) {
+                        $rootScope.ActualizarCantidadMaxima_PuntoVenta(index, data.inventario, "", false);
                     }
                 });
 
@@ -12091,9 +12132,9 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                             } else {
 
                                 if (configuracion_transaccion_puntoventa.control_existencias > 0 && configuracion_transaccion_puntoventa.det_valida_cantidad) {
-                                    setTimeout(function () {
+                                    //setTimeout(function () {
                                         DevExpress.ui.notify("El lote próximo a vencer no tiene existencias", 'warning', 3000);
-                                    }, 3000);
+                                //    }, 3000);
                                 } else {
                                     //DevExpress.ui.notify("El lote próximo a vencer no tiene existencias", 'warning', 3000);
                                     $("#txtPuntoDeVenta_Detalle_Lote_1").dxTextBox({ value: "0" });

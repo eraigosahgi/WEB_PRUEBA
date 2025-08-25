@@ -16,6 +16,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
     {
         public string Mensaje { get; set; }
         public decimal Saldo { get; set; }
+        public bool Kardex { get; set; }
     }
 
     public class Cl_FuncionesDocErp : BaseObject<TblEmpresas>
@@ -154,18 +155,17 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
                 if (MBytManejaEnsamble == 1)
                 {
-                    string TrEnsamble;
                     short EnsambleXBodega;
                     short TipoEnsamble;
-                    TrEnsamble = TransaccionG.IntTrEnsamble;
                     EnsambleXBodega = TransaccionG.IntEnsamblexBodega;
                     TipoEnsamble = TransaccionG.IntTipoEnsamble;
-                    ValidaExistenciasEnsamble(TrEnsamble, PProducto, TipoEnsamble, EnsambleXBodega, PBodega, Cantidad, ref Respuesta, ref PMensaje);
+                    ValidaExistenciasEnsamble(PTransaccion, MintControlExistencias, PProducto, TipoEnsamble, EnsambleXBodega, PBodega, Cantidad, ref Respuesta, ref PMensaje);
                 }
 
                 ObjValidaCantidad retorno = new ObjValidaCantidad();
                 retorno.Mensaje = PMensaje;
                 retorno.Saldo = Saldo;
+                retorno.Kardex = IntKardex == 1 ? true : false;
 
                 return retorno;
             }
@@ -175,7 +175,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
-        private bool ValidaExistenciasEnsamble(string TREnsamble, string PProducto, short PTipoEnsamble, short PEnsambleXBodega, string Pbodega, decimal PCantidad, ref int PRespuesta, ref string Pmensaje)
+        private bool ValidaExistenciasEnsamble(string PTransaccion, int MintControlExistencias, string PProducto, short PTipoEnsamble, short PEnsambleXBodega, string Pbodega, decimal PCantidad, ref int PRespuesta, ref string Pmensaje)
         {
             short Kardex;
             int ControlExistencias;
@@ -190,8 +190,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             if (PRespuesta > 0)
                 return true;
 
-            TblTransacciones TransaccionG = context.TblTransacciones.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntIdTransaccion.Equals(TREnsamble)).FirstOrDefault();
-            ControlExistencias = TransaccionG.IntControlExistencias;
+            ControlExistencias = MintControlExistencias;
 
             List<TblEnsamble> EnsambleProd = context.TblEnsamble.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.StrProductoPPal.Equals(PProducto) && t.IntTipo == PTipoEnsamble).ToList();
 
