@@ -11,171 +11,151 @@ namespace HGIDataMigraciones
 {
 	public class GestionProcedimientosA
 	{
-		/// <summary>
-		/// Procedimiento almacenado Sp_Cartera
-		/// </summary>
-		/// <param name="auth"></param>
-		public static void Sp_Cartera(ObjAutenticacion auth)
-		{
-			string Sql = "";
-			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+        /// <summary>
+        /// Procedimiento almacenado Sp_Cartera
+        /// </summary>
+        /// <param name="auth"></param>
+        public static void Sp_Cartera(ObjAutenticacion auth)
+        {
+            string Sql = "";
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
 
-			//Elimina el SP 
-			Sql = "drop PROCEDURE Sp_Cartera";
-			Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
+            //Elimina el SP 
+            Sql = "drop PROCEDURE Sp_Cartera";
+            Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
 
-			//Crear el SP
-			Sql = "CREATE PROCEDURE [dbo].[Sp_Cartera]		 " + Environment.NewLine;
-			Sql += "-- Declaracion de variables para el cursor" + Environment.NewLine;
+            //Crear el SP
+            Sql = @"CREATE PROCEDURE [dbo].[Sp_Cartera]
+                    -- Declaracion de variables para el cursor
+                    @periodo varchar(100) = NULL,
+                    @ano varchar(100) = NULL,
+                    @codigo_empresa varchar(100) = NULL,
+                    @codigo_tercero varchar(100) = NULL,
+                    @codigo_local varchar(100) = NULL,
+                    @tipo_cartera varchar(100) = NULL,
+                    @codigo_grupo varchar(100) = NULL,
+                    @codigo_clase varchar(100) = NULL,
+                    @cuenta_por_cobrar varchar = '*',
+                    @cuenta_por_pagar varchar = '*',
+                    @modo_cartera smallint = NULL,
+                    @codigo_documento int = -1,
+                    @codigo_transaccion varchar(100) = NULL,
+                    @codigo_Vendedor varchar(100) = NULL,
+                    @sql  varchar(max) = NULL,
+                    @condicion varchar(Max) = NULL
 
-			Sql += "@periodo varchar(100) = NULL," + Environment.NewLine;
-			Sql += "@ano varchar(100) = NULL," + Environment.NewLine;
-			Sql += "@codigo_empresa varchar(100) = NULL," + Environment.NewLine;
-			Sql += "@codigo_tercero varchar(100) = NULL," + Environment.NewLine;
-			Sql += "@codigo_local varchar(100) = NULL,	" + Environment.NewLine;
-			Sql += "@tipo_cartera varchar(100) = NULL," + Environment.NewLine;
-			Sql += "@codigo_grupo varchar(100) = NULL," + Environment.NewLine;
-			Sql += "@codigo_clase varchar(100) = NULL," + Environment.NewLine;
-			Sql += "@cuenta_por_cobrar varchar = '*'," + Environment.NewLine;
-			Sql += "@cuenta_por_pagar varchar = '*' ," + Environment.NewLine;
-			Sql += "@modo_cartera smallint = NULL," + Environment.NewLine;
-			Sql += " @codigo_documento int = -1," + Environment.NewLine;
-			Sql += " @codigo_transaccion varchar(100)  = NULL," + Environment.NewLine;
-			Sql += "@codigo_Vendedor varchar(100) = NULL," + Environment.NewLine;
-			Sql += "@sql  varchar(max)= NULL," + Environment.NewLine;
-			Sql += "@condicion varchar(Max) = NULL " + Environment.NewLine;
+                    AS
+                    BEGIN
+                    Set NOCOUNT On;
 
-			Sql += "As" + Environment.NewLine;
-			Sql += "BEGIN" + Environment.NewLine;
+                     IF @periodo IS NOT NULL AND @periodo <> '*'
+                    BEGIN
+                        SET @condicion = ISNULL(@condicion, '') + ' AND QryCartera.IntPeriodo = ' + CONVERT(varchar(10), CONVERT(int, @periodo));
+                    END
 
-			Sql += "Set NOCOUNT On;" + Environment.NewLine;
+                    IF @ano IS NOT NULL AND @ano <> '*'
+                    BEGIN
+                        SET @condicion = ISNULL(@condicion, '') + ' AND QryCartera.IntAno = ' + CONVERT(varchar(10), CONVERT(int, @ano));
+                    END
 
-			Sql += "IF @periodo <> '*'  " + Environment.NewLine;
-			Sql += "BEGIN " + Environment.NewLine;
-			Sql += "SET	@periodo  = CONVERT(int, @periodo) " + Environment.NewLine;
-			Sql += "SET @condicion  = ' AND QryCartera.IntPeriodo = '+ @periodo " + Environment.NewLine;
-			Sql += "END " + Environment.NewLine;
+                    IF @codigo_empresa = '*'
+                        SET @codigo_empresa = NULL
+                    ELSE
+                        SET @codigo_empresa = CONVERT(smallint, @codigo_empresa)
 
-			Sql += "IF @ano <> '*' " + Environment.NewLine;
-			Sql += "BEGIN " + Environment.NewLine;
-			Sql += "SET	@ano  = CONVERT(int, @ano) " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion + ' AND QryCartera.IntAno = '+ @ano " + Environment.NewLine;
-			Sql += "END " + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    IF @codigo_tercero <> '*'
+                        SET @condicion = @condicion + ' AND TblDocumentos.StrTercero In (' + @codigo_tercero + ')'
 
-			Sql += "IF @codigo_empresa = '*'" + Environment.NewLine;
-			Sql += "SET @codigo_empresa  = NULL" + Environment.NewLine;
-			Sql += "ELSE" + Environment.NewLine;
-			Sql += "SET	@codigo_empresa  = CONVERT(smallint, @codigo_empresa) " + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    IF @codigo_local <> '*'
+                        SET @condicion = @condicion + ' AND TblDocumentos.StrLocal = ' + @codigo_local
 
-			Sql += " IF @codigo_tercero <> '*' " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion +  ' AND TblDocumentos.StrTercero In ('+ @codigo_tercero +')' " + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    IF @tipo_cartera <> '*'
+                        SET @condicion = @condicion + ' AND QryCartera.StrTipoCartera = ' + @tipo_cartera
 
-			Sql += "IF @codigo_local <> '*' " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion + ' AND TblDocumentos.StrLocal = '+ @codigo_local" + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    IF @codigo_grupo <> '*'
+                        SET @condicion = @condicion + ' AND QryCartera.StrGrupo = ' + @codigo_grupo
 
-			Sql += "IF @tipo_cartera <> '*' " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion + ' AND QryCartera.StrTipoCartera = '+ @tipo_cartera " + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    IF @cuenta_por_cobrar <> '*'
+                    BEGIN
+                        SET @cuenta_por_cobrar = CONVERT(smallint, @cuenta_por_cobrar)
+                        SET @condicion = @condicion + ' AND TblTransacciones.IntCxC = ' + @cuenta_por_cobrar
+                    END
 
-			Sql += " IF @codigo_grupo <> '*' " + Environment.NewLine;
-			Sql += " SET @condicion  = @condicion +   ' AND QryCartera.StrGrupo = '+ @codigo_grupo " + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    IF @cuenta_por_pagar <> '*'
+                    BEGIN
+                        SET @cuenta_por_pagar = CONVERT(smallint, @cuenta_por_pagar)
+                        SET @condicion = @condicion + ' AND TblTransacciones.IntCxP = ' + @cuenta_por_pagar
+                    END
 
-			Sql += "IF @cuenta_por_cobrar <> '*' " + Environment.NewLine;
-			Sql += "BEGIN " + Environment.NewLine;
-			Sql += "SET	@cuenta_por_cobrar  = CONVERT(smallint, @cuenta_por_cobrar) " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion +  ' AND TblTransacciones.IntCxC = '+ @cuenta_por_cobrar  " + Environment.NewLine;
-			Sql += "END " + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    IF @codigo_clase <> '*'
+                        SET @condicion = @condicion + ' AND TblDocumentos.StrClase = ' + @codigo_clase
 
-			Sql += "IF @cuenta_por_pagar <> '*'  " + Environment.NewLine;
-			Sql += "BEGIN " + Environment.NewLine;
-			Sql += "SET	@cuenta_por_pagar  = CONVERT(smallint, @cuenta_por_pagar) " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion + ' AND TblTransacciones.IntCxP = '+ @cuenta_por_pagar " + Environment.NewLine;
-			Sql += "END " + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    IF @codigo_documento <> -1
+                        SET @condicion = @condicion + ' AND QryCartera.IntDocumento = ' + CONVERT(varchar, @codigo_documento)
 
-			Sql += "IF @codigo_clase <> '*' " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion + ' AND TblDocumentos.StrClase = ' +@codigo_clase" + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    IF @codigo_transaccion <> '*'
+                        SET @condicion = @condicion + ' AND QryCartera.IntTransaccion = ' + '''' + @codigo_transaccion + ''''
 
-			Sql += " IF @codigo_documento <> -1 " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion + ' AND QryCartera.IntDocumento = '+ CONVERT(varchar, @codigo_documento)" + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    If @codigo_vendedor <> '*'
+                        SET @condicion = @condicion + ' AND TblVendedores.StrIdVendedor in (' + @codigo_vendedor + ')'
 
-			Sql += "IF @codigo_transaccion <> '*' " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion + ' AND QryCartera.IntTransaccion = '+''''+@codigo_transaccion+''''" + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    If @codigo_vendedor <> '*'
+                        SET @condicion = @condicion + ' AND TblVendedores.StrIdVendedor in (' + @codigo_vendedor + ')'
 
+                    IF @modo_cartera = 0 OR @modo_cartera IS NULL
+                      SET @sql = 'INSERT INTO TmpSp_Cartera  SELECT  QryCartera.IntEmpresa, QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.IntTransaccion, QryCartera.IntDocumento,  TblDocumentos.StrTercero, QryCartera.IntCuota, QryCartera.DatVencimiento,
+                            QryCartera.DatFecha, QryCartera.IntEdadDoc, QryCartera.IntEdadDocDoc,QryCartera.StrGrupo, 
+                            QryCartera.IntSaldoI, QryCartera.IntSaldoF, QryCartera.StrTipoCartera, TblDocumentos.IntDocRef, TblDocumentos.StrClase, 
+                            QryCartera.IntVrDocumento, QryCartera.IntIngresos, QryCartera.IntPagos, TblDocumentos.StrLocal, TblLocales.StrDescripcion as StrDescripcionLocal, 
+                            QryCartera.IntIntereses, TblVendedores.StrIdVendedor
+                       FROM QryCartera
+                       INNER JOIN TblTransacciones On QryCartera.IntEmpresa = TblTransacciones.IntEmpresa And QryCartera.IntTransaccion = TblTransacciones.IntIdTransaccion
+                       INNER JOIN TblDocumentos On QryCartera.IntEmpresa = TblDocumentos.IntEmpresa And QryCartera.IntTransaccion = TblDocumentos.IntTransaccion And QryCartera.IntDocumento = TblDocumentos.IntDocumento
+                       INNER JOIN TblVendedores On TblDocumentos.StrDVendedor = TblVendedores.StrIdVendedor
+                       INNER JOIN TblTerceros On TblDocumentos.StrTercero = TblTerceros.StrIdTercero
+                       INNER JOIN TblLocales On TblDocumentos.StrLocal = TblLocales.StrIdLocal
+                       WHERE(QryCartera.IntEmpresa = ' + @codigo_empresa + ' OR ' + @codigo_empresa +' IS NULL)'
+                       + @condicion +
+                       'AND (QryCartera.IntSaldoF Is NOT NULL)
+                         AND(QryCartera.IntSaldoF <> 0)
+                       ORDER BY QryCartera.DatVencimiento'
 
-			Sql += "If @codigo_vendedor <> '*' " + Environment.NewLine;
-			Sql += "SET @condicion  = @condicion + ' AND TblVendedores.StrIdVendedor in ('+@codigo_vendedor +')' " + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
+                    Else If @modo_cartera = 1
+                        SET @sql = 'INSERT INTO TmpSp_Cartera SELECT QryCartera.IntEmpresa, QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.IntTransaccion,QryCartera.IntDocumento, TblDocumentos.StrTercero, ''0'' AS IntCuota,  QryCartera.DatVencimiento,
+                           QryCartera.DatFecha, max(QryCartera.IntEdadDoc) as IntEdadDoc , max(QryCartera.IntEdadDocDoc) as IntEdadDocDoc, ''0'' AS StrGrupo,
+                           SUM(QryCartera.IntSaldoI)AS IntSaldoI, SUM(QryCartera.IntSaldoF) AS IntSaldoF, ''0'' AS StrTipoCartera, ''0'' AS IntDocRef, ''0'' AS StrClase,
+                           SUM(QryCartera.IntVrDocumento) AS IntVrDocumento, SUM(QryCartera.IntIngresos) AS IntIngresos, sum(QryCartera.IntPagos) as IntPagos, TblDocumentos.StrLocal, TblLocales.StrDescripcion AS StrDescripcionLocal,
+                           SUM(QryCartera.IntIntereses) AS IntIntereses, TblVendedores.StrIdVendedor
+                       FROM QryCartera
+                       INNER JOIN TblTransacciones ON QryCartera.IntEmpresa = TblTransacciones.IntEmpresa AND QryCartera.IntTransaccion = TblTransacciones.IntIdTransaccion
+                       INNER JOIN TblDocumentos ON QryCartera.IntEmpresa = TblDocumentos.IntEmpresa AND QryCartera.IntTransaccion = TblDocumentos.IntTransaccion AND QryCartera.IntDocumento = TblDocumentos.IntDocumento
+                       INNER JOIN TblVendedores ON TblDocumentos.StrDVendedor = TblVendedores.StrIdVendedor
+                       INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero
+                       INNER JOIN TblLocales ON TblDocumentos.StrLocal = TblLocales.StrIdLocal
+                       WHERE(QryCartera.IntEmpresa = ' + @codigo_empresa + ' OR ' + @codigo_empresa + ' IS NULL)'
+                          + @condicion +
+                          'AND (QryCartera.IntSaldoF IS NOT NULL)
+                           AND(QryCartera.IntSaldoF <> 0)
 
-			Sql += "IF @modo_cartera = 0 or @modo_cartera is null" + Environment.NewLine;
+                       GROUP BY QryCartera.IntEmpresa, TblDocumentos.StrTercero, QryCartera.IntDocumento, QryCartera.IntTransaccion,
+                          QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.DatVencimiento,
+                          QryCartera.DatFecha,
+                          TblDocumentos.StrLocal, TblLocales.StrDescripcion, TblVendedores.StrIdVendedor
+                        ORDER BY QryCartera.DatVencimiento'
 
-			Sql += " set @sql= 'INSERT INTO TmpSp_Cartera  SELECT  QryCartera.IntEmpresa, QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.IntTransaccion, QryCartera.IntDocumento,  TblDocumentos.StrTercero, QryCartera.IntCuota, QryCartera.DatVencimiento," + Environment.NewLine;
-			Sql += "        QryCartera.DatFecha, QryCartera.IntEdadDoc, QryCartera.IntEdadDocDoc,QryCartera.StrGrupo, " + Environment.NewLine;
-			Sql += "       QryCartera.IntSaldoI, QryCartera.IntSaldoF, QryCartera.StrTipoCartera, TblDocumentos.IntDocRef, TblDocumentos.StrClase, " + Environment.NewLine;
-			Sql += "       QryCartera.IntVrDocumento, QryCartera.IntIngresos, QryCartera.IntPagos, TblDocumentos.StrLocal, TblLocales.StrDescripcion as StrDescripcionLocal, " + Environment.NewLine;
-			Sql += "        QryCartera.IntIntereses, TblVendedores.StrIdVendedor " + Environment.NewLine;
-			Sql += "   FROM QryCartera " + Environment.NewLine + Environment.NewLine;
+                    DELETE FROM TmpSp_Cartera
+                    EXEC(@sql)
+                    SELECT * FROM TmpSp_Cartera
+                    END";
 
-			Sql += "   INNER JOIN TblTransacciones On QryCartera.IntEmpresa = TblTransacciones.IntEmpresa And QryCartera.IntTransaccion = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
-			Sql += "   INNER JOIN TblDocumentos On QryCartera.IntEmpresa = TblDocumentos.IntEmpresa And QryCartera.IntTransaccion = TblDocumentos.IntTransaccion And QryCartera.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
-			Sql += "   INNER JOIN TblVendedores On TblDocumentos.StrDVendedor = TblVendedores.StrIdVendedor" + Environment.NewLine;
-			Sql += "   INNER JOIN TblTerceros On TblDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
-			Sql += "   INNER JOIN TblLocales On TblDocumentos.StrLocal = TblLocales.StrIdLocal" + Environment.NewLine + Environment.NewLine;
+            Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
+        }
 
-			Sql += "  WHERE (QryCartera.IntEmpresa = '+ @codigo_empresa +' OR '+ @codigo_empresa +' IS NULL)'" + Environment.NewLine;
-			Sql += "    +@condicion +" + Environment.NewLine;
-			Sql += "    'And (QryCartera.IntSaldoF Is Not NULL)" + Environment.NewLine;
-			Sql += "    And (QryCartera.IntSaldoF <> 0)" + Environment.NewLine;
-			Sql += "  ORDER BY QryCartera.DatVencimiento'" + Environment.NewLine;
-			Sql += " " + Environment.NewLine;
-
-			Sql += "Else If @modo_cartera = 1" + Environment.NewLine;
-			Sql += "    set @sql= 'INSERT INTO TmpSp_Cartera SELECT QryCartera.IntEmpresa, QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.IntTransaccion,QryCartera.IntDocumento, TblDocumentos.StrTercero, ''0'' AS IntCuota,  QryCartera.DatVencimiento," + Environment.NewLine;
-			Sql += "       QryCartera.DatFecha, max(QryCartera.IntEdadDoc) as IntEdadDoc , max(QryCartera.IntEdadDocDoc) as IntEdadDocDoc, ''0'' AS StrGrupo," + Environment.NewLine;
-			Sql += "       SUM(QryCartera.IntSaldoI) AS IntSaldoI, SUM(QryCartera.IntSaldoF) AS IntSaldoF, ''0'' AS StrTipoCartera,  ''0'' AS IntDocRef, ''0'' AS StrClase, " + Environment.NewLine;
-			Sql += "       SUM(QryCartera.IntVrDocumento) AS IntVrDocumento,  SUM(QryCartera.IntIngresos) AS IntIngresos, sum (QryCartera.IntPagos) as IntPagos , TblDocumentos.StrLocal, TblLocales.StrDescripcion AS StrDescripcionLocal, " + Environment.NewLine;
-			Sql += "       SUM(QryCartera.IntIntereses) AS IntIntereses,TblVendedores.StrIdVendedor " + Environment.NewLine;
-			Sql += "   FROM QryCartera " + Environment.NewLine;
-			Sql += "   INNER JOIN TblTransacciones ON QryCartera.IntEmpresa = TblTransacciones.IntEmpresa AND QryCartera.IntTransaccion = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
-			Sql += "   INNER JOIN TblDocumentos ON QryCartera.IntEmpresa = TblDocumentos.IntEmpresa AND QryCartera.IntTransaccion = TblDocumentos.IntTransaccion AND QryCartera.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
-			Sql += "   INNER JOIN TblVendedores ON TblDocumentos.StrDVendedor = TblVendedores.StrIdVendedor" + Environment.NewLine;
-			Sql += "   INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
-			Sql += "   INNER JOIN TblLocales ON TblDocumentos.StrLocal = TblLocales.StrIdLocal" + Environment.NewLine + Environment.NewLine;
-
-			Sql += "  WHERE (QryCartera.IntEmpresa = '+ @codigo_empresa +' OR '+ @codigo_empresa +' IS NULL)'" + Environment.NewLine;
-			Sql += "      +@condicion + " + Environment.NewLine;
-			Sql += "      'AND (QryCartera.IntSaldoF IS NOT NULL)" + Environment.NewLine;
-			Sql += "      AND (QryCartera.IntSaldoF <> 0)" + Environment.NewLine + Environment.NewLine;
-
-			Sql += "  GROUP BY QryCartera.IntEmpresa, TblDocumentos.StrTercero, QryCartera.IntDocumento, QryCartera.IntTransaccion," + Environment.NewLine;
-			Sql += "      QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.DatVencimiento," + Environment.NewLine;
-			Sql += "     QryCartera.DatFecha, " + Environment.NewLine;
-			Sql += "     TblDocumentos.StrLocal, TblLocales.StrDescripcion, TblVendedores.StrIdVendedor" + Environment.NewLine + Environment.NewLine;
-
-			Sql += "  ORDER BY QryCartera.DatVencimiento'" + Environment.NewLine;
-
-			Sql += "DELETE FROM TmpSp_Cartera" + Environment.NewLine;
-			Sql += "exec(@sql)" + Environment.NewLine;
-			Sql += "Select * From TmpSp_Cartera " + Environment.NewLine;
-			Sql += "End" + Environment.NewLine;
-
-			Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
-		}
-
-		/// <summary>
-		/// Procedimiento almacenado Sp_Inventario
-		/// </summary>
-		/// <param name="aut"></param>
-		public static void Sp_Inventario(ObjAutenticacion auth)
+        /// <summary>
+        /// Procedimiento almacenado Sp_Inventario
+        /// </summary>
+        /// <param name="aut"></param>
+        public static void Sp_Inventario(ObjAutenticacion auth)
 		{
 			string Sql = "";
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
@@ -542,7 +522,8 @@ namespace HGIDataMigraciones
 				@NuevoIntDocumento INT,
 				@IdSeguridad UNIQUEIDENTIFIER,
 				@DocumentoElectronico bit,
-				@TransaccionPago NVARCHAR(50)
+				@TransaccionPago NVARCHAR(50),
+				@TransaccionAux NVARCHAR(50)
 			AS
 			BEGIN
 				SET NOCOUNT ON;
@@ -556,6 +537,9 @@ namespace HGIDataMigraciones
 				ALTER TABLE dbo.TblForPagos       DISABLE TRIGGER ALL; 
 				ALTER TABLE dbo.TblDocPagos       DISABLE TRIGGER ALL; 
 
+					---------------------------------------
+					-- Se actualiza el documento principal
+					---------------------------------------
 					----------------------------
 					-- Copia de cabecera limpia
 					----------------------------
@@ -605,7 +589,55 @@ namespace HGIDataMigraciones
 					FROM TblDocumentos
 					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 					
-		
+					----------------------------------------
+					-- Se actualiza el documento auxiliar
+					----------------------------------------
+					INSERT INTO TblDocumentos (
+						IdSeguridad, IntEmpresa, IntTransaccion, IntDocumento, IntAno, IntPeriodo,
+						IntAnoCartera, IntPeriodoCartera, DatFecha, DatVencimiento, StrTercero, IntVinculado,
+						StrTerceroAux, StrOportunidad, StrDVendedor, StrTransportador, IntBodegaDes,
+						IntBodega, StrClase, StrMoneda, StrSucursal, StrCCosto, StrSubCCosto,
+						StrProductoP, StrLoteP, IntCantidadP, IntBaseP, StrTipoEvento, IntTranAux,
+						IntDocRef, StrLocal, StrReferencia, StrReferencia1, StrReferencia2, StrReferencia3,
+						StrConceptoDocAdicional, StrPlazo, StrFormaDePagoDian, IntTipoDoc, IntValor,
+						IntSubtotal, IntDDescuento, IntIva, IntVrImpuesto1, IntFletes, IntIntereses,
+						intPorIntereses, IntOtrosCobros, IntTotal, IntRetFte, IntRetCree, IntRetIva,
+						IntRetIca, IntNeto, IntCostoAgregado, IntPago, IntCambio, StrObservaciones,
+						StrCampo1, IntPasoCupo, IntControl, IntEstado, IntExportado, IntGestion,
+						IntTotalesManual, Impresiones, IntActivacion, IntPedido, IntPorDescuento,
+						IntPorDescuentoFin, IntValDescuentoFin, DatFeclDescuentoFin, IntInteres,
+						IntRegistros, IntCartera, IntCuotas, IntIntervaloCuotas, IntConceptoNotasDian,
+						IntTipoPuntos, IntPuntos, DatVencimientoPuntos, IntSaldoPuntos, IntPuntosPVenc,
+						IntCaja, IntTurno, IntTCantidad, IntValor1, IntValor2, IntValor3, IntValor4,
+						DatFecha1, DatFecha2, DatFecha3, DatFecha4, IntValorPar1, IntValorPar2, IntValorPar3,
+						IntValorPar4, DatFechaGra, StrUsuarioGra, StrParametroDoc, StrFacturaECufe,
+						StrTipoCartera, IntCosto1, IntBienCubierto, IdSeguridadEnvio, IntSincronizado,
+						StrMsjSincronizado, IntDependenciaAux, StrTranCostos, StrDocCostos
+					)
+					SELECT
+						NEWID(), IntEmpresa, IntTransaccion, @NuevoIntDocumento, IntAno, IntPeriodo,
+						IntAnoCartera, IntPeriodoCartera, DatFecha, DatVencimiento, StrTercero, IntVinculado,
+						StrTerceroAux, StrOportunidad, StrDVendedor, StrTransportador, IntBodegaDes,
+						IntBodega, StrClase, StrMoneda, StrSucursal, StrCCosto, StrSubCCosto,
+						StrProductoP, StrLoteP, IntCantidadP, IntBaseP, StrTipoEvento, IntTranAux,
+						IntDocRef, StrLocal, StrReferencia, StrReferencia1, StrReferencia2, StrReferencia3,
+						StrConceptoDocAdicional, StrPlazo, StrFormaDePagoDian, IntTipoDoc, IntValor,
+						IntSubtotal, IntDDescuento, IntIva, IntVrImpuesto1, IntFletes, IntIntereses,
+						intPorIntereses, IntOtrosCobros, IntTotal, IntRetFte, IntRetCree, IntRetIva,
+						IntRetIca, IntNeto, IntCostoAgregado, IntPago, IntCambio, StrObservaciones,
+						StrCampo1, IntPasoCupo, IntControl, IntEstado, IntExportado, IntGestion,
+						IntTotalesManual, Impresiones, IntActivacion, IntPedido, IntPorDescuento,
+						IntPorDescuentoFin, IntValDescuentoFin, DatFeclDescuentoFin, IntInteres,
+						IntRegistros, IntCartera, IntCuotas, IntIntervaloCuotas, IntConceptoNotasDian,
+						IntTipoPuntos, IntPuntos, DatVencimientoPuntos, IntSaldoPuntos, IntPuntosPVenc,
+						IntCaja, IntTurno, IntTCantidad, IntValor1, IntValor2, IntValor3, IntValor4,
+						DatFecha1, DatFecha2, DatFecha3, DatFecha4, IntValorPar1, IntValorPar2, IntValorPar3,
+						IntValorPar4, DatFechaGra, StrUsuarioGra, StrParametroDoc, StrFacturaECufe,
+						StrTipoCartera, IntCosto1, IntBienCubierto, IdSeguridadEnvio, IntSincronizado,
+						StrMsjSincronizado, IntDependenciaAux, StrTranCostos, StrDocCostos
+					FROM TblDocumentos
+					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccionaux AND IntDocumento = @IntDocumentoTemporal AND @TransaccionAux <> '0';
+
 					--------------------------
 					-- Copia de Detalles
 					--------------------------
@@ -631,7 +663,7 @@ namespace HGIDataMigraciones
 						IntGratis, IntVlrBaseImpto, IntBienCubierto, StrUbicacion, StrActivoFijo,
 						IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso
 					FROM TblDetalleDocumentos
-					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
+					WHERE IntEmpresa = @Empresa AND (IntTransaccion = @Transaccion or IntTransaccion = @TransaccionAux) AND IntDocumento = @IntDocumentoTemporal;
 
 					------------------------------------------
 					--- Cuotas Documento
@@ -644,11 +676,11 @@ namespace HGIDataMigraciones
 						IntEmpresa, IntTransaccion, @NuevoIntDocumento, IntCuota, DatVencimiento,
 						IntPorcentaje, IntValor, IntInteres, IntCapital, NEWID()
 					FROM TblDocumentosCuotas
-					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal
+					WHERE IntEmpresa = @Empresa AND (IntTransaccion = @Transaccion or IntTransaccion = @TransaccionAux) AND IntDocumento = @IntDocumentoTemporal
 
-					--------------------------
-					-- Copia de Pagos
-					--------------------------
+					------------------------------------------
+					-- Copia de Pagos [Pago punto de venta]
+					------------------------------------------
 					INSERT INTO TblDocumentosPago (
 						IdSeguridad, IntEmpresa, IntTransaccion, IntDocumento, IntForPago, StrDocref,
 						IdRegistro, StrBanco, StrTransref, IntDenominacion, IntCant, IntPuntos,
@@ -661,9 +693,9 @@ namespace HGIDataMigraciones
 					FROM TblDocumentosPago
 					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
-					--------------------------
-					-- Copia de DocPagos
-					--------------------------
+					-----------------------------------------------------------
+					-- Copia de DocPagos [Encabezado Documentos de pago]
+					------------------------------------------------------------
 					INSERT INTO dbo.TblDocPagos(
 						IdSeguridad,IntEmpresa, IntTipoRecibo
 						,IntRecibo ,DatFecha ,StrTercero ,IntVinculado ,StrVendedor
@@ -673,7 +705,7 @@ namespace HGIDataMigraciones
 						,IntCaja ,Impresiones ,IntActivacion ,StrParametroDoc 
 						,IntGestion)
 					SELECT 
-						NEWID(),IntEmpresa, @TransaccionPago
+						NEWID(),IntEmpresa, IntTipoRecibo
 						,@NuevoIntDocumento ,DatFecha ,StrTercero ,IntVinculado ,StrVendedor
 						,StrMoneda ,IntRecibido ,StrObservaciones ,IntEstado ,IntAno
 						,IntPeriodo ,DatFechaPago ,IntPosFechado ,StrBeneficiario ,IntPago
@@ -681,35 +713,44 @@ namespace HGIDataMigraciones
 						,IntCaja ,Impresiones ,IntActivacion ,StrParametroDoc 
 						,IntGestion
 					FROM TblDocPagos
-					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
+					WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
+					
+					-----------------------------------------------
+					--Detalle Pago [Detalles Documentos de pago]
+					-----------------------------------------------
+					INSERT INTO dbo.TblDetallePagos(
+						IdSeguridad, IntEmpresa, IntTipoRecibo
+						,IntRecibo, IntRegistro, IntTransaccion, IntDocumento
+						,IntCuota, StrConcepto, StrGrupo, StrTipoCartera
+						,IntPago, IntGrupo, IntDocRef, StrTercero
+						,StrTercero2, IntNaturaleza, StrCuentaNIIF
+						,StrCuentaPCGA, IntBase, IntBase2, StrSucursal
+						,StrCCosto, StrSubCCosto, StrDetalle
+					)
+					SELECT 
+						NEWID(), IntEmpresa, IntTipoRecibo
+						,@NuevoIntDocumento, IntRegistro, IntTransaccion, IntDocumento
+						,IntCuota, StrConcepto, StrGrupo, StrTipoCartera
+						,IntPago, IntGrupo, IntDocRef, StrTercero
+						,StrTercero2, IntNaturaleza, StrCuentaNIIF
+						,StrCuentaPCGA, IntBase, IntBase2, StrSucursal
+						,StrCCosto, StrSubCCosto, StrDetalle
+					FROM dbo.TblDetallePagos
+					  WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
 
-
-					--Detalle Pago
-					INSERT INTO [dbo].[TblDetallePagos]    ( [IdSeguridad],      [IntEmpresa]           ,[IntTipoRecibo]           ,[IntRecibo]           ,[IntRegistro]           ,[IntTransaccion]
-						   ,[IntDocumento]           ,[IntCuota]           ,[StrConcepto]           ,[StrGrupo]           ,[StrTipoCartera]           ,[IntPago]           ,[IntGrupo]           ,[IntDocRef]
-						   ,[StrTercero]           ,[StrTercero2]           ,[IntNaturaleza]           ,[StrCuentaNIIF]           ,[StrCuentaPCGA]           ,[IntBase]           ,[IntBase2]           ,[StrSucursal]
-						   ,[StrCCosto]           ,[StrSubCCosto]           ,[StrDetalle]           )
-					 SELECT 
-						NEWID(), [IntEmpresa]      ,@TransaccionPago      ,@NuevoIntDocumento      ,[IntRegistro]      ,IntTransaccion,      
-					       IntDocumento ,[IntCuota]      ,[StrConcepto]      ,[StrGrupo]      ,[StrTipoCartera]      ,[IntPago]      ,[IntGrupo]      ,[IntDocRef]
-						  ,[StrTercero]      ,[StrTercero2]      ,[IntNaturaleza]     ,[StrCuentaNIIF]      ,[StrCuentaPCGA]      ,[IntBase]      ,[IntBase2]      ,[StrSucursal]
-						  ,[StrCCosto]      ,[StrSubCCosto]      ,[StrDetalle]      
-					  FROM [dbo].[TblDetallePagos]
-					  WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
-
-					 --------------------------
-					-- Copia de DocPagos
-					--------------------------
+					--------------------------------------------------------------
+					-- Copia de DocPagos [Movimiento del banco Documentos de pago]
+					---------------------------------------------------------------
 					INSERT INTO dbo.TblForPagos
 						(IdSeguridad ,IntEmpresa ,IntTipoRecibo ,IntRecibo ,IntRegistro
 						,IntForPago ,StrBanco ,StrDocumento ,IntValor ,IntSaldo
 						,IntConciliado ,IntNaturaleza ,StrCaja ,IntTurno)
 					 SELECT 		
-						NEWID() ,IntEmpresa ,@TransaccionPago ,@NuevoIntDocumento ,IntRegistro
+						NEWID() ,IntEmpresa ,IntTipoRecibo ,@NuevoIntDocumento ,IntRegistro
 						,IntForPago ,StrBanco ,StrDocumento ,IntValor ,IntSaldo
 						,IntConciliado ,IntNaturaleza ,StrCaja ,IntTurno 
 					 FROM TblForPagos
-					 WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
+					 WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
 					  --------------------------
 					-- Documento Electronico
 					--------------------------
@@ -752,13 +793,13 @@ namespace HGIDataMigraciones
 					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
 
 					DELETE TblDocumentos        
-					WHERE IntEmpresa = @Empresa AND IntTransaccion = @Transaccion AND IntDocumento = @IntDocumentoTemporal;
+					WHERE IntEmpresa = @Empresa AND (IntTransaccion = @Transaccion or IntTransaccion = @TransaccionAux ) AND IntDocumento = @IntDocumentoTemporal;
 
 					DELETE TblDocPagos        
-					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
+					WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
 
 					DELETE TblForPagos        
-					WHERE IntEmpresa = @Empresa AND IntTipoRecibo = @TransaccionPago AND IntRecibo = @IntDocumentoTemporal;
+					WHERE IntEmpresa = @Empresa AND (IntTipoRecibo = @TransaccionPago or IntTipoRecibo = @Transaccion) AND IntRecibo = @IntDocumentoTemporal;
 
 				END TRY
 				BEGIN CATCH
@@ -770,5 +811,458 @@ namespace HGIDataMigraciones
 			Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
 		}
 
-	}
+        /// <summary>
+		/// Procedimiento almacenado sp_AgregarSecundariosDeEnsambleADetalle (POS WEB)
+		/// </summary>
+		/// <param name="auth"></param>
+        public static void sp_AgregarSecundariosDeEnsambleADetalle(ObjAutenticacion auth)
+        {
+            string Sql = "";
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+            //Elimina el SP 
+            Sql = @"IF OBJECT_ID('dbo.sp_AgregarSecundariosDeEnsambleADetalle', 'P') IS NOT NULL
+				BEGIN
+					DROP PROCEDURE dbo.sp_AgregarSecundariosDeEnsambleADetalle;
+				END";
+
+            Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
+
+            //Crear el SP
+            Sql = @"CREATE PROCEDURE [dbo].[sp_AgregarSecundariosDeEnsambleADetalle]
+                (
+                    @IntEmpresa           SMALLINT,
+                    @IntTransaccion       VARCHAR(50),
+                    @IntDocumento         INT,
+                    @IdEnsamble           UNIQUEIDENTIFIER,           -- Id del ensamble (para IdProductoPpal)
+                    @StrProductoPPal      VARCHAR(50),
+
+                    @PXFactor             BIT = 0,
+                    @PIntBaseProd         NUMERIC(17,5) = 0,
+                    @PIntCantidadProducto NUMERIC(17,8) = 1,
+                    @PTipoEnsamble        INT = 0,
+                    @StrBodegaDefault     VARCHAR(50) = '0',
+
+                    @StrLote              VARCHAR(50) = '0',
+                    @StrTalla             VARCHAR(50) = '0',
+                    @StrColor             VARCHAR(50) = '0',
+                    @StrSucursal          VARCHAR(50)= '0',
+                    @StrCCosto            VARCHAR(50)= '0',
+                    @StrSubCCosto         VARCHAR(50)= '0',
+                    @StrTercero           VARCHAR(50),
+                    @StrVinculado         VARCHAR(50),
+                    @StrVendedor          VARCHAR(50),
+                    @StrUbicacion         VARCHAR(50) = '',
+
+                    @IntImpresion         SMALLINT = 0,
+                    @IntGratis            BIT = 1,
+                    @IntBienCubierto      SMALLINT = 0,
+                    @IntRegistroTransporte BIT = 0,
+
+                    @IntAno               INT = NULL,
+                    @IntPeriodo           INT = NULL,
+
+                    @SaldoXLote           BIT = 1,
+                    @SaldoXTalla          BIT = 1,
+                    @SaldoXColor          BIT = 1,
+                    @SaldoXUbicacion      BIT = 0,
+                    @PXBodega             BIT = 1,
+                    @BodegasVisibles      BIT = 0,
+
+                    @IncluirIntermedios   BIT = 0       -- 0: solo hojas; 1: hojas + intermedios
+                )
+                AS
+                BEGIN
+                    SET NOCOUNT ON;
+
+                    IF @IntAno IS NULL     SET @IntAno = YEAR(GETDATE());
+                    IF @IntPeriodo IS NULL SET @IntPeriodo = MONTH(GETDATE());
+
+                    -- Políticas por transacción
+                    DECLARE @IntLotexVencimiento BIT   = 0;
+                    DECLARE @ControlExistencias   TINYINT = 0;  -- 0=sin, 1=advierte, 2=bloquea
+                    DECLARE @PEnsambleXBodega     BIT   = 0;
+
+                    SELECT
+                        @IntLotexVencimiento = ISNULL(t.IntLotexVencimiento, 0),
+                        @ControlExistencias   = CONVERT(TINYINT, ISNULL(t.IntControlExistencias, 0)),
+                        @PEnsambleXBodega     = ISNULL(t.IntEnsamblexBodega, 0)
+                    FROM dbo.TblTransacciones AS t
+                    WHERE t.IntIdTransaccion = @IntTransaccion
+                      AND t.IntEmpresa       = @IntEmpresa;
+
+                    BEGIN TRY
+                        BEGIN TRAN;
+
+                        --------------------------------------------------------------------------------
+                        -- BOM MULTINIVEL con prevención de ciclos
+                        --------------------------------------------------------------------------------
+                        ;WITH Bom AS
+                        (
+                            -- ANCLA: componentes directos del principal (solo vigentes en TblProductos)
+                            SELECT
+                                e.StrProductoPPal,
+                                e.StrProductoSecundario,
+                                e.IntCantidad                                 AS CantidadBase,
+                                e.StrBodega                                    AS BodegaEnsamble,
+                                e.StrDetalle                                   AS Detalle,
+                                e.IntTipo                                      AS TipoComp,
+                                e.StrUnidad                                    AS UnidadComp,
+                                e.IdSeguridad                                  AS IdSegEnsamble,
+                                e.IntOrden, e.IntId,
+                                CAST(CASE WHEN @PXFactor = 1
+                                          THEN e.IntCantidad / 100.0 * @PIntBaseProd
+                                          ELSE e.IntCantidad
+                                     END AS NUMERIC(38,10))                    AS FactorEslabon,
+                                CAST(CASE WHEN @PXFactor = 1
+                                          THEN e.IntCantidad / 100.0 * @PIntBaseProd
+                                          ELSE e.IntCantidad
+                                     END AS NUMERIC(38,10))                    AS FactorAcumulado,
+                                1                                              AS Nivel,
+                                CAST('>' + e.StrProductoPPal + '>' + e.StrProductoSecundario + '>' AS NVARCHAR(MAX)) AS Path
+                            FROM dbo.TblEnsamble e
+                            INNER JOIN dbo.TblProductos p
+                                ON p.StrIdProducto = e.StrProductoSecundario
+                               AND p.IntVigente    = 1
+                            WHERE e.IntEmpresa = @IntEmpresa
+                              AND e.StrProductoPPal = @StrProductoPPal
+                              AND (@PTipoEnsamble = 0 OR e.IntTipo = @PTipoEnsamble)
+
+                            UNION ALL
+
+                            -- RECURSIVO: explota secundarios que también sean ensamble (solo vigentes)
+                            SELECT
+                                e2.StrProductoPPal,
+                                e2.StrProductoSecundario,
+                                e2.IntCantidad,
+                                e2.StrBodega,
+                                e2.StrDetalle,
+                                e2.IntTipo,
+                                e2.StrUnidad,
+                                e2.IdSeguridad,
+                                e2.IntOrden, e2.IntId,
+                                CAST(CASE WHEN @PXFactor = 1
+                                          THEN e2.IntCantidad / 100.0 * @PIntBaseProd
+                                          ELSE e2.IntCantidad
+                                     END AS NUMERIC(38,10))                                    AS FactorEslabon,
+                                CAST(b.FactorAcumulado *
+                                     (CASE WHEN @PXFactor = 1
+                                           THEN e2.IntCantidad / 100.0 * @PIntBaseProd
+                                           ELSE e2.IntCantidad
+                                      END) AS NUMERIC(38,10))                                   AS FactorAcumulado,
+                                b.Nivel + 1                                                    AS Nivel,
+                                CAST(b.Path + e2.StrProductoSecundario + '>' AS NVARCHAR(MAX)) AS Path
+                            FROM dbo.TblEnsamble e2
+                            INNER JOIN Bom b
+                                ON b.StrProductoSecundario = e2.StrProductoPPal
+                            INNER JOIN dbo.TblProductos p2
+                                ON p2.StrIdProducto = e2.StrProductoSecundario
+                               AND p2.IntVigente    = 1
+                            WHERE e2.IntEmpresa = @IntEmpresa
+                              AND (@PTipoEnsamble = 0 OR e2.IntTipo = @PTipoEnsamble)
+                              -- Evita ciclos
+                              AND CHARINDEX('>' + e2.StrProductoSecundario + '>', b.Path) = 0
+                              -- Tope de seguridad adicional
+                              AND b.Nivel < 30
+                        ),
+                        Hijos AS
+                        (
+                            SELECT DISTINCT StrProductoPPal
+                            FROM dbo.TblEnsamble
+                            WHERE IntEmpresa = @IntEmpresa
+                        ),
+                        Calculado AS
+                        (
+                            SELECT
+                                b.StrProductoSecundario,
+                                b.CantidadBase,
+                                b.BodegaEnsamble,
+                                b.Detalle,
+                                b.TipoComp,
+                                b.UnidadComp,
+                                b.IdSegEnsamble,
+                                b.IntOrden, b.IntId,
+                                CAST(b.FactorAcumulado * @PIntCantidadProducto AS NUMERIC(17,8)) AS IntCantidadCalc,
+                                CASE WHEN @PEnsambleXBodega = 1 THEN b.BodegaEnsamble ELSE @StrBodegaDefault END AS BodegaEfectiva,
+                                b.Nivel,
+                                CASE WHEN EXISTS (SELECT 1 FROM Hijos h WHERE h.StrProductoPPal = b.StrProductoSecundario)
+                                     THEN 0 ELSE 1 END AS EsHoja
+                            FROM Bom b
+                        ),
+                        Seleccion AS
+                        (
+                            SELECT *
+                            FROM Calculado c
+                            WHERE (@IncluirIntermedios = 1) OR (c.EsHoja = 1)
+                        ),
+                        LoteElegido AS
+                        (
+                            SELECT s.*,
+                                   CAST(CASE WHEN @IntLotexVencimiento = 1 THEN ISNULL(L.StrLote,  @StrLote)  ELSE @StrLote  END AS VARCHAR(50)) AS LoteSel,
+                                   CAST(CASE WHEN @IntLotexVencimiento = 1 THEN ISNULL(L.StrTalla, @StrTalla) ELSE @StrTalla END AS VARCHAR(50)) AS TallaSel,
+                                   CAST(CASE WHEN @IntLotexVencimiento = 1 THEN ISNULL(L.StrColor, @StrColor) ELSE @StrColor END AS VARCHAR(50)) AS ColorSel
+                            FROM Seleccion s
+                            OUTER APPLY (
+                                SELECT TOP (1) Q.StrLote, Q.StrTalla, Q.StrColor
+                                FROM dbo.QrySaldosInvCant AS Q
+                                INNER JOIN dbo.TblLotes AS TL
+                                    ON  Q.StrProducto = TL.StrProducto
+                                    AND Q.StrLote     = TL.StrLote
+                                    AND Q.StrTalla    = TL.StrTalla
+                                    AND Q.StrColor    = TL.StrColor
+                                WHERE Q.IntEmpresa     = @IntEmpresa
+                                  AND Q.IntAno         = @IntAno
+                                  AND Q.IntPeriodo     = @IntPeriodo
+                                  AND Q.StrProducto    = s.StrProductoSecundario
+                                  AND (@PXBodega = 0 OR Q.IntBodega = s.BodegaEfectiva)
+                                  AND Q.IntCantidadFinal > 0
+                                ORDER BY CASE WHEN Q.IntCantidadFinal >= s.IntCantidadCalc THEN 0 ELSE 1 END,
+                                         TL.DatVencimiento ASC
+                            ) AS L
+                        ),
+                        ConSaldo AS
+                        (
+                            SELECT le.*,
+                                   ISNULL((
+                                      SELECT SUM(Q2.IntCantidadFinal)
+                                      FROM dbo.QrySaldosInvCant AS Q2
+                                      WHERE Q2.IntEmpresa   = @IntEmpresa
+                                        AND Q2.IntAno       = @IntAno
+                                        AND Q2.IntPeriodo   = @IntPeriodo
+                                        AND Q2.StrProducto  = le.StrProductoSecundario
+                                        AND (@PXBodega    = 0 OR Q2.IntBodega = le.BodegaEfectiva)
+                                        AND (@SaldoXLote  = 0 OR Q2.StrLote   = le.LoteSel)
+                                        AND (@SaldoXTalla = 0 OR Q2.StrTalla  = le.TallaSel)
+                                        AND (@SaldoXColor = 0 OR Q2.StrColor  = le.ColorSel)
+                                        AND (@SaldoXUbicacion = 0 OR Q2.StrUbicacion = @StrUbicacion)
+                                        AND (@BodegasVisibles = 0 OR (@PXBodega = 0 AND Q2.IntBodega IN (
+                                              SELECT b.IntIdBodega FROM dbo.TblBodegas b WHERE b.IntVisibleEnConsulta = 1
+                                        )))
+                                   ), 0) AS SaldoDisp
+                            FROM LoteElegido le
+                        )
+                        SELECT *
+                        INTO #ConSaldo
+                        FROM ConSaldo
+                        OPTION (MAXRECURSION 0);
+
+                        --------------------------------------------------------------------------------
+                        -- Validación de existencias: BLOQUEA cuando @ControlExistencias = 2
+                        --------------------------------------------------------------------------------
+                        IF @ControlExistencias = 2
+                        BEGIN
+                            IF EXISTS (SELECT 1 FROM #ConSaldo WHERE SaldoDisp < IntCantidadCalc)
+                            BEGIN
+                                DECLARE @MsgError NVARCHAR(MAX);
+
+                                SELECT
+                                    @MsgError = STRING_AGG(
+                                        N'  • Producto=' + COALESCE(cs.StrProductoSecundario, N'(null)') +
+                                        N' | Bod=' + COALESCE(cs.BodegaEfectiva, N'(null)') +
+                                        N' | Lote=' + COALESCE(cs.LoteSel, N'(null)') +
+                                        N' | Talla=' + COALESCE(cs.TallaSel, N'(null)') +
+                                        N' | Color=' + COALESCE(cs.ColorSel, N'(null)') +
+                                        N' | Req=' + CONVERT(NVARCHAR(40), cs.IntCantidadCalc) +
+                                        N' | Saldo=' + CONVERT(NVARCHAR(40), cs.SaldoDisp),
+                                        CHAR(10)
+                                    )
+                                FROM #ConSaldo cs
+                                WHERE cs.SaldoDisp < cs.IntCantidadCalc;
+
+                                SET @MsgError = N'Saldo inexistente en componentes del ensamble de ' + @StrProductoPPal + N':' + CHAR(10) + ISNULL(@MsgError, N'');
+
+                                DROP TABLE #ConSaldo;
+                                THROW 51001, @MsgError, 1;
+                            END
+                        END
+
+                        --------------------------------------------------------------------------------
+                        -- Serie base (HHmmssfff) + correlativo por renglón
+                        --------------------------------------------------------------------------------
+                        DECLARE @SerieBase CHAR(9);
+                        SET @SerieBase =
+                              RIGHT('0' + CAST(DATEPART(HOUR, SYSDATETIME())   AS VARCHAR(2)), 2)
+                            + RIGHT('0' + CAST(DATEPART(MINUTE, SYSDATETIME()) AS VARCHAR(2)), 2)
+                            + RIGHT('0' + CAST(DATEPART(SECOND, SYSDATETIME()) AS VARCHAR(2)), 2)
+                            + RIGHT('000' + CAST(DATEPART(MILLISECOND, SYSDATETIME()) AS VARCHAR(3)), 3);
+
+                        ;WITH ParaInsertar AS
+                        (
+                            SELECT
+                                cs.*,
+                                ROW_NUMBER() OVER (
+                                    --ORDER BY cs.StrProductoSecundario, cs.BodegaEfectiva, cs.LoteSel, cs.TallaSel, cs.ColorSel, cs.IntOrden, cs.IntId
+					                ORDER BY cs.IntOrden, cs.IntId
+                                ) AS rn
+                            FROM #ConSaldo cs
+                            WHERE (@ControlExistencias IN (0,1) OR cs.SaldoDisp >= cs.IntCantidadCalc)
+                        )
+                        --------------------------------------------------------------------------------
+                        -- INSERT en TblDetalleDocumentos
+                        --------------------------------------------------------------------------------
+                        INSERT INTO dbo.TblDetalleDocumentos
+                        (
+                            IntEmpresa, IntTransaccion, IntDocumento,
+                            StrProducto, StrLote, StrTalla, StrColor, IntBodega,
+                            StrSerie, StrSerie1, StrSerie2, StrSerie3,
+                            IntCantidadDoc, IntCantidad, StrUnidad, IntFactor,
+                            IntValorUnitario, IntValorTotal,
+                            IntPorDescuento, IntValorDescuento, IntValorIva, IntVrImpuesto1,
+                            IntValorCosto, IntValorUnitarioW, IntDocRefD, IntCostoAgregado,
+                            IntReteFte, IntSaldoI, IntVUSaldoI, IntSaldoF, IntVUSaldoF,
+                            DatFecha1, DatFecha2,
+                            StrSucursal, StrCCosto, StrSubCCosto,
+                            StrDescripcion1, StrTercero, StrVinculado, StrVendedor,
+                            IntTipo, IntImpresion, IdSeguridad, IntGratis,
+                            IntVlrBaseImpto, IntBienCubierto, StrUbicacion, StrActivoFijo,
+                            IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso,
+                            IdProductoPpal
+                        )
+                        SELECT
+                            @IntEmpresa, @IntTransaccion, @IntDocumento,
+                            p.StrProductoSecundario,
+                            p.LoteSel, p.TallaSel, p.ColorSel,
+                            p.BodegaEfectiva,
+
+                            -- Serie = HHmmssfff + correlativo (4 dígitos)
+                            @SerieBase + RIGHT('0000' + CAST(p.rn AS VARCHAR(4)), 4) AS StrSerie,
+                            '' AS StrSerie1, '' AS StrSerie2, '' AS StrSerie3,
+
+                            CAST(p.IntCantidadCalc AS NUMERIC(17,8)) AS IntCantidadDoc,
+                            CAST(p.IntCantidadCalc AS NUMERIC(17,8)) AS IntCantidad,
+                            p.UnidadComp                                  AS StrUnidad,
+                            CAST(CASE WHEN @PXFactor = 1 THEN p.CantidadBase ELSE 1 END AS NUMERIC(17,5)) AS IntFactor,
+
+                            CAST(0 AS NUMERIC(17,5))  AS IntValorUnitario,
+                            CAST(0 AS NUMERIC(20,5))  AS IntValorTotal,
+
+                            CAST(0 AS NUMERIC(17,10)) AS IntPorDescuento,
+                            CAST(0 AS NUMERIC(17,5))  AS IntValorDescuento,
+                            CAST(0 AS NUMERIC(17,5))  AS IntValorIva,
+                            CAST(0 AS NUMERIC(17,5))  AS IntVrImpuesto1,
+
+                            CAST(0 AS NUMERIC(20,5))  AS IntValorCosto,
+                            CAST(0 AS NUMERIC(17,5))  AS IntValorUnitarioW,
+                            0                         AS IntDocRefD,
+                            CAST(0 AS NUMERIC(17,5))  AS IntCostoAgregado,
+
+                            CAST(0 AS NUMERIC(17,5))  AS IntReteFte,
+                            CAST(0 AS NUMERIC(17,5))  AS IntSaldoI,
+                            CAST(0 AS NUMERIC(17,5))  AS IntVUSaldoI,
+                            CAST(0 AS NUMERIC(17,5))  AS IntSaldoF,
+                            CAST(0 AS NUMERIC(17,5))  AS IntVUSaldoF,
+
+                            NULL AS DatFecha1, NULL AS DatFecha2,
+
+                            @StrSucursal, @StrCCosto, @StrSubCCosto,
+                            p.Detalle, @StrTercero, @StrVinculado, @StrVendedor,
+
+                            CAST(p.TipoComp AS SMALLINT) AS IntTipo,
+                            @IntImpresion,
+                            NEWID() AS IdSeguridad,
+                            @IntGratis,
+
+                            CAST(0 AS NUMERIC(17,5))  AS IntVlrBaseImpto,
+                            @IntBienCubierto,
+                            @StrUbicacion,
+                            '' AS StrActivoFijo,
+
+                            @IntRegistroTransporte,
+                            CAST(0 AS NUMERIC(17,5))  AS IntValorImpPlastico,
+                            CAST(0 AS NUMERIC(17,5))  AS IntVrImpuesto2,
+                            CAST(0 AS NUMERIC(17,5))  AS IntPeso,
+
+                            @IdEnsamble AS IdProductoPpal
+                        FROM ParaInsertar p;
+
+                        DROP TABLE IF EXISTS #ConSaldo;
+
+                        COMMIT;
+                    END TRY
+                    BEGIN CATCH
+                        IF XACT_STATE() <> 0 ROLLBACK;
+                        THROW;
+                    END CATCH
+                END";
+
+            Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
+        }
+
+
+        /// <summary>
+		/// Procedimiento almacenado Sp_ObtenerDetalleCertRetencion (POS WEB)
+		/// </summary>
+		/// <param name="auth"></param>
+		public static void Sp_ObtenerDetalleCertRetencion(ObjAutenticacion auth)
+        {
+            string Sql = "";
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+            //Elimina el SP 
+            Sql = @"IF OBJECT_ID('dbo.Sp_ObtenerDetalleCertRetencion', 'P') IS NOT NULL
+				BEGIN
+					DROP PROCEDURE dbo.Sp_ObtenerDetalleCertRetencion;
+				END";
+
+            Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
+
+            //Crear el SP
+            Sql = @"CREATE PROCEDURE dbo.Sp_ObtenerDetalleCertRetencion
+                    @fecha_inicio datetime,
+                    @fecha_final datetime,
+                    @cuenta_inicial varchar(50),
+                    @cuenta_final varchar(50),
+                    @codigo_tercero varchar(50),
+                    @modo_contable varchar(10), /*** PCGA o NIIF ***/
+                    @CodigoEmpresa int
+                AS
+                BEGIN
+                    SET NOCOUNT ON;
+
+                    DECLARE @nit_dian varchar(20) = '800197268';
+                    DECLARE @periodo_cierre int = 13;
+                    DECLARE @comprobante_saldos varchar(10) = '0';
+
+                    IF (@modo_contable = 'PCGA')
+                    BEGIN
+                        SELECT d.IntEmpresa AS Empresa, d.StrTercero AS Tercero, SUM((d.IntDebito - d.IntCredito) * -1) AS Valor, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase ELSE -d.IntBase END ) AS Base1, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase2 ELSE -d.IntBase2 END ) AS Base2, 'PCGA' AS Modo, d.StrCuentaPCGA AS Cuenta, pcga.StrDescripcion AS Descripcion
+                        FROM dbo.TblConDetalleDocumentos AS d
+                        INNER JOIN dbo.TblConDocumentos AS doc ON d.StrComprobante = doc.StrComprobante AND d.IntDocumento = doc.IntDocumento
+                        INNER JOIN dbo.TblPlanContablePCGA AS pcga ON d.StrCuentaPCGA = pcga.StrIdCuenta
+                        WHERE d.IntEmpresa = @CodigoEmpresa
+                          AND doc.StrComprobante <> @comprobante_saldos
+                          AND doc.IntPeriodo < @periodo_cierre
+                          AND ((d.StrTercero <> @nit_dian AND d.StrTercero = @codigo_tercero) OR @codigo_tercero = '*')
+                          AND d.DatFecha >= @fecha_inicio
+                          AND d.DatFecha <= @fecha_final
+                          AND CAST(LEFT(d.StrCuentaPCGA, LEN(@cuenta_inicial)) AS int) >= CAST(@cuenta_inicial AS int)
+                          AND CAST(LEFT(d.StrCuentaPCGA, LEN(@cuenta_final)) AS int) <= CAST(@cuenta_final   AS int)
+                        GROUP BY d.IntEmpresa, d.StrTercero, d.StrCuentaPCGA, pcga.StrDescripcion
+                        ORDER BY d.StrTercero, d.StrCuentaPCGA;
+                        RETURN;
+                    END
+                    ELSE IF (@modo_contable = 'NIIF')
+                    BEGIN
+                        SELECT d.IntEmpresa AS Empresa, d.StrTercero AS Tercero, SUM((d.IntDebito - d.IntCredito) * -1 )    AS Valor, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase ELSE -d.IntBase END )   AS Base1, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase2 ELSE -d.IntBase2 END )   AS Base2,'NIIF' AS Modo, d.StrCuentaNIIF AS Cuenta, niif.StrDescripcion AS Descripcion
+                        FROM dbo.TblConDetalleDocumentos AS d
+                        INNER JOIN dbo.TblConDocumentos AS doc ON d.StrComprobante = doc.StrComprobante AND d.IntDocumento = doc.IntDocumento
+                        INNER JOIN dbo.TblPlanContableNIIF AS niif ON d.StrCuentaNIIF = niif.StrIdCuenta
+                        WHERE d.IntEmpresa = @CodigoEmpresa
+                          AND doc.StrComprobante <> @comprobante_saldos
+                          AND doc.IntPeriodo < @periodo_cierre
+                          AND ((d.StrTercero <> @nit_dian AND d.StrTercero = @codigo_tercero) OR @codigo_tercero = '*')
+                          AND d.DatFecha >= @fecha_inicio
+                          AND d.DatFecha <= @fecha_final
+                          AND CAST(LEFT(d.StrCuentaNIIF, LEN(@cuenta_inicial)) AS int) >= CAST(@cuenta_inicial AS int)
+                          AND CAST(LEFT(d.StrCuentaNIIF, LEN(@cuenta_final)) AS int) <= CAST(@cuenta_final AS int)
+                        GROUP BY d.IntEmpresa, d.StrTercero, d.StrCuentaNIIF, niif.StrDescripcion
+                        ORDER BY d.StrTercero, d.StrCuentaNIIF;
+                        RETURN;
+                    END
+                END";
+
+            Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
+        }
+
+    }
 }
