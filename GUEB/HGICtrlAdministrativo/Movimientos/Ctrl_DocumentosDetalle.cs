@@ -828,6 +828,26 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
         /// <summary>
+        /// Retorna lista de productos de un mismo documento por el producto principal del ensamble
+        /// </summary>
+        /// <param name="codigo_transaccion"></param>
+        /// <param name="codigo_documento"></param>
+        /// <param name="codigo_producto"></param>
+        /// <returns></returns>
+        public List<TblDetalleDocumentos> ConsultarporProductoPrincipalEnsamble(string codigo_transaccion, int codigo_documento, Guid codigo_producto)
+        {
+            var datos = (from item in context.TblDetalleDocumentos
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntTransaccion.Equals(codigo_transaccion)
+                               && item.IntDocumento == codigo_documento
+                               && item.IdProductoPpal == codigo_producto
+                         select item).ToList();
+
+            return datos;
+        }
+
+
+        /// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>objetos</returns>
