@@ -22,6 +22,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Formatting;
+using System.Runtime.Remoting.Contexts;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
@@ -788,6 +789,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
             Ctrl_Productos _producto = new Ctrl_Productos(auth);
+            Ctrl_ProductosEnsamble _ensamble = new Ctrl_ProductosEnsamble(auth);
 
             object resultado = new
             {
@@ -849,13 +851,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 documento.IntOtrosCobros,
                 documento.StrParametroDoc,
                 documento.IntPuntos,
-                detalles = documento.TblDetalleDocumentos.Select(det => new
+                detalles = documento.TblDetalleDocumentos.Where(det => det.IdProductoPpal == null).Select(det => new
                 {
                     det.IntTransaccion,
                     det.IntDocumento,
                     det.StrProducto,
-                    //det.TblProductos.StrDescripcion,
-                    StrDescripcion = _producto.Consultar(det.StrProducto).StrDescripcion,
+                    Ensamble = _ensamble.ProductoConEnsamble(det.StrProducto),
+                    StrDescripcion = _producto.ConsultarDescripcion(det.StrProducto),
                     det.IntGratis,
                     det.IntBienCubierto,
                     det.IntCantidad,
@@ -886,6 +888,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.DatFecha2,
                     det.IntDocRefD,
                     det.IdProductoPpal,
+                    //ensamble = (det.TblEnsamble != null) ? true : false,
                     IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
                 }).OrderBy(d => d.IntId),
                 facturae = new

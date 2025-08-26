@@ -6,6 +6,7 @@ using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlUtilidades;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
+using HGIData.Objetos;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using System;
@@ -17,6 +18,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using static DevExpress.Xpo.Helpers.AssociatedCollectionCriteriaHelper;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
@@ -845,6 +847,71 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DocumentosDetalle/ConsultarDetalleEnsamble")]
+        public HttpResponseMessage ConsultarDetalleEnsamble(string codigo_transaccion, int codigo_documento, string codigo_producto)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(auth);
+                Ctrl_Productos _producto = new Ctrl_Productos(auth);
+                List<TblDetalleDocumentos> TblDetalleDocumentos = new List<TblDetalleDocumentos>();
+
+                TblDetalleDocumentos = _detalle.ConsultarporProductoPrincipalEnsamble(codigo_transaccion, codigo_documento, Guid.Parse(codigo_producto));
+
+                var result = TblDetalleDocumentos.Select(det => new
+                {
+                    det.IntTransaccion,
+                    det.IntDocumento,
+                    det.StrProducto,
+                    StrDescripcion = _producto.ConsultarDescripcion(det.StrProducto),
+                    det.IntGratis,
+                    det.IntBienCubierto,
+                    det.IntCantidad,
+                    det.IntValorUnitario,
+                    det.IntValorIva,
+                    det.IntValorTotal,
+                    IntPorDescuento = det.IntPorDescuento,
+                    det.IntValorDescuento,
+                    det.IntVrImpuesto1,
+                    det.IntVrImpuesto2,
+                    det.IntValorCosto,
+                    det.IntVlrBaseImpto,
+                    det.IdSeguridad,
+                    det.IntId,
+                    det.StrSucursal,
+                    det.StrCCosto,
+                    det.StrSubCCosto,
+                    det.IntValorImpPlastico,
+                    det.StrLote,
+                    det.StrTalla,
+                    det.StrColor,
+                    det.IntFactor,
+                    det.StrSerie,
+                    det.StrSerie1,
+                    det.StrSerie2,
+                    det.StrSerie3,
+                    det.DatFecha1,
+                    det.DatFecha2,
+                    det.IntDocRefD,
+                    det.IdProductoPpal,                    
+                    IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
+                }).OrderBy(d => d.IntId);
+
+
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
 
 
         [JwtAuthentication]

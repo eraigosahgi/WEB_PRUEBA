@@ -484,6 +484,11 @@ namespace HGICtrlAdministrativo.Productos
             return datos;
         }
 
+        /// <summary>
+        /// Obtiene la descripción del producto
+        /// </summary>
+        /// <param name="codigo"></param>
+        /// <returns></returns>
         public string ConsultarDescripcion(string codigo)
         {
             try
@@ -2248,7 +2253,7 @@ namespace HGICtrlAdministrativo.Productos
             {
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
-                
+
                 #region Validar Edición 
                 //Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
                 //es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
@@ -2963,14 +2968,14 @@ namespace HGICtrlAdministrativo.Productos
                         //Inserta los lotes
                         if (item.Lotes != null && item.Lotes.Count > 0)
                         {
-                            Ctrl_ProductosLote lote_bd = new Ctrl_ProductosLote(autenticacion);                        
+                            Ctrl_ProductosLote lote_bd = new Ctrl_ProductosLote(autenticacion);
                             lote_bd.Agregar(item.Lotes);
                         }
 
                         //Inserta las presentaciones
                         if (item.Presentacion != null && item.Presentacion.Count > 0)
                         {
-                            Ctrl_ProductosPresentacion presentacion_bd = new Ctrl_ProductosPresentacion(autenticacion);                            
+                            Ctrl_ProductosPresentacion presentacion_bd = new Ctrl_ProductosPresentacion(autenticacion);
                             presentacion_bd.Agregar(item.Presentacion);
                         }
 
@@ -2984,7 +2989,7 @@ namespace HGICtrlAdministrativo.Productos
                         //Procesa las categorias asociadas al producto.
                         if (item.ProductoCategoria != null && item.ProductoCategoria.Count > 0)
                         {
-                            Ctrl_ProductosCategoria producto_categoria_bd = new Ctrl_ProductosCategoria(autenticacion);                         
+                            Ctrl_ProductosCategoria producto_categoria_bd = new Ctrl_ProductosCategoria(autenticacion);
 
                             foreach (ProductoCategoria item_cat in item.ProductoCategoria)
                             {
@@ -2996,7 +3001,7 @@ namespace HGICtrlAdministrativo.Productos
                         }
 
                         Ctrl_ProductoEquivalente producto_equivalente_bd = new Ctrl_ProductoEquivalente(autenticacion);
-                       
+
                         //Inserta los productos equivalentes
                         if (item.ProductosEquivalentes != null && item.ProductosEquivalentes.Count > 0)
                             producto_equivalente_bd.Agregar(item.ProductosEquivalentes, item.Codigo, 0);
@@ -3354,7 +3359,7 @@ namespace HGICtrlAdministrativo.Productos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de los Productos con o sin foto
@@ -3876,9 +3881,9 @@ namespace HGICtrlAdministrativo.Productos
                                        .Take(numero_registros)
                                        .ToList();
 
-             var datos = datos_productos
-            .Select(p => ctrl_Productos.Convertir(p, incluir_foto))
-            .ToList();
+                var datos = datos_productos
+               .Select(p => ctrl_Productos.Convertir(p, incluir_foto))
+               .ToList();
 
                 return datos;
             }

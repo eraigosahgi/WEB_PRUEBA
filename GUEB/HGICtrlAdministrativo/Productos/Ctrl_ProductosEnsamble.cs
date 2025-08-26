@@ -169,6 +169,36 @@ namespace HGICtrlAdministrativo
         }
 
         /// <summary>
+        /// Valida si este es un producto con ensamble
+        /// </summary>
+        /// <param name="codigo"></param>
+        /// <returns></returns>
+        public bool ProductoConEnsamble(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(codigo))
+                    throw new ApplicationException("No se encontró el código.");
+
+                var datos = (from item in context.TblEnsamble
+                             where item.StrProductoPPal.Equals(codigo)
+                             select item.StrProductoPPal).FirstOrDefault();
+                if (!string.IsNullOrEmpty(datos))
+                    return true;
+                else
+                    return false;
+
+            }
+            catch (Exception)
+            {
+
+                return false;
+            }
+
+            
+        }
+
+        /// <summary>
         /// Obtiene productos a copiar
         /// </summary>
         /// <param name="codigo">código</param>
