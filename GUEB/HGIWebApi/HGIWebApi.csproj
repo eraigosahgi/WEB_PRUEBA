@@ -378,6 +378,7 @@
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LineasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LotesController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\ProductosEquivalentesApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosMovilApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosTerceroApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\ParametrosCiaApiController.cs" />
@@ -827,7 +828,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61000/</IISUrl>
+          <IISUrl>http://localhost:60660/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

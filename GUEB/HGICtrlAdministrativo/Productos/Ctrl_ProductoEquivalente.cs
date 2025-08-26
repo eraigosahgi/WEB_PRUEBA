@@ -1,4 +1,7 @@
-﻿using HGICtrlUtilidades.Recursos;
+﻿using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -7,15 +10,189 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using HGICtrlAdministrativo.Productos;
 
-namespace HGICtrlAdministrativo.Productos
+namespace HGICtrlAdministrativo
 {
-    class Ctrl_ProductoEquivalente : BaseObject<TblProductosEquivalentes>
+    public class Ctrl_ProductoEquivalente : BaseObject<TblProductosEquivalentes>
     {
 
         #region Constructores 
 
         public Ctrl_ProductoEquivalente(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+        #endregion
+
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo registro en TblProductosEquivalentes
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblProductosEquivalentes Insertar(TblProductosEquivalentes objeto)
+        {
+            TblProductosEquivalentes objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblProductosEquivalentes
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblProductosEquivalentes Actualizar(TblProductosEquivalentes objeto)
+        {
+            TblProductosEquivalentes objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.IdSeguridad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.StrProducto = objeto.StrProducto;
+                objeto_retorno.StrEquivalente = objeto.StrEquivalente;
+                objeto_retorno.IntProceso = objeto.IntProceso;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Elimina un registro en TblProductosEquivalentes
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblProductosEquivalentes Eliminar(TblProductosEquivalentes objeto)
+        {
+            TblProductosEquivalentes objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
+        public TblProductosEquivalentes Eliminar(Guid StrIdSeguridad)
+        {
+            TblProductosEquivalentes objeto_retorno = null;
+
+            try
+            {
+
+                objeto_retorno = Consultar(StrIdSeguridad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblProductosEquivalentes> Consultar()
+        {
+            var datos = (from item in context.TblProductosEquivalentes
+                         select item).ToList();
+
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblProductosEquivalentes, loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene datos por codigo
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>datos</returns>
+        public TblProductosEquivalentes Consultar(Guid codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontro el codigo.");
+
+            var datos = (from item in context.TblProductosEquivalentes
+                         where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
 
         #endregion
 

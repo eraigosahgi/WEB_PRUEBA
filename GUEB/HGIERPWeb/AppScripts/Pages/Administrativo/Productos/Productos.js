@@ -1911,6 +1911,9 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#Tab_Maestro_Productos_Presentacion_link").show();
         $("#Tab_Maestro_Productos_Presentacion_link").removeClass("active");
         $("#gridProductosPresentacion").hide();
+        $("#columna_equivalente").hide();      
+        $("#gridProductosEquivalentes").hide();
+
 
         $("#Tab_Maestro_Productos_Control_link").hide();
         $("#Tab_Maestro_Productos_Control_link").removeClass("active");
@@ -1932,7 +1935,103 @@ app.controller('GestionProductosController', function GestionProductosController
         if (solo_ver == undefined) {
             solo_ver = false;
         }
+        function ConsultarEquivalentes(idProducto, solo_ver) {
 
+            $("#gridProductosEquivalentes").dxDataGrid({
+                height: 165,
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'IdSeguridad',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/ProductosEquivalentes/ConsultarNew',
+                    insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ProductosEquivalentes/Insertar?param_filtro=' + idProducto,
+                    updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ProductosEquivalentes/Actualizar?param_filtro=' + idProducto,
+                    deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ProductosEquivalentes/Eliminar',
+                    onBeforeSend: function (method, ajaxOptions) {
+
+                        ajaxOptions.data.filter = "['StrProducto','" + idProducto + "']"
+
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                sorting: {
+                    mode: 'multiple',
+                },
+                keyboardNavigation: {
+                    enterKeyAction: 'startEdit',
+                    enterKeyDirection: 'row',
+                    editOnKeyPress: true,
+                },
+                editing: {
+                    mode: "row",
+                    startEditAction: 'dblClick',
+                    allowUpdating: !solo_ver,
+                    allowAdding: !solo_ver,
+                    allowDeleting: !solo_ver,
+                    useIcons: true,
+                    newRowPosition: 'last',
+                    "texts": {
+                        addRow: "Agregar una fila",
+                        cancelAllChanges: "Descartar cambios",
+                        cancelRowChanges: "Cancelar",
+                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                        deleteRow: "Eliminar",
+                        editRow: "Editar",
+                        saveAllChanges: "Salvar cambios",
+                        saveRowChanges: "Salvar",
+                        undeleteRow: "Recuperar",
+                        validationCancelChanges: "Cancelar cambios"
+                    },
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                key: ["IdSeguridad"],
+                filterRow: {
+                    visible: true,
+                    //applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                onRowInserted: function (e) {
+                    DevExpress.ui.notify("Registro guardado con éxito", 'success', 3000);
+                },
+                onRowUpdated: function (e) {
+                    DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+                },
+                onRowRemoved: function (e) {
+                    DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                $("#gridProductosEquivalentes").dxDataGrid("instance").refresh();
+                            }
+                        }
+                    })
+                },
+                columns: [
+                    {
+                        caption: 'StrProducto',
+                        dataField: 'StrProducto',
+                        visible: false
+                    },
+                    {
+                        caption: 'Equivalente',
+                        dataField: 'StrEquivalente',
+                    },
+                ]
+            });
+        }
         function ConsultarPresentacion(idProducto, solo_ver) {
 
             $("#gridProductosPresentacion").dxDataGrid({
@@ -2827,6 +2926,7 @@ app.controller('GestionProductosController', function GestionProductosController
             }
         });
 
+        ConsultarEquivalentes(data.StrIdProducto, solo_ver);
         ConsultarPresentacion(data.StrIdProducto, solo_ver);
         ConsultarProductosProveedor(data.StrIdProducto, solo_ver);
 
@@ -2838,6 +2938,9 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#Tab_Maestro_Productos_Presentacion_link").show();
         $("#Tab_Maestro_Productos_Presentacion_link").removeClass("active");
         $("#gridProductosPresentacion").show();
+        $("#columna_equivalente").show();      
+        $("#gridProductosEquivalentes").show();
+
 
         $("#Tab_Maestro_Productos_Control_link").show();
         $("#Tab_Maestro_Productos_Control_link").removeClass("active");
