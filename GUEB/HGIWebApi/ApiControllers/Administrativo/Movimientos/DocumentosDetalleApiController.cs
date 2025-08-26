@@ -140,9 +140,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
                 TblDocumentos documento = _documento.ConsultarPorCodigo(TblDocumentosDetalle.IntTransaccion, TblDocumentosDetalle.IntDocumento);
-                
+
                 //Si esta variable viene en true, entonces totaliza el documento, esto se usa para poder agilizar el proceso desde el POS                
-                if (totalizar_documento) 
+                if (totalizar_documento)
                 {
                     _documento.TotalesDocumento(ref documento);
                 }
@@ -574,94 +574,195 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-                //Consultamos el documento
+                string StrSql = string.Empty;
+
+                StrSql += "Insert Into dbo.TblDetalleDocumentos (" + Environment.NewLine;
+                StrSql += "IntEmpresa," + Environment.NewLine;
+                StrSql += "IntTransaccion," + Environment.NewLine;
+                StrSql += "IntDocumento," + Environment.NewLine;
+                StrSql += "StrProducto," + Environment.NewLine;
+                StrSql += "StrLote," + Environment.NewLine;
+                StrSql += "StrTalla," + Environment.NewLine;
+                StrSql += "StrColor," + Environment.NewLine;
+                StrSql += "IntBodega," + Environment.NewLine;
+                StrSql += "StrSerie," + Environment.NewLine;
+                StrSql += "StrSerie1," + Environment.NewLine;
+                StrSql += "StrSerie2," + Environment.NewLine;
+                StrSql += "StrSerie3," + Environment.NewLine;
+                StrSql += "IntCantidadDoc," + Environment.NewLine;
+                StrSql += "IntCantidad," + Environment.NewLine;
+                StrSql += "StrUnidad," + Environment.NewLine;
+                StrSql += "IntFactor," + Environment.NewLine;
+                StrSql += "IntValorUnitario," + Environment.NewLine;
+                StrSql += "IntValorTotal," + Environment.NewLine;
+                StrSql += "IntPorDescuento," + Environment.NewLine;
+                StrSql += "IntValorDescuento," + Environment.NewLine;
+                StrSql += "IntValorIva," + Environment.NewLine;
+                StrSql += "IntVrImpuesto1," + Environment.NewLine;
+                StrSql += "IntValorCosto," + Environment.NewLine;
+                StrSql += "IntValorUnitarioW," + Environment.NewLine;
+                StrSql += "IntDocRefD," + Environment.NewLine;
+                StrSql += "IntCostoAgregado," + Environment.NewLine;
+                StrSql += "IntReteFte," + Environment.NewLine;
+                StrSql += "IntSaldoI," + Environment.NewLine;
+                StrSql += "IntVUSaldoI," + Environment.NewLine;
+                StrSql += "IntSaldoF," + Environment.NewLine;
+                StrSql += "IntVUSaldoF," + Environment.NewLine;
+                StrSql += "DatFecha1," + Environment.NewLine;
+                StrSql += "DatFecha2," + Environment.NewLine;
+                StrSql += "StrSucursal," + Environment.NewLine;
+                StrSql += "StrCCosto," + Environment.NewLine;
+                StrSql += "StrSubCCosto," + Environment.NewLine;
+                StrSql += "StrDescripcion1," + Environment.NewLine;
+                StrSql += "StrTercero," + Environment.NewLine;
+                StrSql += "StrVinculado," + Environment.NewLine;
+                StrSql += "StrVendedor," + Environment.NewLine;
+                StrSql += "IntTipo," + Environment.NewLine;
+                StrSql += "IntImpresion," + Environment.NewLine;
+                StrSql += "IdSeguridad," + Environment.NewLine;
+                StrSql += "IntGratis," + Environment.NewLine;
+                StrSql += "IntVlrBaseImpto," + Environment.NewLine;
+                StrSql += "IntBienCubierto," + Environment.NewLine;
+                StrSql += "StrUbicacion," + Environment.NewLine;
+                StrSql += "StrActivoFijo," + Environment.NewLine;
+                StrSql += "IntRegistroTransporte," + Environment.NewLine;
+                StrSql += "IntValorImpPlastico," + Environment.NewLine;
+                StrSql += "IntVrImpuesto2," + Environment.NewLine;
+                StrSql += "IntPeso," + Environment.NewLine;
+                StrSql += "IdProductoPpal" + Environment.NewLine;
+                StrSql += ") " + Environment.NewLine;
+
+                StrSql += "Select" + Environment.NewLine;
+                StrSql += "d.IntEmpresa," + Environment.NewLine;
+                StrSql += "'" + transaccion + "' As IntTransaccion," + Environment.NewLine;
+                StrSql += "" + documento + "  As IntDocumento," + Environment.NewLine;
+                StrSql += "d.StrProducto," + Environment.NewLine;
+                StrSql += "d.StrLote," + Environment.NewLine;
+                StrSql += "d.StrTalla," + Environment.NewLine;
+                StrSql += "d.StrColor," + Environment.NewLine;
+                StrSql += "d.IntBodega," + Environment.NewLine;
+                StrSql += "d.StrSerie," + Environment.NewLine;
+                StrSql += "d.StrSerie1," + Environment.NewLine;
+                StrSql += "d.StrSerie2," + Environment.NewLine;
+                StrSql += "d.StrSerie3," + Environment.NewLine;
+                StrSql += "d.IntCantidadDoc," + Environment.NewLine;
+                StrSql += "d.IntCantidad," + Environment.NewLine;
+                StrSql += "d.StrUnidad," + Environment.NewLine;
+                StrSql += "d.IntFactor," + Environment.NewLine;
+                StrSql += "d.IntValorUnitario," + Environment.NewLine;
+                StrSql += "d.IntValorTotal," + Environment.NewLine;
+                StrSql += "d.IntPorDescuento," + Environment.NewLine;
+                StrSql += "d.IntValorDescuento," + Environment.NewLine;
+                StrSql += "d.IntValorIva," + Environment.NewLine;
+                StrSql += "d.IntVrImpuesto1," + Environment.NewLine;
+                StrSql += "d.IntValorCosto," + Environment.NewLine;
+                StrSql += "d.IntValorUnitarioW," + Environment.NewLine;
+                StrSql += "d.IntDocRefD," + Environment.NewLine;
+                StrSql += "d.IntCostoAgregado," + Environment.NewLine;
+                StrSql += "d.IntReteFte," + Environment.NewLine;
+                StrSql += "d.IntSaldoI," + Environment.NewLine;
+                StrSql += "d.IntVUSaldoI," + Environment.NewLine;
+                StrSql += "d.IntSaldoF," + Environment.NewLine;
+                StrSql += "d.IntVUSaldoF," + Environment.NewLine;
+                StrSql += "d.DatFecha1," + Environment.NewLine;
+                StrSql += "d.DatFecha2," + Environment.NewLine;
+                StrSql += "d.StrSucursal," + Environment.NewLine;
+                StrSql += "d.StrCCosto," + Environment.NewLine;
+                StrSql += "d.StrSubCCosto," + Environment.NewLine;
+                StrSql += "d.StrDescripcion1," + Environment.NewLine;
+                StrSql += "d.StrTercero," + Environment.NewLine;
+                StrSql += "d.StrVinculado," + Environment.NewLine;
+                StrSql += "d.StrVendedor," + Environment.NewLine;
+                StrSql += "d.IntTipo," + Environment.NewLine;
+                StrSql += "d.IntImpresion," + Environment.NewLine;
+                StrSql += "NEWID() As IdSeguridad," + Environment.NewLine;
+                StrSql += "d.IntGratis," + Environment.NewLine;
+                StrSql += "d.IntVlrBaseImpto," + Environment.NewLine;
+                StrSql += "d.IntBienCubierto," + Environment.NewLine;
+                StrSql += "d.StrUbicacion," + Environment.NewLine;
+                StrSql += "d.StrActivoFijo," + Environment.NewLine;
+                StrSql += "d.IntRegistroTransporte," + Environment.NewLine;
+                StrSql += "d.IntValorImpPlastico," + Environment.NewLine;
+                StrSql += "d.IntVrImpuesto2," + Environment.NewLine;
+                StrSql += "d.IntPeso," + Environment.NewLine;
+                StrSql += "d.IdProductoPpal" + Environment.NewLine;
+
+                StrSql += "From dbo.TblDetalleDocumentos d With (ReadUncommitted)" + Environment.NewLine;
+                StrSql += "Where d.IntEmpresa     = " + auth.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+                StrSql += "  And d.IntTransaccion = '" + transaccion_ref + "'" + Environment.NewLine;
+                StrSql += "  And d.IntDocumento   = " + documento_ref + Environment.NewLine;
+
+                StrSql += "  And Not Exists (" + Environment.NewLine;
+                StrSql += "      Select 1" + Environment.NewLine;
+                StrSql += "      From dbo.TblDetalleDocumentos x With (ReadUncommitted)" + Environment.NewLine;
+                StrSql += "      Where x.IntEmpresa     = d.IntEmpresa" + Environment.NewLine;
+                StrSql += "        And x.IntTransaccion = '" + transaccion + "'" + Environment.NewLine;
+                StrSql += "        And x.IntDocumento   = " + documento + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrProducto,'')         = ISNULL(d.StrProducto,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrLote,'')             = ISNULL(d.StrLote,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrTalla,'')            = ISNULL(d.StrTalla,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrColor,'')            = ISNULL(d.StrColor,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntBodega,0)            = ISNULL(d.IntBodega,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrSerie,'')            = ISNULL(d.StrSerie,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrSerie1,'')           = ISNULL(d.StrSerie1,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrSerie2,'')           = ISNULL(d.StrSerie2,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrSerie3,'')           = ISNULL(d.StrSerie3,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntCantidadDoc,0)       = ISNULL(d.IntCantidadDoc,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntCantidad,0)          = ISNULL(d.IntCantidad,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrUnidad,'')           = ISNULL(d.StrUnidad,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntFactor,0)            = ISNULL(d.IntFactor,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntValorUnitario,0)     = ISNULL(d.IntValorUnitario,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntValorTotal,0)        = ISNULL(d.IntValorTotal,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntPorDescuento,0)      = ISNULL(d.IntPorDescuento,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntValorDescuento,0)    = ISNULL(d.IntValorDescuento,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntValorIva,0)          = ISNULL(d.IntValorIva,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntVrImpuesto1,0)       = ISNULL(d.IntVrImpuesto1,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntValorCosto,0)        = ISNULL(d.IntValorCosto,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntValorUnitarioW,0)    = ISNULL(d.IntValorUnitarioW,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntDocRefD,0)           = ISNULL(d.IntDocRefD,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntCostoAgregado,0)     = ISNULL(d.IntCostoAgregado,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntReteFte,0)           = ISNULL(d.IntReteFte,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntSaldoI,0)            = ISNULL(d.IntSaldoI,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntVUSaldoI,0)          = ISNULL(d.IntVUSaldoI,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntSaldoF,0)            = ISNULL(d.IntSaldoF,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntVUSaldoF,0)          = ISNULL(d.IntVUSaldoF,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.DatFecha1,'19000101')   = ISNULL(d.DatFecha1,'19000101')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.DatFecha2,'19000101')   = ISNULL(d.DatFecha2,'19000101')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrSucursal,'')         = ISNULL(d.StrSucursal,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrCCosto,'')           = ISNULL(d.StrCCosto,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrSubCCosto,'')        = ISNULL(d.StrSubCCosto,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrDescripcion1,'')     = ISNULL(d.StrDescripcion1,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrTercero,'')          = ISNULL(d.StrTercero,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrVinculado,'')        = ISNULL(d.StrVinculado,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrVendedor,'')         = ISNULL(d.StrVendedor,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntTipo,0)              = ISNULL(d.IntTipo,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntImpresion,0)         = ISNULL(d.IntImpresion,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntGratis,0)            = ISNULL(d.IntGratis,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntVlrBaseImpto,0)      = ISNULL(d.IntVlrBaseImpto,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntBienCubierto,0)      = ISNULL(d.IntBienCubierto,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrUbicacion,'')        = ISNULL(d.StrUbicacion,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.StrActivoFijo,'')       = ISNULL(d.StrActivoFijo,'')" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntRegistroTransporte,0)= ISNULL(d.IntRegistroTransporte,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntValorImpPlastico,0)  = ISNULL(d.IntValorImpPlastico,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntVrImpuesto2,0)       = ISNULL(d.IntVrImpuesto2,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IntPeso,0)              = ISNULL(d.IntPeso,0)" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IdProductoPpal,'00000000-0000-0000-0000-000000000000')       = ISNULL(d.IdProductoPpal,'00000000-0000-0000-0000-000000000000')" + Environment.NewLine;
+                StrSql += "  )" + Environment.NewLine;
+
+                StrSql += ";" + Environment.NewLine;
+
+                string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, 1, auth.App_Usuario);
+                HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+
                 Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
-                TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion_ref, documento_ref);
 
-                if (tdocumento != null)
-                {
-                    Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(auth);
+                TblDocumentos Nota_documento = _documento.ConsultarPorCodigo(transaccion, documento);
 
-                    foreach (TblDetalleDocumentos item in tdocumento.TblDetalleDocumentos.OrderBy(x => x.IntId))
-                    {
-                        TblDetalleDocumentos det_nota = new TblDetalleDocumentos();
+                var habilitar_documento = (Nota_documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo || Nota_documento.DatFecha.Year != auth.App_Parametros.UsuarioAnyo) ? false : true;
 
-                        //
-                        det_nota.IntTransaccion = transaccion;
-                        det_nota.IntDocumento = documento;
-                        det_nota.IdSeguridad = Guid.NewGuid();
-                        //
-                        det_nota.DatFecha1 = item.DatFecha1;
-                        det_nota.DatFecha2 = item.DatFecha2;
-                        det_nota.IntBienCubierto = item.IntBienCubierto;
-                        det_nota.IntBodega = item.IntBodega;
-                        det_nota.IntCantidad = item.IntCantidad;
-                        det_nota.IntCantidadDoc = item.IntCantidadDoc;
-                        det_nota.IntCostoAgregado = item.IntCostoAgregado;
-                        det_nota.IntDocRefD = item.IntDocRefD;
+                var resultado = DocumentosApiController.Convertir(Nota_documento, "", auth, habilitar_documento);
 
-                        det_nota.IntEmpresa = item.IntEmpresa;
-                        det_nota.IntFactor = item.IntFactor;
-
-                        det_nota.IntGratis = item.IntGratis;
-                        det_nota.IntId = item.IntId;
-
-                        det_nota.IntImpresion = item.IntImpresion;
-                        det_nota.IntPorDescuento = item.IntPorDescuento;
-                        det_nota.IntRegistroTransporte = item.IntRegistroTransporte;
-
-                        det_nota.IntReteFte = item.IntReteFte;
-                        det_nota.IntSaldoF = item.IntSaldoF;
-                        det_nota.IntSaldoI = item.IntSaldoI;
-                        det_nota.IntTipo = item.IntTipo;
-
-                        det_nota.IntValorCosto = item.IntValorCosto;
-                        det_nota.IntValorDescuento = item.IntValorDescuento;
-                        det_nota.IntValorImpPlastico = item.IntValorImpPlastico;
-                        det_nota.IntValorIva = item.IntValorIva;
-                        det_nota.IntValorTotal = item.IntValorTotal;
-                        det_nota.IntValorUnitario = item.IntValorUnitario;
-                        det_nota.IntValorUnitarioW = item.IntValorUnitarioW;
-                        det_nota.IntVlrBaseImpto = item.IntVlrBaseImpto;
-                        det_nota.IntVrImpuesto1 = item.IntVrImpuesto1;
-                        det_nota.IntVrImpuesto2 = item.IntVrImpuesto2;
-                        det_nota.IntVUSaldoF = item.IntVUSaldoF;
-                        det_nota.IntVUSaldoI = item.IntVUSaldoI;
-                        det_nota.StrActivoFijo = item.StrActivoFijo;
-                        det_nota.StrCCosto = item.StrCCosto;
-                        det_nota.StrColor = item.StrColor;
-                        det_nota.StrDescripcion1 = item.StrDescripcion1;
-                        det_nota.StrLote = item.StrLote;
-                        det_nota.StrProducto = item.StrProducto;
-                        det_nota.StrSerie = item.StrSerie;
-                        det_nota.StrSerie1 = item.StrSerie1;
-                        det_nota.StrSerie2 = item.StrSerie2;
-                        det_nota.StrSerie3 = item.StrSerie3;
-                        det_nota.StrSubCCosto = item.StrSubCCosto;
-                        det_nota.StrSucursal = item.StrSucursal;
-                        det_nota.StrTalla = item.StrTalla;
-                        det_nota.StrTercero = item.StrTercero;
-                        det_nota.StrUbicacion = item.StrUbicacion;
-                        det_nota.StrUnidad = item.StrUnidad;
-                        det_nota.StrVendedor = item.StrVendedor;
-                        det_nota.StrVinculado = item.StrVinculado;
-                        det_nota.IdProductoPpal = item.IdProductoPpal;
-
-                        _detalle.Insertar(det_nota, false, true);
-                    }
-
-                    TblDocumentos Nota_documento = _documento.ConsultarPorCodigo(transaccion, documento);
-
-                    var habilitar_documento = (Nota_documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo || Nota_documento.DatFecha.Year != auth.App_Parametros.UsuarioAnyo) ? false : true;
-
-                    var resultado = DocumentosApiController.Convertir(Nota_documento, "", auth, habilitar_documento);
-
-                    return Request.CreateResponse(HttpStatusCode.OK, resultado);
-                }
-                else
-                {
-                    throw new ApplicationException("No se encontraron datos.");
-                }
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception e)
             {
