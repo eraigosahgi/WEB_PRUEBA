@@ -3762,11 +3762,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     $("#PuntoDeVenta_GridProductosConsulta .dx-datagrid-rowsview").show();
                 }
             },
-            //onRowExpanding: function (e) {
-            //    if (!puedeExpandir(e.key)) {
-            //        e.cancel = true;
-            //    }
-            //},
+            onRowExpanding: function (e) {
+                const grid = e.component;
+                const rowIndex = grid.getRowIndexByKey(e.key);            
+                const row = grid.getVisibleRows()[rowIndex];              
+                const data = row && row.data;
+
+                if (!data) return;
+               
+                const esEnsamble = !!data.Ensamble   
+                if (!esEnsamble) e.cancel = true;
+            },
             onCellPrepared: function (e) {
                 if (e.rowType === "data" && e.column && e.column.command === "expand") {
                     if (!puedeExpandir(e.data)) {
@@ -3778,7 +3784,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //Consecutivo
                 {
                     caption: "ID",
-                    width: 60,
+                    width: 30,
                     visible: true,
                     allowFiltering: false,
                     allowSorting: false,
@@ -4265,7 +4271,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 enabled: true,
                 template(container, options) {
                     const det = options.data;
-                    /* if (!puedeExpandir(options.data)) return; // sin contenido = no detalle*/
+                     if (!puedeExpandir(options.data)) return; // sin contenido = no detalle
 
                     $('<div>')
                         .addClass('master-detail-caption')

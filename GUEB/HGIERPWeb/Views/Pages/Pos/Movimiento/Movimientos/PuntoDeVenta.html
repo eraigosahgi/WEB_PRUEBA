@@ -1,4 +1,32 @@
 ﻿<style>
+    /* Solo la tabla de filas del grid principal */
+    #PuntoDeVenta_GridProductosConsulta > .dx-datagrid > .dx-datagrid-rowsview > .dx-datagrid-content > .dx-datagrid-table .dx-row > td {
+        line-height: 22px; /* o el valor que uses */
+        height: 25px;
+    }
+
+    .dx-datagrid-rowsview .dx-row:not(.dx-header-row) > td {
+        line-height: 22px;
+        height: 25px;
+    }
+
+    /* Asegura visibilidad de encabezados en grids dentro del master-detail */
+    .dx-master-detail-row .dx-datagrid-headers .dx-row > td {
+        line-height: normal !important;
+        height: auto !important;
+    }
+
+    .dx-cell-focus-disabled dx-master-detail-cell {
+        background-color: white !important;
+    }
+
+    .master-detail-caption {
+        padding-bottom: 22px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+
     #PuntoDeVenta_GridProductosConsulta {
         min-height: 56px !important;
         max-height: calc(100vh - 520px);
@@ -1067,7 +1095,7 @@
                             <strong>Retiros( - )</strong>
                             <span class="EstadoMovimientosCaja_Retiros_puntoVenta"></span>
                         </div>
-                        <div class="detalle_caja_puntoVenta"  style="border-bottom: 2px solid rgb(127, 134, 142);">
+                        <div class="detalle_caja_puntoVenta" style="border-bottom: 2px solid rgb(127, 134, 142);">
                             <strong>Notas cr&eacute;dito( - )</strong>
                             <span class="EstadoMovimientosCaja_NotaCredito_puntoVenta"></span>
                         </div>
