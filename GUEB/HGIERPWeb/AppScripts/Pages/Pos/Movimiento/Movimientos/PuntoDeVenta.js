@@ -3764,13 +3764,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             },
             onRowExpanding: function (e) {
                 const grid = e.component;
-                const rowIndex = grid.getRowIndexByKey(e.key);            
-                const row = grid.getVisibleRows()[rowIndex];              
+                const rowIndex = grid.getRowIndexByKey(e.key);
+                const row = grid.getVisibleRows()[rowIndex];
                 const data = row && row.data;
 
                 if (!data) return;
-               
-                const esEnsamble = !!data.Ensamble   
+
+                const esEnsamble = !!data.Ensamble
                 if (!esEnsamble) e.cancel = true;
             },
             onCellPrepared: function (e) {
@@ -4271,12 +4271,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 enabled: true,
                 template(container, options) {
                     const det = options.data;
-                     if (!puedeExpandir(options.data)) return; // sin contenido = no detalle
+                    if (!puedeExpandir(options.data)) return; // sin contenido = no detalle
 
-                    $('<div>')
-                        .addClass('master-detail-caption')
-                        .text(' Detalle del Producto Ensamblado: ' + det.StrDescripcion)
-                        .appendTo(container);
+
 
 
                     $.ajax({
@@ -4286,389 +4283,403 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                         },
                         success: function (datos) {
-                            $('<div>').dxDataGrid({
-                                columnAutoWidth: true,
-                                rowAlternationEnabled: true,
-                                showRowLines: true,
-                                showColumnLines: true,
-                                showBorders: true,
-                                focusedRowEnabled: false,
-                                noDataText: "Sin productos para mostrar",
-                                width: '100%',
-                                showBorders: true,
-                                showColumnHeaders: true,
-                                columns: [
-                                    //Consecutivo
-                                    {
-                                        caption: "ID",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        alignment: 'center',
-                                        cellTemplate: function (container, options) {
-                                            if (!options.row.isNewRow) {
-                                                // Obtener consecutivo
-                                                consecutivoProducto_PuntoVenta = (options.row.loadIndex + 1);
 
-                                                // Mostrar consecutivo
-                                                $('<span>' + (consecutivoProducto_PuntoVenta) + '</span>').appendTo(container);
-                                            }
+                            if (datos.length > 0) {
+                                $('<div>')
+                                    .addClass('master-detail-caption')
+                                    .text(' Detalle del Producto Ensamblado: ' + det.StrDescripcion)
+                                    .appendTo(container);
+
+                                $('<div>').dxDataGrid({
+                                    columnAutoWidth: true,
+                                    rowAlternationEnabled: true,
+                                    showRowLines: true,
+                                    showColumnLines: true,
+                                    showBorders: true,
+                                    focusedRowEnabled: false,
+                                    noDataText: "Sin productos para mostrar",
+                                    width: '100%',
+                                    showBorders: true,
+                                    showColumnHeaders: true,
+                                    columns: [
+                                        //Consecutivo
+                                        {
+                                            caption: "ID",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            alignment: 'center',
+                                            cellTemplate: function (container, options) {
+                                                if (!options.row.isNewRow) {
+                                                    // Obtener consecutivo
+                                                    consecutivoProducto_PuntoVenta = (options.row.loadIndex + 1);
+
+                                                    // Mostrar consecutivo
+                                                    $('<span>' + (consecutivoProducto_PuntoVenta) + '</span>').appendTo(container);
+                                                }
+                                            },
+                                            allowEditing: false,
                                         },
-                                        allowEditing: false,
-                                    },
-                                    //Código Producto
-                                    {
-                                        caption: "Producto",
-                                        dataField: "StrProducto",
-                                        allowFiltering: true,
-                                        allowSorting: false,
-                                        alignment: 'right',
-                                    },
-                                    //Nombre Producto
-                                    {
-                                        caption: "Descripción",
-                                        dataField: "StrDescripcion",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                    },
-                                    //Producto Gratis
-                                    {
-                                        caption: "Gratis",
-                                        dataField: "IntGratis",
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_producto_gratis,
-                                        allowFiltering: true,
-                                        allowSorting: false,
-                                        disabled: !data.habilitar_documento,
-                                        alignment: 'center',
-                                    },
-                                    //Producto Cubiertos (Dias sin Iva)
-                                    {
-                                        caption: "Cubierto",
-                                        dataField: "IntBienCubierto",
-                                        visible: configuracion_transaccion_puntoventa.det_producto_cubierto,
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        alignment: 'center',
-                                        disabled: !data.habilitar_documento,
-                                    },
-                                    //Lote
-                                    {
-                                        caption: (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote) ? Valores_Defecto.StrNombreLote : "",
-                                        dataField: "StrLote",
-                                        allowFiltering: true,
-                                        allowSorting: false,
-                                        disabled: !data.habilitar_documento,
-                                        visible: (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote) ? true : false,
-                                        alignment: 'right',
-                                    },
-                                    //Talla
-                                    {
-                                        caption: (configuracion_transaccion_puntoventa.det_mostrar_talla && Valores_Defecto.IntInvTalla) ? Valores_Defecto.StrInvDesTalla : "",
-                                        dataField: "StrTalla",
-                                        allowFiltering: true,
-                                        allowSorting: false,
-                                        disabled: !data.habilitar_documento,
-                                        visible: (configuracion_transaccion_puntoventa.det_mostrar_talla && Valores_Defecto.IntInvTalla) ? true : false,
-                                        alignment: 'right',
-                                    },
-                                    //Color
-                                    {
-                                        caption: (configuracion_transaccion_puntoventa.det_mostrar_color && Valores_Defecto.IntInvColor) ? Valores_Defecto.StrInvDesColor : "",
-                                        dataField: "StrColor",
-                                        allowFiltering: true,
-                                        allowSorting: false,
-                                        disabled: !data.habilitar_documento,
-                                        visible: (configuracion_transaccion_puntoventa.det_mostrar_color && Valores_Defecto.IntInvColor) ? true : false,
-                                        alignment: 'right',
-                                    },
-                                    //Maneja Serie
-                                    {
-                                        caption: (configuracion_transaccion_puntoventa.det_mostrar_serie) ? ptro_gen_StrDescSerie : "",
-                                        dataField: "StrSerie",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_serie,
-                                        alignment: 'right',
-                                    },
-                                    //Serie1
-                                    {
-                                        caption: (configuracion_transaccion_puntoventa.det_mostrar_serie1) ? ptro_gen_StrDescSerie1 : "",
-                                        dataField: "StrSerie1",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_serie1,
-                                        alignment: 'right',
-                                    },
-                                    //Serie2
-                                    {
-                                        caption: (configuracion_transaccion_puntoventa.det_mostrar_serie2) ? ptro_gen_StrDescSerie2 : "",
-                                        dataField: "StrSerie2",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_serie2,
-                                        alignment: 'right',
-                                    },
-                                    //Serie3
-                                    {
-                                        caption: (configuracion_transaccion_puntoventa.det_mostrar_serie3) ? ptro_gen_StrDescSerie3 : "",
-                                        dataField: "StrSerie3",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_serie3,
-                                        alignment: 'right',
-                                    },
-                                    //Cantidad
-                                    {
-                                        caption: "Cantidad",
-                                        dataField: "IntCantidad",
-                                        allowFiltering: true,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica || (configuracion_transaccion_puntoventa.transaccion_maneja_IntCalculoFactor == 1 && configuracion_transaccion_puntoventa.transaccion_maneja_IntCantidadxFactor == 1)) ? true : false,
-                                        alignment: 'right',
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_cantidad_decimales
+                                        //Código Producto
+                                        {
+                                            caption: "Producto",
+                                            dataField: "StrProducto",
+                                            allowFiltering: true,
+                                            allowSorting: false,
+                                            alignment: 'right',
                                         },
-                                    },
-                                    //Factor
-                                    {
-                                        caption: configuracion_transaccion_puntoventa.det_str_factor,
-                                        dataField: "IntFactor",
-                                        allowFiltering: true,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? true : (configuracion_transaccion_puntoventa.asigna_factor == 2) ? true : false,
-                                        visible: (configuracion_transaccion_puntoventa.det_mostrar_factor) ? true : false,
-                                        alignment: 'right',
-                                    },
-                                    //Vr Unitario
-                                    {
-                                        caption: "Valor unitario",
-                                        dataField: "IntValorUnitario",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? true : (!configuracion_transaccion_puntoventa.compra_electronica) ? false : true,
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_valor_decimales_d
+                                        //Nombre Producto
+                                        {
+                                            caption: "Descripción",
+                                            dataField: "StrDescripcion",
+                                            allowFiltering: false,
+                                            allowSorting: false,
                                         },
-                                    },
-                                    //Vr Total
-                                    {
-                                        caption: "Valor",
-                                        dataField: "IntValorTotal",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        //cellClass: "columna-valor-azul",
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_valor_decimales_d
+                                        //Producto Gratis
+                                        {
+                                            caption: "Gratis",
+                                            dataField: "IntGratis",
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_producto_gratis,
+                                            allowFiltering: true,
+                                            allowSorting: false,
+                                            disabled: !data.habilitar_documento,
+                                            alignment: 'center',
                                         },
-                                    },
-                                    //PDes
-                                    {
-                                        caption: "% descuento",
-                                        dataField: "IntPorDescuento",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_pordesc,
-                                        format: {
-                                            type: "percent",
-                                            precision: ptro_gen_porcentaje_decimales
+                                        //Producto Cubiertos (Dias sin Iva)
+                                        {
+                                            caption: "Cubierto",
+                                            dataField: "IntBienCubierto",
+                                            visible: configuracion_transaccion_puntoventa.det_producto_cubierto,
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            alignment: 'center',
+                                            disabled: !data.habilitar_documento,
                                         },
-                                    },
-                                    //Vr Des
-                                    {
-                                        caption: "Valor descuento",
-                                        dataField: "IntValorDescuento",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_valordesc,
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_valor_decimales_d
+                                        //Lote
+                                        {
+                                            caption: (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote) ? Valores_Defecto.StrNombreLote : "",
+                                            dataField: "StrLote",
+                                            allowFiltering: true,
+                                            allowSorting: false,
+                                            disabled: !data.habilitar_documento,
+                                            visible: (configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote) ? true : false,
+                                            alignment: 'right',
                                         },
-                                    },
-                                    //Vr Iva
-                                    {
-                                        caption: "IVA",
-                                        dataField: "IntValorIva",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_valor_decimales_d
+                                        //Talla
+                                        {
+                                            caption: (configuracion_transaccion_puntoventa.det_mostrar_talla && Valores_Defecto.IntInvTalla) ? Valores_Defecto.StrInvDesTalla : "",
+                                            dataField: "StrTalla",
+                                            allowFiltering: true,
+                                            allowSorting: false,
+                                            disabled: !data.habilitar_documento,
+                                            visible: (configuracion_transaccion_puntoventa.det_mostrar_talla && Valores_Defecto.IntInvTalla) ? true : false,
+                                            alignment: 'right',
                                         },
-                                    },
-                                    //Vr Impuesto1
-                                    {
-                                        caption: "Impuesto1",
-                                        dataField: "IntVrImpuesto1",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_vrimpuesto1,
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_valor_decimales_d
+                                        //Color
+                                        {
+                                            caption: (configuracion_transaccion_puntoventa.det_mostrar_color && Valores_Defecto.IntInvColor) ? Valores_Defecto.StrInvDesColor : "",
+                                            dataField: "StrColor",
+                                            allowFiltering: true,
+                                            allowSorting: false,
+                                            disabled: !data.habilitar_documento,
+                                            visible: (configuracion_transaccion_puntoventa.det_mostrar_color && Valores_Defecto.IntInvColor) ? true : false,
+                                            alignment: 'right',
                                         },
-                                    },
-                                    //Vr Impuesto2
-                                    {
-                                        caption: "Impuesto2",
-                                        dataField: "IntVrImpuesto2",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_vrimpuesto2,
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_valor_decimales_d
+                                        //Maneja Serie
+                                        {
+                                            caption: (configuracion_transaccion_puntoventa.det_mostrar_serie) ? ptro_gen_StrDescSerie : "",
+                                            dataField: "StrSerie",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_serie,
+                                            alignment: 'right',
                                         },
-                                    },
-                                    //Sucursal
-                                    {
-                                        caption: "Sucursal",
-                                        dataField: "StrSucursal",
-                                        //fixed: true,                                        
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: !data.habilitar_documento,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_sucursal,
-                                        alignment: 'right',
-                                    },
-                                    //Ccosto
-                                    {
-                                        caption: "Centro de costo",
-                                        dataField: "StrCCosto",
-                                        //fixed: true,                                        
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: !data.habilitar_documento,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_ccosto,
-                                        alignment: 'right',
-                                    },
-                                    //SubCcosto
-                                    {
-                                        caption: "Subcentro de costo",
-                                        dataField: "StrSubCCosto",
-                                        //fixed: true,                                        
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: !data.habilitar_documento,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_subccosto,
-                                        alignment: 'right',
-                                    },
-                                    //Vr Costo
-                                    {
-                                        caption: "Costo",
-                                        dataField: "IntValorCosto",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_costo,
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_valor_decimales_d
+                                        //Serie1
+                                        {
+                                            caption: (configuracion_transaccion_puntoventa.det_mostrar_serie1) ? ptro_gen_StrDescSerie1 : "",
+                                            dataField: "StrSerie1",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_serie1,
+                                            alignment: 'right',
                                         },
-                                    },
-                                    //Vr Imp. Plastico
-                                    {
-                                        caption: "Imp. Plástico",
-                                        dataField: "IntValorImpPlastico",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        disabled: !data.habilitar_documento,
-                                        visible: configuracion_transaccion_puntoventa.det_mostrar_impPlastico,
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_valor_decimales_d
+                                        //Serie2
+                                        {
+                                            caption: (configuracion_transaccion_puntoventa.det_mostrar_serie2) ? ptro_gen_StrDescSerie2 : "",
+                                            dataField: "StrSerie2",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_serie2,
+                                            alignment: 'right',
                                         },
-                                    },
-                                    // Total
-                                    {
-                                        caption: "Total",
-                                        dataField: "IntTotal",
-                                        allowFiltering: false,
-                                        allowSorting: false,
-                                        format: {
-                                            type: "fixedPoint",
-                                            precision: ptro_gen_valor_decimales_d
+                                        //Serie3
+                                        {
+                                            caption: (configuracion_transaccion_puntoventa.det_mostrar_serie3) ? ptro_gen_StrDescSerie3 : "",
+                                            dataField: "StrSerie3",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_serie3,
+                                            alignment: 'right',
                                         },
-                                    },
-                                    ////Botón Info
-                                    //{
-                                    //    width: 35,
-                                    //    disabled: !data.habilitar_documento,
-                                    //    visible: configuracion_transaccion_puntoventa.existencia,
-                                    //    alignment: 'center',
-                                    //    cellTemplate: function (container, options) {
+                                        //Cantidad
+                                        {
+                                            caption: "Cantidad",
+                                            dataField: "IntCantidad",
+                                            allowFiltering: true,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica || (configuracion_transaccion_puntoventa.transaccion_maneja_IntCalculoFactor == 1 && configuracion_transaccion_puntoventa.transaccion_maneja_IntCantidadxFactor == 1)) ? true : false,
+                                            alignment: 'right',
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_cantidad_decimales
+                                            },
+                                        },
+                                        //Factor
+                                        {
+                                            caption: configuracion_transaccion_puntoventa.det_str_factor,
+                                            dataField: "IntFactor",
+                                            allowFiltering: true,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? true : (configuracion_transaccion_puntoventa.asigna_factor == 2) ? true : false,
+                                            visible: (configuracion_transaccion_puntoventa.det_mostrar_factor) ? true : false,
+                                            alignment: 'right',
+                                        },
+                                        //Vr Unitario
+                                        {
+                                            caption: "Valor unitario",
+                                            dataField: "IntValorUnitario",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? true : (!configuracion_transaccion_puntoventa.compra_electronica) ? false : true,
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_valor_decimales_d
+                                            },
+                                        },
+                                        //Vr Total
+                                        {
+                                            caption: "Valor",
+                                            dataField: "IntValorTotal",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            //cellClass: "columna-valor-azul",
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_valor_decimales_d
+                                            },
+                                        },
+                                        //PDes
+                                        {
+                                            caption: "% descuento",
+                                            dataField: "IntPorDescuento",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_pordesc,
+                                            format: {
+                                                type: "percent",
+                                                precision: ptro_gen_porcentaje_decimales
+                                            },
+                                        },
+                                        //Vr Des
+                                        {
+                                            caption: "Valor descuento",
+                                            dataField: "IntValorDescuento",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_valordesc,
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_valor_decimales_d
+                                            },
+                                        },
+                                        //Vr Iva
+                                        {
+                                            caption: "IVA",
+                                            dataField: "IntValorIva",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_valor_decimales_d
+                                            },
+                                        },
+                                        //Vr Impuesto1
+                                        {
+                                            caption: "Impuesto1",
+                                            dataField: "IntVrImpuesto1",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_vrimpuesto1,
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_valor_decimales_d
+                                            },
+                                        },
+                                        //Vr Impuesto2
+                                        {
+                                            caption: "Impuesto2",
+                                            dataField: "IntVrImpuesto2",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_vrimpuesto2,
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_valor_decimales_d
+                                            },
+                                        },
+                                        //Sucursal
+                                        {
+                                            caption: "Sucursal",
+                                            dataField: "StrSucursal",
+                                            //fixed: true,                                        
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: !data.habilitar_documento,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_sucursal,
+                                            alignment: 'right',
+                                        },
+                                        //Ccosto
+                                        {
+                                            caption: "Centro de costo",
+                                            dataField: "StrCCosto",
+                                            //fixed: true,                                        
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: !data.habilitar_documento,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_ccosto,
+                                            alignment: 'right',
+                                        },
+                                        //SubCcosto
+                                        {
+                                            caption: "Subcentro de costo",
+                                            dataField: "StrSubCCosto",
+                                            //fixed: true,                                        
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: !data.habilitar_documento,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_subccosto,
+                                            alignment: 'right',
+                                        },
+                                        //Vr Costo
+                                        {
+                                            caption: "Costo",
+                                            dataField: "IntValorCosto",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_costo,
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_valor_decimales_d
+                                            },
+                                        },
+                                        //Vr Imp. Plastico
+                                        {
+                                            caption: "Imp. Plástico",
+                                            dataField: "IntValorImpPlastico",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            disabled: !data.habilitar_documento,
+                                            visible: configuracion_transaccion_puntoventa.det_mostrar_impPlastico,
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_valor_decimales_d
+                                            },
+                                        },
+                                        // Total
+                                        {
+                                            caption: "Total",
+                                            dataField: "IntTotal",
+                                            allowFiltering: false,
+                                            allowSorting: false,
+                                            format: {
+                                                type: "fixedPoint",
+                                                precision: ptro_gen_valor_decimales_d
+                                            },
+                                        },
+                                        ////Botón Info
+                                        //{
+                                        //    width: 35,
+                                        //    disabled: !data.habilitar_documento,
+                                        //    visible: configuracion_transaccion_puntoventa.existencia,
+                                        //    alignment: 'center',
+                                        //    cellTemplate: function (container, options) {
 
 
-                                    //        Info = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
-                                    //        $("<div style='scale: 1.2;'>")
-                                    //            .append($('<a style="visibility:' + Info + '; text-decoration: none;" title="Ver Existencias del Producto" class="dx-link dx-link-info dx-icon-info"></a>;').dxButton({
-                                    //                onClick: function () {
+                                        //        Info = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
+                                        //        $("<div style='scale: 1.2;'>")
+                                        //            .append($('<a style="visibility:' + Info + '; text-decoration: none;" title="Ver Existencias del Producto" class="dx-link dx-link-info dx-icon-info"></a>;').dxButton({
+                                        //                onClick: function () {
 
-                                    //                    $("#PuntoDeVenta_Modal_Existencias_Descripcion_Producto").text(options.data.StrDescripcion);
-                                    //                    $("#PuntoDeVenta_Modal_Existencias_Producto").text("");
-                                    //                    $("#PuntoDeVenta_Modal_Existencias_Lote").text("");
+                                        //                    $("#PuntoDeVenta_Modal_Existencias_Descripcion_Producto").text(options.data.StrDescripcion);
+                                        //                    $("#PuntoDeVenta_Modal_Existencias_Producto").text("");
+                                        //                    $("#PuntoDeVenta_Modal_Existencias_Lote").text("");
 
-                                    //                    SrvProductos.ConsultarExistencia(options.data.StrProducto, options.data.IntTransaccion, $("#PuntoDeVenta_Bodega").dxLookup("instance").option().value).then(function (data) {
-                                    //                        var existencia = (data.inventario == undefined) ? '' : data.inventario;
-                                    //                        $("#PuntoDeVenta_Modal_Existencias_Producto").text("Existencia Producto : " + existencia);
-                                    //                    });
+                                        //                    SrvProductos.ConsultarExistencia(options.data.StrProducto, options.data.IntTransaccion, $("#PuntoDeVenta_Bodega").dxLookup("instance").option().value).then(function (data) {
+                                        //                        var existencia = (data.inventario == undefined) ? '' : data.inventario;
+                                        //                        $("#PuntoDeVenta_Modal_Existencias_Producto").text("Existencia Producto : " + existencia);
+                                        //                    });
 
 
-                                    //                    if (configuracion_transaccion_puntoventa.det_mostrar_lote || configuracion_transaccion_puntoventa.det_mostrar_talla || configuracion_transaccion_puntoventa.det_mostrar_color) {
+                                        //                    if (configuracion_transaccion_puntoventa.det_mostrar_lote || configuracion_transaccion_puntoventa.det_mostrar_talla || configuracion_transaccion_puntoventa.det_mostrar_color) {
 
-                                    //                        SrvProductos.ConsultarExistenciaxlotes(options.data.StrProducto, options.data.IntTransaccion, $("#PuntoDeVenta_Bodega").dxLookup("instance").option().value, options.data.StrLote, options.data.StrTalla, options.data.StrColor).then(function (data) {
-                                    //                            var existencia = (data.inventario == undefined) ? '' : data.inventario;
-                                    //                            var lote = "";
-                                    //                            if (configuracion_transaccion_puntoventa.det_mostrar_lote) {
-                                    //                                lote = "Lote : " + options.data.StrLote + " ";
-                                    //                            }
+                                        //                        SrvProductos.ConsultarExistenciaxlotes(options.data.StrProducto, options.data.IntTransaccion, $("#PuntoDeVenta_Bodega").dxLookup("instance").option().value, options.data.StrLote, options.data.StrTalla, options.data.StrColor).then(function (data) {
+                                        //                            var existencia = (data.inventario == undefined) ? '' : data.inventario;
+                                        //                            var lote = "";
+                                        //                            if (configuracion_transaccion_puntoventa.det_mostrar_lote) {
+                                        //                                lote = "Lote : " + options.data.StrLote + " ";
+                                        //                            }
 
-                                    //                            var talla = "";
-                                    //                            if (configuracion_transaccion_puntoventa.det_mostrar_talla) {
-                                    //                                talla = "Talla : " + options.data.StrTalla + " ";
-                                    //                            }
+                                        //                            var talla = "";
+                                        //                            if (configuracion_transaccion_puntoventa.det_mostrar_talla) {
+                                        //                                talla = "Talla : " + options.data.StrTalla + " ";
+                                        //                            }
 
-                                    //                            var color = "";
-                                    //                            if (configuracion_transaccion_puntoventa.det_mostrar_color) {
-                                    //                                color = "Color : " + options.data.StrColor + " ";
-                                    //                            }
+                                        //                            var color = "";
+                                        //                            if (configuracion_transaccion_puntoventa.det_mostrar_color) {
+                                        //                                color = "Color : " + options.data.StrColor + " ";
+                                        //                            }
 
-                                    //                            $("#PuntoDeVenta_Modal_Existencias_Lote")
-                                    //                                .text(lote + talla + color);
+                                        //                            $("#PuntoDeVenta_Modal_Existencias_Lote")
+                                        //                                .text(lote + talla + color);
 
-                                    //                            $("#PuntoDeVenta_Modal_Existencias_Lote_Detalle")
-                                    //                                .text("Existencia :" + existencia);
-                                    //                        });
-                                    //                    }
-                                    //                    abrirModalNew("PuntoDeVenta_modal_detalle_Informacion_Existencias");
-                                    //                    document.querySelector('#PuntoDeVenta_modal_detalle_Informacion_Existencias .modal-dialog').style.marginRight = '0px';
+                                        //                            $("#PuntoDeVenta_Modal_Existencias_Lote_Detalle")
+                                        //                                .text("Existencia :" + existencia);
+                                        //                        });
+                                        //                    }
+                                        //                    abrirModalNew("PuntoDeVenta_modal_detalle_Informacion_Existencias");
+                                        //                    document.querySelector('#PuntoDeVenta_modal_detalle_Informacion_Existencias .modal-dialog').style.marginRight = '0px';
 
-                                    //                }
-                                    //            }).removeClass("dx-button dx-button-normal dx-widget")
-                                    //            ).appendTo(container);
-                                    //    }
-                                    //},
+                                        //                }
+                                        //            }).removeClass("dx-button dx-button-normal dx-widget")
+                                        //            ).appendTo(container);
+                                        //    }
+                                        //},
 
-                                ],
-                                dataSource: new DevExpress.data.DataSource({
-                                    store: new DevExpress.data.ArrayStore({
-                                        key: 'IdSeguridad',
-                                        data: datos,
+                                    ],
+                                    dataSource: new DevExpress.data.DataSource({
+                                        store: new DevExpress.data.ArrayStore({
+                                            key: 'IdSeguridad',
+                                            data: datos,
+                                        }),
                                     }),
-                                }),
-                            }).appendTo(container);
+                                }).appendTo(container);
+
+                            } else {
+                                $('<div>')
+                                    .addClass('master-detail-caption')
+                                    .text(' Producto ensamblado sin detalles ')
+                                    .appendTo(container);
+                            }
                         }
                     });
 

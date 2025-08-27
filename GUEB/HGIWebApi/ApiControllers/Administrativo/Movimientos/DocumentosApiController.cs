@@ -856,7 +856,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.IntTransaccion,
                     det.IntDocumento,
                     det.StrProducto,
-                    Ensamble = _ensamble.ProductoConEnsamble(det.StrProducto),
+                    Ensamble = (transaccion.IntManEnsamble == 1) ? _ensamble.ProductoConEnsamble(det.StrProducto) : false,
                     StrDescripcion = _producto.ConsultarDescripcion(det.StrProducto),
                     det.IntGratis,
                     det.IntBienCubierto,
