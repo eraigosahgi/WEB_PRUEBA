@@ -40,6 +40,9 @@ namespace HGICtrlAdministrativo
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
+                //Valida si el producto esta vigente
+                ValidarProductoVigenteEnsamble(objeto.StrProductoSecundario, "insertar");
+
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
@@ -70,6 +73,9 @@ namespace HGICtrlAdministrativo
                 if (objeto.StrDetalle == null)
                     objeto.StrDetalle = "";
 
+
+                ValidarProductoVigenteEnsamble(objeto.StrProductoSecundario, "editar");
+
                 //Se crea lista de parametros	
                 List<SqlParameter> sql_parametros = new List<SqlParameter>()
                 {
@@ -78,10 +84,10 @@ namespace HGICtrlAdministrativo
                     new SqlParameter("@StrProductoPPal", objeto.StrProductoPPal),
                     new SqlParameter("@StrProductoSecundario", objeto.StrProductoSecundario),
                     new SqlParameter("@IntTipo", objeto.IntTipo),
-					new SqlParameter("@StrUnidad", objeto.StrUnidad),
+                    new SqlParameter("@StrUnidad", objeto.StrUnidad),
                     new SqlParameter("@StrBodega", objeto.StrBodega),
                     new SqlParameter("@IntCantidad", objeto.IntCantidad),
-                    new SqlParameter("@StrDetalle", objeto.StrDetalle),                   
+                    new SqlParameter("@StrDetalle", objeto.StrDetalle),
                     new SqlParameter("@IntOrden", objeto.IntOrden),
                 };
 
@@ -152,6 +158,32 @@ namespace HGICtrlAdministrativo
         }
 
         /// <summary>
+        ///  Valida si el producto que se desea incluir en un ensamble, si esta vigente
+        /// </summary>
+        /// <param name="StrProductoSecundario"></param>
+        /// <returns></returns>
+        /// <exception cref="ApplicationException"></exception>
+        public bool ValidarProductoVigenteEnsamble(string StrProductoSecundario, string operacion)
+        {
+            var vigente = context.TblProductos
+                               .Where(p => p.StrIdProducto == StrProductoSecundario)
+                               .Select(p => p.IntVigente)        // 1 = vigente, 0 = no vigente
+                               .FirstOrDefault();
+
+            if (vigente == 0)
+                throw new ApplicationException(
+                    "No se puede " + operacion + " este producto porque no está vigente. " +
+                    "Para editarlo, primero actívelo en el catálogo de productos."
+                );
+
+            if (vigente == 0)
+                throw new ApplicationException("Producto no se encuentra vigente, desea activarlo para continuar con el proceso?");
+
+            return true;
+        }
+
+
+        /// <summary>
         /// Obtiene datos por código
         /// </summary>
         /// <param name="codigo">código</param>
@@ -164,6 +196,18 @@ namespace HGICtrlAdministrativo
             var datos = (from item in context.TblEnsamble
                          where item.StrProductoSecundario.Equals(codigo)
                          select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        public List<TblEnsamble> ConsultarEnsamblesDeProducto(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            List<TblEnsamble> datos = (from item in context.TblEnsamble
+                                       where item.StrProductoSecundario.Equals(codigo)
+                                       select item).ToList();
 
             return datos;
         }
@@ -195,7 +239,7 @@ namespace HGICtrlAdministrativo
                 return false;
             }
 
-            
+
         }
 
         /// <summary>

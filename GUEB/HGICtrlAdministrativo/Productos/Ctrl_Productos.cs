@@ -33,6 +33,7 @@ using FworkHgi;
 using System.Data;
 using HGICtrlUtilidades.Recursos;
 using HGICtrlUtilidades.Enumerables.DatosFijos;
+using DevExpress.Printing.StreamingPagination;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -2624,11 +2625,28 @@ namespace HGICtrlAdministrativo.Productos
                     throw new ApplicationException("No se encontraron datos.");
 
 
-
                 objeto_retorno = Consultar(objeto.StrIdProducto);
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
+
+                /// Validar que si el producto no está vigente no se pueda actualizar a no vigente
+                if (objeto.IntVigente == 0)
+                {
+                    /// Validar que el producto no esté en un ensamble
+                    Ctrl_ProductosEnsamble _ensamble = new Ctrl_ProductosEnsamble(autenticacion);
+                    List<TblEnsamble> ensamble = _ensamble.ConsultarEnsamblesDeProducto(objeto.StrIdProducto);
+                    List<string> lista_ensambles = new List<string>();
+                    if (ensamble != null)
+                    {                        
+                        /// Si el producto hace parte de un ensamble no se puede actualizar a no vigente
+                        var encabezado = "No se pudo guardar. El producto debe estar vigente porque participa en los siguientes ensambles:";
+                        var lineas = ensamble.Select(i => $"• {i.StrProductoPPal} — {i.TblProductos.StrDescripcion}");
+                        var detalle = string.Join(Environment.NewLine, new[] { encabezado }.Concat(lineas));
+                        /// Lanza la excepción con el detalle de los ensambles
+                        throw new ApplicationException(detalle);
+                    }
+                }
 
                 #region Validar Edición 
                 //Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario

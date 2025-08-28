@@ -101,8 +101,8 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 type: 'default',
                 tabIndex: -1,
                 onClick: function () {
-                    $("#Prod_Ensamble_Copiar").dxLookup({value: null})
-                    popup.show();                   
+                    $("#Prod_Ensamble_Copiar").dxLookup({ value: null })
+                    popup.show();
                 }
             });
 
@@ -201,17 +201,17 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                             }
                         } catch (err) {
                         }
-                        
+
                     },
 
                     // Insertar
-                    onRowInserting: function (e) {
+                    onRowInserted: function (e) {
                         $("#gridEnsamble").dxDataGrid({ focusedRowKey: "" });
                         DevExpress.ui.notify("Registro guardado", 'success', 3000);
                     },
 
                     //Actualizar
-                    onRowUpdating: function (e) {
+                    onRowUpdated: function (e) {
                         DevExpress.ui.notify("Registro actualizado", 'success', 3000);
                     },
 
@@ -334,12 +334,12 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                             caption: 'Detalle',
                             dataField: 'StrDetalle',
                             validationRules: [
-                            {
-                                type: "stringLength",
-                                max: 50,
-                                min: 0,
-                                message: "El detalle no puede tener mas de 50 caracteres"
-                            }],
+                                {
+                                    type: "stringLength",
+                                    max: 50,
+                                    min: 0,
+                                    message: "El detalle no puede tener mas de 50 caracteres"
+                                }],
                         },
                         {
                             caption: 'Bodega',
@@ -364,12 +364,12 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                                 type: 'required',
                                 message: 'Este campo es requerido',
                             },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "La bodega no puede tener mas de 50 caracteres"
-                        }],
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 1,
+                                message: "La bodega no puede tener mas de 50 caracteres"
+                            }],
                         },
                         {
                             caption: 'IntId',
