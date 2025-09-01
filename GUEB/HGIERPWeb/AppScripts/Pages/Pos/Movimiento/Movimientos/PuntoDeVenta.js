@@ -6190,6 +6190,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             Pagos: lista_movimientos_cartera
                         });
                         SrvDocPagos.InsertarPagoCompleto(ObjDocPago).then(function (resp) {
+                            DevExpress.ui.notify("Proceso realizado con éxito", "success", 3000);
                             $("#BtnCargarCateraMovimientos_puntoVenta").trigger("dxclick");
                         })
 
