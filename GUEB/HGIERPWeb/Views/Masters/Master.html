@@ -1,5 +1,73 @@
 ﻿<!DOCTYPE html>
 <style>
+
+    :root {
+        --hgi - ok: #22c55e; /* verde */
+        --hgi-warn: #f59e0b; /* amarillo */
+        --hgi-bad: #ef4444; /* rojo */
+        --hgi-muted: #94a3b8; /* gris */
+        --hgi-card: #ffffff;
+    }
+
+    .hgi-net {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: 12px;
+        font-family: inherit;
+    }
+
+    .hgi-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        box-shadow: 0 0 0 3px rgba(0,0,0,.06) inset;
+        margin-right: -12px;
+    }
+
+    .hgi-badge {
+        font - weight: 700;
+        font-size: .9rem;
+        color: #fff;
+        font-size: 1.2em  !important;
+    }
+
+
+    .hgi-panel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        min-width: 280px;
+        background: var(--hgi-card);
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.16);
+        padding: 12px;
+        display: none;
+        z-index: 9999;
+    }
+
+
+    .hgi-checking {
+        color: gray;
+    }
+
+    .hgi-online {
+        color: limegreen;
+    }
+
+    .hgi-degraded {
+        color: orange;
+    }
+
+    .hgi-noinet {
+        color: red;
+    }
+
+    .hgi-Desconectado {
+        color: red;
+    }
+
 	.dx-ver-gestion {
 		color: black !important;
 	}
@@ -934,6 +1002,7 @@
 						<i class="icon-info22"></i>
 					</a>
 				</li>
+                <li id="hgiNetMount" class="nav-item" style="display:flex;align-items:center"></li>
 			</ul>
 		</div>
 	</div>
@@ -1559,5 +1628,8 @@
 			</div>
 		</div>
 	</div>
+
+
+   
 
 </body>
