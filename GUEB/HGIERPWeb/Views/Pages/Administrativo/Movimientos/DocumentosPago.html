@@ -39,18 +39,18 @@
     }
 
     #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding,
-    #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding{
+    #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding {
         padding: 0;
     }
 
-    #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor,
-    #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor-container input,
-    #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor,
-    #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor-container input {
-        border-radius: 0;
-        background-color: transparent;
-        border-style: none !important;
-    }
+        #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor,
+        #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor-container input,
+        #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor,
+        #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor-container input {
+            border-radius: 0;
+            background-color: transparent;
+            border-style: none !important;
+        }
 
     #gridDocumentos_DetallePago .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #gridDocumentos_DetallePago .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input,
@@ -153,7 +153,7 @@
 
             <div class="col-md-6 text-right">
                 <div style="margin-bottom:-10px; z-index:9999 ">
-                    <div id="BtnCerrarDocumentosPago"></div>
+                    <div ng-show="Aplicativo==23" id="BtnCerrarDocumentosPago"></div>
                     <div id="BtnNuevoDocumentosPago"></div>
                     <div id="BtnAnularDocumentosPago"></div>
                     <div id="BtnImprimirDocumentosPago"></div>
@@ -166,13 +166,13 @@
         <hr />
 
         <!--Grid Movimiento Bancario-->
-        <div class="col-md-12 text-right">
+        <div class="col-12 text-right">
             <div style="margin-bottom:-10px; z-index:9999 ">
                 <div id="Btn_Descargar_Multiples_Documentos"></div>
             </div>
         </div>
 
-        <div class="col-md-12">
+        <div class="col-12">
             <center><label class="font-weight-semibold">Cartera</label></center>
             <div id="gridCartera" style="max-height:277px"></div>
             <div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
@@ -180,35 +180,27 @@
             </div>
         </div>
 
-        <hr />
+        <hr style="margin-top: 5px;"/>
 
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card-body">
-                    <center><label class="font-weight-semibold">Documentos del Pago</label></center>
-                    <div id="gridDocumentos_DetallePago" style="max-height:249px"></div>
-                    <div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
-                        <label id="TotalDetalle" class="text-semibold text-right" style="font-size: medium;"></label>
-                    </div>
-                </div>
+        <div class="col-12">
+            <center><label class="font-weight-semibold">Documentos del Pago</label></center>
+            <div id="gridDocumentos_DetallePago" style="max-height:249px"></div>
+            <div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
+                <label id="TotalDetalle" class="text-semibold text-right" style="font-size: medium;"></label>
             </div>
         </div>
 
-        <hr />
+        <hr style="margin-top: 5px;"/>
 
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card-body">
-                    <center><label class="font-weight-semibold">Movimiento Bancario</label></center>
-                    <div id="gridMovimiento_Bancario" style="max-height:245px"></div>
-                    <div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
-                        <label id="TotalBancoPagos" class="text-semibold text-right" style="font-size: medium;"></label>
-                    </div>
-                </div>
+        <div class="col-12">
+            <center><label class="font-weight-semibold">Movimiento Bancario</label></center>
+            <div id="gridMovimiento_Bancario" style="max-height:245px"></div>
+            <div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
+                <label id="TotalBancoPagos" class="text-semibold text-right" style="font-size: medium;"></label>
             </div>
         </div>
 
-        <br />
+        <hr style="margin-top: 5px;" />
 
         <div class="row">
             <div class="col-md-3" id="PnlDescripcionDetallePago" style="display:none">

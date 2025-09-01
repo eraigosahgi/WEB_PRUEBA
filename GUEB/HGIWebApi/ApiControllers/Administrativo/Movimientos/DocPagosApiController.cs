@@ -25,13 +25,30 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         private string CodigoOpcion = CodigosPermisos.DocumentosPagos;
         private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Pagos };
 
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DocPagos/ConsultaGeneral")]
-        public HttpResponseMessage ConsultaGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+        private void ActualizarPermisoAplicacion()
         {
-            try
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
             {
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosDocumentos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.DocumentosPagos; //Permiso administrativo
+                    break;
+            }
+        }
+
+        [JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocPagos/ConsultaGeneral")]
+		public HttpResponseMessage ConsultaGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+		{
+			try
+			{
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
@@ -121,14 +138,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         //}
 
-        // GET: api/DocumentosApi
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DocPagos/ConsultarPorDocumento")]
-        public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento)
-        {
-            try
-            {
+		// GET: api/DocumentosApi
+		
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocPagos/ConsultarPorDocumento")]
+		public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento)
+		{
+			try
+			{
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
@@ -153,14 +173,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         }
 
 
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DocPagos/ConsultarCarteraTercero")]
-        public HttpResponseMessage ConsultarCarteraTercero(string codigo_transaccion, int codigo_documento, string codigo_tercero)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocPagos/ConsultarCarteraTercero")]
+		public HttpResponseMessage ConsultarCarteraTercero(string codigo_transaccion, int codigo_documento, string codigo_tercero, bool valida_permiso = true)
+		{
+			try
+			{
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Transacciones _Transacciones = new Ctrl_Transacciones(auth);
                 TblTransacciones transaccion = _Transacciones.Consultar(codigo_transaccion);
@@ -178,13 +200,15 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
         }
 
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DocPagos/ConsultarPagoConsecutivo")]
-        public HttpResponseMessage ConsultarPagoConsecutivo(string codigo_transaccion)
-        {
-            try
-            {
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DocPagos/ConsultarPagoConsecutivo")]
+		public HttpResponseMessage ConsultarPagoConsecutivo(string codigo_transaccion)
+		{
+			try
+			{
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
@@ -209,8 +233,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         public HttpResponseMessage Insertar(TblDocPagos documento)
         {
 
-            try
-            {
+			try
+			{
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
@@ -279,8 +305,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         public HttpResponseMessage Actualizar(TblDocPagos documento)
         {
 
-            try
-            {
+			try
+			{
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
@@ -410,8 +438,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         public HttpResponseMessage Eliminar(Guid doc_idSeguridad)
         {
 
-            try
-            {
+			try
+			{
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
@@ -915,6 +945,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
                 Cl_FuncionesBDErp obj_Funcionesbd = new Cl_FuncionesBDErp(auth);
 
@@ -966,7 +998,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     _documento.InsertaMvtoBancario(pago.IntTipoRecibo, pago.IntRecibo, Convert.ToInt16(req.Forma_Pago), req.Banco, req.Caja, intTurno, valor_pagado, transaccion_documento);
                 }
 
-                return Request.CreateResponse(HttpStatusCode.OK, "Todo rai por aqui!");
+                return Request.CreateResponse(HttpStatusCode.OK, "OK");
 
             }
             catch (Exception e)

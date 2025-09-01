@@ -24,8 +24,8 @@ app.service('SrvDocPagos', function ($http, $location, $q) {
 		});
 	}
 
-	this.ObtenerCarteraTercero = function (codigo_transaccion, codigo_documento, codigo_tercero) {
-	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocPagos/ConsultarCarteraTercero?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento + '&codigo_tercero=' + codigo_tercero).then(function (response) {
+	this.ObtenerCarteraTercero = function (codigo_transaccion, codigo_documento, codigo_tercero, valida_permiso) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocPagos/ConsultarCarteraTercero?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento + '&codigo_tercero=' + codigo_tercero + '&valida_permiso=' + valida_permiso).then(function (response) {
 	        return response.data;
 	    }, function (response) {
 	        ErrorGeneral(response.data);
@@ -146,5 +146,16 @@ app.service('SrvDocPagos', function ($http, $location, $q) {
 		});
 	}
 
+
+	/// Recaudos Punto de Venta ///
+	//Pago Completo
+	this.InsertarPagoCompleto = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocPagos/InsertarPagoCompleto/', data: datos, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 
 });

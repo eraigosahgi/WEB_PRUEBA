@@ -89,6 +89,7 @@ var configuracion_recibo_documento_pago = { pagos_tipo_pago: false, pagos_maneja
 
 app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocPagos, SrvTerceros, SrvTransacciones, SrvConceptosPago, SrvPlanContable, SrvDocPagos, SrvDocumentosElectronicos) {
 
+    $scope.Aplicativo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
 
     //window.onload = function () {
     //	var pos = window.name || 0;
@@ -614,6 +615,9 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 app.controller('DocumentosPagoController', function DocumentosPagoController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocPagos, SrvTerceros, SrvTransacciones, SrvConceptosPago, SrvPlanContable, SrvDocPagos, SrvDatosFijos, SrvFormasPago, SrvBancos, SrvDocumentos) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+
+    $scope.Aplicativo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
+
     var Documento_impreso_pagos = false;
 
     var now = new Date().toDateString();
@@ -666,26 +670,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             message: 'El campo Transacción es requerido'
         }]
     });
-
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Titulo: "Transacción",
-    //    Nombre: 'DocumentosPago_Transaccion',
-    //    urlapi: '/api/Transacciones/ConsultarPagosNew',
-    //    ValidarVacio: true,
-    //    index: 20000,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    Campo_Codigo: "IntIdTransaccion",
-    //    Campo_Descripcion: "StrDescripcion",
-    //    Grupo_Validacion: ValidarGestionDocumentosPago,
-    //    Nombre_Function: "TeclaEnterDocumentoPagosTransacciones();",
-    //}).then(function (Datos) {
-    //    $scope.TxtDocumentosPago_Transaccion = Datos;
-    //    setTimeout(function () {
-    //        $("#txt_filtro_DocumentosPago_Transaccion").focus();
-    //    }, 500)
-    //});
-
 
     // Documento
     $("#TxtDocumentosPago_Documento").dxNumberBox({
@@ -743,10 +727,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                         }, 500);
                     }
                 }
-
-
-
-
             }
         },
     }).dxValidator({
@@ -757,23 +737,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             message: 'El campo Tercero es requerido'
         }]
     });
-
-    //SrvListaGenerica.ObtenerFiltro({
-    //    Titulo: "Tercero",
-    //    Nombre: 'DocumentosPago_Tercero',
-    //    urlapi: '/api/Terceros/Obtener?valida_permiso=false',
-    //    //urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-    //    //urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-    //    ValidarVacio: true,
-    //    index: 20001,
-    //    LargoCodigo: 5,
-    //    LargoTexto: 7,
-    //    Campo_Codigo: "StrIdTercero",
-    //    Campo_Descripcion: "StrNombre",
-    //    Grupo_Validacion: ValidarGestionDocumentosPago
-    //}).then(function (Datos) {
-    //    $scope.TxtDocumentosPago_Tercero = Datos;
-    //});
 
     // Fecha
     $("#TxtDocumentosPago_Fecha").dxDateBox({
@@ -996,10 +959,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         }
     });
 
-
-
     //Cargar Grid Cartera
-
     $("#gridCartera").dxDataGrid({
         dataSource: {
             store: DocumentosPago_Storage,
@@ -1026,15 +986,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         showRowLines: true,
         showColumnLines: true,
         showBorders: true,
-        //rowDragging: {
-        //	data: index,
-        //	//group: "tasksGroup",
-        //	onAdd: onAdd
-        //},
         columns: [
          {
              caption: "Seleccionar",
-             //cssClass: "col-md-1 col-xs-2",
              width: 'auto',
              alignment: 'center',
              cellTemplate: function (container, options) {
@@ -1156,10 +1110,169 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         }
     });
 
+    $("#gridDocumentos_DetallePago").dxDataGrid({
+        paging: { enabled: false },
+        dataSource: {
+            store: AlmacenDocumentosPagos,
+            reshapeOnPush: true
+        },
+        rowAlternationEnabled: true,
+        showRowLines: true,
+        showColumnLines: true,
+        showBorders: true,
+        allowColumnResizing: true,
+        columns: [
+            //Consecutivo
+            {
+                caption: "ID",
+            },
+            // ID de Seguridad
+            {
+                caption: "",
+                dataField: "IdSeguridad",
+                visible: false,
+            },
+            //Transacción 
+            {
+                caption: "Transacción",
+                dataField: "Tr",
+            },
+            //Documento
+            {
+                caption: "Documento",
+                dataField: "Doc",
+            },
+            //Cuota
+            {
+                caption: "Cuota",
+                dataField: "Cuota",
+            },
+            //Concepto
+            {
+                caption: "Concepto",
+                dataField: "Cpto",
+            },
+            //Cuenta 
+            {
+                caption: "Cuenta",
+                dataField: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
+            },
+            //Cuenta EQ
+            {
+                caption: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
+                dataField: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
+            },
+            //Naturaleza
+            {
+                caption: "Naturaleza",
+                dataField: "N",
+            },
+            //Tercero
+            {
+                caption: "Tercero",
+                dataField: "Tercero",
+            },
+            //Documento Referencia
+            {
+                caption: "Documento referencia",
+                dataField: "DocRef",
+            },
+            //Valor
+            {
+                caption: "Valor",
+                dataField: "Valor",
+            },
+            //Base
+            {
+                caption: "Base",
+                dataField: "Base",
+            },
+            //Base2
+            {
+                caption: "Base2",
+                dataField: "Base2",
+            },
+            //Detalle
+            {
+                caption: "Detalle",
+                dataField: "Detalle",
+            },
+            //Botón Eliminar
+            {
+                caption: "Eliminar",
+                width: 65,
+            },
+            //Botón Guardar
+            {
+                caption: "Guardar",
+                width: 65,
+            }
+        ],
+    });
+
+    $("#gridMovimiento_Bancario").dxDataGrid({
+        dataSource: {
+            store: AlmacenDocumentosbancoPagos,
+            reshapeOnPush: true
+        },
+        rowAlternationEnabled: true,
+        showRowLines: true,
+        showColumnLines: true,
+        showBorders: true,
+        paging: { enabled: false },
+        allowColumnResizing: true,
+        columns: [
+            //Consecutivo
+            {
+                caption: "ID",
+                width: 30,
+                visible: true,
+            },
+            // ID de Seguridad
+            {
+                caption: "",
+                dataField: "IdSeguridad",
+                visible: false,
+            },
+            //Forma de Pago 
+            {
+                caption: "Forma de pago",
+                dataField: "FPago",
+            },
+            //Banco
+            {
+                dataField: "Banco",
+                caption: "Banco",
+            },
+            //Documento Referencia
+            {
+                caption: "Documento referencia",
+            },
+            //Naturaleza
+            {
+                dataField: "N",
+                caption: "Naturaleza",
+            },
+            //Valor
+            {
+                caption: "Valor",
+                dataField: "Valor",
+            },
+            //Botón Eliminar
+            {
+                caption: "Eliminar",
+                width: 65,
+            },
+            //Botón
+            {
+                caption: "Guardar",
+                width: 65,
+            }
+        ],
+    });
 
     function GuardarListaDetalles() {
         SrvDocPagos.GuardarLista(lista_pago_descarga).then(function (d) {
-
             LlenarEncabezado_DocumentoPago(d);
             LlenarCartera_Documento(d.cartera, false);
         });
@@ -1308,7 +1421,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     }
 
     function LlenarDetalle_Documento(det) {
-        //$("#gridDocumentos_DetallePago").dxDataGrid({ dataSource: det });
+        $("#gridDocumentos_DetallePago").dxDataGrid({ dataSource: det });
         ConsultarDocumentosDetallePago(det);
     }
 
@@ -1675,59 +1788,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						        message: "La transacción es requerida"
 						    }]
 			            }).appendTo(container);
-
-
-			            //SrvComboTabla.ObtenerFiltro({
-			            //    Titulo: "Transaccion",
-			            //    Nombre: 'DocumentosPago_Detalle_Transaccion_' + consecutivoPago,
-			            //    urlapi2: '/api/Transacciones/Consultar?valida_permiso=false',
-			            //    urlapi3: '/api/Transacciones/ConsultarPorCodigo?codigo_transaccion=',
-			            //    ValidarVacio: true,
-			            //    index: Documento_Pago_Indice,
-			            //    LargoCodigo: 12,
-			            //    //LargoTexto: 7,
-			            //    Ocultar_Lista: true,
-			            //    //Valor: options.data.Tr,
-			            //    Contenedor: "gridDocumentos_DetallePago",
-			            //    Nombre_Function: "TeclaEnterDocumentoTransaccionMovimiento();",
-			            //    Parametro: (options.row.rowIndex + 1)
-			            //}).then(function (Datos) {
-			            //    $('<div>').append(Datos).appendTo(container);
-			            //    var index = (options.row.rowIndex + 1);
-			            //    //Asignar Valor
-			            //    try {
-			            //        $("#txt_filtro_DocumentosPago_Detalle_Transaccion_" + index).val(options.data.Tr);
-			            //        window["txt_hgi_DocumentosPago_Detalle_Transaccion_" + index] = options.data.Tr;
-			            //    } catch (e) { }
-
-			            //    $("#txt_filtro_DocumentosPago_Detalle_Transaccion_" + index).change(function (data) {
-
-			            //        options.value = $(this).val();
-			            //        options.data.Tr = $(this).val();
-
-			            //        window["Set_DocumentosPago_Detalle_Concepto_" + index](configuracion_recibo_documento_pago.concepto_pago);
-			            //        window["Set_DocumentosPago_Detalle_Naturaleza_" + index](configuracion_recibo_documento_pago.naturaleza_new);
-			            //        try {
-			            //            window["Set_DocumentosPago_Detalle_Tercero_" + index](txt_hgi_DocumentosPago_Tercero);
-			            //        } catch (e) {
-
-			            //        }
-			            //        $('#txtdocumento_detalle_pago_DocRef_' + index).dxTextBox({ value: "0" });
-			            //        $("#txtdocumento_detalle_cuota_" + index).dxNumberBox({ value: 1 });
-			            //        options.data.Cuota = 1;
-			            //        $('#txtdocumento_detalle_pago_' + index).dxNumberBox({ value: 0 });
-			            //        $scope.TeclaEnterDocumentoTransaccionMovimientoCtrl(index, configuracion_recibo_documento_pago.naturaleza_new);
-			            //        documento_detalle_pago_pendiente_Por_Actualizar(index);
-
-			            //    });
-
-			            //    $("#txt_filtro_DocumentosPago_Detalle_Transaccion_" + index).blur(function (data) {
-			            //        if (options.value != $(this).val()) {
-			            //            options.value = $(this).val();
-			            //            documento_detalle_pago_pendiente_Por_Actualizar(index);
-			            //        }
-			            //    });
-			            //})
 			        }
 			    },
 			    //Documento
@@ -1950,67 +2010,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						        message: "El concepto es requerido"
 						    }]
 			            }).appendTo(container);
-
-
-			            //SrvComboTabla.ObtenerFiltro({
-			            //    Titulo: "Concepto",
-			            //    Nombre: 'DocumentosPago_Detalle_Concepto_' + consecutivoPago,
-			            //    urlapi2: '/api/ConceptosPago/Consultar?valida_permiso=false',
-			            //    urlapi3: '/api/ConceptosPago/ConsultarPorCodigo?codigo=',
-			            //    ValidarVacio: true,
-			            //    index: Documento_Pago_Indice,
-			            //    LargoCodigo: 12,
-			            //    Ocultar_Lista: true,
-			            //    Valor: options.data.Cpto,
-			            //    Contenedor: "gridDocumentos_DetallePago",
-			            //    Parametro: (options.row.rowIndex + 1)
-			            //}).then(function (Datos) {
-			            //    $('<div>').append(Datos).appendTo(container);
-			            //    var index = (options.row.rowIndex + 1);
-
-			            //    $("#txt_filtro_DocumentosPago_Detalle_Concepto_" + index).on("hgiComboTabla", function (event) {
-
-			            //        if (options.value != $(this).val()) {
-
-			            //            SrvConceptosPago.ObtenerPorCodigo($(this).val()).then(function (data) {
-
-			            //                try {
-			            //                    window["Set_DocumentosPago_Detalle_Cuenta_" + index](data.Cuenta);
-			            //                    window["Set_DocumentosPago_Detalle_CuentaEQ_" + index](data.CuentaEquivalente);
-			            //                } catch (e) {
-
-			            //                }
-
-			            //                if (data.ActualizaValor == 1) {
-			            //                    options.data.Valor = data.Valor;
-			            //                    $('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox({ value: data.Valor });
-			            //                } else {
-			            //                    if ($('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox("option", "value") == null || $('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox("option", "value") == '') {
-			            //                        $("#txt_filtro_DocumentosPago_Detalle_Concepto_" + index).on('keydown', function (e) {
-			            //                            if (e.key === 'Enter') {
-			            //                                SrvDocPagos.ObtenerCarteraTercero(options.data.Tr, options.data.Doc, txt_hgi_DocumentosPago_Tercero).then(function (data) {
-			            //                                    const resultadoFiltrado = data.find(item =>
-			            //                                        item.Tr === options.data.Tr &&
-			            //                                        item.Doc === options.data.Doc &&
-			            //                                        item.Cuota === options.data.Cuota);
-
-			            //                                    if (resultadoFiltrado) {
-			            //                                        $('#txtdocumento_detalle_pago_DocRef_' + index).dxTextBox({ value: resultadoFiltrado.DocRef });
-			            //                                        $('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox({ value: resultadoFiltrado.Valor });
-			            //                                    }
-
-			            //                                })
-			            //                            }
-			            //                        });
-			            //                    }
-			            //                }
-			            //            });
-
-			            //            options.value = $(this).val();
-			            //            documento_detalle_pago_pendiente_Por_Actualizar(index);
-			            //        }
-			            //    });
-			            //})
 			        }
 			    },
 			    //Cuenta 
@@ -2078,41 +2077,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    }
 			                }]
 			            }).appendTo(container);
-
-
-			            //SrvComboTabla.ObtenerFiltro({
-			            //    Titulo: "Cuenta",
-			            //    Nombre: 'DocumentosPago_Detalle_Cuenta_' + consecutivoPago,
-			            //    urlapi2: '/api/PlanContable/Consultar?cuenta_movimiento=true&valida_permiso=false',
-			            //    urlapi3: '/api/PlanContable/ConsultarPorCodigo?ModoActual=true&codigo=',
-			            //    ValidarVacio: true,
-			            //    index: Documento_Pago_Indice,
-			            //    LargoCodigo: 12,
-			            //    Ocultar_Lista: true,
-			            //    Valor: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF,
-			            //    Contenedor: "gridDocumentos_DetallePago",
-			            //    Accesskey: "codigo_cuenta",
-			            //    //Nombre_Function: "TeclaEnterDocumentoPagosCuenta();",
-			            //    Parametro: (options.row.rowIndex + 1)
-			            //}).then(function (Datos) {
-			            //    $('<div>').append(Datos).appendTo(container);
-			            //    var index = (options.row.rowIndex + 1);
-
-			            //    $("#txt_filtro_DocumentosPago_Detalle_Cuenta_" + index).on("hgiComboTabla", function (event) {
-
-			            //        if (options.value != $(this).val()) {
-
-			            //            options.value = $(this).val();
-			            //            if (configuracion_recibo_documento_pago.modo_contable_usuario == "0") {
-			            //                options.data.StrCuentaPCGA = options.value;
-			            //            } else {
-			            //                options.data.StrCuentaNIIF = options.value;
-			            //            }
-			            //            documento_detalle_pago_pendiente_Por_Actualizar(index);
-			            //            //$scope.TeclaEnterDocumentoPagosCuentaMovimientoCtrl(index, $(this).val());
-			            //        }
-			            //    });
-			            //})
 			        }
 			    },
 			    //Cuenta EQ
@@ -2181,36 +2145,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    }
 			                }]
 			            }).appendTo(container);
-
-
-			            //SrvComboTabla.ObtenerFiltro({
-			            //    Titulo: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? "CuentaNIIF" : "CuentaPCGA",
-			            //    Nombre: 'DocumentosPago_Detalle_CuentaEQ_' + consecutivoPago,
-			            //    urlapi2: '/api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=true&valida_permiso=false',
-			            //    urlapi3: '/api/PlanContable/ConsultarPorCodigo?ModoActual=false&codigo=',
-			            //    ValidarVacio: true,
-			            //    index: Documento_Pago_Indice,
-			            //    LargoCodigo: 12,
-			            //    Ocultar_Lista: true,
-			            //    Valor: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaNIIF : options.data.StrCuentaPCGA,
-			            //    Contenedor: "gridDocumentos_DetallePago"
-			            //}).then(function (Datos) {
-			            //    $('<div>').append(Datos).appendTo(container);
-			            //    var index = (options.row.rowIndex + 1);
-
-			            //    $("#txt_filtro_DocumentosPago_Detalle_CuentaEQ_" + index).on("hgiComboTabla", function (event) {
-			            //        //$("#txt_filtro_DocumentosPago_Detalle_CuentaEQ_" + index).change(function (data) {
-			            //        if (options.value != $(this).val()) {
-			            //            options.value = $(this).val();
-			            //            if (configuracion_recibo_documento_pago.modo_contable_usuario == "0") {
-			            //                options.data.StrCuentaNIIF = options.value;
-			            //            } else {
-			            //                options.data.StrCuentaPCGA = options.value;
-			            //            }
-			            //            documento_detalle_pago_pendiente_Por_Actualizar(index);
-			            //        }
-			            //    });
-			            //})
 			        }
 			    },
 			    //Naturaleza
@@ -2274,42 +2208,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    }
 			                }]
 			            }).appendTo(container);
-
-
-			            //SrvComboTabla.ObtenerFiltro({
-			            //    Titulo: "Naturaleza",
-			            //    Nombre: 'DocumentosPago_Detalle_Naturaleza_' + consecutivoPago,
-			            //    urlapi2: '/api/DatosFijos/Naturaleza',
-			            //    urlapi3: '/api/DatosFijos/NaturalezaPorCodigo?codigo=',
-			            //    ValidarVacio: true,
-			            //    index: Documento_Pago_Indice,
-			            //    LargoCodigo: 12,
-			            //    Ocultar_Lista: true,
-			            //    Valor: options.data.N,
-			            //    Contenedor: "gridDocumentos_DetallePago",
-			            //}).then(function (Datos) {
-			            //    $('<div>').append(Datos).appendTo(container);
-			            //    var index = (options.row.rowIndex + 1);
-
-			            //    $("#txt_filtro_DocumentosPago_Detalle_Naturaleza_" + index).on("hgiComboTabla", function (event) {
-			            //        if (options.value != $(this).val()) {
-			            //            options.value = $(this).val();
-			            //            documento_detalle_pago_pendiente_Por_Actualizar(index);
-			            //        }
-			            //    });
-
-			            //    $("#txt_filtro_DocumentosPago_Detalle_Naturaleza_" + index).keydown(function (data) {
-			            //        if (data.keyCode == 13 || data.keyCode == 113) {
-			            //            //Doc Ref
-			            //            if (!configuracion_recibo_documento_pago.pagos_maneja_tercero && $('#txtdocumento_detalle_pago_DocRef_cursor_' + index)[0].disabled) {
-
-			            //                setTimeout(function () {
-			            //                    $('#txtdocumento_detalle_pago_Valor_cursor_' + index).focus();
-			            //                }, 100);
-			            //            }
-			            //        }
-			            //    });
-			            //})
 			        }
 			    },
 			    //Tercero
@@ -2375,47 +2273,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                        }
 			                    }]
 			                }).appendTo(container);
-
-			                //SrvComboTabla.ObtenerFiltro({
-			                //    Titulo: "Tercero",
-			                //    Nombre: 'DocumentosPago_Detalle_Tercero_' + consecutivoPago,
-			                //    urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-			                //    urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-			                //    ValidarVacio: true,
-			                //    index: Documento_Pago_Indice,
-			                //    LargoCodigo: 12,
-			                //    Ocultar_Lista: true,
-			                //    Valor: options.data.Tercero,
-			                //    Contenedor: "gridDocumentos_DetallePago",
-			                //}).then(function (Datos) {
-			                //    $('<div>').append(Datos).appendTo(container);
-
-			                //    var index = (options.row.rowIndex + 1);
-
-			                //    $("#txt_filtro_DocumentosPago_Detalle_Tercero_" + index).blur(function (data) {
-			                //        if (options.row.data.Tercero != $(this).val()) {
-			                //            options.value = $(this).val();
-			                //            documento_detalle_pago_pendiente_Por_Actualizar(index);
-			                //        }
-			                //    });
-
-			                //    $("#txt_filtro_DocumentosPago_Detalle_Tercero_" + index).change(function (data) {
-			                //        options.value = $(this).val();
-			                //        documento_detalle_pago_pendiente_Por_Actualizar(index);
-			                //    });
-
-			                //    $("#txt_filtro_DocumentosPago_Detalle_Tercero_" + index).keydown(function (data) {
-			                //        if (data.keyCode == 13 || data.keyCode == 113) {
-			                //            //Doc Ref
-			                //            if ($('#txtdocumento_detalle_pago_DocRef_cursor_' + index)[0].disabled) {
-
-			                //                setTimeout(function () {
-			                //                    $('#txtdocumento_detalle_pago_Valor_cursor_' + index).focus();
-			                //                }, 100);
-			                //            }
-			                //        }
-			                //    });
-			                //})
 			            }
 			        }
 			    },

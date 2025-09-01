@@ -47,6 +47,8 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             public int Edad { get; set; }
             public decimal Valor { get; set; }
             public decimal Aplicar { get; set; }
+            public Guid Guid { get; set; }
+
         }
 
         public class DetallePago
@@ -1407,6 +1409,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 Strsql += ",TblDocumentos.DatFecha as Fecha" + Environment.NewLine;
                 Strsql += ",IntEdadDoc as Edad" + Environment.NewLine;
                 Strsql += ",TblCartera.IntSaldoF as Valor" + Environment.NewLine;
+                Strsql += ",NEWID() as Guid" + Environment.NewLine;
 
                 if (Porigen == 2)
                     Strsql += ", CAST(0  AS decimal(6,2))  as Aplicar" + Environment.NewLine;

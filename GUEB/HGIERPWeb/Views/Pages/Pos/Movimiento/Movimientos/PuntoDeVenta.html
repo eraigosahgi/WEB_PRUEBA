@@ -16,7 +16,8 @@
         height: auto !important;
     }
 
-    .dx-cell-focus-disabled dx-master-detail-cell {
+    #PuntoDeVenta_GridProductosConsulta .dx-master-detail-cell {
+        border: none !important;
         background-color: white !important;
     }
 
@@ -315,6 +316,17 @@
             padding-bottom: 140px !important;
         }
     }
+
+    .btniconpagos .dx-icon.dx-icon-money {
+        font-size: 17px !important;
+        margin-right: 3px !important;
+        margin-top: 1px !important;
+    }
+
+    #popup_pagos_completo .dx-popup-content {
+        max-height: 100%;
+        overflow-y: auto !important;
+    }
 </style>
 <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/Modaal/0.4.4/css/modaal.min.css" />
 
@@ -540,6 +552,7 @@
                         </div>
 
                         <div class="col-lg-4 text-right" style="margin-top: 5px;">
+                            <div id="BtnPuntoDeVenta_Movimientos"></div>
                             <div id="BtnPuntoDeVenta_EstadoCaja"></div>
                             <div id="BtnPuntoDeVenta_RetiroParcial"></div>
                             <div id="BtnPuntoDeVenta_CerrarCaja"></div>
@@ -1019,6 +1032,48 @@
 
     </div>
 
+    <div id="popup_movimientos_puntoVenta">
+        <div class="popup-content">
+            <br />
+            <div class="row">
+                <div class="col-6">
+                    <div class='dx-field'>
+                        <div id="Movimientos_Transaccion_puntoVenta" class='editor_personalizado'></div>
+                    </div>
+                    <div class='dx-field'>
+                        <div id="Movimientos_FormaPago_puntoVenta" class='editor_personalizado'></div>
+                    </div>
+                    <div class='dx-field'>
+                        <div id="Movimientos_Concepto_puntoVenta" class='editor_personalizado'></div>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class='dx-field'>
+                        <div id="Movimientos_Tercero_puntoVenta" class='editor_personalizado'></div>
+                    </div>
+                    <div class='dx-field'>
+                        <div id="Movimientos_Banco_puntoVenta" class='editor_personalizado'></div>
+                    </div>
+                    <div id="BtnCargarCateraMovimientos_puntoVenta" style="margin-top: 2px"></div>
+                </div>
+            </div>
+
+            <label class="font-weight-semibold">Cartera</label>
+            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+            <div class="row">
+                <div class="col-12" id='gridMovimientosCartera_puntoVenta'></div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12" style="text-align: center; position: absolute; bottom: 0px;">
+                    <div id="BtnConfirmarMovimientos_puntoVenta"></div>
+                    <div id="BtnCancelarMovimientos_puntoVenta"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="popup_retirocaja_puntoVenta">
         <div class="popup-content">
             <br />
@@ -1308,3 +1363,5 @@
 
         </div>
     </div>
+
+    <div id="popup_pagos_completo"></div>
