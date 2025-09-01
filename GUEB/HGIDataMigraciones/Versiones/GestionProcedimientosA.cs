@@ -41,7 +41,7 @@ namespace HGIDataMigraciones
                     @codigo_documento int = -1,
                     @codigo_transaccion varchar(100) = NULL,
                     @codigo_Vendedor varchar(100) = NULL,
-                    @sql  varchar(max) = NULL,
+                    @sql varchar(max) = NULL,
                     @condicion varchar(Max) = NULL
 
                     AS
@@ -64,46 +64,46 @@ namespace HGIDataMigraciones
                         SET @codigo_empresa = CONVERT(smallint, @codigo_empresa)
 
                     IF @codigo_tercero <> '*'
-                        SET @condicion = @condicion + ' AND TblDocumentos.StrTercero In (' + @codigo_tercero + ')'
+                        SET @condicion = ISNULL(@condicion, '') + ' AND TblDocumentos.StrTercero In (' + @codigo_tercero + ')'
 
                     IF @codigo_local <> '*'
-                        SET @condicion = @condicion + ' AND TblDocumentos.StrLocal = ' + @codigo_local
+                        SET @condicion = ISNULL(@condicion, '') + ' AND TblDocumentos.StrLocal = ' + @codigo_local
 
                     IF @tipo_cartera <> '*'
-                        SET @condicion = @condicion + ' AND QryCartera.StrTipoCartera = ' + @tipo_cartera
+                        SET @condicion = ISNULL(@condicion, '') + ' AND QryCartera.StrTipoCartera = ' + @tipo_cartera
 
                     IF @codigo_grupo <> '*'
-                        SET @condicion = @condicion + ' AND QryCartera.StrGrupo = ' + @codigo_grupo
+                        SET @condicion = ISNULL(@condicion, '') + ' AND QryCartera.StrGrupo = ' + @codigo_grupo
 
                     IF @cuenta_por_cobrar <> '*'
                     BEGIN
                         SET @cuenta_por_cobrar = CONVERT(smallint, @cuenta_por_cobrar)
-                        SET @condicion = @condicion + ' AND TblTransacciones.IntCxC = ' + @cuenta_por_cobrar
+                        SET @condicion = ISNULL(@condicion, '') + ' AND TblTransacciones.IntCxC = ' + @cuenta_por_cobrar
                     END
 
                     IF @cuenta_por_pagar <> '*'
                     BEGIN
                         SET @cuenta_por_pagar = CONVERT(smallint, @cuenta_por_pagar)
-                        SET @condicion = @condicion + ' AND TblTransacciones.IntCxP = ' + @cuenta_por_pagar
+                        SET @condicion = ISNULL(@condicion, '') + ' AND TblTransacciones.IntCxP = ' + @cuenta_por_pagar
                     END
 
                     IF @codigo_clase <> '*'
-                        SET @condicion = @condicion + ' AND TblDocumentos.StrClase = ' + @codigo_clase
+                        SET @condicion = ISNULL(@condicion, '') + ' AND TblDocumentos.StrClase = ' + @codigo_clase
 
                     IF @codigo_documento <> -1
-                        SET @condicion = @condicion + ' AND QryCartera.IntDocumento = ' + CONVERT(varchar, @codigo_documento)
+                        SET @condicion = ISNULL(@condicion, '') + ' AND QryCartera.IntDocumento = ' + CONVERT(varchar, @codigo_documento)
 
                     IF @codigo_transaccion <> '*'
-                        SET @condicion = @condicion + ' AND QryCartera.IntTransaccion = ' + '''' + @codigo_transaccion + ''''
+                        SET @condicion = ISNULL(@condicion, '') + ' AND QryCartera.IntTransaccion = ' + '''' + @codigo_transaccion + ''''
 
                     If @codigo_vendedor <> '*'
-                        SET @condicion = @condicion + ' AND TblVendedores.StrIdVendedor in (' + @codigo_vendedor + ')'
+                        SET @condicion = ISNULL(@condicion, '') + ' AND TblVendedores.StrIdVendedor in (' + @codigo_vendedor + ')'
 
                     If @codigo_vendedor <> '*'
-                        SET @condicion = @condicion + ' AND TblVendedores.StrIdVendedor in (' + @codigo_vendedor + ')'
+                        SET @condicion = ISNULL(@condicion, '') + ' AND TblVendedores.StrIdVendedor in (' + @codigo_vendedor + ')'
 
                     IF @modo_cartera = 0 OR @modo_cartera IS NULL
-                      SET @sql = 'INSERT INTO TmpSp_Cartera  SELECT  QryCartera.IntEmpresa, QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.IntTransaccion, QryCartera.IntDocumento,  TblDocumentos.StrTercero, QryCartera.IntCuota, QryCartera.DatVencimiento,
+                      SET @sql = 'INSERT INTO TmpSp_Cartera SELECT QryCartera.IntEmpresa, QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.IntTransaccion, QryCartera.IntDocumento, TblDocumentos.StrTercero, QryCartera.IntCuota, QryCartera.DatVencimiento,
                             QryCartera.DatFecha, QryCartera.IntEdadDoc, QryCartera.IntEdadDocDoc,QryCartera.StrGrupo, 
                             QryCartera.IntSaldoI, QryCartera.IntSaldoF, QryCartera.StrTipoCartera, TblDocumentos.IntDocRef, TblDocumentos.StrClase, 
                             QryCartera.IntVrDocumento, QryCartera.IntIngresos, QryCartera.IntPagos, TblDocumentos.StrLocal, TblLocales.StrDescripcion as StrDescripcionLocal, 
@@ -117,15 +117,15 @@ namespace HGIDataMigraciones
                        WHERE(QryCartera.IntEmpresa = ' + @codigo_empresa + ' OR ' + @codigo_empresa +' IS NULL)'
                        + @condicion +
                        'AND (QryCartera.IntSaldoF Is NOT NULL)
-                         AND(QryCartera.IntSaldoF <> 0)
-                       ORDER BY QryCartera.DatVencimiento'
+                        AND(QryCartera.IntSaldoF <> 0)
+                        ORDER BY QryCartera.DatVencimiento'
 
                     Else If @modo_cartera = 1
-                        SET @sql = 'INSERT INTO TmpSp_Cartera SELECT QryCartera.IntEmpresa, QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.IntTransaccion,QryCartera.IntDocumento, TblDocumentos.StrTercero, ''0'' AS IntCuota,  QryCartera.DatVencimiento,
-                           QryCartera.DatFecha, max(QryCartera.IntEdadDoc) as IntEdadDoc , max(QryCartera.IntEdadDocDoc) as IntEdadDocDoc, ''0'' AS StrGrupo,
-                           SUM(QryCartera.IntSaldoI)AS IntSaldoI, SUM(QryCartera.IntSaldoF) AS IntSaldoF, ''0'' AS StrTipoCartera, ''0'' AS IntDocRef, ''0'' AS StrClase,
-                           SUM(QryCartera.IntVrDocumento) AS IntVrDocumento, SUM(QryCartera.IntIngresos) AS IntIngresos, sum(QryCartera.IntPagos) as IntPagos, TblDocumentos.StrLocal, TblLocales.StrDescripcion AS StrDescripcionLocal,
-                           SUM(QryCartera.IntIntereses) AS IntIntereses, TblVendedores.StrIdVendedor
+                        SET @sql = 'INSERT INTO TmpSp_Cartera SELECT QryCartera.IntEmpresa, QryCartera.IntAno, QryCartera.IntPeriodo, QryCartera.IntTransaccion,QryCartera.IntDocumento, TblDocumentos.StrTercero, ''0'' AS IntCuota, QryCartera.DatVencimiento,
+                             QryCartera.DatFecha, max(QryCartera.IntEdadDoc) as IntEdadDoc , max(QryCartera.IntEdadDocDoc) as IntEdadDocDoc, ''0'' AS StrGrupo,
+                             SUM(QryCartera.IntSaldoI)AS IntSaldoI, SUM(QryCartera.IntSaldoF) AS IntSaldoF, ''0'' AS StrTipoCartera, ''0'' AS IntDocRef, ''0'' AS StrClase,
+                             SUM(QryCartera.IntVrDocumento) AS IntVrDocumento, SUM(QryCartera.IntIngresos) AS IntIngresos, sum(QryCartera.IntPagos) as IntPagos, TblDocumentos.StrLocal, TblLocales.StrDescripcion AS StrDescripcionLocal,
+                             SUM(QryCartera.IntIntereses) AS IntIntereses, TblVendedores.StrIdVendedor
                        FROM QryCartera
                        INNER JOIN TblTransacciones ON QryCartera.IntEmpresa = TblTransacciones.IntEmpresa AND QryCartera.IntTransaccion = TblTransacciones.IntIdTransaccion
                        INNER JOIN TblDocumentos ON QryCartera.IntEmpresa = TblDocumentos.IntEmpresa AND QryCartera.IntTransaccion = TblDocumentos.IntTransaccion AND QryCartera.IntDocumento = TblDocumentos.IntDocumento
@@ -822,7 +822,7 @@ namespace HGIDataMigraciones
 
             //Elimina el SP 
             Sql = @"IF OBJECT_ID('dbo.sp_AgregarSecundariosDeEnsambleADetalle', 'P') IS NOT NULL
-				BEGIN
+                BEGIN
 					DROP PROCEDURE dbo.sp_AgregarSecundariosDeEnsambleADetalle;
 				END";
 
@@ -879,9 +879,9 @@ namespace HGIDataMigraciones
                     IF @IntPeriodo IS NULL SET @IntPeriodo = MONTH(GETDATE());
 
                     -- Políticas por transacción
-                    DECLARE @IntLotexVencimiento BIT   = 0;
+                    DECLARE @IntLotexVencimiento BIT     = 0;
                     DECLARE @ControlExistencias   TINYINT = 0;  -- 0=sin, 1=advierte, 2=bloquea
-                    DECLARE @PEnsambleXBodega     BIT   = 0;
+                    DECLARE @PEnsambleXBodega     BIT     = 0;
 
                     SELECT
                         @IntLotexVencimiento = ISNULL(t.IntLotexVencimiento, 0),
@@ -1055,23 +1055,28 @@ namespace HGIDataMigraciones
                             BEGIN
                                 DECLARE @MsgError NVARCHAR(MAX);
 
-                                SELECT
-                                    @MsgError = STRING_AGG(
-                                        N'  • Producto=' + COALESCE(cs.StrProductoSecundario, N'(null)') +
-                                        N' | Bod=' + COALESCE(cs.BodegaEfectiva, N'(null)') +
-                                        N' | Lote=' + COALESCE(cs.LoteSel, N'(null)') +
-                                        N' | Talla=' + COALESCE(cs.TallaSel, N'(null)') +
-                                        N' | Color=' + COALESCE(cs.ColorSel, N'(null)') +
-                                        N' | Req=' + CONVERT(NVARCHAR(40), cs.IntCantidadCalc) +
-                                        N' | Saldo=' + CONVERT(NVARCHAR(40), cs.SaldoDisp),
-                                        CHAR(10)
-                                    )
-                                FROM #ConSaldo cs
-                                WHERE cs.SaldoDisp < cs.IntCantidadCalc;
+                                SELECT @MsgError =
+                                STUFF((
+                                    SELECT CHAR(10) +
+                                           N'  • Producto=' + ISNULL(CONVERT(NVARCHAR(200), cs.StrProductoSecundario), N'(null)') +
+                                           N' | Bod='      + ISNULL(CONVERT(NVARCHAR(50),  cs.BodegaEfectiva),   N'(null)') +
+                                           N' | Lote='     + ISNULL(CONVERT(NVARCHAR(100), cs.LoteSel),          N'(null)') +
+                                           N' | Talla='    + ISNULL(CONVERT(NVARCHAR(50),  cs.TallaSel),         N'(null)') +
+                                           N' | Color='    + ISNULL(CONVERT(NVARCHAR(50),  cs.ColorSel),         N'(null)') +
+                                           N' | Req='      + CONVERT(NVARCHAR(40), cs.IntCantidadCalc) +
+                                           N' | Saldo='    + CONVERT(NVARCHAR(40), cs.SaldoDisp)
+                                    FROM #ConSaldo cs
+                                    WHERE cs.SaldoDisp < cs.IntCantidadCalc
+                                    ORDER BY cs.StrProductoSecundario, cs.BodegaEfectiva, cs.LoteSel, cs.TallaSel, cs.ColorSel
+                                    FOR XML PATH(''), TYPE
+                                ).value('.', 'NVARCHAR(MAX)'), 1, 1, N'');
 
-                                SET @MsgError = N'Saldo inexistente en componentes del ensamble de ' + @StrProductoPPal + N':' + CHAR(10) + ISNULL(@MsgError, N'');
+                                SET @MsgError = N'Saldo inexistente en componentes del ensamble de '
+                                                + CONVERT(NVARCHAR(200), @StrProductoPPal) + N':' + CHAR(10)
+                                                + ISNULL(@MsgError, N'');
 
                                 DROP TABLE #ConSaldo;
+
                                 THROW 51001, @MsgError, 1;
                             END
                         END
@@ -1092,7 +1097,7 @@ namespace HGIDataMigraciones
                                 cs.*,
                                 ROW_NUMBER() OVER (
                                     --ORDER BY cs.StrProductoSecundario, cs.BodegaEfectiva, cs.LoteSel, cs.TallaSel, cs.ColorSel, cs.IntOrden, cs.IntId
-					                ORDER BY cs.IntOrden, cs.IntId
+                                    ORDER BY cs.IntOrden, cs.IntId
                                 ) AS rn
                             FROM #ConSaldo cs
                             WHERE (@ControlExistencias IN (0,1) OR cs.SaldoDisp >= cs.IntCantidadCalc)
@@ -1175,7 +1180,9 @@ namespace HGIDataMigraciones
                             @IdEnsamble AS IdProductoPpal
                         FROM ParaInsertar p;
 
-                        DROP TABLE IF EXISTS #ConSaldo;
+                        -- Compatibilidad SQL Server 2014: eliminar la tabla temporal
+                        IF OBJECT_ID('tempdb..#ConSaldo') IS NOT NULL
+                            DROP TABLE #ConSaldo;
 
                         COMMIT;
                     END TRY
@@ -1223,38 +1230,62 @@ namespace HGIDataMigraciones
                     DECLARE @periodo_cierre int = 13;
                     DECLARE @comprobante_saldos varchar(10) = '0';
 
+                    DECLARE @cuenta_ini varchar(50) = NULLIF(LTRIM(RTRIM(@cuenta_inicial)), '*');
+                    DECLARE @cuenta_fin varchar(50) = NULLIF(LTRIM(RTRIM(@cuenta_final)), '*');
+
+                    SET @cuenta_ini = NULLIF(@cuenta_ini, '');
+                    SET @cuenta_fin = NULLIF(@cuenta_fin, '');
+
+                    DECLARE @cuenta_ini_len int, @cuenta_fin_len int;
+                    IF @cuenta_ini IS NULL SET @cuenta_ini_len = NULL ELSE SET @cuenta_ini_len = LEN(@cuenta_ini);
+                    IF @cuenta_fin IS NULL SET @cuenta_fin_len = NULL ELSE SET @cuenta_fin_len = LEN(@cuenta_fin);
+
+                    DECLARE @cuenta_ini_int int, @cuenta_fin_int int;
+                    IF @cuenta_ini IS NULL OR @cuenta_ini LIKE '%[^0-9]%'
+                        SET @cuenta_ini_int = NULL;
+                    ELSE
+                        SET @cuenta_ini_int = CONVERT(int, @cuenta_ini);
+
+                    IF @cuenta_fin IS NULL OR @cuenta_fin LIKE '%[^0-9]%'
+                        SET @cuenta_fin_int = NULL;
+                    ELSE
+                        SET @cuenta_fin_int = CONVERT(int, @cuenta_fin);
+
+                    DECLARE @tercero_filtro varchar(50) = NULLIF(LTRIM(RTRIM(@codigo_tercero)), '*');
+
                     IF (@modo_contable = 'PCGA')
                     BEGIN
-                        SELECT d.IntEmpresa AS Empresa, d.StrTercero AS Tercero, SUM((d.IntDebito - d.IntCredito) * -1) AS Valor, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase ELSE -d.IntBase END ) AS Base1, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase2 ELSE -d.IntBase2 END ) AS Base2, 'PCGA' AS Modo, d.StrCuentaPCGA AS Cuenta, pcga.StrDescripcion AS Descripcion
-                        FROM dbo.TblConDetalleDocumentos AS d
-                        INNER JOIN dbo.TblConDocumentos AS doc ON d.StrComprobante = doc.StrComprobante AND d.IntDocumento = doc.IntDocumento
-                        INNER JOIN dbo.TblPlanContablePCGA AS pcga ON d.StrCuentaPCGA = pcga.StrIdCuenta
-                        WHERE d.IntEmpresa = @CodigoEmpresa
-                          AND doc.StrComprobante <> @comprobante_saldos
-                          AND doc.IntPeriodo < @periodo_cierre
-                          AND ((d.StrTercero <> @nit_dian AND d.StrTercero = @codigo_tercero) OR @codigo_tercero = '*')
-                          AND d.DatFecha >= @fecha_inicio
-                          AND d.DatFecha <= @fecha_final
-                          AND CAST(LEFT(d.StrCuentaPCGA, LEN(@cuenta_inicial)) AS int) >= CAST(@cuenta_inicial AS int)
-                          AND CAST(LEFT(d.StrCuentaPCGA, LEN(@cuenta_final)) AS int) <= CAST(@cuenta_final   AS int)
+                        SELECT d.IntEmpresa AS Empresa, d.StrTercero AS Tercero, SUM((d.IntDebito - d.IntCredito) * -1) AS Valor, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase  ELSE -d.IntBase  END) AS Base1, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase2 ELSE -d.IntBase2 END) AS Base2, 'PCGA' AS Modo, d.StrCuentaPCGA AS Cuenta, pcga.StrDescripcion AS Descripcion
+                        FROM TblConDetalleDocumentos AS d
+                        INNER JOIN TblConDocumentos AS doc ON d.StrComprobante = doc.StrComprobante AND d.IntDocumento = doc.IntDocumento
+                        INNER JOIN TblPlanContablePCGA AS pcga ON d.StrCuentaPCGA = pcga.StrIdCuenta
+                        WHERE
+                            d.IntEmpresa = @CodigoEmpresa
+                            AND doc.StrComprobante <> @comprobante_saldos
+                            AND doc.IntPeriodo < @periodo_cierre
+                            AND d.StrTercero <> @nit_dian AND (@tercero_filtro IS NULL OR d.StrTercero = @tercero_filtro)
+                            AND d.DatFecha >= @fecha_inicio AND d.DatFecha <= @fecha_final
+                            AND (@cuenta_ini_int IS NULL OR (LEFT(d.StrCuentaPCGA, @cuenta_ini_len) NOT LIKE '%[^0-9]%' AND CONVERT(int, LEFT(d.StrCuentaPCGA, @cuenta_ini_len)) >= @cuenta_ini_int))
+                            AND (@cuenta_fin_int IS NULL OR (LEFT(d.StrCuentaPCGA, @cuenta_fin_len) NOT LIKE '%[^0-9]%' AND CONVERT(int, LEFT(d.StrCuentaPCGA, @cuenta_fin_len)) <= @cuenta_fin_int))
                         GROUP BY d.IntEmpresa, d.StrTercero, d.StrCuentaPCGA, pcga.StrDescripcion
                         ORDER BY d.StrTercero, d.StrCuentaPCGA;
                         RETURN;
                     END
                     ELSE IF (@modo_contable = 'NIIF')
                     BEGIN
-                        SELECT d.IntEmpresa AS Empresa, d.StrTercero AS Tercero, SUM((d.IntDebito - d.IntCredito) * -1 )    AS Valor, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase ELSE -d.IntBase END )   AS Base1, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase2 ELSE -d.IntBase2 END )   AS Base2,'NIIF' AS Modo, d.StrCuentaNIIF AS Cuenta, niif.StrDescripcion AS Descripcion
-                        FROM dbo.TblConDetalleDocumentos AS d
-                        INNER JOIN dbo.TblConDocumentos AS doc ON d.StrComprobante = doc.StrComprobante AND d.IntDocumento = doc.IntDocumento
-                        INNER JOIN dbo.TblPlanContableNIIF AS niif ON d.StrCuentaNIIF = niif.StrIdCuenta
-                        WHERE d.IntEmpresa = @CodigoEmpresa
-                          AND doc.StrComprobante <> @comprobante_saldos
-                          AND doc.IntPeriodo < @periodo_cierre
-                          AND ((d.StrTercero <> @nit_dian AND d.StrTercero = @codigo_tercero) OR @codigo_tercero = '*')
-                          AND d.DatFecha >= @fecha_inicio
-                          AND d.DatFecha <= @fecha_final
-                          AND CAST(LEFT(d.StrCuentaNIIF, LEN(@cuenta_inicial)) AS int) >= CAST(@cuenta_inicial AS int)
-                          AND CAST(LEFT(d.StrCuentaNIIF, LEN(@cuenta_final)) AS int) <= CAST(@cuenta_final AS int)
+                        SELECT d.IntEmpresa AS Empresa, d.StrTercero AS Tercero, SUM((d.IntDebito - d.IntCredito) * -1) AS Valor, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase  ELSE -d.IntBase  END) AS Base1, SUM(CASE WHEN d.IntDebito = 0 THEN d.IntBase2 ELSE -d.IntBase2 END) AS Base2, 'NIIF' AS Modo, d.StrCuentaNIIF AS Cuenta, niif.StrDescripcion AS Descripcion
+                        FROM TblConDetalleDocumentos AS d
+                        INNER JOIN TblConDocumentos AS doc ON d.StrComprobante = doc.StrComprobante AND d.IntDocumento = doc.IntDocumento
+                        INNER JOIN TblPlanContableNIIF AS niif ON d.StrCuentaNIIF = niif.StrIdCuenta
+                        WHERE
+                            d.IntEmpresa = @CodigoEmpresa
+                            AND doc.StrComprobante <> @comprobante_saldos
+                            AND doc.IntPeriodo < @periodo_cierre
+                            AND d.StrTercero <> @nit_dian AND (@tercero_filtro IS NULL OR d.StrTercero = @tercero_filtro)
+                            AND d.DatFecha >= @fecha_inicio
+                            AND d.DatFecha <= @fecha_final
+                            AND (@cuenta_ini_int IS NULL OR (LEFT(d.StrCuentaNIIF, @cuenta_ini_len) NOT LIKE '%[^0-9]%' AND CONVERT(int, LEFT(d.StrCuentaNIIF, @cuenta_ini_len)) >= @cuenta_ini_int))
+                            AND (@cuenta_fin_int IS NULL OR (LEFT(d.StrCuentaNIIF, @cuenta_fin_len) NOT LIKE '%[^0-9]%' AND CONVERT(int, LEFT(d.StrCuentaNIIF, @cuenta_fin_len)) <= @cuenta_fin_int))
                         GROUP BY d.IntEmpresa, d.StrTercero, d.StrCuentaNIIF, niif.StrDescripcion
                         ORDER BY d.StrTercero, d.StrCuentaNIIF;
                         RETURN;
