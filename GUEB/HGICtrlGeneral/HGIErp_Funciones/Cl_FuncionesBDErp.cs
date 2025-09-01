@@ -4249,14 +4249,17 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 if (FormasPagoSinBanco.Contains(grupo_Fpago))
                 {
                     // Se elimina la forma de pago del documento de pago en caso de que existiera
-                    Strsql = "DELETE FROM TblForPagos" + Environment.NewLine;
-                    Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
-                    Strsql += "AND IntTipoRecibo = '" + objetoBD.IntTransaccion + "'" + Environment.NewLine;
-                    Strsql += "AND IntRecibo = " + objetoBD.IntDocumento + Environment.NewLine;
-                    Strsql += "AND IntForPago = '" + objetoBD.IntForPago + "'" + Environment.NewLine;
-                    Strsql += "AND StrDocumento = '" + objetoBD.StrDocref + "'" + Environment.NewLine;
+                    if (objetoBD != null)
+                    {
+                        Strsql = "DELETE FROM TblForPagos" + Environment.NewLine;
+                        Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                        Strsql += "AND IntTipoRecibo = '" + objetoBD.IntTransaccion + "'" + Environment.NewLine;
+                        Strsql += "AND IntRecibo = " + objetoBD.IntDocumento + Environment.NewLine;
+                        Strsql += "AND IntForPago = '" + objetoBD.IntForPago + "'" + Environment.NewLine;
+                        Strsql += "AND StrDocumento = '" + objetoBD.StrDocref + "'" + Environment.NewLine;
 
-                    Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                        Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                    }
 
                     return;
                 }
@@ -4269,7 +4272,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
                 var DocPago = Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql);
 
-                //Si se va a eliminar y el documento de pago no existe
+                //Si se va a eliminar y el documento de pago no existe se sale del metodo
                 if (operacion == 3 && DocPago == null)
                 {
                     return;
