@@ -1771,7 +1771,147 @@ namespace HGICtrlAdministrativo.Movimientos
             }
             return true;
         }
+        #endregion
 
+        #region Recaudo PV
+        public TblDocPagos InsertarEncabezadoPago(string transaccion_pago, string tercero, string caja)
+        {
+            TblDocumentos DocPago = new TblDocumentos();
+            Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
+
+            int numero_documento;
+
+            numero_documento = ConsultarPagoConsecutivo(transaccion_pago) + 1;
+
+            var docPago = new TblDocPagos
+            {
+                IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                IntTipoRecibo = transaccion_pago,
+                IntRecibo = numero_documento,
+                DatFecha = DateTime.Now,
+                StrTercero = tercero,
+                IntAno = autenticacion.App_Parametros.UsuarioAnyo,
+                IntPeriodo = autenticacion.App_Parametros.UsuarioPeriodo,
+                DatFechaPago = DateTime.Now,
+                StrUsuarioGra = autenticacion.App_Parametros.UsuarioNombre,
+                StrMoneda = "0",
+                IntVinculado = "0",
+                DatFechaGra = DateTime.Now,
+                IntPago = 0,
+                IntRecibido = 0,
+                IntCaja = caja,
+                IntGestion = 0,
+                Impresiones = 0,
+                StrVendedor = "0",
+                StrParametroDoc = "0"
+            };
+
+            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+
+            bool Guardo = _ProcesosAdmin.GuardarPago(docPago);
+
+            if (!Guardo)
+                throw new InvalidOperationException("No fue posible guardar el encabezado del pago.");
+
+            return docPago;
+        }
+
+        public decimal InsertarDetallePago(string transaccion_pago, int documento_pago, List<TblDetallePagos> lista_detalle_pagos, string concepto, TblTransacciones transaccion_documento)
+        {
+            try
+            {
+                Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(autenticacion);
+                TblConceptosPago concepto_info = new TblConceptosPago();
+
+                Ctrl_DetallePago _DetallePago = new Ctrl_DetallePago(autenticacion);
+
+                concepto_info = _concepto.Consultar(concepto);
+
+                if (concepto_info == null)
+                    throw new ArgumentException("El concepto indicado no existe.");
+
+                int proximoRegistro = _DetallePago.ConsultarConsecutivo(transaccion_pago, documento_pago);
+                decimal totalPagado = 0;
+
+                foreach (var detalle_pago in lista_detalle_pagos)
+                {
+                    detalle_pago.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                    detalle_pago.IntTipoRecibo = transaccion_pago;
+                    detalle_pago.IntRecibo = documento_pago;
+
+                    detalle_pago.IntRegistro = proximoRegistro += 1;
+
+                    detalle_pago.StrConcepto = concepto;
+
+
+                    concepto_info = _concepto.Consultar(detalle_pago.StrConcepto);
+
+                    detalle_pago.StrCuentaPCGA = concepto_info.StrCuentaPCGA;
+                    detalle_pago.StrCuentaNIIF = concepto_info.StrCuentaNIIF;
+
+                    detalle_pago.IntNaturaleza = GetTransaccionNaturaleza(transaccion_pago, false);
+
+                    //si al descargar la cartera la transaccion aplica a cxc  toma naturaleza 2
+                    if (transaccion_documento.IntCxC == 1)
+                        detalle_pago.IntNaturaleza = 2;
+
+                    //si al descargar la cartera la transaccion aplica a cXP  toma naturaleza 1 
+                    if (transaccion_documento.IntCxP == 1)
+                        detalle_pago.IntNaturaleza = 1;
+
+
+                    TblDetallePagos TblDetallePagos = _DetallePago.Insertar(detalle_pago);
+
+                    totalPagado += detalle_pago.IntPago;
+                }
+
+                return totalPagado;
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error al insertar el detalle del pago: ", ex);
+            }
+
+        }
+        public void InsertaMvtoBancario(string transaccion_pago, int documento_pago, short forma_pago, string banco, string caja, string turno, decimal valor_pagado, TblTransacciones transaccion_documento)
+        {
+            try
+            {
+                Ctrl_MovimientoBancario _MovimientoBancario = new Ctrl_MovimientoBancario(autenticacion);
+
+                int naturaleza = GetTransaccionNaturaleza(transaccion_pago, true);
+
+                //si al descargar la cartera la transaccion aplica a cxc  toma naturaleza 2
+                if (transaccion_documento.IntCxC == 1)
+                    naturaleza = 2;
+
+                //si al descargar la cartera la transaccion aplica a cXP  toma naturaleza 1 
+                if (transaccion_documento.IntCxP == 1)
+                    naturaleza = 1;
+
+                var forPago = new TblForPagos
+                {
+                    IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                    IntTipoRecibo = transaccion_pago,
+                    IntRecibo = documento_pago,
+                    IntRegistro = 1,
+                    IntForPago = forma_pago,
+                    StrBanco = banco,
+                    StrDocumento = "0",
+                    IntValor = valor_pagado,
+                    IntNaturaleza = naturaleza,
+                    StrCaja = caja,
+                    IntTurno = turno
+                };
+
+                _MovimientoBancario.Insertar(forPago);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error al insertar el movimiento bancario: ", ex);
+            }
+
+        }
         #endregion
 
     }

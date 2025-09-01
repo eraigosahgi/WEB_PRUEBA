@@ -4228,7 +4228,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
-        public void GrabaPagoxFormaPago(string PstrTransaccion, long PintDocumento, string PstrTercero, DateTime datFecha, string Pstrvendedor, string caja, TblTransacciones obj_transaccion, string tr_auxiliar, string doc_ref, int ManejaTipoCartera, short grupo_Fpago, string tercero_aux)
+        public void GrabaPagoxFormaPago(TblDocumentos obj_documento, string PstrTransaccion, long PintDocumento, string PstrTercero, DateTime datFecha, string Pstrvendedor, string caja, TblTransacciones obj_transaccion, string tr_auxiliar, string doc_ref, int ManejaTipoCartera, short grupo_Fpago, string tercero_aux, int operacion, TblDocumentosPago obj_pago, TblDocumentosPago objetoBD)
         {
             try
             {
@@ -4236,165 +4236,182 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
                 int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
                 int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
-                decimal valorCredito = 0;
-                decimal valorNota = 0;
                 int IntNaturaleza = 1;
-                string Tercero;
 
                 string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-                List<TblFormasdePago> formaspago = context.TblFormasdePago.ToList();
-                decimal cambio = context.TblDocumentos
-                    .Where(x => x.IntEmpresa == EmpresaActual
-                             && x.IntTransaccion == PstrTransaccion
-                             && x.IntDocumento == PintDocumento)
-                    .Select(x => x.IntCambio).FirstOrDefault();
+                // Formas de pago que no mueven el banco
+                List<int> FormasPagoSinBanco = new List<int> { 5, 10, 11 };
 
-                valorNota = Convert.ToDecimal(GetSqlTotalDetallePagoDocumentoPos(PstrTransaccion, Convert.ToInt32(PintDocumento), false, 11));
-
-                if (grupo_Fpago == 10)
+                if (FormasPagoSinBanco.Contains(grupo_Fpago))
                 {
-                    Tercero = tercero_aux;
-                }
-                else
-                {
-                    Tercero = PstrTercero;
-                }
-
-                if (valorNota == 0)
-                {
-                    Strsql = "Delete  from TblDocPagos" + Environment.NewLine;
-                    Strsql += "Where Intempresa = " + EmpresaActual + Environment.NewLine;
-                    Strsql += "And inttiporecibo = '" + PstrTransaccion + "'" + Environment.NewLine;
-                    Strsql += "And intrecibo = " + PintDocumento + Environment.NewLine;
+                    // Se elimina la forma de pago del documento de pago en caso de que existiera
+                    Strsql = "DELETE FROM TblForPagos" + Environment.NewLine;
+                    Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                    Strsql += "AND IntTipoRecibo = '" + objetoBD.IntTransaccion + "'" + Environment.NewLine;
+                    Strsql += "AND IntRecibo = " + objetoBD.IntDocumento + Environment.NewLine;
+                    Strsql += "AND IntForPago = '" + objetoBD.IntForPago + "'" + Environment.NewLine;
+                    Strsql += "AND StrDocumento = '" + objetoBD.StrDocref + "'" + Environment.NewLine;
 
                     Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
 
+                    return;
+                }
+
+                //Qry para validar si existe un documento de pago para este documento
+                Strsql = "SELECT IntPago FROM TblDocPagos" + Environment.NewLine;
+                Strsql += "Where Intempresa = " + EmpresaActual + Environment.NewLine;
+                Strsql += "And inttiporecibo = '" + obj_documento.IntTransaccion + "'" + Environment.NewLine;
+                Strsql += "And intrecibo = " + obj_documento.IntDocumento + Environment.NewLine;
+
+                var DocPago = Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql);
+
+                //Si se va a eliminar y el documento de pago no existe
+                if (operacion == 3 && DocPago == null)
+                {
+                    return;
+                }
+
+                //Si no existe el documento de pago se crea
+                if (DocPago == null)
+                {
                     Strsql = "INSERT INTO TblDocPagos ( IntEmpresa, intTipoRecibo, IntRecibo, DatFecha,Datfechapago, StrTercero, IntAno, IntPeriodo,StrVendedor ) ";
                     Strsql += "Select " + EmpresaActual;
-                    Strsql += ",'" + PstrTransaccion + "'";
-                    Strsql += "," + PintDocumento;
-                    Strsql += ",'" + datFecha + "'";
-                    Strsql += ",'" + datFecha + "'";
-                    Strsql += ",'" + Tercero + "'";
+                    Strsql += ",'" + obj_documento.IntTransaccion + "'";
+                    Strsql += "," + obj_documento.IntDocumento;
+                    Strsql += ",'" + datFecha.ToString("yyyy-MM-dd") + "'";
+                    Strsql += ",'" + datFecha.ToString("yyyy-MM-dd") + "'";
+                    Strsql += ",'" + obj_documento.StrTercero + "'";
                     Strsql += "," + AgnoActual;
                     Strsql += "," + PeriodoActual;
                     Strsql += ",'" + Pstrvendedor + "'";
 
                     Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
                 }
-                else
-                {
-                    Strsql = "Delete  from TblForPagos" + Environment.NewLine;
-                    Strsql += "Where Intempresa = " + EmpresaActual + Environment.NewLine;
-                    Strsql += "And inttiporecibo = '" + PstrTransaccion + "'" + Environment.NewLine;
-                    Strsql += "And intrecibo = " + PintDocumento + Environment.NewLine;
 
-                    Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
-
-                    Strsql = "SELECT IntPago FROM TblDocPagos" + Environment.NewLine;
-                    Strsql += "Where Intempresa = " + EmpresaActual + Environment.NewLine;
-                    Strsql += "And inttiporecibo = '" + PstrTransaccion + "'" + Environment.NewLine;
-                    Strsql += "And intrecibo = " + PintDocumento + Environment.NewLine;
-
-                    var DocPago = Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql);
-
-                    if (DocPago == null)
-                    {
-                        string tipoCartera = GetCarteraTipoCartera(tr_auxiliar, Convert.ToInt64(doc_ref));
-                        decimal saldoCartera = GetCarteraDocumento(tr_auxiliar, Convert.ToInt64(doc_ref));
-
-                        if (saldoCartera <= 0)
-                        {
-                            tipoCartera = "0";
-                            if (ManejaTipoCartera == 1)
-                            {
-                                tipoCartera = obj_transaccion.StrTipoCarteraDiferencia;
-                            }
-                        }
-
-                        Strsql = "INSERT INTO TblDocPagos ( IntEmpresa, intTipoRecibo, IntRecibo, DatFecha,Datfechapago, StrTercero, IntAno, IntPeriodo,StrVendedor ) ";
-                        Strsql += "Select " + EmpresaActual;
-                        Strsql += ",'" + PstrTransaccion + "'";
-                        Strsql += "," + PintDocumento;
-                        Strsql += ",'" + datFecha + "'";
-                        Strsql += ",'" + datFecha + "'";
-                        Strsql += ",'" + Tercero + "'";
-                        Strsql += "," + AgnoActual;
-                        Strsql += "," + PeriodoActual;
-                        Strsql += ",'" + Pstrvendedor + "'";
-
-                        Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
-
-                        Strsql = "INSERT INTO TblDetallePagos ( IntEmpresa, intTipoRecibo,IntRecibo, IntRegistro, IntTransaccion,IntDocumento, IntCuota, StrConcepto, StrTipoCartera,IntPago,StrTercero, IntNaturaleza ) ";
-                        Strsql += "Select " + EmpresaActual + Environment.NewLine;
-                        Strsql += ",'" + PstrTransaccion + "'" + Environment.NewLine;
-                        Strsql += "," + PintDocumento + Environment.NewLine;
-                        Strsql += "," + 1 + Environment.NewLine;
-                        Strsql += ",'" + tr_auxiliar + "'" + Environment.NewLine;
-                        Strsql += "," + doc_ref + Environment.NewLine;
-                        Strsql += "," + 1 + Environment.NewLine;
-                        Strsql += ",'" + obj_transaccion.StrConceptoPago + "'" + Environment.NewLine;
-                        Strsql += "," + 3 + Environment.NewLine;
-                        Strsql += "," + valorNota + Environment.NewLine;
-                        Strsql += ",'" + Tercero + "'" + Environment.NewLine;
-                        Strsql += "," + 1 + Environment.NewLine;
-
-                        Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
-                    }
-                }
-
-                var dtpagos = context.TblDocumentosPago
-                             .Join(context.TblFormasdePago,
-                                    doc => doc.IntForPago,
-                                    fp => fp.IntIdFormaPago,
-                                    (doc, fp) => new { doc, fp })
-                             .Where(joined => joined.doc.IntEmpresa == EmpresaActual
-                                            && joined.doc.IntTransaccion == PstrTransaccion
-                                            && joined.doc.IntDocumento == PintDocumento
-                                            && joined.fp.IntFpGrupo != 5
-                                            && joined.fp.IntFpGrupo != 10
-                                            && joined.fp.IntFpGrupo != 11)
-                             .Select(joined => joined.doc)
-                             .OrderBy(doc => doc.IdRegistro)
-                             .ToList();
-
-
-
+                //Cuando la tr maneja este parametro se cambia la naturaleza para que quede como un credito.
                 if (obj_transaccion.IntRevCartera == 1)
                 {
                     IntNaturaleza = 2;
                 }
 
-
-                foreach (var item in dtpagos)
+                decimal cambio = 0;
+                if (grupo_Fpago == 1)
                 {
-                    string StrSql1 = "Insert Into TblForPagos(IntEmpresa,IntTipoRecibo,IntRecibo,IntRegistro,IntForPago,StrBanco,StrDocumento,IntValor,IntNaturaleza,Intturno,StrCaja)" + Environment.NewLine;
-                    StrSql1 += "Select " + EmpresaActual + Environment.NewLine;
-                    StrSql1 += ",'" + PstrTransaccion + "'" + Environment.NewLine;
-                    StrSql1 += "," + PintDocumento + Environment.NewLine;
-                    StrSql1 += "," + dtpagos.IndexOf(item) + Environment.NewLine;
-                    StrSql1 += "," + item.IntForPago + Environment.NewLine;
-                    StrSql1 += ",'" + item.StrBanco + "'" + Environment.NewLine;
-                    StrSql1 += ",'" + item.StrDocref + "'" + Environment.NewLine;
+                    var valorPagado = Convert.ToDecimal(GetSqlTotalDetallePagoDocumentoPos(PstrTransaccion, Convert.ToInt32(PintDocumento), false, 0));
 
-                    var formaPago = formaspago.Where(x => x.IntIdFormaPago == item.IntForPago).Select(x => x.IntFpGrupo).FirstOrDefault();
+                    cambio = valorPagado - obj_documento.IntTotal;
+                }
 
-                    if (formaPago == 1)
+                //Cuando se va a actualizar se valida si existe el registro para esta forma de pago, si no, se cambia la operación para insertarlo
+                if (operacion == 2)
+                {
+                    Strsql = "SELECT Count(IntForPago) FROM TblForPagos" + Environment.NewLine;
+                    Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                    Strsql += "AND IntTipoRecibo = '" + objetoBD.IntTransaccion + "'" + Environment.NewLine;
+                    Strsql += "AND IntRecibo = " + objetoBD.IntDocumento + Environment.NewLine;
+                    Strsql += "AND IntForPago = '" + objetoBD.IntForPago + "'" + Environment.NewLine;
+                    Strsql += "AND StrDocumento = '" + objetoBD.StrDocref + "'" + Environment.NewLine;
+
+                    var Registro = 0;
+                    try
                     {
-                        decimal valor = item.IntValor;
-                        StrSql1 += "," + (valor - cambio) + Environment.NewLine;
+                        Registro = Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
                     }
-                    else
+                    catch (Exception)
                     {
-                        StrSql1 += "," + item.IntValor + Environment.NewLine;
                     }
 
-                    StrSql1 += ", " + IntNaturaleza + Environment.NewLine;
-                    StrSql1 += ",'0'" + Environment.NewLine;
-                    StrSql1 += ",'" + caja + "'" + Environment.NewLine;
+                    if (Registro == 0)
+                    {
+                        operacion = 1;
+                    }
+                }
 
-                    Cl_Funciones.EjecutaInstruccion(StrSql1, 1, conexion_sql);
+                //Se valida la operación a realizar 
+                switch (operacion)
+                {
+                    case 1:
+                        //Inserta un registro en TblForPagos
+                        Strsql = "SELECT MAX(IntRegistro) FROM TblForPagos" + Environment.NewLine;
+                        Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                        Strsql += "AND IntTipoRecibo = '" + PstrTransaccion + "'" + Environment.NewLine;
+                        Strsql += "AND IntRecibo = " + PintDocumento + Environment.NewLine;
+
+                        var numRegistro = 0;
+                        try
+                        {
+                            numRegistro = Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+                        }
+                        catch (Exception)
+                        {
+                        }
+
+                        numRegistro += 1;
+
+                        string StrSql1 = "Insert Into TblForPagos(IntEmpresa,IntTipoRecibo,IntRecibo,IntRegistro,IntForPago,StrBanco,StrDocumento,IntValor,IntNaturaleza,Intturno,StrCaja)" + Environment.NewLine;
+                        StrSql1 += "Select " + EmpresaActual + Environment.NewLine;
+                        StrSql1 += ",'" + PstrTransaccion + "'" + Environment.NewLine;
+                        StrSql1 += "," + PintDocumento + Environment.NewLine;
+                        StrSql1 += "," + numRegistro + Environment.NewLine;
+                        StrSql1 += "," + obj_pago.IntForPago + Environment.NewLine;
+                        StrSql1 += ",'" + obj_pago.StrBanco + "'" + Environment.NewLine;
+                        StrSql1 += ",'" + obj_pago.StrDocref + "'" + Environment.NewLine;
+
+                        if (grupo_Fpago == 1 && cambio > 0)
+                        {
+                            decimal valor = obj_pago.IntValor;
+                            StrSql1 += "," + Convert.ToDouble((valor - cambio)) + Environment.NewLine;
+                        }
+                        else
+                        {
+                            StrSql1 += "," + obj_pago.IntValor + Environment.NewLine;
+                        }
+
+                        StrSql1 += ", " + IntNaturaleza + Environment.NewLine;
+                        StrSql1 += ",'0'" + Environment.NewLine;
+                        StrSql1 += ",'" + caja + "'" + Environment.NewLine;
+
+                        Cl_Funciones.EjecutaInstruccion(StrSql1, 1, conexion_sql);
+                        break;
+
+                    case 2:
+                        //Actualiza un registro en TblForPagos
+                        Strsql = "UPDATE TblForPagos" + Environment.NewLine;
+                        Strsql += "SET IntForPago = '" + obj_pago.IntForPago + "'" + Environment.NewLine;
+                        Strsql += ", StrBanco = '" + obj_pago.StrBanco + "'" + Environment.NewLine;
+                        Strsql += ", StrDocumento = '" + obj_pago.StrDocref + "'" + Environment.NewLine;
+
+                        if (grupo_Fpago == 1 && cambio > 0)
+                        {
+                            decimal valor = obj_pago.IntValor;
+                            Strsql += ", IntValor = " + Convert.ToDouble((valor - cambio)) + Environment.NewLine;
+                        }
+                        else
+                        {
+                            Strsql += ", IntValor = " + obj_pago.IntValor + Environment.NewLine;
+                        }
+                        Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                        Strsql += "AND IntTipoRecibo = '" + objetoBD.IntTransaccion + "'" + Environment.NewLine;
+                        Strsql += "AND IntRecibo = " + objetoBD.IntDocumento + Environment.NewLine;
+                        Strsql += "AND IntForPago = '" + objetoBD.IntForPago + "'" + Environment.NewLine;
+                        Strsql += "AND StrDocumento = '" + objetoBD.StrDocref + "'" + Environment.NewLine;
+
+                        Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                        break;
+
+                    case 3:
+                        //Elimina un registro en TblForPagos
+                        Strsql = "DELETE FROM TblForPagos" + Environment.NewLine;
+                        Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                        Strsql += "AND IntTipoRecibo = '" + obj_pago.IntTransaccion + "'" + Environment.NewLine;
+                        Strsql += "AND IntRecibo = " + obj_pago.IntDocumento + Environment.NewLine;
+                        Strsql += "AND IntForPago = '" + obj_pago.IntForPago + "'" + Environment.NewLine;
+                        Strsql += "AND StrDocumento = '" + obj_pago.StrDocref + "'" + Environment.NewLine;
+
+                        Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                        break;
+
                 }
             }
             catch (Exception exception)
