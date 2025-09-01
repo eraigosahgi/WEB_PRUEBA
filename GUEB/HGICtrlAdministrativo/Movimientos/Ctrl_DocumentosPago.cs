@@ -77,7 +77,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (datos_empresa.IntMostrarBanco == 1)
                 {
                     Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
-                    _ProcesosAdmin.CrearPagoxFormaPago(documento, tr_info, datos_empresa.IntTipoCartera, Convert.ToInt16(FPago_datos.IntFpGrupo));
+                    _ProcesosAdmin.CrearPagoxFormaPago(documento, tr_info, datos_empresa.IntTipoCartera, Convert.ToInt16(FPago_datos.IntFpGrupo),1, objeto, null);
                 }
 
 
@@ -745,7 +745,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     {
                         Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
 
-                        _ProcesosAdmin.CrearPagoxFormaPago(documento, tr_info, datos_empresa.IntTipoCartera, Convert.ToInt16(FPago_datos.IntFpGrupo));
+                        _ProcesosAdmin.CrearPagoxFormaPago(documento, tr_info, datos_empresa.IntTipoCartera, Convert.ToInt16(FPago_datos.IntFpGrupo),2, objeto, objeto_bd);
 
                     }
 
@@ -842,7 +842,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 int grupo_formaPago = 5;
                 string transaccion = documento.IntTransaccion;
 
-                if (doc.Validaciones_documento(documento, objeto.IntTransaccion, 2, 1) == true)
+                if (doc.Validaciones_documento(documento, objeto.IntTransaccion, 0, -1) == true)
                 {
 
 
@@ -896,7 +896,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     {
                         Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
 
-                        _ProcesosAdmin.CrearPagoxFormaPago(documento, trInfo, datos_empresa.IntTipoCartera, 0);
+                        _ProcesosAdmin.CrearPagoxFormaPago(documento, trInfo, datos_empresa.IntTipoCartera, 0,3, objeto, null);
 
                     }
 
@@ -1928,7 +1928,7 @@ namespace HGICtrlAdministrativo.Movimientos
             {
                 var valor_restante = DetPago_info[0].IntPago - registro_pago.IntValor;
 
-                if (valor_restante >= 0)
+                if (valor_restante != 0)
                 {
                     try
                     {
@@ -2122,7 +2122,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 var cuotasDomicilio = obj_DocCuotas.Consultar(obj_Transaccion.IntTransaccionGenDocumento, obj_documento.IntDocumento);
 
-                // Obtén totales por grupo (si no existe clave, queda 0)
+                // Obtiene totales por grupo (si no existe clave, queda 0)
                 decimal totalCredito = 0m, totalDomicilio = 0m;
                 totalesPorGrupo.TryGetValue(5, out totalCredito);   // Grupo 5 = Crédito
                 totalesPorGrupo.TryGetValue(10, out totalDomicilio); // Grupo 10 = Domicilio
@@ -2145,7 +2145,6 @@ namespace HGICtrlAdministrativo.Movimientos
                         var restante = totalGrupo - cuota.IntValor;
                         if (restante != 0m)
                         {
-                            // Mantengo tu comportamiento: restar el valor del registro de pago
                             var nuevo = cuota.IntValor - registro_pago.IntValor;
                             cuota.IntValor = nuevo;
                             cuota.IntCapital = nuevo;
@@ -2194,7 +2193,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 var cuota = cuotas[0];
 
-                // Si no hay valor en el grupo, elimina la cuota existente (conserva tu regla)
+                // Si no hay valor en el grupo, elimina la cuota existente
                 if (valorGrupo == 0m)
                 {
                     servicio.Eliminar(cuota);

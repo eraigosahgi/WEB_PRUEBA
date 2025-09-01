@@ -484,7 +484,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			return respuesta;
 		}
 
-		public bool CrearPagoxFormaPago(TblDocumentos documento, TblTransacciones transaccion, int ManejaTipoCartera, short grupo_Fpago)
+		public bool CrearPagoxFormaPago(TblDocumentos documento, TblTransacciones transaccion, int ManejaTipoCartera, short grupo_Fpago, int operacion, TblDocumentosPago obj_pagos, TblDocumentosPago objetoBD)
 		{
 
 			//HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
@@ -494,7 +494,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			//HGIErp.Ctrl_Administrativo.CrearPagoxFormaPago(documento.IntTransaccion, documento.IntDocumento, documento.StrTercero, documento.DatFecha, documento.StrDVendedor, ref obj_variables_globales);
 
 			Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(autenticacion);
-			_ctrl.GrabaPagoxFormaPago(documento.IntTransaccion, documento.IntDocumento, documento.StrTercero, documento.DatFecha, documento.StrDVendedor, documento.IntCaja, transaccion, documento.IntTranAux, documento.IntDocRef, ManejaTipoCartera,grupo_Fpago, documento.StrTerceroAux);
+			_ctrl.GrabaPagoxFormaPago(documento,documento.IntTransaccion, documento.IntDocumento, documento.StrTercero, documento.DatFecha, documento.StrDVendedor, documento.IntCaja, transaccion, documento.IntTranAux, documento.IntDocRef, ManejaTipoCartera,grupo_Fpago, documento.StrTerceroAux, operacion, obj_pagos, objetoBD);
 
 			return true;
 		}
