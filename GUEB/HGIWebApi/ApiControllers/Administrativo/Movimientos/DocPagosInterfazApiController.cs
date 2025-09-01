@@ -16,6 +16,21 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
     {
         private string CodigoOpcion = CodigosPermisos.DocumentosPagos;
 
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosDocumentos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.DocumentosPagos; //Permiso administrativo
+                    break;
+            }
+        }
+
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -24,6 +39,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_DocPagos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_DocPagos(auth);

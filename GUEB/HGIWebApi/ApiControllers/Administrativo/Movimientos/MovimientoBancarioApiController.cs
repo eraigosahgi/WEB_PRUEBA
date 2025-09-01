@@ -18,16 +18,33 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 	{
 		private string CodigoOpcion = CodigosPermisos.DocumentosPagos;
 
-		#region Consultar
-		// GET: api/MovimientoBancario
-		[JwtAuthentication]
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosDocumentos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.DocumentosPagos; //Permiso administrativo
+                    break;
+            }
+        }
+
+        #region Consultar
+        // GET: api/MovimientoBancario
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/MovimientoBancario/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_MovimientoBancario _MovimientoBancario = new Ctrl_MovimientoBancario(auth);
 
@@ -68,7 +85,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_MovimientoBancario _MovimientoBancario = new Ctrl_MovimientoBancario(auth);
 
@@ -104,7 +123,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_MovimientoBancario _MovimientoBancario = new Ctrl_MovimientoBancario(auth);
                 Ctrl_DocPagos _docpagos = new Ctrl_DocPagos(auth);
@@ -156,7 +177,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_MovimientoBancario _documento = new Ctrl_MovimientoBancario(auth);
                 Ctrl_DocPagos _docpagos= new Ctrl_DocPagos(auth);
@@ -224,8 +247,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_MovimientoBancario _TblForPagos = new Ctrl_MovimientoBancario(auth);
 
