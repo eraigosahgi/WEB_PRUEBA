@@ -3275,8 +3275,13 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
         return valor_modulo;
     };
 
+	//Valida la intensidad del internet	
+	setTimeout(function () {
+		validarInternet();	
+	}, 1000);
 });
 
+///------
 app.controller("homeController", function ($scope, $location, $route) {
     $('#lbltituloPagina').text("");
     $('#lblRutaPagina').text("Inicio");

@@ -19,7 +19,8 @@
 	<link href="../../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
 
 	<!--<link href="../../../assets/css/colors.min.css" rel="stylesheet" type="text/css">-->
-
+    <link href="../../../../global_assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
+    <link href="../../../../global_assets/css/icons/material/styles.min.css" rel="stylesheet" type="text/css">
 
 	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
 	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
@@ -91,6 +92,73 @@
 	</script>
 
 	<style>
+
+        :root {
+            --hgi - ok: #22c55e; /* verde */
+            --hgi-warn: #f59e0b; /* amarillo */
+            --hgi-bad: #ef4444; /* rojo */
+            --hgi-muted: #94a3b8; /* gris */
+            --hgi-card: #ffffff;
+        }
+
+        .hgi-net {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 12px;
+            font-family: inherit;
+        }
+
+        .hgi-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            box-shadow: 0 0 0 3px rgba(0,0,0,.06) inset;
+            margin-right: -12px;
+        }
+
+        .hgi-badge {
+            font - weight: 700;
+            font-size: .9rem;
+            color: #fff;
+        }
+
+
+        .hgi-panel {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            min-width: 280px;
+            background: var(--hgi-card);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.16);
+            padding: 12px;
+            display: none;
+            z-index: 9999;
+        }
+
+
+        .hgi-checking {
+            color: gray;
+        }
+
+        .hgi-online {
+            color: limegreen;
+        }
+
+        .hgi-degraded {
+            color: orange;
+        }
+
+        .hgi-noinet {
+            color: red;
+        }
+
+        .hgi-Desconectado {
+            color: red;
+        }
+
 		.dx-button-content {
 			display: flex;
 			justify-content: center;
@@ -223,6 +291,7 @@
 				<form data-ng-submit="onFormSubmit($event)" class="login-form">
 					<div class="card mb-0">
 						<div class="card-body">
+                            <div id="hgiNetMount" class="nav-item" style="text-align: end"></div>
 							<div class="text-center mb-3">
 								<img id="logoaplicacion" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;" />
 								<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Inicio de Sesión</font></font></h5>
@@ -342,7 +411,6 @@
 		</div>
 	</form>
 	<!-- /MODAL SOLICITAR CAMBIO CLAVE -->
-
 	<!-- MODAL TEMPORAL -->
 	<div id="modalTmp_nuevo_canal_soporte" class="modal fade" style="display: none;">
 		<div class="modal-dialog">
