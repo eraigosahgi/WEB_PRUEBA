@@ -1816,7 +1816,7 @@ namespace HGICtrlAdministrativo.Movimientos
             return docPago;
         }
 
-        public decimal InsertarDetallePago(string transaccion_pago, int documento_pago, List<TblDetallePagos> lista_detalle_pagos, string concepto, TblTransacciones transaccion_documento)
+        public decimal InsertarDetallePago(string transaccion_pago, int documento_pago, List<TblDetallePagos> lista_detalle_pagos, string concepto, TblTransacciones transaccion_documento, string tercero)
         {
             try
             {
@@ -1842,6 +1842,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     detalle_pago.IntRegistro = proximoRegistro += 1;
 
                     detalle_pago.StrConcepto = concepto;
+                    detalle_pago.StrTercero = tercero;
 
 
                     concepto_info = _concepto.Consultar(detalle_pago.StrConcepto);

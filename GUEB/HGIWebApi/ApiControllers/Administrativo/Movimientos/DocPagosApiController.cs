@@ -990,7 +990,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     throw new ApplicationException("Documento no encontrado");
 
                 //Detalle pago
-                var valor_pagado = _documento.InsertarDetallePago(pago.IntTipoRecibo, pago.IntRecibo, req.Pagos, req.Concepto, transaccion_documento);
+                var valor_pagado = _documento.InsertarDetallePago(pago.IntTipoRecibo, pago.IntRecibo, req.Pagos, req.Concepto, transaccion_documento, req.Tercero);
 
                 //Movimiento Bancario
                 if (valor_pagado != 0)
