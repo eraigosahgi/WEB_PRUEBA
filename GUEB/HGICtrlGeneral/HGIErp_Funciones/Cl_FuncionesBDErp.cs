@@ -4061,6 +4061,18 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 throw new ApplicationException(ex.Message, ex.InnerException);
             }
         }
+
+        public string GetCajaTurno(string caja)
+        {
+            string StrSql;
+
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            StrSql = "Select Intturno from TblCajas" + Environment.NewLine;
+            StrSql += "WHERE StrIdCaja = '" + caja + "'" + Environment.NewLine;
+
+            return Convert.ToString(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql));
+        }
         #endregion
 
         #region Crear
@@ -6513,18 +6525,19 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                     StrSql += "Group by IntFpGrupo" + Environment.NewLine;
                 }
                 else
-                { 
-                    StrSql += "AND fp.IntFpGrupo " + tipoOperacion + " " + FPago + Environment.NewLine;                
+                {
+                    StrSql += "AND fp.IntFpGrupo " + tipoOperacion + " " + FPago + Environment.NewLine;
                 }
             }
 
 
             try
             {
-                if(TipoConsulta == 2)
+                if (TipoConsulta == 2)
                 {
                     return Cmd.SelectSqlDataSet(StrSql, "TB1").Tables[0];
-                } else
+                }
+                else
                 {
                     return Convert.ToInt32(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true));
                 }
