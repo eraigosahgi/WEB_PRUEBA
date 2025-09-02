@@ -6010,6 +6010,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                         options.data.Aplicar = 0;
                                         gridInstance.cellValue(options.rowIndex, "Aplicar", 0);
                                     }
+
+                                    lista_movimientos_cartera = [];
                                 }
                             }).appendTo(container);
                         },
@@ -6119,7 +6121,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 type: "success",
                 visible: true,
                 validationGroup: ValidarMovimientosPV,
-                onClick: function (e) {
+                onClick: async function (e) {
 
                     // Transacción
                     $("#Movimientos_Transaccion_puntoVenta").dxLookup({}).dxValidator({
@@ -6178,6 +6180,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     var result = e.validationGroup.validate();
                     if (result.isValid) {
 
+                        await $("#gridMovimientosCartera_puntoVenta").dxDataGrid("instance").saveEditData();
+
                         validarSeleccion_Cartera();
 
                         var ObjDocPago = ({
@@ -6189,11 +6193,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             Caja: Datos_PuntoDeVenta_StrIdCaja,
                             Pagos: lista_movimientos_cartera
                         });
-                        SrvDocPagos.InsertarPagoCompleto(ObjDocPago).then(function (resp) {
-                            DevExpress.ui.notify("Proceso realizado con éxito", "success", 3000);
-                            $("#BtnCargarCateraMovimientos_puntoVenta").trigger("dxclick");
-                        })
-
+                        if (lista_movimientos_cartera.length != 0) {
+                            SrvDocPagos.InsertarPagoCompleto(ObjDocPago).then(function (resp) {
+                                DevExpress.ui.notify("Proceso realizado con éxito", "success", 3000);
+                                $("#BtnCargarCateraMovimientos_puntoVenta").trigger("dxclick");
+                            })
+                        } else {
+                            DevExpress.ui.notify("Debe seleccioner por lo menos un item con valor a aplicar diferente de cero.", "warning", 3000);
+                        }
                     }
                 }
             });
@@ -6227,8 +6234,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     "StrGrupo": data[i].Grupo,
                     "IntDocRef": data[i].DocRef
                 }
-
-                lista_movimientos_cartera.push(detalle_pago_descarga);
+                if (data[i].Aplicar != 0) {
+                    lista_movimientos_cartera.push(detalle_pago_descarga);
+                }
             }
         }
     }
