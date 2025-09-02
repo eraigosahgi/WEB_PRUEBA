@@ -77,7 +77,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (datos_empresa.IntMostrarBanco == 1)
                 {
                     Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
-                    _ProcesosAdmin.CrearPagoxFormaPago(documento, tr_info, datos_empresa.IntTipoCartera, Convert.ToInt16(FPago_datos.IntFpGrupo),1, objeto, null);
+                    _ProcesosAdmin.CrearPagoxFormaPago(documento, tr_info, datos_empresa.IntTipoCartera, Convert.ToInt16(FPago_datos.IntFpGrupo), 1, objeto, null);
                 }
 
 
@@ -745,7 +745,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     {
                         Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
 
-                        _ProcesosAdmin.CrearPagoxFormaPago(documento, tr_info, datos_empresa.IntTipoCartera, Convert.ToInt16(FPago_datos.IntFpGrupo),2, objeto, objeto_bd);
+                        _ProcesosAdmin.CrearPagoxFormaPago(documento, tr_info, datos_empresa.IntTipoCartera, Convert.ToInt16(FPago_datos.IntFpGrupo), 2, objeto, objeto_bd);
 
                     }
 
@@ -852,34 +852,39 @@ namespace HGICtrlAdministrativo.Movimientos
                         transaccion = tr_info.IntTransaccionGenDocumento;
 
                     }
-                    //Se valida si existen ventas a credito
-                    var ventaCredito = Convert.ToDecimal(obj_bdErp.GetSqlTotalDetallePagoDocumentoPos(documento.IntTransaccion, documento.IntDocumento, false, grupo_formaPago));
 
-                    if (ventaCredito > 0)
+                    if (FPago.IntFpGrupo == 5)
                     {
-                        Ctrl_DocumentosCuotas obj_DocCuotas = new Ctrl_DocumentosCuotas(autenticacion);
+                        //Se valida si existen ventas a credito
+                        var ventaCredito = Convert.ToDecimal(obj_bdErp.GetSqlTotalDetallePagoDocumentoPos(documento.IntTransaccion, documento.IntDocumento, false, grupo_formaPago));
 
-                        var DocCuotas_Info = obj_DocCuotas.Consultar(transaccion, documento.IntDocumento);
-
-                        if (DocCuotas_Info.Count > 0)
+                        if (ventaCredito > 0)
                         {
-                            //Se calcula el saldo restante a credito
-                            var saldoRestante = ventaCredito - objeto.IntValor;
+                            Ctrl_DocumentosCuotas obj_DocCuotas = new Ctrl_DocumentosCuotas(autenticacion);
 
-                            //Cuando aun hay valor a credito se actualiza, si no se elimina
-                            if (saldoRestante > 0)
+                            var DocCuotas_Info = obj_DocCuotas.Consultar(transaccion, documento.IntDocumento);
+
+                            if (DocCuotas_Info.Count > 0)
                             {
-                                DocCuotas_Info[0].IntValor = saldoRestante;
-                                DocCuotas_Info[0].IntCapital = saldoRestante;
+                                //Se calcula el saldo restante a credito
+                                var saldoRestante = ventaCredito - objeto.IntValor;
 
-                                obj_DocCuotas.Actualizar(DocCuotas_Info[0]);
-                            }
-                            else
-                            {
-                                obj_DocCuotas.Eliminar(DocCuotas_Info[0]);
+                                //Cuando aun hay valor a credito se actualiza, si no se elimina
+                                if (saldoRestante > 0)
+                                {
+                                    DocCuotas_Info[0].IntValor = saldoRestante;
+                                    DocCuotas_Info[0].IntCapital = saldoRestante;
 
+                                    obj_DocCuotas.Actualizar(DocCuotas_Info[0]);
+                                }
+                                else
+                                {
+                                    obj_DocCuotas.Eliminar(DocCuotas_Info[0]);
+
+                                }
                             }
                         }
+
                     }
 
                     this.Delete(objeto);
@@ -896,7 +901,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     {
                         Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
 
-                        _ProcesosAdmin.CrearPagoxFormaPago(documento, trInfo, datos_empresa.IntTipoCartera, 0,3, objeto, null);
+                        _ProcesosAdmin.CrearPagoxFormaPago(documento, trInfo, datos_empresa.IntTipoCartera, 0, 3, objeto, null);
 
                     }
 
@@ -2004,7 +2009,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     obj_documento.Actualizar(documentoAux_info);
                 }
 
-                if(grupo_FPago == 5)
+                if (grupo_FPago == 5)
                 {
                     documento_info.IntCartera = 1;
                     obj_documento.Actualizar(documento_info);
@@ -2212,6 +2217,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 throw new ApplicationException(contexto + ": " + ex.Message, ex);
             }
-        }       
+        }
     }
 }
