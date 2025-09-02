@@ -3277,7 +3277,11 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 
 	//Valida la intensidad del internet	
 	setTimeout(function () {
-		validarInternet();	
+	    try {
+	        validarInternet();
+	    } catch (e) {
+
+	    }
 	}, 1000);
 });
 

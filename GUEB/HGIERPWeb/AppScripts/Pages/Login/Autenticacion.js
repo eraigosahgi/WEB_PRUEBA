@@ -495,5 +495,9 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 
     }
     //Valida la intensidad del internet
-    validarInternet();
+    try {
+        validarInternet();
+    } catch (e) {
+
+    }
 });
