@@ -14853,7 +14853,6 @@ app.controller('PuntoDeVenta_F4SubCcostoController', function PuntoDeVenta_F4Sub
                 ]
             });
 
-
         });
     }
 
@@ -14955,7 +14954,7 @@ app.controller('PuntoDeVenta_F4FormaPagosController', function PuntoDeVenta_F4Fo
                 },
                 onKeyDown: function (data) {
                     if (data.event.originalEvent.key == 'Enter') {
-                        Obtener_F4_FormaPago(CodigoFormaPagoGlobal);
+                        PuntoDeVenta_Obtener_F4_FormaPago(CodigoFormaPagoGlobal);
                         cerrarModal('modal_F4_FormaPago_PuntoDeVenta');
                     }
                 },
@@ -14967,7 +14966,7 @@ app.controller('PuntoDeVenta_F4FormaPagosController', function PuntoDeVenta_F4Fo
                     }
                 },
                 onRowDblClick: function (e) {
-                    Obtener_F4_FormaPago(e.key);
+                    PuntoDeVenta_Obtener_F4_FormaPago(e.key);
                     cerrarModal('modal_F4_FormaPago_PuntoDeVenta');
                 },
                 columns: [
@@ -14983,12 +14982,12 @@ app.controller('PuntoDeVenta_F4FormaPagosController', function PuntoDeVenta_F4Fo
         });
     }
 
-    Obtener_F4_FormaPago = function (Codigo) {
-        return seleccionarFormaPago(Codigo);
+    PuntoDeVenta_Obtener_F4_FormaPago = function (Codigo) {
+        return PuntoDeVenta_seleccionarFormaPago(Codigo);
     };
 
     var cant_busquedas = 0;
-    function seleccionarFormaPago(Codigo) {
+    function PuntoDeVenta_seleccionarFormaPago(Codigo) {
         fLen_fp = Datos_F4_FormaPago_PuntoDeVenta.length;
         var FormaPagoExiste = false;
 
@@ -15016,7 +15015,7 @@ app.controller('PuntoDeVenta_F4FormaPagosController', function PuntoDeVenta_F4Fo
                 imagen_de_carga = true;
                 cant_busquedas += 1;
                 if (cant_busquedas < 2) {
-                    seleccionarFormaPago(Codigo);
+                    PuntoDeVenta_seleccionarFormaPago(Codigo);
                 }
 
             }).catch(function (resp) {
@@ -15102,7 +15101,7 @@ app.controller('PuntoDeVenta_F4BancosController', function PuntoDeVenta_F4Bancos
                 },
                 onKeyDown: function (data) {
                     if (data.event.originalEvent.key == 'Enter') {
-                        Obtener_F4_Banco(CodigoBancoGlobal);
+                        PuntoDeVenta_Obtener_F4_Banco(CodigoBancoGlobal);
                         cerrarModal('modal_F4_Banco_PuntoDeVenta');
                     }
                 },
@@ -15114,7 +15113,7 @@ app.controller('PuntoDeVenta_F4BancosController', function PuntoDeVenta_F4Bancos
                     }
                 },
                 onRowDblClick: function (e) {
-                    Obtener_F4_Banco(e.key);
+                    PuntoDeVenta_Obtener_F4_Banco(e.key);
                     cerrarModal('modal_F4_Banco_PuntoDeVenta');
                 },
                 columns: [
@@ -15132,12 +15131,12 @@ app.controller('PuntoDeVenta_F4BancosController', function PuntoDeVenta_F4Bancos
         });
     }
 
-    Obtener_F4_Banco = function (Codigo) {
-        return seleccionarBanco(Codigo);
+    PuntoDeVenta_Obtener_F4_Banco = function (Codigo) {
+        return PuntoDeVenta_seleccionarBanco(Codigo);
     };
 
     var cant_busquedas = 0;
-    function seleccionarBanco(Codigo) {
+    function PuntoDeVenta_seleccionarBanco(Codigo) {
         fLen_banco = Datos_F4_Banco_PuntoDeVenta.length;
         var BancoExiste = false;
 
@@ -15158,7 +15157,7 @@ app.controller('PuntoDeVenta_F4BancosController', function PuntoDeVenta_F4Bancos
                 imagen_de_carga = true;
                 cant_busquedas += 1;
                 if (cant_busquedas < 2) {
-                    seleccionarBanco(Codigo);
+                    PuntoDeVenta_seleccionarBanco(Codigo);
                 }
 
             }).catch(function (resp) {
@@ -16107,7 +16106,7 @@ function ValidarFormaPago_PuntoDeVenta() {
     index_pago = indice
     var FormaPago = $('#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_1').val();
     if (FormaPago != undefined && FormaPago != "") {
-        Obtener_F4_FormaPago(FormaPago)
+        PuntoDeVenta_Obtener_F4_FormaPago(FormaPago)
     }
 }
 
@@ -16115,7 +16114,7 @@ function ValidarBanco_PuntoDeVenta() {
     index_pago = indice
     var Banco = $('#txtPuntoDeVentaPagoPos_Detalle_Banco_cursor_1').val();
     if (Banco != undefined && Banco != "") {
-        Obtener_F4_Banco(Banco)
+        PuntoDeVenta_Obtener_F4_Banco(Banco)
     }
 }
 
