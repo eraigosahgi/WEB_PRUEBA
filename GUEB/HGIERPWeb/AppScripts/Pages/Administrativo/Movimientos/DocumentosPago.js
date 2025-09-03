@@ -523,6 +523,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     $scope.Aplicativo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
 
+    $rootScope.CajaPuntoVenta = "0";
+
     var Documento_impreso_pagos = false;
 
     var now = new Date().toDateString();
@@ -1406,7 +1408,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             IntRecibo: $("#TxtDocumentosPago_Documento").dxNumberBox("instance").option().value,
             DatFecha: $("#TxtDocumentosPago_Fecha").dxDateBox("instance").option().value,
             DatFechaPago: $("#TxtDocumentosPago_F_Pago").dxDateBox("instance").option().value,
-            StrObservaciones: $("#TxtDocumentosPago_Observaciones").dxTextArea("instance").option().value
+            StrObservaciones: $("#TxtDocumentosPago_Observaciones").dxTextArea("instance").option().value,
+            IntCaja: $rootScope.CajaPuntoVenta
         });
 
         if (txt_hgi_Documento_pago_idSeguridad == "" || txt_hgi_Documento_pago_idSeguridad == undefined) {

@@ -751,6 +751,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         onValueChanged: function (e) {
             // Obtener ID caja
             Datos_PuntoDeVenta_StrIdCaja = e.value;
+            $rootScope.CajaPuntoVenta = e.value;
 
             // Obtener index
             var index = $("#modalPuntoDeVenta_Caja").dxLookup("instance").option().tabIndex;
@@ -5620,7 +5621,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //        //                });
 
     //        //            }
-    //        //            //$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
+    //        //            //$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();
     //        //        }
     //        //        else {
 
@@ -5653,6 +5654,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     /**
     * Estado caja
     */
+    // Grid
+    $('.GridDetalleGrupo_PuntoVenta').dxDataGrid({
+        dataSource: [],
+        columns: ['Movimientos', 'Ventas', 'Devoluciones', 'Recaudos'],
+        showBorders: true,
+        rowAlternationEnabled: true
+    });
+
     // Base
     $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({
         readOnly: true,
@@ -5663,6 +5672,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         },
         inputAttr: {
             style: "padding: 0; text-align:right; font-size: 16px;",
+        },
+    });
+
+    //New Base
+    $("#EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({
+        label: "Base Inicial",
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 28px;",
         },
     });
 
@@ -11650,10 +11673,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             {
                 widget: "dxButton",
                 toolbar: "top",
-                location: "after",            
+                location: "after",
                 options: {
                     icon: "money",
-                    elementAttr: { class: "btniconpagos" }, 
+                    elementAttr: { class: "btniconpagos" },
                     hint: "Movimientos Pagos",
                     onClick: function () {
                         popup_movimientos.hide();
@@ -11751,15 +11774,41 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     const popup_estadocaja = $('#popup_estadocaja_puntoVenta').dxPopup({
-        width: 500,
-        height: 400,
+        width: 800,
+        height: 390,
         container: '.content-wrapper',
         showTitle: true,
-        title: 'Estado Caja',
         visible: false,
         dragEnabled: false,
-        hideOnOutsideClick: true,
+        hideOnOutsideClick: false,
         showCloseButton: true,
+        toolbarItems: [
+            {
+                location: "before",
+                template: function () {
+
+                    const now = new Date();
+
+                    const year = now.getFullYear();
+                    const month = String(now.getMonth() + 1).padStart(2, '0');
+                    const day = String(now.getDate()).padStart(2, '0');
+
+                    return $(`<div class="row">
+                                <div class="col-4">
+                                    <span class="EstadoMovimientosCaja_Caja_puntoVenta"><b>Caja:</b> ${Datos_PuntoDeVenta_StrIdCaja}  - ${Datos_PuntoDeVenta_StrDescripcionCaja}</span>
+                                </div>
+
+                                <div class="col-4 text-center">
+                                    <span class="EstadoMovimientosCaja_Usuario_puntoVenta"><b>Usuario:</b> ${Datos_PuntoDeVenta_StrIdUsuario}</span>
+                                </div>
+
+                                <div class="col-4 d-flex justify-content-end">
+                                    <span class="EstadoMovimientosCaja_Fecha_puntoVenta">${year}-${month}-${day}</span>
+                                </div>
+                            </div>`);
+                }
+            }
+        ],
     }).dxPopup('instance');
     //** FINALIZA MODAL ESTADO CAJA **//
 
@@ -12839,6 +12888,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     // Actualizar estado caja
     function Maestro_MovimientosCaja_ActualizarEstadoCaja(caja) {
+
+        document.getElementById("border_tab_color")
+            .style.setProperty("border-top-color", "#4DB6AC", "important");
+
+        document.documentElement
+            .style.setProperty("--tab-selected-bg", "#4DB6AC");
+
         let estadoCaja;
 
         // Validar si se enviaron datos
@@ -12858,6 +12914,47 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 IntSaldo: 0,
             };
         }
+
+        const EstadoCaja_items_tabs = [
+            { key: "movs", text: "Movimientos", icon: "sorted" },
+            { key: "ventas", text: "Ventas", icon: "cart" },
+            { key: "devs", text: "Devoluciones", icon: "repeat" },
+            { key: "rec", text: "Recaudos", icon: "money" }
+        ];
+
+        const EstadoCaja_MultiV = $("#EstadoCaja_MultiV").dxMultiView({
+            deferRendering: false,
+            animationEnabled: false,
+            selectedIndex: 0,
+        }).dxMultiView("instance");
+
+        const EstadoCaja_Tabs = $("#EstadoCaja_Tabs").dxTabs({
+            dataSource: EstadoCaja_items_tabs,
+            selectedIndex: 0,
+            onSelectionChanged(e) {
+                EstadoCaja_MultiV.option("selectedIndex", e.component.option("selectedIndex"));
+            }
+        }).dxTabs("instance");
+
+        EstadoCaja_Tabs.option("selectedIndex", 0);
+        EstadoCaja_MultiV.option("selectedIndex", 0);
+
+        $(document).on("click", "button.cuadro_estado_caja", function () {
+            const color = $(this).css("background-color");
+            document.getElementById("border_tab_color")
+                .style.setProperty("border-top-color", color, "important");
+
+            document.documentElement
+                .style.setProperty("--tab-selected-bg", color);
+
+            EstadoCaja_Tabs.option("selectedIndex", 0);
+            EstadoCaja_MultiV.option("selectedIndex", 0);
+        });
+
+        //Nuevo estado de caja
+        $("#EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: estadoCaja.IntBase });
+
+
 
         /**
          * Actualizar estado caja
