@@ -16565,6 +16565,7 @@ function ajustarAlturaGridPorModoPantalla() {
 }
 
 function abrirPantallaCompleta(elementoHtml) {
+    $('#hgiBadgePDV').show();
     // Ocultar topbar
     $("#divpanelmaster").hide();
 
@@ -16590,6 +16591,7 @@ function abrirPantallaCompleta(elementoHtml) {
 }
 
 function salirPantallaCompleta() {
+    $('#hgiBadgePDV').hide();
     // Mostrar topbar
     $("#divpanelmaster").show();
 
