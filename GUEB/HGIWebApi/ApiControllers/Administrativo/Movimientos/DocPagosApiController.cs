@@ -254,6 +254,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 documento.IdSeguridad = Guid.NewGuid();
                 documento.IntVinculado = "0";
 
+                //Se realiza validacion para saber si la vista de pagos se esta usando desde el POS o el admin
+                if (auth.App_Codigo != 26)
+                {
+                    documento.IntCaja = "0";
+                }
+
+
                 //SE AGREGA TEMPORAL MIENTRAS SE AGREGA FUNCIONALIDAD DE MANEJO DE MONEDA EN PAGOS
                 documento.StrMoneda = (string.IsNullOrEmpty(documento.StrMoneda)) ? "0" : documento.StrMoneda;
 

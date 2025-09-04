@@ -1804,8 +1804,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 Impresiones = 0,
                 StrVendedor = "0",
                 StrParametroDoc = "0",
-                IdSeguridad = new Guid()
-                
+                IdSeguridad = Guid.NewGuid()
             };
 
             HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();

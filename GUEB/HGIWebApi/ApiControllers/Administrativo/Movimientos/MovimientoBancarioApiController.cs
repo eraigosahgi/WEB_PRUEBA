@@ -132,11 +132,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 TblForPagos.IntRegistro = _MovimientoBancario.ConsultarConsecutivo(TblForPagos.IntTipoRecibo, TblForPagos.IntRecibo) + 1;
 
-				//Guardamos registro
-				TblForPagos TblForPago = _MovimientoBancario.Insertar(TblForPagos);
-
 				Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
 				TblDocPagos pago = _Pago.ConsultarPorCodigo(TblForPagos.IntTipoRecibo, TblForPagos.IntRecibo);
+
+                TblForPagos.StrCaja = pago.IntCaja;
+
+                //Guardamos registro
+                TblForPagos TblForPago = _MovimientoBancario.Insertar(TblForPagos);
+
 
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
