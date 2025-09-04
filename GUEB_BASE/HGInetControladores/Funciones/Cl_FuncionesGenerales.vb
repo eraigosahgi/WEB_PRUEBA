@@ -924,6 +924,11 @@ Public Class Cl_FuncionesGenerales
 				Barra = True
 			End If
 
+			'Se agrega para que al insertar un pago desde el punto de venta tome la caja 
+			If PDocPagos.IntCaja <> 0 Then
+				NroEstacion = PDocPagos.IntCaja
+			End If
+
 			Cl_FuncionesBD.CrearDocPagos(EmpresaActual, AgnoActual, PeriodoActual, PDocPagos.IntTipoRecibo, PDocPagos.IntRecibo, PDocPagos.StrTercero, NroEstacion, PDocPagos.IntVinculado, PDocPagos.StrMoneda, PDocPagos.DatFecha, PDocPagos.DatFechaPago, PDocPagos.IntPosFechado, Cl_FuncionesBD.GetPagoTotalBanco(PDocPagos.IntTipoRecibo, PDocPagos.IntRecibo, obj_variables_globales), PDocPagos.StrObservaciones, PDocPagos.StrBeneficiario, Usuario, PDocPagos.IdSeguridad, PDocPagos.StrParametroDoc, PDocPagos.StrVendedor, obj_variables_globales)
 
 			If PParcial = False Then
