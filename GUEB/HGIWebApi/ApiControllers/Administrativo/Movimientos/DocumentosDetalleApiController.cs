@@ -677,7 +677,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 StrSql += "d.StrVendedor," + Environment.NewLine;
                 StrSql += "d.IntTipo," + Environment.NewLine;
                 StrSql += "d.IntImpresion," + Environment.NewLine;
-                StrSql += "NEWID() As IdSeguridad," + Environment.NewLine;
+                StrSql += "d.IdSeguridad," + Environment.NewLine;
                 StrSql += "d.IntGratis," + Environment.NewLine;
                 StrSql += "d.IntVlrBaseImpto," + Environment.NewLine;
                 StrSql += "d.IntBienCubierto," + Environment.NewLine;
@@ -748,13 +748,61 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 StrSql += "        And ISNULL(x.IntValorImpPlastico,0)  = ISNULL(d.IntValorImpPlastico,0)" + Environment.NewLine;
                 StrSql += "        And ISNULL(x.IntVrImpuesto2,0)       = ISNULL(d.IntVrImpuesto2,0)" + Environment.NewLine;
                 StrSql += "        And ISNULL(x.IntPeso,0)              = ISNULL(d.IntPeso,0)" + Environment.NewLine;
-                StrSql += "        And ISNULL(x.IdProductoPpal,'00000000-0000-0000-0000-000000000000')       = ISNULL(d.IdProductoPpal,'00000000-0000-0000-0000-000000000000')" + Environment.NewLine;
-                StrSql += "  )" + Environment.NewLine;
+                StrSql += "        And ISNULL(x.IdProductoPpal,'00000000-0000-0000-0000-000000000000')       = ISNULL(d.IdSeguridad,'00000000-0000-0000-0000-000000000000')" + Environment.NewLine;
+                StrSql += "  ) order by IntId" + Environment.NewLine;
 
                 StrSql += ";" + Environment.NewLine;
 
                 string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, 1, auth.App_Usuario);
                 HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+
+
+                StrSql =string.Format(@"
+                            DECLARE @Emp  int        = {0};
+                            DECLARE @Tran varchar(2) = '{1}';
+                            DECLARE @Doc  int        = {2};
+
+                            BEGIN TRAN;
+
+                            -- 1) Mapear los PRINCIPALES del documento a un nuevo GUID
+                            IF OBJECT_ID('tempdb..#map') IS NOT NULL DROP TABLE #map;
+                            SELECT
+                              d.IntEmpresa, d.IntTransaccion, d.IntDocumento,
+                              d.IdSeguridad AS OldPrincipalId,
+                              NEWID()       AS NewPrincipalId
+                            INTO #map
+                            FROM dbo.TblDetalleDocumentos d
+                            WHERE d.IntEmpresa = @Emp AND d.IntTransaccion = @Tran AND d.IntDocumento = @Doc
+                              AND (d.IdProductoPpal IS NULL OR d.IdProductoPpal = '00000000-0000-0000-0000-000000000000');
+
+                            -- 2) Cambiar el IdSeguridad de los PRINCIPALES
+                            UPDATE d
+                            SET d.IdSeguridad = m.NewPrincipalId
+                            FROM dbo.TblDetalleDocumentos d
+                            JOIN #map m
+                              ON m.IntEmpresa=d.IntEmpresa AND m.IntTransaccion=d.IntTransaccion AND m.IntDocumento=d.IntDocumento
+                             AND m.OldPrincipalId=d.IdSeguridad;
+
+                            -- 3) Actualizar a los HIJOS para que apunten al nuevo principal
+                            UPDATE d
+                            SET d.IdProductoPpal = m.NewPrincipalId
+                            FROM dbo.TblDetalleDocumentos d
+                            JOIN #map m
+                              ON m.IntEmpresa=d.IntEmpresa AND m.IntTransaccion=d.IntTransaccion AND m.IntDocumento=d.IntDocumento
+                             AND d.IdProductoPpal = m.OldPrincipalId;
+
+                            -- 4) (Opcional pero recomendado) generar NUEVOS IdSeguridad para TODOS los HIJOS
+                            UPDATE d
+                            SET d.IdSeguridad = NEWID()
+                            FROM dbo.TblDetalleDocumentos d
+                            WHERE d.IntEmpresa=@Emp AND d.IntTransaccion=@Tran AND d.IntDocumento=@Doc
+                              AND NOT (d.IdProductoPpal IS NULL OR d.IdProductoPpal='00000000-0000-0000-0000-000000000000');
+
+                            COMMIT TRAN;
+                            ", auth.App_Parametros.UsuarioCodigoEmpresa, transaccion,documento);
+                //Se actualizan los ids de seguridad cuando se maneja ensamble
+                HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+
 
                 Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
 
