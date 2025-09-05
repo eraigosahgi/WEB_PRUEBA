@@ -1,10 +1,13 @@
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.HGIErp_Funciones;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -14,14 +17,14 @@ using System.Threading.Tasks;
 //MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
 namespace HGICtrlPos
 {
-	public class Ctrl_Cajas : BaseObject<TblCajas>
-	{
+    public class Ctrl_Cajas : BaseObject<TblCajas>
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_Cajas(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_Cajas(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
         #region Insertar
         /// <summary>
@@ -29,27 +32,27 @@ namespace HGICtrlPos
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblCajas Insertar(TblCajas objeto)
-		{
-			TblCajas objeto_retorno = null;
+        public TblCajas Insertar(TblCajas objeto)
+        {
+            TblCajas objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
                 objeto.Intturno = 0;
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);	
-			}
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Actualizar
         /// <summary>
@@ -57,27 +60,30 @@ namespace HGICtrlPos
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblCajas Actualizar(TblCajas objeto)
-		{
-			TblCajas objeto_retorno = null;
+        public TblCajas Actualizar(TblCajas objeto)
+        {
+            TblCajas objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = Consultar(objeto.StrIdCaja);
+                objeto_retorno = Consultar(objeto.StrIdCaja);
 
-                if (objeto_retorno.IntEstado == false) {
+                if (objeto_retorno.IntEstado == false)
+                {
                     objeto.IntEstado = false;
-                } else {
+                }
+                else
+                {
                     objeto.IntEstado = true;
                 }
 
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
 
-				objeto_retorno.StrIdCaja = objeto.StrIdCaja;
+                objeto_retorno.StrIdCaja = objeto.StrIdCaja;
                 objeto_retorno.StrDescripcion = objeto.StrDescripcion;
                 objeto_retorno.IntActiva = objeto.IntActiva;
                 objeto_retorno.IntTopeRetiro = objeto.IntTopeRetiro;
@@ -90,14 +96,14 @@ namespace HGICtrlPos
 
                 objeto_retorno = this.Edit(objeto_retorno);
 
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
 
 
         /// <summary>
@@ -270,45 +276,45 @@ namespace HGICtrlPos
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto_retorno</returns>
 		public TblCajas Eliminar(TblCajas objeto)
-		{
-			TblCajas objeto_retorno = null;
+        {
+            TblCajas objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Consultar
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>datos</returns>
-		public List<TblCajas> Consultar()
-		{
-			var datos = (from item in context.TblCajas
-						 select item).ToList();
+        public List<TblCajas> Consultar()
+        {
+            var datos = (from item in context.TblCajas
+                         select item).ToList();
 
-			return datos;
-		}		
-		
-		/// <summary>
-		/// Consulta Generica por devexpress de filtros y paginacion
-		/// </summary>
-		/// <param name="loadOptions"></param>
-		/// <returns>resultado</returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+            return datos;
+        }
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
             {
@@ -364,6 +370,158 @@ namespace HGICtrlPos
 
             return datos;
         }
+        #endregion
+
+        #region EstadoDeCaja
+        public class VentaDto
+        {
+            public string Transaccion { get; set; }
+            public int Documento { get; set; }
+            public string Tercero { get; set; }
+            public decimal Valor { get; set; }
+        }
+
+        public class RecaudoDto
+        {
+            public string TipoRecibo { get; set; }
+            public string Recibo { get; set; }
+            public string Tercero { get; set; }
+            public decimal Valor { get; set; }
+        }
+
+        public class EgresoDto
+        {
+            public string TipoRecibo { get; set; }
+            public string Recibo { get; set; }
+            public string Tercero { get; set; }
+            public decimal Valor { get; set; }
+            public string TipoMovimiento { get; set; }
+        }
+
+        public class DevolucionDto
+        {
+            public string Transaccion { get; set; }
+            public string Documento { get; set; }
+            public string Tercero { get; set; }
+            public decimal Valor { get; set; }
+        }
+        public class MovimientosDto
+        {
+            public List<VentaDto> Ventas { get; set; }
+            public List<RecaudoDto> Recaudos { get; set; }
+            public List<EgresoDto> Egresos { get; set; }
+            public List<DevolucionDto> Devoluciones { get; set; }
+        }
+
+        public Dictionary<string, decimal> GetTotalesxGrupo(string caja)
+        {
+
+            decimal baseTotal = 0;
+            decimal recuadosTotal = 0;
+            decimal ventasTotal = 0;
+
+            Cl_FuncionesBDErp _bdErp = new Cl_FuncionesBDErp(autenticacion);
+
+            DataTable ventas = _bdErp.GetVentasxGrupo(caja);
+            DataTable bases = _bdErp.GetBasesxGrupo(caja);
+            DataTable recaudos = _bdErp.GetRecaudosxGrupo(caja, 1);
+            DataTable egresos = _bdErp.GetRecaudosxGrupo(caja, -1);
+            DataTable devoluciones = _bdErp.GetDevolucionesxGrupo(caja, -1);
+
+            Array valores = Enum.GetValues(typeof(FormaPago));
+
+            var venPorGrupo = ToGroupSumDict(ventas);
+            var basePorGrupo = ToGroupSumDict(bases);
+            var recPorGrupo = ToGroupSumDict(recaudos);
+            var egresoPorGrupo = ToGroupSumDict(egresos);
+            var devolucionesPorGrupo = ToGroupSumDict(devoluciones);
+
+            var totalesPorForma = new Dictionary<string, decimal>();
+
+            foreach (FormaPago forma in valores)
+            {
+                int valorNumerico = (int)forma;
+                string nombre = forma.ToString();
+
+                decimal valventas = GetOrZero(venPorGrupo, valorNumerico);
+                decimal valBase = GetOrZero(basePorGrupo, valorNumerico);
+                decimal valRec = GetOrZero(recPorGrupo, valorNumerico);
+                decimal valEgreso = GetOrZero(egresoPorGrupo, valorNumerico);
+                decimal valDevoluciones = GetOrZero(devolucionesPorGrupo, valorNumerico);
+
+                decimal total = (valventas + valRec + valBase) - (valEgreso + valDevoluciones);
+
+                baseTotal += valBase;
+                ventasTotal += valventas;
+                recuadosTotal += valRec;
+
+                totalesPorForma[nombre] = total;
+            }
+
+            totalesPorForma["baseTotal"] = baseTotal;
+            totalesPorForma["ventasTotal"] = ventasTotal;
+            totalesPorForma["recuadosTotal"] = recuadosTotal;
+            totalesPorForma["retirosTotal"] = egresos.AsEnumerable()
+                                              .Where(r => r.Field<string>("TipoMovimiento") == "Retiro")
+                                              .Sum(r => r.Field<decimal>("Valor") * -1);
+            return totalesPorForma;
+        }
+        public MovimientosDto GetMovimientosxGrupo(string caja, int Grupo)
+        {
+            Cl_FuncionesBDErp _bdErp = new Cl_FuncionesBDErp(autenticacion);
+
+            DataTable ventas = _bdErp.GetVentasxGrupo(caja, Grupo);
+            DataTable bases = _bdErp.GetBasesxGrupo(caja, Grupo);
+            DataTable recaudos = _bdErp.GetRecaudosxGrupo(caja, 1, Grupo);
+            DataTable egresos = _bdErp.GetRecaudosxGrupo(caja, -1, Grupo);
+            DataTable devoluciones = _bdErp.GetDevolucionesxGrupo(caja, -1, Grupo);
+
+            return new MovimientosDto
+            {
+                Ventas = MapDataTableToList<VentaDto>(ventas),
+                Recaudos = MapDataTableToList<RecaudoDto>(recaudos),
+                Egresos = MapDataTableToList<EgresoDto>(egresos),
+                Devoluciones = MapDataTableToList<DevolucionDto>(devoluciones)
+            };
+        }
+
+
+        static Dictionary<int, decimal> ToGroupSumDict(DataTable dt, string colGrupo = "Grupo", string colValor = "Valor")
+        {
+            if (dt == null || dt.Rows.Count == 0)
+                return new Dictionary<int, decimal>();
+
+            return dt.AsEnumerable()
+                     .Where(r => r[colGrupo] != DBNull.Value && r[colValor] != DBNull.Value)
+                     .GroupBy(r => Convert.ToInt32(r[colGrupo]))
+                     .ToDictionary(
+                         g => g.Key,
+                         g => g.Sum(r => Convert.ToDecimal(r[colValor]))
+                     );
+        }
+        static decimal GetOrZero(Dictionary<int, decimal> dict, int key)
+            => (dict != null && dict.TryGetValue(key, out var v)) ? v : 0m;
+
+        public static List<T> MapDataTableToList<T>(DataTable dt) where T : new()
+        {
+            var props = typeof(T).GetProperties();
+            var list = new List<T>();
+
+            foreach (DataRow row in dt.Rows)
+            {
+                T obj = new T();
+                foreach (var prop in props)
+                {
+                    if (dt.Columns.Contains(prop.Name) && row[prop.Name] != DBNull.Value)
+                    {
+                        prop.SetValue(obj, Convert.ChangeType(row[prop.Name], prop.PropertyType));
+                    }
+                }
+                list.Add(obj);
+            }
+            return list;
+        }
+
         #endregion
     }
 }

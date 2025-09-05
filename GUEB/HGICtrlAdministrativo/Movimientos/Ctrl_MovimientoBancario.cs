@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.ImpuestosUnidades;
+﻿using HGICtrlGeneral.HGIErp_Funciones;
+using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
@@ -104,6 +105,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		public TblForPagos Insertar(TblForPagos objeto)
 		{
 			TblForPagos objeto_retorno = null;
+            Cl_FuncionesBDErp obj_bdErp = new Cl_FuncionesBDErp(autenticacion);
 
 			try
 			{
@@ -113,6 +115,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrCaja = (string.IsNullOrEmpty(objeto.StrCaja)) ? "0" : objeto.StrCaja;
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;				
 				objeto.StrDocumento = (string.IsNullOrEmpty(objeto.StrDocumento)) ? "0" : objeto.StrDocumento;
+                objeto.IntTurno = obj_bdErp.GetCajaTurno(objeto.StrCaja);
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)

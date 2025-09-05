@@ -6576,7 +6576,210 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 throw ex;
             }
         }
+        #endregion
 
+        #region EstadoDeCaja
+
+        public DataTable GetVentasxGrupo(string caja, int grupo = 0)
+        {
+            string Strsql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            ObjAutenticacion auth = new ObjAutenticacion();
+            auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+            auth.bd_servidor = autenticacion.BD_Servidor;
+            auth.bd_nombre = autenticacion.BD_Nombre;
+            auth.bd_usuario = autenticacion.BD_Usuario;
+            auth.bd_clave = autenticacion.BD_Clave;
+            auth.app_codigo = autenticacion.App_Codigo;
+            auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+            auth.app_usuario = autenticacion.App_Usuario;
+            auth.modo_control_serial = 0;
+
+            Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+            Strsql = ";WITH SumasPago AS (" + Environment.NewLine;
+            Strsql += "SELECT IntEmpresa, IntTransaccion, " + Environment.NewLine;
+            Strsql += "IntDocumento, SUM(IntValor) AS TotalPagos" + Environment.NewLine;
+            Strsql += "FROM TblDocumentosPago" + Environment.NewLine;
+            Strsql += "GROUP BY IntEmpresa, IntTransaccion, IntDocumento)" + Environment.NewLine;
+            Strsql += "SELECT TblFormasdePago.IntFpGrupo As Grupo," + Environment.NewLine;
+            Strsql += "TblDocumentos.inttransaccion As Transaccion," + Environment.NewLine;
+            Strsql += "TblDocumentos.intdocumento As Documento," + Environment.NewLine;
+            Strsql += "TblDocumentos.strtercero As Tercero," + Environment.NewLine;
+            Strsql += "SUM((TblDocumentosPago.IntValor * TblTransacciones.IntOperacionDoc)) -" + Environment.NewLine;
+            Strsql += "SUM(CASE WHEN TblFormasdePago.IntFpGrupo = 1 THEN TblDocumentos.IntCambio ELSE 0 END) AS Valor" + Environment.NewLine;
+            Strsql += "FROM TblDocumentosPago INNER JOIN TblDocumentos ON TblDocumentosPago.IntDocumento = TblDocumentos.IntDocumento AND TblDocumentosPago.IntTransaccion = TblDocumentos.IntTransaccion AND TblDocumentosPago.IntEmpresa = TblDocumentos.IntEmpresa " + Environment.NewLine;
+            Strsql += "INNER JOIN SumasPago ON SumasPago.IntDocumento = TblDocumentosPago.IntDocumento AND SumasPago.TotalPagos = (TblDocumentos.IntTotal + TblDocumentos.IntCambio)" + Environment.NewLine;
+            Strsql += "INNER JOIN TblFormasdePago ON TblDocumentosPago.IntForPago = TblFormasdePago.IntidFormaPago" + Environment.NewLine;
+            Strsql += "INNER JOIN TblCajas ON TblDocumentos.IntCaja = TblCajas.StrIdCaja AND TblDocumentos.IntTurno = TblCajas.Intturno" + Environment.NewLine;
+            Strsql += "INNER JOIN TblTransacciones ON TblDocumentosPago.IntTransaccion = TblTransacciones.IntIdTransaccion AND TblDocumentosPago.IntEmpresa = TblTransacciones.IntEmpresa" + Environment.NewLine;
+            Strsql += "WHERE TblCajas.StrIdCaja = '" + caja + "'" + Environment.NewLine;
+            Strsql += "AND TblDocumentos.IntDocumento NOT IN (SELECT IntDocumento FROM TblPendientes)" + Environment.NewLine;
+            Strsql += "AND TblDocumentos.Impresiones > 0" + Environment.NewLine;
+            Strsql += "AND TblTransacciones.IntTipoPago = 0" + Environment.NewLine;
+            Strsql += "AND TblTransacciones.IntRevCartera = 0" + Environment.NewLine;
+            Strsql += "AND TblTransacciones.IntOperacionDoc = 1" + Environment.NewLine;
+
+            if (grupo != 0)
+            {
+                Strsql += "AND TblFormasdePago.IntFpGrupo = " + grupo + Environment.NewLine;
+            }
+            Strsql += "GROUP BY TblFormasdePago.IntFpGrupo,TblDocumentos.inttransaccion,TblDocumentos.intdocumento, TblDocumentos.strtercero" + Environment.NewLine;
+
+            return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+        }
+
+        public DataTable GetBasesxGrupo(string caja, int grupo = 0)
+        {
+            string Strsql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            ObjAutenticacion auth = new ObjAutenticacion();
+            auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+            auth.bd_servidor = autenticacion.BD_Servidor;
+            auth.bd_nombre = autenticacion.BD_Nombre;
+            auth.bd_usuario = autenticacion.BD_Usuario;
+            auth.bd_clave = autenticacion.BD_Clave;
+            auth.app_codigo = autenticacion.App_Codigo;
+            auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+            auth.app_usuario = autenticacion.App_Usuario;
+            auth.modo_control_serial = 0;
+
+            Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+            Strsql = "SELECT TblDetalleMovCaja1.IdDetReg, TblDetalleMovCaja1.IntValor As Valor," + Environment.NewLine;
+            Strsql += "TblDetalleMovCaja1.IntFormaPago, TblFormasdePago.IntFpGrupo As Grupo" + Environment.NewLine;
+            Strsql += "FROM TblDetalleMovCaja1" + Environment.NewLine;
+            Strsql += "INNER JOIN TblDetalleMovCaja ON TblDetalleMovCaja1.IdDetReg = TblDetalleMovCaja.IdDetReg" + Environment.NewLine;
+            Strsql += "INNER JOIN TblMovimientosCaja ON TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja" + Environment.NewLine;
+            Strsql += "INNER JOIN TblFormasdePago ON TblDetalleMovCaja1.IntFormaPago = TblFormasdePago.IntIdFormaPago" + Environment.NewLine;
+            Strsql += "WHERE TblMovimientosCaja.StrIdCaja = '" + caja + "'" + Environment.NewLine;
+            Strsql += "AND TblDetalleMovCaja.IntTipo = 0" + Environment.NewLine;
+
+            if (grupo != 0)
+            {
+                Strsql += "AND TblFormasdePago.IntFpGrupo = " + grupo + Environment.NewLine;
+            }
+
+            return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+        }
+
+        public DataTable GetRecaudosxGrupo(string caja, int tipo, int grupo = 0)
+        {
+            string Strsql;
+            string turno = GetCajaTurno(caja);
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            ObjAutenticacion auth = new ObjAutenticacion();
+            auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+            auth.bd_servidor = autenticacion.BD_Servidor;
+            auth.bd_nombre = autenticacion.BD_Nombre;
+            auth.bd_usuario = autenticacion.BD_Usuario;
+            auth.bd_clave = autenticacion.BD_Clave;
+            auth.app_codigo = autenticacion.App_Codigo;
+            auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+            auth.app_usuario = autenticacion.App_Usuario;
+            auth.modo_control_serial = 0;
+
+            Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+            Strsql = "SELECT TblFormasdePago.IntFpGrupo AS Grupo," + Environment.NewLine;
+            Strsql += "CAST(TblDocPagos.IntTipoRecibo AS VARCHAR(20)) AS [TipoRecibo]," + Environment.NewLine;
+            Strsql += "CAST(TblDocPagos.IntRecibo AS VARCHAR(20)) AS Recibo," + Environment.NewLine;
+            Strsql += "TblDocPagos.StrTercero AS Tercero," + Environment.NewLine;
+            Strsql += "(TblForPagos.IntValor * TblTransacciones.IntCuadre) AS Valor" + Environment.NewLine;
+
+            if (tipo == -1)
+            {
+                Strsql += ",'Egreso' AS [TipoMovimiento]" + Environment.NewLine;
+
+            }
+
+            Strsql += "FROM TblForPagos" + Environment.NewLine;
+            Strsql += "INNER JOIN TblDocPagos ON TblForPagos.IntEmpresa = TblDocPagos.IntEmpresa AND TblForPagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo AND TblForPagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+            Strsql += "INNER JOIN TblTransacciones ON TblDocPagos.IntEmpresa = TblTransacciones.IntEmpresa AND TblDocPagos.IntTipoRecibo = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
+            Strsql += "INNER JOIN TblFormasdePago ON TblForPagos.IntForPago = TblFormasdePago.IntIdFormaPago" + Environment.NewLine;
+            Strsql += "WHERE TblDocPagos.IntEmpresa = 1" + Environment.NewLine;
+            Strsql += "AND IntTurno = " + turno + Environment.NewLine;
+            Strsql += "AND IntCuadre = " + tipo + Environment.NewLine;
+
+            if (grupo != 0)
+            {
+                Strsql += "AND TblFormasdePago.IntFpGrupo = " + grupo + Environment.NewLine;
+            }
+
+            if (tipo == -1)
+            {
+                Strsql += "UNION ALL" + Environment.NewLine;
+                Strsql += "SELECT TblFormasdePago.IntFpGrupo AS Grupo," + Environment.NewLine;
+                Strsql += "CAST('-' AS VARCHAR(20)) AS [TipoRecibo]," + Environment.NewLine;
+                Strsql += "CAST('-' AS VARCHAR(20)) AS Recibo," + Environment.NewLine;
+                Strsql += "TblDetalleMovCaja.StrIdUsuario AS Tercero," + Environment.NewLine;
+                Strsql += "TblDetalleMovCaja1.IntValor AS Valor," + Environment.NewLine;
+                Strsql += "'Retiro' AS [TipoMovimiento]" + Environment.NewLine;
+                Strsql += "FROM TblDetalleMovCaja1" + Environment.NewLine;
+                Strsql += "INNER JOIN TblDetalleMovCaja ON TblDetalleMovCaja1.IdDetReg = TblDetalleMovCaja.IdDetReg" + Environment.NewLine;
+                Strsql += "INNER JOIN TblMovimientosCaja ON TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja" + Environment.NewLine;
+                Strsql += "INNER JOIN TblFormasdePago ON TblDetalleMovCaja1.IntFormaPago = TblFormasdePago.IntIdFormaPago" + Environment.NewLine;
+                Strsql += "WHERE TblMovimientosCaja.StrIdCaja = '" + caja + "'" + Environment.NewLine;
+                Strsql += "AND TblDetalleMovCaja.IntTipo = 1" + Environment.NewLine;
+
+                if (grupo != 0)
+                {
+                    Strsql += "AND TblFormasdePago.IntFpGrupo = " + grupo + Environment.NewLine;
+                }
+            }
+
+
+
+            return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+        }
+
+        public DataTable GetDevolucionesxGrupo(string caja, int tipo, int grupo = 0)
+        {
+            string Strsql;
+            string turno = GetCajaTurno(caja);
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            ObjAutenticacion auth = new ObjAutenticacion();
+            auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+            auth.bd_servidor = autenticacion.BD_Servidor;
+            auth.bd_nombre = autenticacion.BD_Nombre;
+            auth.bd_usuario = autenticacion.BD_Usuario;
+            auth.bd_clave = autenticacion.BD_Clave;
+            auth.app_codigo = autenticacion.App_Codigo;
+            auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+            auth.app_usuario = autenticacion.App_Usuario;
+            auth.modo_control_serial = 0;
+
+            Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+            Strsql = "SELECT TblFormasdePago.IntFpGrupo," + Environment.NewLine;
+            Strsql += "TblDocumentos.inttransaccion As Transaccion," + Environment.NewLine;
+            Strsql += "TblDocumentos.intdocumento As Documento," + Environment.NewLine;
+            Strsql += "TblDocumentos.strTercero As Tercero," + Environment.NewLine;
+            Strsql += "TblDocumentosPago.IntValor * TblTransacciones.IntOperacionDoc As Valor" + Environment.NewLine;
+            Strsql += "From TblDocumentos" + Environment.NewLine;
+            Strsql += "INNER JOIN TblTransacciones ON TblTransacciones.IntidTransaccion = TblDocumentos.IntTransaccion and TblTransacciones.IntEmpresa = TblDocumentos.IntEmpresa" + Environment.NewLine;
+            Strsql += "INNER JOIN TblDocumentosPago ON TblDocumentos.IntEmpresa = TblDocumentosPago.IntEmpresa and TblDocumentos.IntTransaccion = TblDocumentosPago.IntTransaccion AND TblDocumentos.IntDocumento = TblDocumentosPago.IntDocumento" + Environment.NewLine;
+            Strsql += "INNER JOIN TblFormasdePago ON TblDocumentosPago.IntForPago = TblFormasdePago.IntIdFormaPago" + Environment.NewLine;
+            Strsql += "WHERE TblDocumentos.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+            Strsql += "AND IntAno = " + autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine;
+            Strsql += "AND IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
+            Strsql += "AND IntTurno= " + turno + Environment.NewLine;
+            Strsql += "AND IntCaja='" + caja + "'" + Environment.NewLine;
+            Strsql += "AND TblTransacciones.IntTipoPago = 1" + Environment.NewLine;
+            Strsql += "AND TblTransacciones.IntRevCartera = 1" + Environment.NewLine;
+            //Strsql += "AND TblTransacciones.IntOperacionDoc = " + tipo + Environment.NewLine;
+
+            if (grupo != 0)
+            {
+                Strsql += "AND TblFormasdePago.IntFpGrupo = " + grupo + Environment.NewLine;
+            }
+
+            return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+        }
 
         #endregion
     }

@@ -1,25 +1,28 @@
 using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo;
 using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Movimientos.Herramientas;
-using HGICtrlAdministrativo;
 using HGICtrlGeneral;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlGeneral.Usuarios;
+using HGICtrlPos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Dynamic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-using HGICtrlPos;
-using System.Dynamic;
 using HGICtrlGeneral.Perfiles;
 
 namespace HGIWebApi.ApiControllers
@@ -364,60 +367,84 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_MovimientosCaja _ctrl_mov = new Ctrl_MovimientosCaja(auth);
                 TblMovimientosCaja movcaja = _ctrl_mov.Consultar(StrIdCaja);
+                Cl_FuncionesBDErp _bdErp = new Cl_FuncionesBDErp(auth);
+
+
+                Dictionary<string, decimal> totalesGrupo = _ctrl.GetTotalesxGrupo(StrIdCaja);
+
+                var listas = _ctrl.GetMovimientosxGrupo(StrIdCaja, 1);
 
                 Ctrl_Documentos _doc = new Ctrl_Documentos(auth);
 
-                //_ctrl.SetEstadoCaja(StrIdCaja, 1);
+                datos.IntBase = totalesGrupo["baseTotal"];
+                datos.IntVentas = totalesGrupo["ventasTotal"];
+                datos.IntRecaudos = totalesGrupo["ventasTotal"];
+                datos.IntRetiros = totalesGrupo["retirosTotal"];
+                datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
 
-                try
+                if (datos.IntEstado.Value)
                 {
+                    decimal saldo_pago = datos.IntVentas;
 
-                    if (datos.IntEstado.Value)
+                    if (saldo_pago != datos.IntVentas)
                     {
-                        decimal saldo_pago = _doc.ObtenerVentas(datos.Intturno.Value);
-
-                        if (saldo_pago != datos.IntVentas)
-                        {
-                            datos.IntVentas = saldo_pago;
-                            datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
-
-                            datos = _ctrl.Edit(datos);
-                        }
-
-                        if (saldo_pago != movcaja.IntVentas)
-                        {
-                            movcaja.IntVentas = saldo_pago;
-                            movcaja.IntSaldo = (movcaja.IntBase + movcaja.IntVentas) - movcaja.IntRetiros;
-
-                            movcaja = _ctrl_mov.Edit(movcaja);
-                        }
-                    }
-                    else
-                    {
-                        datos.IntRetiros = 0;
-                        datos.IntVentas = 0;
-                        datos.IntRecaudos = 0;
+                        datos.IntVentas = saldo_pago;
                         datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
 
                         datos = _ctrl.Edit(datos);
                     }
+
+                    if (saldo_pago != movcaja.IntVentas)
+                    {
+                        movcaja.IntVentas = saldo_pago;
+                        movcaja.IntSaldo = (movcaja.IntBase + movcaja.IntVentas) - movcaja.IntRetiros;
+
+                        movcaja = _ctrl_mov.Edit(movcaja);
+                    }
                 }
-                catch (Exception)
+                else
                 {
+                    datos.IntRetiros = 0;
+                    datos.IntVentas = 0;
+                    datos.IntRecaudos = 0;
+                    datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
 
+                    datos = _ctrl.Edit(datos);
                 }
 
-                object resultado;
+                datos.IntBase = totalesGrupo["baseTotal"];
+                datos.IntVentas = totalesGrupo["ventasTotal"];
+                datos.IntRecaudos = totalesGrupo["ventasTotal"]; 
+                datos.IntRetiros = totalesGrupo["retirosTotal"];
+                datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
 
-                resultado = new
+                var datosConvertidos = Convertir(datos);
+                var datosJson = JObject.FromObject(datosConvertidos);
+
+                //Valor por Grupos
+                datosJson["Efectivo"] = totalesGrupo["Efectivo"];
+                datosJson["Cheque"] = totalesGrupo["Cheque"];
+                datosJson["Transferencia"] = totalesGrupo["Transferencia"];
+                datosJson["Tarjeta"] = totalesGrupo["Tarjeta"];
+                datosJson["VentaCredito"] = totalesGrupo["VentaCredito"];
+                datosJson["Bono"] = totalesGrupo["Bono"];
+                datosJson["Vale"] = totalesGrupo["Vale"];
+                datosJson["Otros"] = totalesGrupo["Otros"];
+                datosJson["Consignacion"] = totalesGrupo["Consignacion"];
+                datosJson["Domicilios"] = totalesGrupo["Domicilios"];
+                datosJson["Devoluciones"] = totalesGrupo["Devoluciones"];
+
+                datosJson["ListaVentas"] = JArray.FromObject(listas.Ventas);
+                datosJson["ListaRecaudos"] = JArray.FromObject(listas.Recaudos);
+                datosJson["ListaEgresos"] = JArray.FromObject(listas.Egresos);
+                datosJson["ListaDevoluciones"] = JArray.FromObject(listas.Devoluciones);
+
+                var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(datos),
-                    NotaDebito = 0,
-                    VentaCredito = 23200,
-                    NotaCredito = 0,
+                    Datos = datosJson
                 };
 
                 //Respuesta exitosa
@@ -744,6 +771,59 @@ namespace HGIWebApi.ApiControllers
             catch (Exception ex)
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Consulta los movimientos por el grupo indicado
+        /// </summary>
+        /// <param name="StrIdCaja"></param>
+        /// <param name="grupo"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage MovimientosporGrupo(string StrIdCaja,int grupo, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+                TblCajas datos = _ctrl.Consultar(StrIdCaja);
+
+                Ctrl_MovimientosCaja _ctrl_mov = new Ctrl_MovimientosCaja(auth);
+                TblMovimientosCaja movcaja = _ctrl_mov.Consultar(StrIdCaja);
+                Cl_FuncionesBDErp _bdErp = new Cl_FuncionesBDErp(auth);
+
+                var listas = _ctrl.GetMovimientosxGrupo(StrIdCaja, grupo);
+
+                Ctrl_Documentos _doc = new Ctrl_Documentos(auth);
+
+                var datosJson = new JObject();
+
+                //Valor por Grupos
+
+                datosJson["ListaVentas"] = JArray.FromObject(listas.Ventas);
+                datosJson["ListaRecaudos"] = JArray.FromObject(listas.Recaudos);
+                datosJson["ListaEgresos"] = JArray.FromObject(listas.Egresos);
+                datosJson["ListaDevoluciones"] = JArray.FromObject(listas.Devoluciones);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = datosJson
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
         #endregion
