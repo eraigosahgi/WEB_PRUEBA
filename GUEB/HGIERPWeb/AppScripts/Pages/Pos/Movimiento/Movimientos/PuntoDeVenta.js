@@ -12825,18 +12825,141 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         // Validar si se enviaron datos
         if (caja) {
             // Obtener estado caja
-            estadoCaja = caja.Datos;
+            //estadoCaja = caja.Datos;
+            estadoCaja = {
+                "StrIdCaja": "01",
+                "StrDescripcion": "CAJA GENERAL",
+                "IntActiva": true,
+                "IntEstado": true,
+                "IntActivaTope": false,
+                "IntValorTope": 0.0,
+                "IntBase": 1000.0,
+                "IntVentas": 2500.0,
+                "IntRecaudos": 2000.0,
+                "IntRetiros": 3000.0,
+                "IntSaldo": 0.0,
+                "DatFechaA": "2025-09-03T14:07:40",
+                "StrIdUsuarioA": "SVANEGAS",
+                "DatFechaC": null,
+                "StrIdUsuarioC": "",
+                "IntEstado2": true,
+                "StrIdUsuarioO": "SVANEGAS",
+                "Intturno": 143,
+                "DatFechaO": "2025-09-03T21:02:08",
+                "IntPermiteCierreSaldo": 1,
+                "IdSeguridad": "d060c7b2-a8fc-4af6-bec6-11dfb5ee79a0",
+                "IntTopeRetiro": 0.0,
+                "StrPlacaCaja": null,
+                "StrUbicacionCaja": null,
+                "StrTipoCaja": null,
+                "Efectivo": 10000,
+                "Cheque": 1850,
+                "Transferencia": 1500,
+                "Tarjeta": 7800,
+                "VentaCredito": 12000,
+                "Bono": 950,
+                "Vale": 2100,
+                "Otros": 500,
+                "Consignacion": 4300,
+                "Domicilios": 2700,
+                "ListaDevoluciones": [
+                    {
+                        "Transaccion": "10",
+                        "Documento": "99177",
+                        "Tercero": "1020462674",
+                        "Valor": -65000.00
+                    },
+                    {
+                        "Transaccion": "10",
+                        "Documento": "99177",
+                        "Tercero": "1020462674",
+                        "Valor": -100000.00
+                    }
+                ],
+                "ListaVentas": [
+                    {
+                        "Transaccion": "10",
+                        "Documento": 78,
+                        "Tercero": "1020462674",
+                        "Valor": 16700.00
+                    },
+                    {
+                        "Transaccion": "10",
+                        "Documento": 79,
+                        "Tercero": "94081601",
+                        "Valor": 24000.05
+                    },
+                    {
+                        "Transaccion": "10",
+                        "Documento": 78,
+                        "Tercero": "1020462674",
+                        "Valor": 2000.00
+                    },
+                    {
+                        "Transaccion": "10",
+                        "Documento": 78,
+                        "Tercero": "1020462674",
+                        "Valor": 30000.00
+                    }
+                ],
+                "ListaRecaudos": [
+                    {
+                        "TipoRecibo": "01",
+                        "Recibo": "990020330",
+                        "Tercero": "1020462674",
+                        "Valor": 15000.00
+                    },
+                    {
+                        "TipoRecibo": "01",
+                        "Recibo": "990020331",
+                        "Tercero": "1020462674",
+                        "Valor": 15200.00
+                    },
+                    {
+                        "TipoRecibo": "01",
+                        "Recibo": "990020331",
+                        "Tercero": "1020462674",
+                        "Valor": 3800.00
+                    }
+                ],
+                "ListaEgresos": [
+                    {
+                        "TipoRecibo": "02",
+                        "Recibo": "369",
+                        "Tercero": "1020462674",
+                        "Valor": 13000.00
+                    },
+                    {
+                        "TipoRecibo": "02",
+                        "Recibo": "378",
+                        "Tercero": "811021438",
+                        "Valor": 36800.50
+                    }
+                ]
+
+            }
         } else {
             // Crear objeto con datos vacío
             estadoCaja = {
                 IntBase: 0,
                 IntVentas: 0,
                 IntRecaudos: 0,
-                NotaDebito: 0,
-                VentaCredito: 0,
                 IntRetiros: 0,
-                NotaCredito: 0,
                 IntSaldo: 0,
+                Efectivo: "0",
+                Cheque: 0,
+                Transferencia: 0,
+                Tarjeta: 0,
+                VentaCredito: 0,
+                Bono: 0,
+                Vale: 0,
+                Otros: 0,
+                Consignacion: 0,
+                Domicilios: 0,
+                ListaVentas: [],
+                ListaDevoluciones: [],
+                ListaRecaudos: [],
+                ListaEgresos: []
             };
         }
 
@@ -12875,7 +12998,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Grid Ventas
         $('.Gridventas_GrupoPuntoVenta').dxDataGrid({
             dataSource: [],
-            columns: ['Documento2', 'Cliente', 'Tipo Movimiento', 'Valor'],
+            columns: ['Transaccion', 'Documento', 'Tercero', 'Valor'],
             showBorders: true,
             rowAlternationEnabled: true
         });
@@ -12883,7 +13006,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Grid Devoluciones
         $('.Griddevs_GrupoPuntoVenta').dxDataGrid({
             dataSource: [],
-            columns: ['Documento3', 'Cliente', 'Tipo Movimiento', 'Valor'],
+            columns: ['Transaccion', 'Documento', 'Tercero', 'Valor'],
             showBorders: true,
             rowAlternationEnabled: true
         });
@@ -12891,7 +13014,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Grid Recaudos
         $('.Gridrec_GrupoPuntoVenta').dxDataGrid({
             dataSource: [],
-            columns: ['Documento4', 'Cliente', 'Tipo Movimiento', 'Valor'],
+            columns: ['TipoRecibo', 'Recibo', 'Tercero', 'Valor'],
             showBorders: true,
             rowAlternationEnabled: true
         });
@@ -12899,7 +13022,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         // Grid Egresos
         $('.Gridegre_GrupoPuntoVenta').dxDataGrid({
             dataSource: [],
-            columns: ['Documento1', 'Cliente', 'Tipo Movimiento', 'Valor'],
+            columns: ['TipoRecibo', 'Recibo', 'Tercero', 'Valor'],
             showBorders: true,
             rowAlternationEnabled: true
         });
@@ -12925,6 +13048,36 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         //Nuevo estado de caja
         $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: estadoCaja.IntBase });
+        $(".total_efectivo").text(FormatoHgi.monto(estadoCaja.Efectivo, ptro_gen_valor_decimales))
+        $(".total_cheque").text(FormatoHgi.monto(estadoCaja.Cheque, ptro_gen_valor_decimales))
+        $(".total_transferencia").text(FormatoHgi.monto(estadoCaja.Transferencia, ptro_gen_valor_decimales))
+        $(".total_tarjeta").text(FormatoHgi.monto(estadoCaja.Tarjeta, ptro_gen_valor_decimales))
+        $(".total_ventacredito").text(FormatoHgi.monto(estadoCaja.VentaCredito, ptro_gen_valor_decimales))
+        $(".total_otros").text(FormatoHgi.monto(estadoCaja.Otros, ptro_gen_valor_decimales))
+        $(".total_vale").text(FormatoHgi.monto(estadoCaja.Vale, ptro_gen_valor_decimales))
+        $(".total_consignacion").text(FormatoHgi.monto(estadoCaja.Consignacion, ptro_gen_valor_decimales))
+        $(".total_domicilios").text(FormatoHgi.monto(estadoCaja.Domicilios, ptro_gen_valor_decimales))
+        $(".total_devoluciones").text(FormatoHgi.monto(estadoCaja.Efectivo, ptro_gen_valor_decimales)) //FALTA MODIFICAR AL CORRECTO EN EL OBJETO
+        $(".total_bono").text(FormatoHgi.monto(estadoCaja.Bono, ptro_gen_valor_decimales))
+
+        var gridventa = $('.Gridventas_GrupoPuntoVenta').dxDataGrid("instance")
+        gridventa.option("dataSource", estadoCaja.ListaVentas);
+        gridventa.refresh();
+
+        var griddevol = $('.Griddevs_GrupoPuntoVenta').dxDataGrid("instance")
+        griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
+        griddevol.refresh();
+
+        var gridrec = $('.Gridrec_GrupoPuntoVenta').dxDataGrid("instance")
+        gridrec.option("dataSource", estadoCaja.ListaRecaudos);
+        gridrec.refresh();
+
+        var gridegre = $('.Gridegre_GrupoPuntoVenta').dxDataGrid("instance")
+        gridegre.option("dataSource", estadoCaja.ListaEgresos);
+        gridegre.refresh();
+
+
+
     }
 
     $("#PuntoDeVentaController").on("keydown", function (e) {

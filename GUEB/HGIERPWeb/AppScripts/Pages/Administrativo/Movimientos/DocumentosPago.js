@@ -3571,18 +3571,18 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 app.controller('F4TransaccionesController', function F4TransaccionesController($scope, $rootScope, $location, SrvTransacciones) {
     $rootScope.ConsultarTransacciones = function () {
         imagen_de_carga = false;
-        SrvTransacciones.Obtener().then(function (data) {
+        SrvTransacciones.ObtenerSinPermiso().then(function (data) {
             imagen_de_carga = true;
-            Datos_F4_Transaccion = data.Datos;
+            Datos_F4_Transaccion = data;
 
             $("#gridF4Transacciones").dxDataGrid({
-                dataSource: data.Datos,
+                dataSource: data,
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: true,
-                keyExpr: "IntIdTransaccion",
+                keyExpr: "Codigo",
                 filterRow: {
                     visible: true,
                     applyFilter: "auto"
@@ -3613,11 +3613,11 @@ app.controller('F4TransaccionesController', function F4TransaccionesController($
                 columns: [
                     {
                         caption: "Código",
-                        dataField: "IntIdTransaccion"
+                        dataField: "Codigo"
                     },
                     {
                         caption: "Descripción",
-                        dataField: "StrDescripcion"
+                        dataField: "Descripcion"
                     }]
             });
 
@@ -3635,7 +3635,7 @@ app.controller('F4TransaccionesController', function F4TransaccionesController($
         var TransaccionExiste = false;
 
         for (i = 0; i < fLen; i++) {
-            if (Datos_F4_Transaccion[i].IntIdTransaccion == Codigo) {
+            if (Datos_F4_Transaccion[i].Codigo == Codigo) {
                 $('#txtDocumento_Pago_Transaccion_' + index_pago).dxTextBox({ value: Codigo });
                 //$('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: "0" }); 
                 $('#txtDocumento_Pago_Naturaleza_' + index_pago).dxTextBox({ value: configuracion_recibo_documento_pago.naturaleza_new });
@@ -3653,6 +3653,8 @@ app.controller('F4TransaccionesController', function F4TransaccionesController($
                 setTimeout(function () {
                     $('#txtdocumento_documento_pago_cursor_' + index_pago).focus()
                 }, 200);
+
+
             }
         }
 
@@ -4701,7 +4703,7 @@ function AbrirModalPagosTransacciones(control, tipo) {
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            keyExpr: "IntIdTransaccion",
+            keyExpr: "Codigo",
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
@@ -4715,11 +4717,11 @@ function AbrirModalPagosTransacciones(control, tipo) {
             columns: [
                 {
                     caption: "Código",
-                    dataField: "IntIdTransaccion"
+                    dataField: "Codigo"
                 },
                 {
                     caption: "Descripción",
-                    dataField: "StrDescripcion"
+                    dataField: "Descripcion"
                 }]
         });
 
