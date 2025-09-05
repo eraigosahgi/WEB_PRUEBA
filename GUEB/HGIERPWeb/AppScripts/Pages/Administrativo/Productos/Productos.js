@@ -1911,7 +1911,7 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#Tab_Maestro_Productos_Presentacion_link").show();
         $("#Tab_Maestro_Productos_Presentacion_link").removeClass("active");
         $("#gridProductosPresentacion").hide();
-        $("#columna_equivalente").hide();      
+        $("#columna_equivalente").hide();
         $("#gridProductosEquivalentes").hide();
 
 
@@ -2938,7 +2938,7 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#Tab_Maestro_Productos_Presentacion_link").show();
         $("#Tab_Maestro_Productos_Presentacion_link").removeClass("active");
         $("#gridProductosPresentacion").show();
-        $("#columna_equivalente").show();      
+        $("#columna_equivalente").show();
         $("#gridProductosEquivalentes").show();
 
 
@@ -2956,13 +2956,54 @@ app.controller('GestionProductosController', function GestionProductosController
 
     }
 
+    function ValidarValorPorDefecto(selector, val) {
+        const inst = $(selector).dxLookup("instance");
+        inst.option("value", val);
+
+        const ds = inst.getDataSource();
+        const expr = inst.option("valueExpr") || "id";
+
+        // Si los datos ya están en memoria:
+        const items = ds.items && ds.items();
+        if (items && items.length) {
+            const exists = items.some(it => (typeof expr === "function" ? expr(it) : it[expr]) === val);
+            if (!exists) {
+                inst.reset(); // o inst.option("value", null)
+                return false;
+            }
+        }
+
+        // Si el origen es remoto o aún no cargado:
+        ds.load({ filter: [expr, "=", val], take: 1 }).done(res => {
+            if (!res.length) {
+                inst.reset();
+                return false;
+            }
+        });
+        return true;
+    }
+
+    //Se hace este proceso para poder activar la lista de unidades y asi poder validar si el valor por defecto existe tal cual como lo estamos asigando
+    ValidarValorPorDefecto("#txtMaestroProductos_Unidad", "Und");
+    ValidarValorPorDefecto("#txtMaestroProductos_UnidadCompra", "Und");
+
     //Limpia la pantalla para crear nuevo registro
     limpiarProducto = function () {
-
+       
         $("#txtIdProducto").dxTextBox({ disabled: false });
         $("#txtIdProducto").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtProducto_Descripcion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
-        $("#txtMaestroProductos_Unidad").dxLookup({ value: "Und", disabled: false }).dxValidator({ validationRules: [] });
+        if (ValidarValorPorDefecto("#txtMaestroProductos_Unidad", "Und")) {
+            $("#txtMaestroProductos_Unidad").dxLookup({ value: "Und", disabled: false }).dxValidator({ validationRules: [] });
+        } else {
+            if (ValidarValorPorDefecto("#txtMaestroProductos_Unidad", "und")) {
+                $("#txtMaestroProductos_Unidad").dxLookup({ value: "und", disabled: false }).dxValidator({ validationRules: [] });
+            } else {
+                if (ValidarValorPorDefecto("#txtMaestroProductos_Unidad", "UND")) {
+                    $("#txtMaestroProductos_Unidad").dxLookup({ value: "UND", disabled: false }).dxValidator({ validationRules: [] });
+                }
+            }
+        }
         //Set_TarifaIva("");
         $("#txtMaestroProductos_TarifaIva").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
         //Set_TarifasRteFte("");
@@ -2992,7 +3033,18 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_Clase").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
             //Set_Tipo("");
             $("#txtMaestroProductos_Tipo").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
-            $("#txtMaestroProductos_UnidadCompra").dxLookup({ value: "Und", disabled: false }).dxValidator({ validationRules: [] });
+
+            if (ValidarValorPorDefecto("#txtMaestroProductos_UnidadCompra", "Und")) {
+                $("#txtMaestroProductos_UnidadCompra").dxLookup({ value: "Und", disabled: false }).dxValidator({ validationRules: [] });
+            } else {
+                if (ValidarValorPorDefecto("#txtMaestroProductos_UnidadCompra", "und")) {
+                    $("#txtMaestroProductos_UnidadCompra").dxLookup({ value: "und", disabled: false }).dxValidator({ validationRules: [] });
+                } else {
+                    if (ValidarValorPorDefecto("#txtMaestroProductos_UnidadCompra", "UND")) {
+                        $("#txtMaestroProductos_UnidadCompra").dxLookup({ value: "UND", disabled: false }).dxValidator({ validationRules: [] });
+                    }
+                }
+            }
             //Set_Moneda("");
             $("#txtMaestroProductos_Moneda").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
             //Set_Proveedor("");
