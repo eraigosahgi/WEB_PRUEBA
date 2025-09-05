@@ -20,6 +20,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlPos;
 using System.Dynamic;
+using HGICtrlGeneral.Perfiles;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -91,6 +92,41 @@ namespace HGIWebApi.ApiControllers
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        /// <summary>
+        /// Actualiza el estado de la caja en operación
+        /// </summary>
+        /// <param name="StrIdCaja"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarSeleccionDeCaja(string StrIdCaja, bool estado = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
+
+                Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+                TblCajas datos = _ctrl.Consultar(StrIdCaja);
+
+                if (datos.IntEstado2 != null)
+                {
+                    datos.IntEstado2 = estado;
+                    datos.StrIdUsuarioO = auth.App_Usuario;
+                    datos.DatFechaO = DateTime.Now;
+                    _ctrl.Edit(datos);
+                }
+
+                return Request.CreateResponse(HttpStatusCode.OK, "");
             }
             catch (Exception e)
             {
@@ -383,9 +419,65 @@ namespace HGIWebApi.ApiControllers
                     VentaCredito = 23200,
                     NotaCredito = 0,
                 };
-                
+
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Consulta el estado de la caja por medio del ID. para luego validar si se puede seleccionar
+        /// </summary>
+        /// <param name="StrIdCaja"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage SeleccionarCaja(string StrIdCaja)
+        {
+            string mensaje = string.Empty;
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+                TblCajas datos = _ctrl.Consultar(StrIdCaja);
+
+
+
+                if (datos.IntEstado2 == null || datos.IntEstado2.Value == false)
+                {
+                    datos.IntEstado2 = true;
+                    datos.StrIdUsuarioO = auth.App_Usuario;
+                    datos.DatFechaO = DateTime.Now;
+                    _ctrl.Edit(datos);
+                }
+                else
+                {
+                    if (datos.StrIdUsuarioO != auth.App_Usuario)
+                    {
+                        mensaje = string.Format(@"La caja se encuentra en operación por:
+                                              Usuario: {0}
+                                              Fecha  : {1}
+                                              ", datos.StrIdUsuarioO, datos.DatFechaO.Value.ToString(Cl_Fecha.formato_fecha_hora));
+
+                        Ctrl_UsuariosPerfil ctrl = new Ctrl_UsuariosPerfil(auth);
+                        var perfil = ctrl.ConsultarPerfilUsuario(auth.App_Usuario, "01");
+
+                        if (perfil != null || datos.IntEstado == false)
+                        {
+                            mensaje += "Desea cerrar la operación de esta caja?";
+                        }
+                    }
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, mensaje);
             }
             catch (Exception e)
             {

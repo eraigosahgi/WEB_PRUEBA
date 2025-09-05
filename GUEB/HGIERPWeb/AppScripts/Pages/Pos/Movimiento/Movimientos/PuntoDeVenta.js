@@ -618,11 +618,28 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 if (data.length == 1 && data[0].IntActiva == true && data[0].IntEstado == true) {
                     Datos_PuntoDeVenta_StrIdCaja = data[0].StrIdCaja;
                     $('#modal_SeleccionarCaja').hide();
-                    // Ingresar a la caja
-                    PuntoDeVenta_IrGestion();
+                    $.ajax({
+                        url: sessionStorage.getItem("RutaServicios") + 'api/Cajas/SeleccionarCaja?StrIdCaja=' + Datos_PuntoDeVenta_StrIdCaja, type: 'GET',
+                        headers:
+                        {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        },
+                        success: function (datos) {
 
-                    // Enfocar campo Transacciones
-                    PuntoDeVenta_Transaccion.focus();
+                            if (datos != "") {
+                                if (datos.includes("Desea cerrar la operación de esta caja")) {
+                                    LoadSwalConfirm('warning', 'Notificación', datos, 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.SeleccionarCaja, Datos_PuntoDeVenta_StrIdCaja);
+                                } else {
+                                    LoadSwalBasic('warning', 'Notificación', datos, 'btn btn-warning', 'Aceptar');
+                                    // Salir de pantalla completa
+                                    salirPantallaCompleta();
+                                    $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
+                                }
+                            } else {
+                                $rootScope.SeleccionarCaja(Datos_PuntoDeVenta_StrIdCaja);
+                            }
+                        }
+                    });
                 } else {
                     PuntoDeVenta_ModalSeleccionarCaja_Caja.focus();
                 }
@@ -796,6 +813,44 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             // Validar si todos los campos del formulario están llenos
             var result = e.validationGroup.validate();
             if (result.isValid) {
+                $.ajax({
+                    url: sessionStorage.getItem("RutaServicios") + 'api/Cajas/SeleccionarCaja?StrIdCaja=' + Datos_PuntoDeVenta_StrIdCaja, type: 'GET',
+                    headers:
+                    {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    },
+                    success: function (datos) {
+
+                        if (datos != "") {
+                            if (datos.includes("Desea cerrar la operación de esta caja")) {
+                                LoadSwalConfirm('warning', 'Notificación', datos, 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.SeleccionarCaja, Datos_PuntoDeVenta_StrIdCaja);
+                            } else {
+                                LoadSwalBasic('warning', 'Notificación', datos, 'btn btn-warning', 'Aceptar');
+                                // Salir de pantalla completa
+                                salirPantallaCompleta();
+                                $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
+
+                            }
+                        } else {
+                            $rootScope.SeleccionarCaja(Datos_PuntoDeVenta_StrIdCaja);
+                        }
+                    }
+                });
+
+            }
+        },
+    });
+
+
+    $rootScope.SeleccionarCaja = function (caja) {
+        $.ajax({
+            url: sessionStorage.getItem("RutaServicios") + 'api/Cajas/ActualizarSeleccionDeCaja?StrIdCaja=' + Datos_PuntoDeVenta_StrIdCaja + '&estado=true', type: 'Put',
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (datos) {
+
                 // Quitar x (botón Cerrar) de la pestaña Punto de venta
                 $("#TabsMenu .dx-tabs-expanded .dx-tab-selected .dx-tab-content i.dx-icon-close").hide();
 
@@ -821,9 +876,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Enfocar campo Transacciones
                 PuntoDeVenta_Transaccion.focus();
             }
-        },
-    });
+        });
 
+    }
 
     // Abrir punto de venta
     function PuntoDeVenta_IrGestion() {
@@ -5461,6 +5516,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
                 });
             }
+
+
+            $.ajax({
+                url: sessionStorage.getItem("RutaServicios") + 'api/Cajas/ActualizarSeleccionDeCaja?StrIdCaja=' + Datos_PuntoDeVenta_StrIdCaja + '&estado=false', type: 'Put',
+                headers:
+                {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                },
+                success: function (datos) {
+
+                }
+            });
+
+
         }
     });
 
