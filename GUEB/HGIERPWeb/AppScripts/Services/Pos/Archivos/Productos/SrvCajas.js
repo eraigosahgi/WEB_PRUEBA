@@ -34,7 +34,7 @@ app.service('SrvCajas', function ($http, $location, $q) {
     }
 
     this.ObtenerAsignado = function (activas, estados) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cajas/ConsultarAsignado?activas='+activas+'&estados='+estados+'&valida_permiso=false').then(function (response) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cajas/ConsultarAsignado?activas=' + activas + '&estados=' + estados + '&valida_permiso=false').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -70,7 +70,7 @@ app.service('SrvCajas', function ($http, $location, $q) {
             return $q.reject(response.data);
         });
     }
-    
+
     this.EditarEstadoC = function (valida, datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/ActualizarEstadoC?valida_permiso=' + valida, data: datos, method: 'Put' }).then(function (response) {
             return response.data;
@@ -101,6 +101,15 @@ app.service('SrvCajas', function ($http, $location, $q) {
     // Eliminar Cajas
     this.Eliminar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/Eliminar?codigo_ctrl=' + datos, method: 'DELETE' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    this.MovimientosporGrupo = function (StrIdCaja, grupo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cajas/MovimientosporGrupo?StrIdCaja=' + StrIdCaja + '&grupo=' + grupo + '&valida_permiso=false').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

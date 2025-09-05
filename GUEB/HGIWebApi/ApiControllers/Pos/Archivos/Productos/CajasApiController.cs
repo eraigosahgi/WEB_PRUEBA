@@ -783,7 +783,7 @@ namespace HGIWebApi.ApiControllers
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage MovimientosporGrupo(string StrIdCaja,int grupo, bool valida_permiso = true)
+        public HttpResponseMessage MovimientosporGrupo(string StrIdCaja,int grupo, bool valida_permiso = false)
         {
             try
             {
