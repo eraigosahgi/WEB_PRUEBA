@@ -3366,7 +3366,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                 guardando_banco_pago_en_proceso = true;
             }
             $("#txtdocumento_banco_pago_Boton_" + index).hide();
-            SrvDocPagos.GuardarBanco(detalle).then(function (data) {
+            SrvDocPagos.GuardarBanco(detalle, $rootScope.CajaPuntoVenta).then(function (data) {
                 //$("#txtdocumento_banco_pago_Boton_" + index).hide();
                 consecutivoBancoPago = 0;
                 LlenarEncabezado_DocumentoPago(data);

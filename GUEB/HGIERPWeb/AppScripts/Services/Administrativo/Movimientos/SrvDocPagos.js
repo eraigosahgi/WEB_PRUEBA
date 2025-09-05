@@ -117,8 +117,8 @@ app.service('SrvDocPagos', function ($http, $location, $q) {
 	///Banco Documentos Pagos///////////////////////////////
 
 	//Guardar Detalle del Pago
-	this.GuardarBanco = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientoBancario/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+	this.GuardarBanco = function (datos, caja) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientoBancario/Insertar?caja=' + caja, data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
