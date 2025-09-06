@@ -419,6 +419,9 @@ namespace HGICtrlPos
             decimal baseTotal = 0;
             decimal recuadosTotal = 0;
             decimal ventasTotal = 0;
+            decimal retirosTotal = 0;
+            decimal devolucionesTotal = 0;
+            decimal retirosEfectivoTotal = 0;
 
             Cl_FuncionesBDErp _bdErp = new Cl_FuncionesBDErp(autenticacion);
 
@@ -451,19 +454,32 @@ namespace HGICtrlPos
 
                 decimal total = (valventas + valRec + valBase) - (valEgreso + valDevoluciones);
 
+                
+                if (valorNumerico == 1)
+                {
+                    retirosEfectivoTotal += valEgreso;
+                }
+
                 baseTotal += valBase;
                 ventasTotal += valventas;
                 recuadosTotal += valRec;
+                devolucionesTotal += valDevoluciones;
 
                 totalesPorForma[nombre] = total;
             }
 
+            //totalesPorForma["egresos"] = egresos.AsEnumerable()
+            //.Where(r => r.Field<string>("TipoMovimiento") == "Egreso")
+            //.Sum(r => r.Field<decimal>("Valor"));
+
             totalesPorForma["baseTotal"] = baseTotal;
             totalesPorForma["ventasTotal"] = ventasTotal;
             totalesPorForma["recuadosTotal"] = recuadosTotal;
-            totalesPorForma["retirosTotal"] = egresos.AsEnumerable()
-                                              .Where(r => r.Field<string>("TipoMovimiento") == "Retiro")
-                                              .Sum(r => r.Field<decimal>("Valor") * -1);
+            totalesPorForma["retirosTotal"] = retirosTotal;//egresos.AsEnumerable()
+            //.Where(r => r.Field<string>("TipoMovimiento") == "Retiro")
+            totalesPorForma["devolucionesTotal"] = devolucionesTotal;
+            totalesPorForma["retirosEfectivo"] = retirosEfectivoTotal;
+
             return totalesPorForma;
         }
         public MovimientosDto GetMovimientosxGrupo(string caja, int Grupo)

@@ -6669,6 +6669,12 @@ namespace HGICtrlGeneral.HGIErp_Funciones
         {
             string Strsql;
             string turno = GetCajaTurno(caja);
+
+            if (turno == "0")
+            {
+                turno = "-999"; 
+            }
+
             string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
             ObjAutenticacion auth = new ObjAutenticacion();
@@ -6688,7 +6694,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             Strsql += "CAST(TblDocPagos.IntTipoRecibo AS VARCHAR(20)) AS [TipoRecibo]," + Environment.NewLine;
             Strsql += "CAST(TblDocPagos.IntRecibo AS VARCHAR(20)) AS Recibo," + Environment.NewLine;
             Strsql += "TblDocPagos.StrTercero AS Tercero," + Environment.NewLine;
-            Strsql += "(TblForPagos.IntValor * TblTransacciones.IntCuadre) AS Valor" + Environment.NewLine;
+            Strsql += "(TblForPagos.IntValor) AS Valor" + Environment.NewLine;
 
             if (tipo == -1)
             {

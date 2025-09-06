@@ -378,45 +378,18 @@ namespace HGIWebApi.ApiControllers
 
                 datos.IntBase = totalesGrupo["baseTotal"];
                 datos.IntVentas = totalesGrupo["ventasTotal"];
-                datos.IntRecaudos = totalesGrupo["ventasTotal"];
+                datos.IntRecaudos = totalesGrupo["recuadosTotal"];
                 datos.IntRetiros = totalesGrupo["retirosTotal"];
-                datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
+                datos.IntSaldo = (datos.IntBase + datos.IntVentas + datos.IntRecaudos + totalesGrupo["devolucionesTotal"]) + (totalesGrupo["VentaCredito"] + datos.IntRetiros);
 
                 if (datos.IntEstado.Value)
                 {
-                    decimal saldo_pago = datos.IntVentas;
-
-                    if (saldo_pago != datos.IntVentas)
-                    {
-                        datos.IntVentas = saldo_pago;
-                        datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
-
-                        datos = _ctrl.Edit(datos);
-                    }
-
-                    if (saldo_pago != movcaja.IntVentas)
-                    {
-                        movcaja.IntVentas = saldo_pago;
-                        movcaja.IntSaldo = (movcaja.IntBase + movcaja.IntVentas) - movcaja.IntRetiros;
-
-                        movcaja = _ctrl_mov.Edit(movcaja);
-                    }
+                    _ctrl_mov.Edit(movcaja);
                 }
                 else
                 {
-                    datos.IntRetiros = 0;
-                    datos.IntVentas = 0;
-                    datos.IntRecaudos = 0;
-                    datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
-
                     datos = _ctrl.Edit(datos);
                 }
-
-                datos.IntBase = totalesGrupo["baseTotal"];
-                datos.IntVentas = totalesGrupo["ventasTotal"];
-                datos.IntRecaudos = totalesGrupo["ventasTotal"]; 
-                datos.IntRetiros = totalesGrupo["retirosTotal"];
-                datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
 
                 var datosConvertidos = Convertir(datos);
                 var datosJson = JObject.FromObject(datosConvertidos);
@@ -433,6 +406,7 @@ namespace HGIWebApi.ApiControllers
                 datosJson["Consignacion"] = totalesGrupo["Consignacion"];
                 datosJson["Domicilios"] = totalesGrupo["Domicilios"];
                 datosJson["Devoluciones"] = totalesGrupo["Devoluciones"];
+                datosJson["RetirosEfectivo"] = totalesGrupo["retirosEfectivo"];
 
                 datosJson["ListaVentas"] = JArray.FromObject(listas.Ventas);
                 datosJson["ListaRecaudos"] = JArray.FromObject(listas.Recaudos);
@@ -783,7 +757,7 @@ namespace HGIWebApi.ApiControllers
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage MovimientosporGrupo(string StrIdCaja,int grupo, bool valida_permiso = false)
+        public HttpResponseMessage MovimientosporGrupo(string StrIdCaja, int grupo, bool valida_permiso = false)
         {
             try
             {
