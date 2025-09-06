@@ -6361,12 +6361,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 saldo_caja = resp.Datos.Efectivo;
                 retiro_caja = resp.Datos.RetirosEfectivo;
-                $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: resp.Datos.IntBase });
-                $(".EstadoMovimientosCaja_EfectivoCaja_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
-                $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: resp.Datos.IntVentas });
-                $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({ value: resp.Datos.IntRecaudos });
-                $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({ value: resp.Datos.RetirosEfectivo });
-                $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
 
                 //Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
 
@@ -6374,6 +6368,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     LoadSwalBasic('warning', 'Notificación', 'No hay saldos para realizar retiros', 'btn btn-warning', 'Aceptar');
                 } else {
                     popup_retirocaja.show();
+
+                    $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: resp.Datos.IntBase });
+                    $(".EstadoMovimientosCaja_EfectivoCaja_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
+                    $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: resp.Datos.IntVentas });
+                    $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({ value: resp.Datos.IntRecaudos });
+                    $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({ value: resp.Datos.RetirosEfectivo });
+                    $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
 
                     if (PerfilAdmin) {
                         popup_retirocaja.option('toolbarItems[0].visible', true);
@@ -6500,6 +6501,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 saldo_caja = resp.Datos.Efectivo;
                 retiro_caja = resp.Datos.RetirosEfectivo;
+
+                popup_cerrarcaja.show();
+
                 $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: resp.Datos.IntBase });
                 $(".EstadoMovimientosCaja_EfectivoCaja_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
                 $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: resp.Datos.IntVentas });
@@ -6509,7 +6513,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 //Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
 
-                popup_cerrarcaja.show();
+                
 
                 if (PerfilAdmin) {
                     popup_cerrarcaja.option('toolbarItems[0].visible', true);
@@ -6600,7 +6604,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 if (caja_permiteCierreSalgo) {
                                     $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").saveEditData();
                                 } else {
-                                    if (saldo_caja == 0) {
+                                    var saldo_final = $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value
+                                    if (saldo_final == 0) {
                                         $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").saveEditData();
                                     } else {
                                         LoadSwalBasic('error', 'Notificación', 'La caja no esta cuadrada', 'btn btn-danger', 'Aceptar');
