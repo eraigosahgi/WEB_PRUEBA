@@ -5758,6 +5758,58 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         },
     });
 
+    $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({
+        visible: false,
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 28px;",
+        },
+    });
+
+    $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({
+        visible: false,
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 28px;",
+        },
+    });
+
+    $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({
+        visible: false,
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 28px;",
+        },
+    });
+
+    $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({
+        visible: false,
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right; font-size: 28px;",
+        },
+    });
+
     // Botón Estado caja
     $("#BtnPuntoDeVenta_EstadoCaja").dxButton({
         icon: "fas fa-file-invoice-dollar",
@@ -6249,7 +6301,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 saldo_caja = resp.Datos.IntSaldo;
                 retiro_caja = resp.Datos.IntRetiros;
-                Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
+                $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: resp.Datos.IntBase });
+                $(".EstadoMovimientosCaja_EfectivoCaja_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
+                $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: resp.Datos.IntVentas });
+                $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({ value: resp.Datos.IntRecaudos });
+                $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({ value: resp.Datos.IntRetiros });
+                $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({ value: resp.Datos.IntSaldo });
+
+                //Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
 
                 if (saldo_caja == 0) {
                     LoadSwalBasic('warning', 'Notificación', 'No hay saldos para realizar retiros', 'btn btn-warning', 'Aceptar');
@@ -6257,20 +6316,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     popup_retirocaja.show();
 
                     if (PerfilAdmin) {
-                        Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja);
+                        //Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja); //VISUALIZACION O NO DEL BOTON ESTADO CAJA
                     } else {
                         SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
 
                             var modal_permisosUsuario = resp;
 
                             // Obtener el estado de la caja
-                            Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja);
+                            //Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja); //VISUALIZACION O NO DEL BOTON ESTADO CAJA
 
                             // Validar si se obtuvieron permisos del usuario
                             if (modal_permisosUsuario) {
                                 // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
                                 if (modal_permisosUsuario[0].Gestion == true) {
-
+                                    //VISUALIZACION O NO DEL BOTON ESTADO CAJA
                                 }
                             }
                         });
@@ -6384,25 +6443,32 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 saldo_caja = resp.Datos.IntSaldo;
                 retiro_caja = resp.Datos.IntRetiros;
-                Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
+                $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: resp.Datos.IntBase });
+                $(".EstadoMovimientosCaja_EfectivoCaja_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
+                $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: resp.Datos.IntVentas });
+                $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({ value: resp.Datos.IntRecaudos });
+                $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({ value: resp.Datos.IntRetiros });
+                $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({ value: resp.Datos.IntSaldo });
+
+                //Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
 
                 popup_cerrarcaja.show();
 
                 if (PerfilAdmin) {
-                    Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja);
+                    //Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja); //VISUALIZACION O NO DEL BOTON ESTADO CAJA
                 } else {
                     SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
 
                         var modal_permisosUsuario = resp;
 
                         // Obtener el estado de la caja
-                        Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja);
+                        //Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja); //VISUALIZACION O NO DEL BOTON ESTADO CAJA
 
                         // Validar si se obtuvieron permisos del usuario
                         if (modal_permisosUsuario) {
                             // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
                             if (modal_permisosUsuario[0].Gestion == true) {
-
+                                //VISUALIZACION O NO DEL BOTON ESTADO CAJA
                             }
                         }
                     });
@@ -13026,6 +13092,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         //Nuevo estado de caja
         $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: estadoCaja.IntBase });
+        $(".EstadoMovimientosCaja_EfectivoCaja_puntoVenta").dxNumberBox({ value: estadoCaja.Efectivo });
         $(".total_efectivo").text(FormatoHgi.monto(estadoCaja.Efectivo, ptro_gen_valor_decimales))
         $(".total_cheque").text(FormatoHgi.monto(estadoCaja.Cheque, ptro_gen_valor_decimales))
         $(".total_transferencia").text(FormatoHgi.monto(estadoCaja.Transferencia, ptro_gen_valor_decimales))
@@ -13035,7 +13102,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $(".total_vale").text(FormatoHgi.monto(estadoCaja.Vale, ptro_gen_valor_decimales))
         $(".total_consignacion").text(FormatoHgi.monto(estadoCaja.Consignacion, ptro_gen_valor_decimales))
         $(".total_domicilios").text(FormatoHgi.monto(estadoCaja.Domicilios, ptro_gen_valor_decimales))
-        $(".total_devoluciones").text(FormatoHgi.monto(estadoCaja.Devoluciones, ptro_gen_valor_decimales)) //FALTA MODIFICAR AL CORRECTO EN EL OBJETO
+        $(".total_devoluciones").text(FormatoHgi.monto(estadoCaja.Devoluciones, ptro_gen_valor_decimales))
         $(".total_bono").text(FormatoHgi.monto(estadoCaja.Bono, ptro_gen_valor_decimales))
 
         var gridventa = $('.Gridventas_GrupoPuntoVenta').dxDataGrid("instance")
