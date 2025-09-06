@@ -524,6 +524,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (PerfilAdmin) {
 
             $("#BtnPuntoDeVenta_EstadoCaja").dxButton({ visible: true });
+            $("#BtnPuntoDeVenta_Movimientos").dxButton({ visible: true });
+            $("#BtnPuntoDeVenta_RetiroParcial").dxButton({ visible: true });
+            $("#BtnPuntoDeVenta_CerrarCaja").dxButton({ visible: true });
+
             // Consulta todas las cajas disponibles (Activas y abiertas)
             //puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", PuntoDeVenta_TabIndex);
             $('#modalPuntoDeVenta_Caja').dxLookup({
@@ -646,15 +650,54 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             });
 
             //Consultar permisos del usuario
-            SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
+            SrvOpcionesPorUsuario.ConsultarPorCodigo('26402133').then(function (resp) {
                 permisosUsuario = resp;
                 // Validar si se obtuvieron permisos del usuario
-                if (permisosUsuario) {
-                    // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                    if (permisosUsuario[0].Gestion == true) {
+                if (permisosUsuario && permisosUsuario.length > 0) {
+                    // Validar si el usuario tiene permisos de consulta Estado Caja
+                    if (permisosUsuario[0].Activado == true) {
                         $("#BtnPuntoDeVenta_EstadoCaja").dxButton({ visible: true });
                     } else {
                         $("#BtnPuntoDeVenta_EstadoCaja").dxButton({ visible: false });
+                    }
+                }
+            });
+
+            SrvOpcionesPorUsuario.ConsultarPorCodigo('26402134').then(function (resp) {
+                permisosUsuario = resp;
+                // Validar si se obtuvieron permisos del usuario
+                if (permisosUsuario && permisosUsuario.length > 0) {
+                    // Validar si el usuario tiene permisos de consulta Recaudos
+                    if (permisosUsuario[0].Activado == true) {
+                        $("#BtnPuntoDeVenta_Movimientos").dxButton({ visible: true });
+                    } else {
+                        $("#BtnPuntoDeVenta_Movimientos").dxButton({ visible: false });
+                    }
+                }
+            });
+
+            SrvOpcionesPorUsuario.ConsultarPorCodigo('26402135').then(function (resp) {
+                permisosUsuario = resp;
+                // Validar si se obtuvieron permisos del usuario
+                if (permisosUsuario && permisosUsuario.length > 0) {
+                    // Validar si el usuario tiene permisos de consulta Retiros
+                    if (permisosUsuario[0].Activado == true) {
+                        $("#BtnPuntoDeVenta_RetiroParcial").dxButton({ visible: true });
+                    } else {
+                        $("#BtnPuntoDeVenta_RetiroParcial").dxButton({ visible: false });
+                    }
+                }
+            });
+
+            SrvOpcionesPorUsuario.ConsultarPorCodigo('26402136').then(function (resp) {
+                permisosUsuario = resp;
+                // Validar si se obtuvieron permisos del usuario
+                if (permisosUsuario && permisosUsuario.length > 0) {
+                    // Validar si el usuario tiene permisos de consulta Cierre
+                    if (permisosUsuario[0].Activado == true) {
+                        $("#BtnPuntoDeVenta_CerrarCaja").dxButton({ visible: true });
+                    } else {
+                        $("#BtnPuntoDeVenta_CerrarCaja").dxButton({ visible: false });
                     }
                 }
             });
@@ -5828,7 +5871,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     $("#BtnPuntoDeVenta_Movimientos").dxButton({
         icon: "sorted",
         text: "Movimientos",
-        visible: true,
+        visible: false,
         onClick: function (e) {
             var movimientosSeleccionados = new Set();
             popup_movimientos.show();
@@ -6292,7 +6335,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     $("#BtnPuntoDeVenta_RetiroParcial").dxButton({
         icon: "print",
         text: "Retiro parcial",
-        visible: true,
+        visible: false,
         onClick: function (e) {
             imagen_de_carga = false;
             SrvCajas.ConsultarPorId(Datos_PuntoDeVenta_StrIdCaja).then(function (resp) {
@@ -6316,20 +6359,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     popup_retirocaja.show();
 
                     if (PerfilAdmin) {
-                        //Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja); //VISUALIZACION O NO DEL BOTON ESTADO CAJA
+                        popup_retirocaja.option('toolbarItems[0].visible', true);
                     } else {
-                        SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
+                        SrvOpcionesPorUsuario.ConsultarPorCodigo('26402133').then(function (resp) {
 
                             var modal_permisosUsuario = resp;
 
-                            // Obtener el estado de la caja
-                            //Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja); //VISUALIZACION O NO DEL BOTON ESTADO CAJA
-
                             // Validar si se obtuvieron permisos del usuario
-                            if (modal_permisosUsuario) {
-                                // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                                if (modal_permisosUsuario[0].Gestion == true) {
-                                    //VISUALIZACION O NO DEL BOTON ESTADO CAJA
+                            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                                // Validar si el usuario tiene permisos de consulta Estado Caja
+                                if (modal_permisosUsuario[0].Activado == true) {
+                                    popup_retirocaja.option('toolbarItems[0].visible', true);
                                 }
                             }
                         });
@@ -6434,7 +6474,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         icon: "fas fa-lock",
         text: "Cerrar caja",
         type: "danger",
-        //validationGroup: ValidarPuntoDeVenta,
+        visible: false,
         onClick: function (e) {
             imagen_de_carga = false;
             SrvCajas.ConsultarPorId(Datos_PuntoDeVenta_StrIdCaja).then(function (resp) {
@@ -6455,20 +6495,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 popup_cerrarcaja.show();
 
                 if (PerfilAdmin) {
-                    //Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja); //VISUALIZACION O NO DEL BOTON ESTADO CAJA
+                    popup_cerrarcaja.option('toolbarItems[0].visible', true);
                 } else {
-                    SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
+                    SrvOpcionesPorUsuario.ConsultarPorCodigo('26402133').then(function (resp) {
 
                         var modal_permisosUsuario = resp;
 
-                        // Obtener el estado de la caja
-                        //Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja); //VISUALIZACION O NO DEL BOTON ESTADO CAJA
-
                         // Validar si se obtuvieron permisos del usuario
-                        if (modal_permisosUsuario) {
-                            // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                            if (modal_permisosUsuario[0].Gestion == true) {
-                                //VISUALIZACION O NO DEL BOTON ESTADO CAJA
+                        if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                            // Validar si el usuario tiene permisos de consulta Estado Caja
+                            if (modal_permisosUsuario[0].Activado == true) {
+                                popup_cerrarcaja.option('toolbarItems[0].visible', true);
                             }
                         }
                     });
@@ -11855,6 +11892,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 widget: "dxButton",
                 toolbar: "top",
                 location: "after",
+                visible: false,
                 options: {
                     icon: "fas fa-file-invoice-dollar",
                     elementAttr: { class: "btniconpagos" },
@@ -11894,6 +11932,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 widget: "dxButton",
                 toolbar: "top",
                 location: "after",
+                visible: false,
                 options: {
                     icon: "fas fa-file-invoice-dollar",
                     elementAttr: { class: "btniconpagos" },
