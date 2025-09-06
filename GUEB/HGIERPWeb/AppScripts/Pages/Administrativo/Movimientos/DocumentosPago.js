@@ -3386,7 +3386,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                 guardando_banco_pago_en_proceso = false;
             });
         } else {
-            SrvDocPagos.EditarBanco(detalle).then(function (data) {
+            SrvDocPagos.EditarBanco(detalle, $rootScope.CajaPuntoVenta).then(function (data) {
                 //$("#txtdocumento_banco_pago_Boton_" + index).hide();
                 var lista_detalles_actualizados = data.detalles;
                 consecutivoBancoPago = 0;

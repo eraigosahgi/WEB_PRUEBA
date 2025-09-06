@@ -174,7 +174,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/MovimientoBancario/Actualizar")]
-		public HttpResponseMessage Actualizar(TblForPagos banco_pago)
+		public HttpResponseMessage Actualizar(TblForPagos banco_pago, string caja = "0")
 		{
 			try
 			{
@@ -201,7 +201,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				detalle.IntSaldo = banco_pago.IntSaldo;
 				detalle.IntConciliado = banco_pago.IntConciliado;
 				detalle.IntNaturaleza = banco_pago.IntNaturaleza;
-				detalle.StrCaja = banco_pago.StrCaja;
+				detalle.StrCaja = caja;
 				detalle.IntTurno = banco_pago.IntTurno;
 				detalle.IntRegistro = banco_pago.IntRegistro;
 				//objeto.IntRegistro = ConsultarConsecutivo(objeto.IntTipoRecibo, objeto.IntRecibo) + 1;

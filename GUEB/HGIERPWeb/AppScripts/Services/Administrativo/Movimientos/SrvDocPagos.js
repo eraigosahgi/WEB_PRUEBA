@@ -127,8 +127,8 @@ app.service('SrvDocPagos', function ($http, $location, $q) {
 	}
 
 	//Editar  Banco
-	this.EditarBanco = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientoBancario/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+	this.EditarBanco = function (datos, caja) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientoBancario/Actualizar?caja=' + caja, data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
