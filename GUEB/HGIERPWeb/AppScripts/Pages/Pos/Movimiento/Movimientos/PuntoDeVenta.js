@@ -411,6 +411,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     var Lista_FormasPago = [];
+    var Lista_FormasPago_Efectivo = [];
     var Lista_Bancos = [];
     var listaDenominaciones = [];
     var ListaTransacciones = [];
@@ -433,6 +434,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         DevExpress.ui.notify(response, 'error', 9000);
     });
 
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarActivasEfectivo?valida_permiso=false',
+        headers:
+        {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+        },
+        success: function (datos) {
+            Lista_FormasPago_Efectivo = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
 
     $.ajax({
         type: "GET",
@@ -620,7 +634,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         else {
             SrvCajas.ObtenerAsignado(false, false).then(function (data) {
                 if (data.length == 1 && data[0].IntActiva == true && data[0].IntEstado == true) {
+
                     Datos_PuntoDeVenta_StrIdCaja = data[0].StrIdCaja;
+                    Datos_PuntoDeVenta_StrDescripcionCaja = data[0].StrDescripcion;
+
                     $('#modal_SeleccionarCaja').hide();
                     $.ajax({
                         url: sessionStorage.getItem("RutaServicios") + 'api/Cajas/SeleccionarCaja?StrIdCaja=' + Datos_PuntoDeVenta_StrIdCaja, type: 'GET',
@@ -6342,8 +6359,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 imagen_de_carga = true;
 
-                saldo_caja = resp.Datos.IntSaldo;
-                retiro_caja = resp.Datos.IntRetiros;
+                saldo_caja = resp.Datos.Efectivo;
+                retiro_caja = resp.Datos.RetirosEfectivo;
                 $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: resp.Datos.IntBase });
                 $(".EstadoMovimientosCaja_EfectivoCaja_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
                 $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: resp.Datos.IntVentas });
@@ -6481,8 +6498,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 imagen_de_carga = true;
 
-                saldo_caja = resp.Datos.IntSaldo;
-                retiro_caja = resp.Datos.IntRetiros;
+                saldo_caja = resp.Datos.Efectivo;
+                retiro_caja = resp.Datos.RetirosEfectivo;
                 $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({ value: resp.Datos.IntBase });
                 $(".EstadoMovimientosCaja_EfectivoCaja_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
                 $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: resp.Datos.IntVentas });
@@ -6583,8 +6600,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 if (caja_permiteCierreSalgo) {
                                     $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").saveEditData();
                                 } else {
-                                    var saldo = $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value;
-                                    if (saldo == 0) {
+                                    if (saldo_caja == 0) {
                                         $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").saveEditData();
                                     } else {
                                         LoadSwalBasic('error', 'Notificación', 'La caja no esta cuadrada', 'btn btn-danger', 'Aceptar');
@@ -12290,7 +12306,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     caption: 'Forma de Pago',
                     dataField: 'IntFormaPago',
                     lookup: {
-                        dataSource: Lista_FormasPago,
+                        dataSource: Lista_FormasPago_Efectivo,
                         valueExpr: 'Codigo',
                         displayExpr: 'Descripcion',
                     },
@@ -12746,7 +12762,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     caption: 'Forma de Pago',
                     dataField: 'IntFormaPago',
                     lookup: {
-                        dataSource: Lista_FormasPago,
+                        dataSource: Lista_FormasPago_Efectivo,
                         valueExpr: 'Codigo',
                         displayExpr: 'Descripcion',
                     },

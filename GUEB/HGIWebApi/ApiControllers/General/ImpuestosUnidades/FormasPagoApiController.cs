@@ -178,6 +178,75 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
             }
         }
 
+
+        /// <summary>
+        /// Consultar fomas de pago activas
+        /// </summary>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormasPago/ConsultarActivasEfectivo")]
+        public HttpResponseMessage ConsultarActivasEfectivo(bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
+
+                List<TblFormasdePago> datos = _objeto.ConsultarActivasEfectivo()
+;
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = datos.Select(item => new
+                        {
+                            item.StrCodigoDIAN,
+                            item.StrDescripcion,
+                            item.IntComision,
+                            item.IntConsulta,
+                            item.IntDescuento,
+                            item.IntFpGrupo,
+                            item.IntFpPuntosColombia,
+                            item.IntIdFormaPago,
+                            item.IntPos,
+                            item.IntRetencion,
+                            item.StrIdBancoFPago
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = datos.Select(item => new
+                    {
+                        Codigo = item.IntIdFormaPago.ToString(),
+                        Descripcion = item.StrDescripcion,
+                        Banco = item.StrIdBancoFPago,
+                        Grupo = item.IntFpGrupo
+                    });
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         /// <summary>
         /// Consultar fomas de pago activas con cupo tercero
         /// </summary>

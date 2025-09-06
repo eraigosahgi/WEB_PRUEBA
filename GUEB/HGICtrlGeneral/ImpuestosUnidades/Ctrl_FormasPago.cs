@@ -96,6 +96,22 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             return datos;
         }
 
+
+        /// <summary>
+        /// Obtiene formas de pago activas del grupo efectivo
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public List<TblFormasdePago> ConsultarActivasEfectivo()
+        {
+            var datos = (from item in context.TblFormasdePago
+                         where item.IntFpGrupo == 1
+                         && item.IntConsulta == 1
+                         select item).ToList();
+
+            return datos;
+        }
+
         /// <summary>
         /// Obtiene datos por código diferentes a credito
         /// </summary>
