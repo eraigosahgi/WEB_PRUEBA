@@ -846,7 +846,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     puntoDeVenta_valorTope = data.Datos.IntValorTope;
                     caja_permiteCierreSalgo = data.Datos.IntPermiteCierreSaldo;
                     valor_tope_retiro = data.Datos.IntTopeRetiro;
-                    saldo_caja = data.Datos.IntSaldo;
+                    saldo_caja = data.Datos.Efectivo;
                 });
 
                 // Enfocar al siguiente campo			
@@ -12643,8 +12643,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     }
                 })
 
-                saldo_caja = $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value;
-
+                //saldo_caja = $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value;
+                saldo_caja = $(".EstadoMovimientosCaja_EfectivoCaja_puntoVenta").dxNumberBox("instance").option().value;
+                
                 if (valor_retiro == 0 || isNaN(valor_retiro)) {
                     LoadSwalBasic('warning', 'Notificación', 'No hay detalle del retiro', 'btn btn-warning', 'Aceptar');
                 } else {
