@@ -6362,8 +6362,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 saldo_caja = resp.Datos.Efectivo;
                 retiro_caja = resp.Datos.RetirosEfectivo;
 
-                //Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
-
                 if (saldo_caja == 0) {
                     LoadSwalBasic('warning', 'Notificación', 'No hay saldos para realizar retiros', 'btn btn-warning', 'Aceptar');
                 } else {
@@ -6482,7 +6480,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                     ConsultarDetalleRetiro(1, 1);
                 }
-
             });
         }
     });
@@ -6509,11 +6506,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox({ value: resp.Datos.IntVentas });
                 $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox({ value: resp.Datos.IntRecaudos });
                 $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({ value: resp.Datos.RetirosEfectivo });
-                $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
-
-                //Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
-
-                
+                $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });           
 
                 if (PerfilAdmin) {
                     popup_cerrarcaja.option('toolbarItems[0].visible', true);
@@ -13082,6 +13075,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Grid Ventas
         $('.Gridventas_GrupoPuntoVenta').dxDataGrid({
             dataSource: [],
+            paging: {
+                pageSize: 1000000
+            },
             columns: ['Transaccion', 'Documento', 'Tercero', {
                 dataField: 'Valor',
                 caption: 'Valor',
@@ -13095,6 +13091,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Grid Devoluciones
         $('.Griddevs_GrupoPuntoVenta').dxDataGrid({
             dataSource: [],
+            paging: {
+                pageSize: 1000000
+            },
             columns: ['Transaccion', 'Documento', 'Tercero', {
                 dataField: 'Valor',
                 caption: 'Valor',
@@ -13108,6 +13107,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Grid Recaudos
         $('.Gridrec_GrupoPuntoVenta').dxDataGrid({
             dataSource: [],
+            paging: {
+                pageSize: 1000000
+            },
             columns: ['TipoRecibo', 'Recibo', 'Tercero', {
                 dataField: 'Valor',
                 caption: 'Valor',
@@ -13121,6 +13123,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         // Grid Egresos
         $('.Gridegre_GrupoPuntoVenta').dxDataGrid({
             dataSource: [],
+            paging: {
+                pageSize: 1000000
+            },
             columns: ['TipoRecibo', 'Recibo', 'Tercero', {
                 dataField: 'Valor',
                 caption: 'Valor',
