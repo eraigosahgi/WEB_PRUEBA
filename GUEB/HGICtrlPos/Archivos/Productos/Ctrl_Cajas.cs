@@ -452,9 +452,16 @@ namespace HGICtrlPos
                 decimal valEgreso = GetOrZero(egresoPorGrupo, valorNumerico);
                 decimal valDevoluciones = GetOrZero(devolucionesPorGrupo, valorNumerico);
 
-                decimal total = (valventas + valRec + valBase) - (valEgreso + valDevoluciones);
+                decimal total = 0;
+                if (valDevoluciones < 0)
+                {
+                    total = (valventas + valRec + valBase) - (valEgreso - valDevoluciones);
+                }
+                else
+                {
+                    total = (valventas + valRec + valBase) - (valEgreso + valDevoluciones);
+                }
 
-                
                 if (valorNumerico == 1)
                 {
                     retirosEfectivoTotal += valEgreso;
@@ -463,6 +470,7 @@ namespace HGICtrlPos
                 baseTotal += valBase;
                 ventasTotal += valventas;
                 recuadosTotal += valRec;
+                retirosTotal += valEgreso;
                 devolucionesTotal += valDevoluciones;
 
                 totalesPorForma[nombre] = total;

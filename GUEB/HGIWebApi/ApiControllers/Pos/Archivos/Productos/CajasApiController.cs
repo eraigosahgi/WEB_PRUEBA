@@ -380,16 +380,28 @@ namespace HGIWebApi.ApiControllers
                 datos.IntVentas = totalesGrupo["ventasTotal"];
                 datos.IntRecaudos = totalesGrupo["recuadosTotal"];
                 datos.IntRetiros = totalesGrupo["retirosTotal"];
-                datos.IntSaldo = (datos.IntBase + datos.IntVentas + datos.IntRecaudos + totalesGrupo["devolucionesTotal"]) + (totalesGrupo["VentaCredito"] + datos.IntRetiros);
+                datos.IntSaldo = (datos.IntBase + datos.IntVentas + datos.IntRecaudos + totalesGrupo["devolucionesTotal"]) - (totalesGrupo["VentaCredito"] + datos.IntRetiros);
 
                 if (datos.IntEstado.Value)
                 {
+                    movcaja.IntBase = datos.IntBase;
+                    movcaja.IntVentas = datos.IntVentas;
+                    movcaja.IntRecaudos = datos.IntRecaudos;
+                    movcaja.IntRetiros = datos.IntRetiros;
+                    movcaja.IntSaldo = datos.IntSaldo;
+
                     _ctrl_mov.Edit(movcaja);
                 }
                 else
                 {
-                    datos = _ctrl.Edit(datos);
+                    datos.IntBase = 0;
+                    datos.IntVentas = 0;
+                    datos.IntRecaudos = 0;
+                    datos.IntRetiros = 0;
+                    datos.IntSaldo = 0;
                 }
+
+                datos = _ctrl.Edit(datos);
 
                 var datosConvertidos = Convertir(datos);
                 var datosJson = JObject.FromObject(datosConvertidos);

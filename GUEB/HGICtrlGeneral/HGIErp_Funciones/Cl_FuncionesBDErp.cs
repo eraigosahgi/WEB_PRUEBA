@@ -6634,6 +6634,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
         {
             string Strsql;
             string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+            string turno = GetCajaTurno(caja);
 
             ObjAutenticacion auth = new ObjAutenticacion();
             auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
@@ -6656,6 +6657,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             Strsql += "INNER JOIN TblFormasdePago ON TblDetalleMovCaja1.IntFormaPago = TblFormasdePago.IntIdFormaPago" + Environment.NewLine;
             Strsql += "WHERE TblMovimientosCaja.StrIdCaja = '" + caja + "'" + Environment.NewLine;
             Strsql += "AND TblDetalleMovCaja.IntTipo = 0" + Environment.NewLine;
+            Strsql += "AND TblDetalleMovCaja.IntidRegCaja = " + turno + Environment.NewLine;
 
             if (grupo != 0)
             {
@@ -6729,7 +6731,8 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 Strsql += "INNER JOIN TblMovimientosCaja ON TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja" + Environment.NewLine;
                 Strsql += "INNER JOIN TblFormasdePago ON TblDetalleMovCaja1.IntFormaPago = TblFormasdePago.IntIdFormaPago" + Environment.NewLine;
                 Strsql += "WHERE TblMovimientosCaja.StrIdCaja = '" + caja + "'" + Environment.NewLine;
-                Strsql += "AND TblDetalleMovCaja.IntTipo = 1" + Environment.NewLine;
+                Strsql += "AND (TblDetalleMovCaja.IntTipo = 1 OR TblDetalleMovCaja.IntTipo = 2)" + Environment.NewLine;
+                Strsql += "AND TblDetalleMovCaja.IntidRegCaja = " + turno + Environment.NewLine;
 
                 if (grupo != 0)
                 {
@@ -6761,7 +6764,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
             Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
 
-            Strsql = "SELECT TblFormasdePago.IntFpGrupo," + Environment.NewLine;
+            Strsql = "SELECT TblFormasdePago.IntFpGrupo As Grupo," + Environment.NewLine;
             Strsql += "TblDocumentos.inttransaccion As Transaccion," + Environment.NewLine;
             Strsql += "TblDocumentos.intdocumento As Documento," + Environment.NewLine;
             Strsql += "TblDocumentos.strTercero As Tercero," + Environment.NewLine;
