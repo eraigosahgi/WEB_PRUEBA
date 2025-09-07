@@ -9064,7 +9064,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //$("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({ value: 0 });
 
         //pagos
-        $("#TxtTransaccion_Pagos_AplicaA").dxRadioGroup({ value: "", disabled: false });
+        $("#TxtTransaccion_Pagos_AplicaA").dxRadioGroup({ value: 0, disabled: false });
         $("#TxtTransaccion_Pagos_TerceroDetalle").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_Pagos_Tercero2Detalle").dxCheckBox({ value: 0, disabled: false });
         $("#TxtTransaccion_Pagos_Cuenta").dxCheckBox({ value: 0, disabled: false });
@@ -9891,6 +9891,7 @@ var datos_IntVrUnitarioProduccion = [
 ]
 
 var datos_AplicaA = [
+{ Codigo: 0, Descripcion: 'Ninguno', },
 { Codigo: 1, Descripcion: 'CxC', },
 { Codigo: 2, Descripcion: 'CxP', },
 ]

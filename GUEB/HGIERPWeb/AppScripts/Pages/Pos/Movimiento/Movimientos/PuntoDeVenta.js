@@ -634,7 +634,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         else {
             SrvCajas.ObtenerAsignado(false, false).then(function (data) {
                 if (data.length == 1 && data[0].IntActiva == true && data[0].IntEstado == true) {
-
+                    $rootScope.CajaPuntoVenta = data[0].StrIdCaja;
                     Datos_PuntoDeVenta_StrIdCaja = data[0].StrIdCaja;
                     Datos_PuntoDeVenta_StrDescripcionCaja = data[0].StrDescripcion;
 
@@ -13132,7 +13132,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
 
 
-        $(document).on("click", "button.cuadro_estado_caja", function () {
+        $(document).off("click", "button.cuadro_estado_caja").on("click", "button.cuadro_estado_caja", function () {
             const medio = $(this).data("medio");
             const color = $(this).css("background-color");
             document.getElementById("border_tab_color")
@@ -13144,9 +13144,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             try {
                 EstadoCaja_Tabs.option("selectedIndex", 0);
                 EstadoCaja_MultiV.option("selectedIndex", 0);
-            } catch (e) {
-
-            }
+            } catch (e) { }
 
             ConsultarMovimientosPorGrupo(medio);
         });
@@ -13181,9 +13179,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         var gridegre = $('.Gridegre_GrupoPuntoVenta').dxDataGrid("instance")
         gridegre.option("dataSource", estadoCaja.ListaEgresos);
         gridegre.refresh();
-
-
-
     }
 
     $("#PuntoDeVentaController").on("keydown", function (e) {
@@ -13207,7 +13202,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     function ConsultarMovimientosPorGrupo(medio) {
-
         SrvCajas.MovimientosporGrupo(Datos_PuntoDeVenta_StrIdCaja, medio).then(function (resp) {
 
             var estadoCaja = resp.Datos;
