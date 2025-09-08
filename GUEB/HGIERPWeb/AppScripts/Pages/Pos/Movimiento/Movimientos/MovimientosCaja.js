@@ -1204,7 +1204,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             dataSource: EstadoCaja_items_tabs,
             selectedIndex: 0,
             onSelectionChanged(e) {
-                EstadoCaja_MultiV.option("selectedIndex", e.component.option("selectedIndex"));
+                EstadoCaja_MultiVBtn.option("selectedIndex", e.component.option("selectedIndex"));
                 const key = EstadoCaja_items_tabs[e.component.option("selectedIndex")].key;
             }
         }).dxTabs("instance");
@@ -1386,8 +1386,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         $(".total_bono").text(FormatoHgi.monto(estadoCaja.Bono, ptro_gen_valor_decimales))
 
         if (isBoton) {
-            console.log(estadoCaja)
-
             var gridventa = $('#Gridventas_GrupoMovCajaBtn').dxDataGrid("instance")
             gridventa.option("dataSource", estadoCaja.ListaVentas);
             gridventa.refresh();
