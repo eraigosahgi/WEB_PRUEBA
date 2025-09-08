@@ -984,7 +984,25 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 if (IntCostoxLote == 1)
                     Strsql += "And StrLote = '" + PStrLote + "'" + Environment.NewLine;
 
-                return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+                
+                try
+                {
+                    ///Se agrega manejo de error para cuando el costo es null
+                    return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+                }
+                catch (Exception ex)
+                {
+                    ///Si el error es por null retorna 0, de lo contrario lanza la excepcion
+                    if (ex.Message.Contains("No se puede convertir un objeto DBNull en otros tipos"))
+                    {
+                        return 0;
+                    }
+                    else
+                    {
+                        ///Si es otro tipo de error lo lanza
+                        throw ex;
+                    }
+                }
             }
             catch (Exception exception)
             {
@@ -6673,7 +6691,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
             if (turno == "0")
             {
-                turno = "-999"; 
+                turno = "-999";
             }
 
             string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
