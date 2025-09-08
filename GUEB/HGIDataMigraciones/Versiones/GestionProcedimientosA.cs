@@ -650,10 +650,10 @@ namespace HGIDataMigraciones
 						IntSaldoF, IntVUSaldoF, DatFecha1, DatFecha2, StrSucursal, StrCCosto, StrSubCCosto,
 						StrDescripcion1, StrTercero, StrVinculado, StrVendedor, IntTipo, IntImpresion,
 						IntGratis, IntVlrBaseImpto, IntBienCubierto, StrUbicacion, StrActivoFijo,
-						IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso
+						IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso, IdProductoPpal
 					)
 					SELECT
-						NEWID(), IntEmpresa, IntTransaccion, @NuevoIntDocumento, StrProducto, StrLote,
+						IdSeguridad, IntEmpresa, IntTransaccion, @NuevoIntDocumento, StrProducto, StrLote,
 						StrTalla, StrColor, IntBodega, StrSerie, StrSerie1, StrSerie2, StrSerie3,
 						IntCantidadDoc, IntCantidad, StrUnidad, IntFactor, IntValorUnitario, IntValorTotal,
 						IntPorDescuento, IntValorDescuento, IntValorIva, IntVrImpuesto1, IntValorCosto,
@@ -661,7 +661,7 @@ namespace HGIDataMigraciones
 						IntSaldoF, IntVUSaldoF, DatFecha1, DatFecha2, StrSucursal, StrCCosto, StrSubCCosto,
 						StrDescripcion1, StrTercero, StrVinculado, StrVendedor, IntTipo, IntImpresion,
 						IntGratis, IntVlrBaseImpto, IntBienCubierto, StrUbicacion, StrActivoFijo,
-						IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso
+						IntRegistroTransporte, IntValorImpPlastico, IntVrImpuesto2, IntPeso, IdProductoPpal
 					FROM TblDetalleDocumentos
 					WHERE IntEmpresa = @Empresa AND (IntTransaccion = @Transaccion or IntTransaccion = @TransaccionAux) AND IntDocumento = @IntDocumentoTemporal;
 
