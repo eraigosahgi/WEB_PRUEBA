@@ -6657,10 +6657,11 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             Strsql += "AND TblDetalleMovCaja.IntTipo = 0" + Environment.NewLine;
             Strsql += "AND TblDetalleMovCaja.IntidRegCaja = " + turno + Environment.NewLine;
 
-            if (grupo != 0)
-            {
-                Strsql += "AND TblFormasdePago.IntFpGrupo = " + grupo + Environment.NewLine;
-            }
+            //Se comenta ya que el grupo siempre es 1
+            //if (grupo != 0)
+            //{
+            //    Strsql += "AND TblFormasdePago.IntFpGrupo = " + grupo + Environment.NewLine;
+            //}
 
             return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
         }
