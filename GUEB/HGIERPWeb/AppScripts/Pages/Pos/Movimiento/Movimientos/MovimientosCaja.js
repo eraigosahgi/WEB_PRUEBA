@@ -1164,25 +1164,13 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             items: EstadoCaja_items_tabs.map(t => ({ key: t.key })),
             itemTemplate: function (itemData, itemIndex, itemElement) {
                 const key = EstadoCaja_items_tabs[itemIndex].key;
-
-                if (isBoton) {
-                    const $host = $(`
+                const $host = $(`
                       <div style="margin-bottom: 15px;">
-                        <div class="Grid${key}_GrupoMovCajaBtn" style="height: 150px;"></div>
+                        <div id="Grid${key}_GrupoMovCaja" style="height: 150px;"></div>
                       </div>
                     `);
 
-                    itemElement.append($host);
-                } else {
-                    const $host = $(`
-                      <div style="margin-bottom: 15px;">
-                        <div class="Grid${key}_GrupoMovCaja" style="height: 150px;"></div>
-                      </div>
-                    `);
-
-                    itemElement.append($host);
-                }
-                
+                itemElement.append($host);
             }
         }).dxMultiView("instance");
 
@@ -1195,15 +1183,44 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             }
         }).dxTabs("instance");
 
+        const EstadoCaja_MultiVBtn = $(".EstadoCaja_MultiVBtn").dxMultiView({
+            deferRendering: false,
+            animationEnabled: false,
+            selectedIndex: 0,
+            items: EstadoCaja_items_tabs.map(t => ({ key: t.key })),
+            itemTemplate: function (itemData, itemIndex, itemElement) {
+                const key = EstadoCaja_items_tabs[itemIndex].key;
+                const $host = $(`
+                      <div style="margin-bottom: 15px;">
+                        <div id="Grid${key}_GrupoMovCajaBtn" style="height: 150px;"></div>
+                      </div>
+                    `);
+
+                itemElement.append($host);
+            }
+        }).dxMultiView("instance");
+
+        const EstadoCaja_TabsBtn = $(".EstadoCaja_TabsBtn").dxTabs({
+            dataSource: EstadoCaja_items_tabs,
+            selectedIndex: 0,
+            onSelectionChanged(e) {
+                EstadoCaja_MultiV.option("selectedIndex", e.component.option("selectedIndex"));
+                const key = EstadoCaja_items_tabs[e.component.option("selectedIndex")].key;
+            }
+        }).dxTabs("instance");
+
         try {
             EstadoCaja_Tabs.option("selectedIndex", 0);
             EstadoCaja_MultiV.option("selectedIndex", 0);
+
+            EstadoCaja_TabsBtn.option("selectedIndex", 0);
+            EstadoCaja_MultiVBtn.option("selectedIndex", 0);
         } catch (e) {
 
         }
 
         //Grid Ventas
-        $('.Gridventas_GrupoMovCaja').dxDataGrid({
+        $('#Gridventas_GrupoMovCaja').dxDataGrid({
             dataSource: [],
             paging: {
                 pageSize: 1000000
@@ -1219,7 +1236,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         });
 
         //Grid Devoluciones
-        $('.Griddevs_GrupoMovCaja').dxDataGrid({
+        $('#Griddevs_GrupoMovCaja').dxDataGrid({
             dataSource: [],
             paging: {
                 pageSize: 1000000
@@ -1235,7 +1252,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         });
 
         //Grid Recaudos
-        $('.Gridrec_GrupoMovCaja').dxDataGrid({
+        $('#Gridrec_GrupoMovCaja').dxDataGrid({
             dataSource: [],
             paging: {
                 pageSize: 1000000
@@ -1251,7 +1268,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         });
 
         // Grid Egresos
-        $('.Gridegre_GrupoMovCaja').dxDataGrid({
+        $('#Gridegre_GrupoMovCaja').dxDataGrid({
             dataSource: [],
             paging: {
                 pageSize: 1000000
@@ -1267,7 +1284,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         });
 
         //Grid VentasBtn
-        $('.Gridventas_GrupoMovCajaBtn').dxDataGrid({
+        $('#Gridventas_GrupoMovCajaBtn').dxDataGrid({
             dataSource: [],
             paging: {
                 pageSize: 1000000
@@ -1283,7 +1300,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         });
 
         //Grid DevolucionesBtn
-        $('.Griddevs_GrupoMovCajaBtn').dxDataGrid({
+        $('#Griddevs_GrupoMovCajaBtn').dxDataGrid({
             dataSource: [],
             paging: {
                 pageSize: 1000000
@@ -1299,7 +1316,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         });
 
         //Grid RecaudosBtn
-        $('.Gridrec_GrupoMovCajaBtn').dxDataGrid({
+        $('#Gridrec_GrupoMovCajaBtn').dxDataGrid({
             dataSource: [],
             paging: {
                 pageSize: 1000000
@@ -1315,7 +1332,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         });
 
         // Grid EgresosBtn
-        $('.Gridegre_GrupoMovCajaBtn').dxDataGrid({
+        $('#Gridegre_GrupoMovCajaBtn').dxDataGrid({
             dataSource: [],
             paging: {
                 pageSize: 1000000
@@ -1345,6 +1362,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             try {
                 EstadoCaja_Tabs.option("selectedIndex", 0);
                 EstadoCaja_MultiV.option("selectedIndex", 0);
+
+                EstadoCaja_TabsBtn.option("selectedIndex", 0);
+                EstadoCaja_MultiVBtn.option("selectedIndex", 0);
             } catch (e) { }
 
             ConsultarMovimientosPorGrupo(medio, isBoton);
@@ -1368,35 +1388,35 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         if (isBoton) {
             console.log(estadoCaja)
 
-            var gridventa = $('.Gridventas_GrupoMovCajaBtn').dxDataGrid("instance")
+            var gridventa = $('#Gridventas_GrupoMovCajaBtn').dxDataGrid("instance")
             gridventa.option("dataSource", estadoCaja.ListaVentas);
             gridventa.refresh();
 
-            var griddevol = $('.Griddevs_GrupoMovCajaBtn').dxDataGrid("instance")
+            var griddevol = $('#Griddevs_GrupoMovCajaBtn').dxDataGrid("instance")
             griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
             griddevol.refresh();
 
-            var gridrec = $('.Gridrec_GrupoMovCajaBtn').dxDataGrid("instance")
+            var gridrec = $('#Gridrec_GrupoMovCajaBtn').dxDataGrid("instance")
             gridrec.option("dataSource", estadoCaja.ListaRecaudos);
             gridrec.refresh();
 
-            var gridegre = $('.Gridegre_GrupoMovCajaBtn').dxDataGrid("instance")
+            var gridegre = $('#Gridegre_GrupoMovCajaBtn').dxDataGrid("instance")
             gridegre.option("dataSource", estadoCaja.ListaEgresos);
             gridegre.refresh();
         } else {
-            var gridventa = $('.Gridventas_GrupoMovCaja').dxDataGrid("instance")
+            var gridventa = $('#Gridventas_GrupoMovCaja').dxDataGrid("instance")
             gridventa.option("dataSource", estadoCaja.ListaVentas);
             gridventa.refresh();
 
-            var griddevol = $('.Griddevs_GrupoMovCaja').dxDataGrid("instance")
+            var griddevol = $('#Griddevs_GrupoMovCaja').dxDataGrid("instance")
             griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
             griddevol.refresh();
 
-            var gridrec = $('.Gridrec_GrupoMovCaja').dxDataGrid("instance")
+            var gridrec = $('#Gridrec_GrupoMovCaja').dxDataGrid("instance")
             gridrec.option("dataSource", estadoCaja.ListaRecaudos);
             gridrec.refresh();
 
-            var gridegre = $('.Gridegre_GrupoMovCaja').dxDataGrid("instance")
+            var gridegre = $('#Gridegre_GrupoMovCaja').dxDataGrid("instance")
             gridegre.option("dataSource", estadoCaja.ListaEgresos);
             gridegre.refresh();
         }
@@ -1408,35 +1428,35 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             var estadoCaja = resp.Datos;
 
             if (isBoton) {
-                var gridventa = $('.Gridventas_GrupoMovCajaBtn').dxDataGrid("instance")
+                var gridventa = $('#Gridventas_GrupoMovCajaBtn').dxDataGrid("instance")
                 gridventa.option("dataSource", estadoCaja.ListaVentas);
                 gridventa.refresh();
 
-                var griddevol = $('.Griddevs_GrupoMovCajaBtn').dxDataGrid("instance")
+                var griddevol = $('#Griddevs_GrupoMovCajaBtn').dxDataGrid("instance")
                 griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
                 griddevol.refresh();
 
-                var gridrec = $('.Gridrec_GrupoMovCajaBtn').dxDataGrid("instance")
+                var gridrec = $('#Gridrec_GrupoMovCajaBtn').dxDataGrid("instance")
                 gridrec.option("dataSource", estadoCaja.ListaRecaudos);
                 gridrec.refresh();
 
-                var gridegre = $('.Gridegre_GrupoMovCajaBtn').dxDataGrid("instance")
+                var gridegre = $('#Gridegre_GrupoMovCajaBtn').dxDataGrid("instance")
                 gridegre.option("dataSource", estadoCaja.ListaEgresos);
                 gridegre.refresh();
             } else {
-                var gridventa = $('.Gridventas_GrupoMovCaja').dxDataGrid("instance")
+                var gridventa = $('#Gridventas_GrupoMovCaja').dxDataGrid("instance")
                 gridventa.option("dataSource", estadoCaja.ListaVentas);
                 gridventa.refresh();
 
-                var griddevol = $('.Griddevs_GrupoMovCaja').dxDataGrid("instance")
+                var griddevol = $('#Griddevs_GrupoMovCaja').dxDataGrid("instance")
                 griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
                 griddevol.refresh();
 
-                var gridrec = $('.Gridrec_GrupoMovCaja').dxDataGrid("instance")
+                var gridrec = $('#Gridrec_GrupoMovCaja').dxDataGrid("instance")
                 gridrec.option("dataSource", estadoCaja.ListaRecaudos);
                 gridrec.refresh();
 
-                var gridegre = $('.Gridegre_GrupoMovCaja').dxDataGrid("instance")
+                var gridegre = $('#Gridegre_GrupoMovCaja').dxDataGrid("instance")
                 gridegre.option("dataSource", estadoCaja.ListaEgresos);
                 gridegre.refresh();
             }
@@ -2016,9 +2036,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     DatFechaC: null,
                     StrIdUsuarioC: null,
                     IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
-                    IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
-                    IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                    IntVentas: 0,
+                    IntRecaudos: 0,
+                    IntRetiros: 0,
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                     IntEstado: estado_caja
                 });
@@ -2033,9 +2053,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         DatFechaC: null,
                         StrIdUsuarioC: null,
                         IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
-                        IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-                        IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
-                        IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                        IntVentas: 0,
+                        IntRecaudos: 0,
+                        IntRetiros: 0,
                         IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                         Intturno: data.Datos.IntIdRegistroCaja,
                     });

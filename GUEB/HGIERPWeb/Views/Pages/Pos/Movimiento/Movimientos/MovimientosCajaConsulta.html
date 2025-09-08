@@ -77,19 +77,34 @@
         box-shadow: none !important;
     }
 
-        .EstadoCaja_Tabs .dx-tab::before,
-        .EstadoCaja_Tabs .dx-tab.dx-state-focused::before,
-        .EstadoCaja_Tabs .dx-tab.dx-state-hover::before,
-        .EstadoCaja_Tabs .dx-tab.dx-tab-selected::before {
-            border: none !important;
-        }
+    .EstadoCaja_Tabs .dx-tab::before,
+    .EstadoCaja_Tabs .dx-tab.dx-state-focused::before,
+    .EstadoCaja_Tabs .dx-tab.dx-state-hover::before,
+    .EstadoCaja_Tabs .dx-tab.dx-tab-selected::before {
+        border: none !important;
+    }
 
-    .EstadoCaja_Tabs .dx-tabs-indicator {
+    .EstadoCaja_TabsBtn .dx-tab:focus,
+    .EstadoCaja_TabsBtn .dx-tab.dx-state-focused {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .EstadoCaja_TabsBtn .dx-tab::before,
+    .EstadoCaja_TabsBtn .dx-tab.dx-state-focused::before,
+    .EstadoCaja_TabsBtn .dx-tab.dx-state-hover::before,
+    .EstadoCaja_TabsBtn .dx-tab.dx-tab-selected::before {
+        border: none !important;
+    }
+
+    .EstadoCaja_Tabs .dx-tabs-indicator,
+    .EstadoCaja_TabsBtn .dx-tabs-indicator {
         background: transparent !important;
         height: 0 !important;
     }
 
-    .EstadoCaja_Tabs .dx-tab::after {
+    .EstadoCaja_Tabs .dx-tab::after,
+    .EstadoCaja_TabsBtn .dx-tab::after {
         border: none !important;
         box-shadow: none !important;
     }
@@ -98,12 +113,14 @@
         --tab-selected-bg: #4DB6AC;
     }
 
-    .EstadoCaja_Tabs .dx-tab.dx-tab-selected {
+    .EstadoCaja_Tabs .dx-tab.dx-tab-selected,
+    .EstadoCaja_TabsBtn .dx-tab.dx-tab-selected {
         background-color: var(--tab-selected-bg) !important;
         color: #000000 !important;
     }
 
-    .EstadoCaja_MultiV .dx-multiview-wrapper {
+    .EstadoCaja_MultiV .dx-multiview-wrapper,
+    .EstadoCaja_MultiVBtn .dx-multiview-wrapper{
         border: none !important;
     }
 </style>
@@ -123,8 +140,8 @@
                                 <div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
                             </div>
                             <div class="row border_tab_color">
-                                <div class="EstadoCaja_Tabs tabs-container"></div>
-                                <div class="EstadoCaja_MultiV multi-container" style="margin-top:8px;"></div>
+                                <div class="EstadoCaja_TabsBtn tabs-container"></div>
+                                <div class="EstadoCaja_MultiVBtn multi-container" style="margin-top:8px;"></div>
                             </div>
                             <div class="row">
                                 <div class="EstadoMovimientosCaja_EfectivoCaja"></div>
