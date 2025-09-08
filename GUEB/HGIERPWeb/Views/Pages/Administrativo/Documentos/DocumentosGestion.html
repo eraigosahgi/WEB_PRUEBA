@@ -135,6 +135,11 @@
     #Documento_ModalCrearTerceros .modal-dialog {
         min-width: 800px;
     }
+
+    #Documento_CrearTercero_DatosExtras .dx-accordion-item-closed {
+        min-height: 32px !important;
+        background-color: #ededed;
+    }
 </style>
 
 <div class="card" ng-app="app" ng-controller="DocumentosGestionController" id="DocumentosGestionController">
@@ -780,31 +785,22 @@
 
                         <div class="col-md-4">
                             <div class="dx-field">
-                                <div class="editor_personalizado" id="Documento_CrearTercero_Nombre"></div>
+                                <div class="editor_personalizado" id="Documento_CrearTercero_TipoIden"></div>
                             </div>
                         </div>
                     </div>
 
                     <div class="row" style="margin-bottom: 10px;">
-                        <div class="col-12" style="text-align: right">
+                        <div class="col-8" style="text-align: right">
+                            <div class="editor_personalizado" id="Documento_CrearTercero_Nombre"></div>
+                        </div>
+
+                        <div class="col-4" style="text-align: right">
                             <div id="BtnTercero_ConsultaDatosDian_Documento"></div>
                         </div>
                     </div>
 
                     <hr style="margin-top: 0px;" />
-                    <div class="row">
-                        <div class="col-6">
-                            <div class="dx-field">
-                                <div class="editor_personalizado" id="Documento_CrearTercero_TipoIden"></div>
-                            </div>
-                        </div>
-
-                        <div class="col-6">
-                            <div class="dx-field">
-                                <div class="editor_personalizado" id="Documento_CrearTercero_TipoPersona"></div>
-                            </div>
-                        </div>
-                    </div>
 
                     <div class="row">
                         <div class="col-6">
@@ -837,40 +833,16 @@
                     <div class="row">
                         <div class="col-6">
                             <div class="dx-field">
-                                <div class="editor_personalizado" id="Documento_CrearTercero_NombreComercial"></div>
-                            </div>
-                        </div>
-
-                        <div class="col-6">
-                            <div class="dx-field">
-                                <div class="editor_personalizado" id="Documento_CrearTercero_Telefono"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-6">
-                            <div class="dx-field">
-                                <div class="editor_personalizado" id="Documento_CrearTercero_Direccion"></div>
-                            </div>
-                        </div>
-
-                        <div class="col-6">
-                            <div class="dx-field">
                                 <div class="editor_personalizado" id="Documento_CrearTercero_EmailFE"></div>
                             </div>
                         </div>
                     </div>
 
                     <div class="row">
-                        <div class="col-6">
-                            <div class="dx-field">
-                                <div class="editor_personalizado" id="Documento_CrearTercero_RegimenV"></div>
-                            </div>
+                        <div class="col-12">
+                            <div id="Documento_CrearTercero_DatosExtras"></div>
                         </div>
                     </div>
-
-                    <!--<div id="summary_Terceros_PV"></div>-->
 
                     <div class="row">
                         <div class="col-md-12 text-center" style="z-index: 9999; margin-top: 20px;">

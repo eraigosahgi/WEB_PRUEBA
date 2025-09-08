@@ -9581,7 +9581,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     $("#PuntoDeVenta_CrearTercero_TipoIden").dxLookup({
         label: "Tipo de Identificación",
         placeholder: '',
-
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -10063,15 +10062,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 validationRules: [{
                     type: "required",
                     message: "Campo Tipo de Identificación requerido."
-                }]
-            });
-
-            // Tipo de Persona
-            $('#PuntoDeVenta_CrearTercero_TipoPersona').dxLookup({}).dxValidator({
-                validationGroup: GrupoValidarTerceroPV,
-                validationRules: [{
-                    type: "required",
-                    message: "Campo Tipo Persona requerido."
                 }]
             });
 
