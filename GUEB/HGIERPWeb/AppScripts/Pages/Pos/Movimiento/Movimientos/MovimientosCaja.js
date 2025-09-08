@@ -1171,7 +1171,15 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     `);
 
                 itemElement.append($host);
-            }
+            },
+            onSelectionChanged(e) {
+                try {
+                    var index_view = e.component.option('selectedIndex')
+                    EstadoCaja_Tabs.option("selectedIndex", index_view);
+                } catch (e) {
+
+                }
+            },
         }).dxMultiView("instance");
 
         const EstadoCaja_Tabs = $(".EstadoCaja_Tabs").dxTabs({
@@ -1197,7 +1205,15 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     `);
 
                 itemElement.append($host);
-            }
+            },
+            onSelectionChanged(e) {
+                try {
+                    var index_view = e.component.option('selectedIndex')
+                    EstadoCaja_TabsBtn.option("selectedIndex", index_view);
+                } catch (e) {
+
+                }
+            },
         }).dxMultiView("instance");
 
         const EstadoCaja_TabsBtn = $(".EstadoCaja_TabsBtn").dxTabs({

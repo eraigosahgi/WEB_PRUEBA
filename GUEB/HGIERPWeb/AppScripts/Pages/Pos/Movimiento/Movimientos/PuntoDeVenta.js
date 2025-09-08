@@ -13053,7 +13053,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                   </div>
                 `);
                 itemElement.append($host);
-            }
+            },
+            onSelectionChanged(e) {
+                try {
+                    var index_view = e.component.option('selectedIndex')
+                    EstadoCaja_Tabs.option("selectedIndex", index_view);
+                } catch (e) {
+
+                }
+            },
         }).dxMultiView("instance");
 
         const EstadoCaja_Tabs = $("#EstadoCaja_Tabs").dxTabs({
