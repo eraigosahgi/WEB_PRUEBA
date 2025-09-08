@@ -168,6 +168,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                             validationCancelChanges: "Cancelar cambios"
                         },
                     },
+                    remoteOperations: true,
                     rowAlternationEnabled: true,
                     showRowLines: true,
                     showColumnLines: true,
