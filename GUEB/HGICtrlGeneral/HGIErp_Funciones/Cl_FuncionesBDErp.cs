@@ -6649,12 +6649,10 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
             Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
 
-            Strsql = "SELECT TblDetalleMovCaja1.IdDetReg, TblDetalleMovCaja1.IntValor As Valor," + Environment.NewLine;
-            Strsql += "TblDetalleMovCaja1.IntFormaPago, TblFormasdePago.IntFpGrupo As Grupo" + Environment.NewLine;
-            Strsql += "FROM TblDetalleMovCaja1" + Environment.NewLine;
-            Strsql += "INNER JOIN TblDetalleMovCaja ON TblDetalleMovCaja1.IdDetReg = TblDetalleMovCaja.IdDetReg" + Environment.NewLine;
+            Strsql = "SELECT TblDetalleMovCaja.IdDetReg, TblDetalleMovCaja.IntValor As Valor," + Environment.NewLine;
+            Strsql += "1 As Grupo" + Environment.NewLine;
+            Strsql += "FROM TblDetalleMovCaja" + Environment.NewLine;
             Strsql += "INNER JOIN TblMovimientosCaja ON TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja" + Environment.NewLine;
-            Strsql += "INNER JOIN TblFormasdePago ON TblDetalleMovCaja1.IntFormaPago = TblFormasdePago.IntIdFormaPago" + Environment.NewLine;
             Strsql += "WHERE TblMovimientosCaja.StrIdCaja = '" + caja + "'" + Environment.NewLine;
             Strsql += "AND TblDetalleMovCaja.IntTipo = 0" + Environment.NewLine;
             Strsql += "AND TblDetalleMovCaja.IntidRegCaja = " + turno + Environment.NewLine;
