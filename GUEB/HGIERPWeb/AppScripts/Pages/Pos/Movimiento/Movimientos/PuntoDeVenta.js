@@ -2842,8 +2842,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                     detalle.IntCantidad = data.component._parsedValue;
                                     options.value = data.component._parsedValue;
                                     Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
-                                }
-                                $rootScope.validaCantidad_PuntoVenta(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntCantidad, options.row.rowIndex + 1, false)
+                                    $rootScope.validaCantidad_PuntoVenta(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntCantidad, options.row.rowIndex + 1, false)
+                                }                               
                             },
                             onFocusIn: function (data) {
                                 if (options.data.IdSeguridad == "" && $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').val() != "") {
@@ -3732,7 +3732,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             },
                             accessKey: "No",
                             onClick: function (e) {
-
+                                $("#txtPuntoDeVenta_Detalle_Boton_1").hide();
                                 var index = options.row.rowIndex + 1;
                                 var result = e.validationGroup.validate();
                                 if (result.isValid) {
@@ -3747,9 +3747,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                                     if (data.Mensaje != "") {
                                                         DevExpress.ui.notify(data.Mensaje, 'error', 3000);
                                                         setTimeout(function () {
-                                                            $("#txtPuntoDeVenta_Detalle_Cantidad_cursor_1").focus();
+                                                            $("#txtPuntoDeVenta_Detalle_Producto_cursor_1").focus();
                                                             $("#txtPuntoDeVenta_Detalle_Boton_1").show();
-                                                        }, 300);
+                                                        }, 100);
                                                     }
                                                 });
 
@@ -4951,7 +4951,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Ocultar Botón
         setTimeout(function () {
             $("#txtPuntoDeVenta_Detalle_Boton_1").hide();
-            $("#txtPuntoDeVenta_Detalle_BotonCancelar_1").hide();
+            $("#txtPuntoDeVenta_Detalle_BotonCancelar_1").hide();         
         }, 200);
     }
 
@@ -8073,6 +8073,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Guardar Detalle del documento
     $scope.GuardarDetalleDocumentoCtrl = function (detalle, index) {
+        $("#txtPuntoDeVenta_Detalle_Boton_1").hide();
         //Validar Maximos y Minimos
         if (detalle.IntCantidad < configuracion_transaccion_puntoventa.det_cantidad_minima) {
             DevExpress.ui.notify("La cantidad minima es de " + configuracion_transaccion_puntoventa.det_cantidad_minima, 'error', 3000);
@@ -8105,19 +8106,22 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
             //validación existencias
             if ((configuracion_transaccion_puntoventa.control_existencias == 1 || configuracion_transaccion_puntoventa.control_existencias == 2) && configuracion_transaccion_puntoventa.det_valida_cantidad) {
-                SrvDocumentos.ValidarCantidad(txt_hgi_PuntoDeVenta_Transaccion, detalle.StrProducto, txt_hgi_PuntoDeVenta_Bodega, detalle.StrLote, detalle.StrLote, detalle.StrColor, detalle.IntCantidad).then(function (data) {
+                const detalle_enviar = { ...detalle };
+                limpiarFila_PuntoDeVentaCaptura();
+                imagen_de_carga = false;
+                SrvDocumentos.ValidarCantidad(txt_hgi_PuntoDeVenta_Transaccion, detalle_enviar.StrProducto, txt_hgi_PuntoDeVenta_Bodega, detalle_enviar.StrLote, detalle_enviar.StrLote, detalle_enviar.StrColor, detalle_enviar.IntCantidad).then(function (data) {
                     $rootScope.ActualizarCantidadMaxima_PuntoVenta(1, data.Saldo, data.Mensaje, true);
 
                     if (data.Saldo <= 0 && configuracion_transaccion_puntoventa.control_existencias == 2) {
+                        //$("#txtPuntoDeVenta_Detalle_Cantidad_1").dxNumberBox({ value: 1 }).dxValidator({ validationRules: [] });
+                        limpiarFila_PuntoDeVentaCaptura();
                         return false;
                     }
 
+                    imagen_de_carga = false;
                     guardando_detalle_en_proceso_PuntoVenta = true;
                     bandera_vr_unitario_pv = false;
 
-                    imagen_de_carga = false;
-                    const detalle_enviar = { ...detalle };
-                    limpiarFila_PuntoDeVentaCaptura();
                     //Muestra el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
                     MuestraIndicadorEnTotal();
                     SrvDocumentos.GuardarDetalle(detalle_enviar, bandera_obtiene_detalle, false).then(function (data) {
@@ -9178,21 +9182,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         message: "El campo debe ser numerico"
                     }, {
                         type: "range",
-                        min: configuracion_transaccion_puntoventa.det_cantidad_minima,
-                        message: "La cantidad minima es " + configuracion_transaccion_puntoventa.det_cantidad_minima
-                    },
-                    {
-                        type: "range",
-                        min: 1,
-                        message: "Debe indicar la cantidad del producto"
-                    },
-                    {
-
-                        type: "range",
-                        max: cantidad,
-                        message: "Saldo Inexistente"
-                    }
-                    ]
+                        min: (configuracion_transaccion_puntoventa.det_cantidad_minima <= 0) ? 1 : configuracion_transaccion_puntoventa.det_cantidad_minima,
+                        message: "La cantidad minima es " + (configuracion_transaccion_puntoventa.det_cantidad_minima <= 0) ? 1 : configuracion_transaccion_puntoventa.det_cantidad_minima
+                    }]
                 });
 
                 if (mensaje != "") {
@@ -9202,13 +9194,26 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         }
                     }
                     if (configuracion_transaccion_puntoventa.control_existencias == 2) {//Bloqueo
+
+                        $('#txtPuntoDeVenta_Detalle_Cantidad_' + index).dxNumberBox().dxValidator({
+                            validationGroup: "ValidarGestionDocumentoDetalle_" + index,
+                            validationRules: [{
+                                type: "numeric",
+                                message: "El campo debe ser numerico"
+                            }, {
+                                type: "range",
+                                min: (configuracion_transaccion_puntoventa.det_cantidad_minima <= 0) ? 1 : configuracion_transaccion_puntoventa.det_cantidad_minima,
+                                message: "La cantidad minima es " + (configuracion_transaccion_puntoventa.det_cantidad_minima <= 0) ? 1 : configuracion_transaccion_puntoventa.det_cantidad_minima
+                            },
+                            {
+                                type: "range",
+                                max: cantidad,
+                                message: "Saldo Inexistente"
+                            }
+                            ]
+                        });
+
                         if ($("#txtPuntoDeVenta_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad && alerta) {
-
-                            $("#txtPuntoDeVenta_Detalle_Cantidad_" + index).dxNumberBox("instance").option({
-                                isValid: false,
-                                validationError: { message: mensaje }
-                            });
-
                             DevExpress.ui.notify(mensaje, 'error', 3000);
                         }
                     }
@@ -10689,20 +10694,23 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 }
 
                                 if (data.event.key == "F8") {
-                                    var cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
-                                    if (cambio < 0) {
-                                        $("#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1").val(FormatoHgi.monto((cambio * -1), ptro_gen_valor_decimales));
-                                        setTimeout(function () {
-                                            $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").trigger("dxclick");
-                                            $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
-                                        }, 100);
-                                    } else {
-                                        $("#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1").val(FormatoHgi.monto(0, ptro_gen_valor_decimales));
-                                        setTimeout(function () {
-                                            $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").trigger("dxclick");
-                                            $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
-                                        }, 100);
-                                    }
+                                    setTimeout(function () {
+                                        var cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
+                                        if (cambio < 0) {
+                                            $("#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1").val(FormatoHgi.monto((cambio * -1), ptro_gen_valor_decimales));
+                                            setTimeout(function () {
+                                                $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").trigger("dxclick");
+                                                $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
+                                            }, 100);
+                                        } else {
+                                            $("#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1").val(FormatoHgi.monto(0, ptro_gen_valor_decimales));
+                                            setTimeout(function () {
+                                                $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").trigger("dxclick");
+                                                $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
+                                            }, 100);
+                                        }
+                                    }, 100);
+
                                 }
                             }
                         }).dxValidator({
@@ -11095,13 +11103,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     // Función para mostrar y cargar datos al grid de pagos
     function ConsultarDocumentosPagoPos(data) {
-        valor_cambio = $('#PuntoDeVenta_Total').dxNumberBox("instance").option().value * -1;
 
-        data.habilitar_documento = true;
+        valor_cambio = $('#PuntoDeVenta_Total').dxNumberBox("instance").option().value * -1;
 
         if (data == undefined || data == "") {
             DocumentosPagosPos_Storage = detalle_pagoPos_en_blanco.pago;
         } else {
+            data.habilitar_documento = true;
             DocumentosPagosPos_Storage = data.pago;
             valor_cambio = data.Cambio;
         }
@@ -11202,7 +11210,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                     $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                     // Cerrar ventana de Pagos
-                    cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+                    cerrarModalPagos();
 
                     saldo_caja = data.Datos.IntSaldo;
 
@@ -11342,7 +11350,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             type: "default",
             visible: (configuracion_transaccion_puntoventa.transaccion_maneja_puntos != 0) ? true : false,
             onClick: function (e) {
-                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+                cerrarModalPagos();
                 PuntoDeVenta_ConsultarDispoRedimir();
             },
         });
@@ -11353,7 +11361,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             text: "Anticipos",
             type: "normal",
             onClick: function (e) {
-                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+                cerrarModalPagos();
                 PuntoDeVenta_ConsultarAnticipos();
             },
         });
@@ -11388,13 +11396,26 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                 // Cerrar ventana de Pagos
-                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+                cerrarModalPagos();
 
 
             },
         });
     }
     //****
+
+    function cerrarModalPagos() {
+        cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+
+        try {
+            $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox({ value: 0 });
+            $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({ value: 0 });
+            $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox({ value: 0 });
+            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid({ dataSource: [] })
+        } catch (e) {
+
+        }
+    }
 
     function ConsultarPuntosPuntoVenta() {
         SrvDocumentos.ObtenerPuntosDoc(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (resp) {
@@ -13315,6 +13336,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
 
             if ($("#PuntoDeVenta_BtnPago").is(":visible")) {
+
                 abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
                 ConsultarGridCapturaPagosPOS();
                 ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
@@ -13497,7 +13519,6 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     }
 
                     $("#txtPuntoDeVenta_Detalle_ValorUnitario_Sin_1").dxNumberBox({ value: Datos_F4_Producto_PuntoVenta[p].PreciosinIva });
-
 
                     if ($rootScope.Edicion <= 1) {
                         if (Codigo.Precio != undefined && configuracion_transaccion_puntoventa.det_origen_valor_unitario == 3) {
@@ -15722,11 +15743,13 @@ function CrearNuevoDetalle_PuntoVenta(data) {
 //GuardarDocumentoDetalle_PuntoVenta
 function GuardarDocumentoDetalle_PuntoVenta(detalle, id) {
     $("#txtPuntoDeVenta_Detalle_Boton_" + id).trigger("dxclick");
+    $("#txtPuntoDeVenta_Detalle_Boton_1").hide();
 }
 
 //Actualizar Detalle fuera del controlador
 function ActualizarDocumentoDetalle_PuntoVenta(detalle, id) {
     $("#txtPuntoDeVenta_Detalle_Boton_" + id).trigger("dxclick");
+    $("#txtPuntoDeVenta_Detalle_Boton_1").hide();
 }
 
 function PuntoDeVenta_AbrirModalDocumentoDetalleProductos(control, tipo) {
