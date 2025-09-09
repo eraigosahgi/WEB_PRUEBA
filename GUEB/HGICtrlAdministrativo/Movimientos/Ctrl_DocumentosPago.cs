@@ -853,7 +853,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     }
 
-                    if (FPago.IntFpGrupo == 5)
+                    if (FPago.IntFpGrupo == 5 || FPago.IntFpGrupo == 10)
                     {
                         //Se valida si existen ventas a credito
                         var ventaCredito = Convert.ToDecimal(obj_bdErp.GetSqlTotalDetallePagoDocumentoPos(documento.IntTransaccion, documento.IntDocumento, false, grupo_formaPago));
@@ -2140,9 +2140,27 @@ namespace HGICtrlAdministrativo.Movimientos
                         {
                             cuota.IntValor = restante;
                             cuota.IntCapital = restante;
-                            obj_DocCuotas.Actualizar(cuota);
                         }
+                        else
+                        {
+                            cuota.IntValor = totalGrupo;
+                            cuota.IntCapital = totalGrupo;
+                        }
+                        obj_DocCuotas.Actualizar(cuota);
                     };
+
+                //var restante1 = totalCredito - cuotasCredito[0].IntValor;
+                //if (restante1 > 0m)
+                //{
+                //    cuotasCredito[0].IntValor = restante1;
+                //    cuotasCredito[0].IntCapital = restante1;
+                //    //obj_DocCuotas.Actualizar(cuotasCredito[0]);
+                //}
+                //else
+                //{
+                //    cuotasCredito[0].IntValor = totalCredito;
+                //    cuotasCredito[0].IntCapital = totalCredito;
+                //}
 
                 Action<TblDocumentosCuotas, decimal> reglaActualizarDomicilio =
                     (cuota, totalGrupo) =>
@@ -2153,8 +2171,13 @@ namespace HGICtrlAdministrativo.Movimientos
                             var nuevo = cuota.IntValor - registro_pago.IntValor;
                             cuota.IntValor = nuevo;
                             cuota.IntCapital = nuevo;
-                            obj_DocCuotas.Actualizar(cuota);
                         }
+                        else
+                        {
+                            cuota.IntValor = totalGrupo;
+                            cuota.IntCapital = totalGrupo;
+                        }
+                        obj_DocCuotas.Actualizar(cuota);
                     };
 
                 // Aplicar helper genérico para cada grupo

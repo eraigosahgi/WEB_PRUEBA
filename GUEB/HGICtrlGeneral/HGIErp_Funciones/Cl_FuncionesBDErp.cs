@@ -6616,19 +6616,19 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
             Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
 
-            Strsql = ";WITH SumasPago AS (" + Environment.NewLine;
-            Strsql += "SELECT IntEmpresa, IntTransaccion, " + Environment.NewLine;
-            Strsql += "IntDocumento, SUM(IntValor) AS TotalPagos" + Environment.NewLine;
-            Strsql += "FROM TblDocumentosPago" + Environment.NewLine;
-            Strsql += "GROUP BY IntEmpresa, IntTransaccion, IntDocumento)" + Environment.NewLine;
-            Strsql += "SELECT TblFormasdePago.IntFpGrupo As Grupo," + Environment.NewLine;
+            //Strsql = ";WITH SumasPago AS (" + Environment.NewLine;
+            //Strsql += "SELECT IntEmpresa, IntTransaccion, " + Environment.NewLine;
+            //Strsql += "IntDocumento, SUM(IntValor) AS TotalPagos" + Environment.NewLine;
+            //Strsql += "FROM TblDocumentosPago" + Environment.NewLine;
+            //Strsql += "GROUP BY IntEmpresa, IntTransaccion, IntDocumento)" + Environment.NewLine;
+            Strsql = "SELECT TblFormasdePago.IntFpGrupo As Grupo," + Environment.NewLine;
             Strsql += "TblDocumentos.inttransaccion As Transaccion," + Environment.NewLine;
             Strsql += "TblDocumentos.intdocumento As Documento," + Environment.NewLine;
             Strsql += "TblDocumentos.strtercero As Tercero," + Environment.NewLine;
             Strsql += "SUM((TblDocumentosPago.IntValor * TblTransacciones.IntOperacionDoc)) -" + Environment.NewLine;
             Strsql += "SUM(CASE WHEN TblFormasdePago.IntFpGrupo = 1 THEN TblDocumentos.IntCambio ELSE 0 END) AS Valor" + Environment.NewLine;
             Strsql += "FROM TblDocumentosPago INNER JOIN TblDocumentos ON TblDocumentosPago.IntDocumento = TblDocumentos.IntDocumento AND TblDocumentosPago.IntTransaccion = TblDocumentos.IntTransaccion AND TblDocumentosPago.IntEmpresa = TblDocumentos.IntEmpresa " + Environment.NewLine;
-            Strsql += "INNER JOIN SumasPago ON SumasPago.IntDocumento = TblDocumentosPago.IntDocumento AND SumasPago.TotalPagos = (TblDocumentos.IntTotal + TblDocumentos.IntCambio)" + Environment.NewLine;
+           // Strsql += "INNER JOIN SumasPago ON SumasPago.IntDocumento = TblDocumentosPago.IntDocumento AND SumasPago.TotalPagos = (TblDocumentos.IntTotal + TblDocumentos.IntCambio)" + Environment.NewLine;
             Strsql += "INNER JOIN TblFormasdePago ON TblDocumentosPago.IntForPago = TblFormasdePago.IntidFormaPago" + Environment.NewLine;
             Strsql += "INNER JOIN TblCajas ON TblDocumentos.IntCaja = TblCajas.StrIdCaja AND TblDocumentos.IntTurno = TblCajas.Intturno" + Environment.NewLine;
             Strsql += "INNER JOIN TblTransacciones ON TblDocumentosPago.IntTransaccion = TblTransacciones.IntIdTransaccion AND TblDocumentosPago.IntEmpresa = TblTransacciones.IntEmpresa" + Environment.NewLine;
@@ -6638,6 +6638,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             Strsql += "AND TblTransacciones.IntTipoPago = 0" + Environment.NewLine;
             Strsql += "AND TblTransacciones.IntRevCartera = 0" + Environment.NewLine;
             Strsql += "AND TblTransacciones.IntOperacionDoc = 1" + Environment.NewLine;
+            Strsql += "AND TblDocumentos.IntCambio >= 0" + Environment.NewLine;
 
             if (grupo != 0)
             {
@@ -6667,7 +6668,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
             Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
 
-            Strsql = "SELECT TblDetalleMovCaja.IdDetReg, TblDetalleMovCaja.IntValor As Valor," + Environment.NewLine;
+            Strsql = "SELECT TblDetalleMovCaja.IntidRegCaja, TblDetalleMovCaja.IntValor As Valor," + Environment.NewLine;
             Strsql += "1 As Grupo" + Environment.NewLine;
             Strsql += "FROM TblDetalleMovCaja" + Environment.NewLine;
             Strsql += "INNER JOIN TblMovimientosCaja ON TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja" + Environment.NewLine;
@@ -6683,7 +6684,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
             return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
         }
-
         public DataTable GetRecaudosxGrupo(string caja, int tipo, int grupo = 0)
         {
             string Strsql;

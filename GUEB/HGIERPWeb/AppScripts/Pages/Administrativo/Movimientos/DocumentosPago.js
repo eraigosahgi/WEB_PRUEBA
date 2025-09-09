@@ -1230,7 +1230,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             "IntCuota": data.Cuota,
             "StrTercero": txt_hgi_DocumentosPago_Tercero,
             "StrGrupo": data.Grupo,
-            "IntDocRef": data.DocRef
+            "IntDocRef": data.DocRef,
+            "StrTipoCartera": data.Tc
         }
         lista_pago_descarga.push(detalle_pago_descarga);
     }

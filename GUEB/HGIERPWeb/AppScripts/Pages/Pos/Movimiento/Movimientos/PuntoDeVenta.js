@@ -6339,7 +6339,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     "IntPago": data[i].Aplicar,
                     "IntCuota": data[i].Cuota,
                     "StrGrupo": data[i].Grupo,
-                    "IntDocRef": data[i].DocRef
+                    "IntDocRef": data[i].DocRef,
+                    "StrTipoCartera": data[i].Tc
                 }
                 if (data[i].Aplicar != 0) {
                     lista_movimientos_cartera.push(detalle_pago_descarga);

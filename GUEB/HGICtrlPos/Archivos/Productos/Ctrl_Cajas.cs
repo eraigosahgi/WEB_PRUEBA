@@ -407,6 +407,12 @@ namespace HGICtrlPos
         }
         public class MovimientosDto
         {
+            public decimal totalVentasGrupo { get; set; }
+            public decimal totalBasesGrupo { get; set; }
+            public decimal totalRecaudosGrupo { get; set; }
+            public decimal totalEgresosGrupo { get; set; }
+            public decimal totalDevolucionesGrupo { get; set; }
+            public decimal totalesGrupo { get; set; }
             public List<VentaDto> Ventas { get; set; }
             public List<RecaudoDto> Recaudos { get; set; }
             public List<EgresoDto> Egresos { get; set; }
@@ -415,7 +421,6 @@ namespace HGICtrlPos
 
         public Dictionary<string, decimal> GetTotalesxGrupo(string caja)
         {
-
             decimal baseTotal = 0;
             decimal recuadosTotal = 0;
             decimal ventasTotal = 0;
@@ -425,33 +430,40 @@ namespace HGICtrlPos
 
             Cl_FuncionesBDErp _bdErp = new Cl_FuncionesBDErp(autenticacion);
 
+            //Se obtienen datatables con los valores de cada grupo
             DataTable ventas = _bdErp.GetVentasxGrupo(caja);
             DataTable bases = _bdErp.GetBasesxGrupo(caja);
             DataTable recaudos = _bdErp.GetRecaudosxGrupo(caja, 1);
             DataTable egresos = _bdErp.GetRecaudosxGrupo(caja, -1);
             DataTable devoluciones = _bdErp.GetDevolucionesxGrupo(caja, -1);
 
-            Array valores = Enum.GetValues(typeof(FormaPago));
+            //Se obtienen las formas de pago del enumerable
+            Array grupos_FPago = Enum.GetValues(typeof(FormaPago));
 
+            //Se obtiene la suma del valor de cada tipo de movimiento y se asigna un dicccionario (Grupo, Valor)
             var venPorGrupo = ToGroupSumDict(ventas);
             var basePorGrupo = ToGroupSumDict(bases);
             var recPorGrupo = ToGroupSumDict(recaudos);
             var egresoPorGrupo = ToGroupSumDict(egresos);
             var devolucionesPorGrupo = ToGroupSumDict(devoluciones);
 
+            //Se crea un diccionario donde se guardaran los totales de cada grupo
             var totalesPorForma = new Dictionary<string, decimal>();
 
-            foreach (FormaPago forma in valores)
+            //Se recorren todos los grupos para calcular el respectivo valor
+            foreach (FormaPago forma in grupos_FPago)
             {
-                int valorNumerico = (int)forma;
+                int cod_FPago = (int)forma;
                 string nombre = forma.ToString();
 
-                decimal valventas = GetOrZero(venPorGrupo, valorNumerico);
-                decimal valBase = GetOrZero(basePorGrupo, valorNumerico);
-                decimal valRec = GetOrZero(recPorGrupo, valorNumerico);
-                decimal valEgreso = GetOrZero(egresoPorGrupo, valorNumerico);
-                decimal valDevoluciones = GetOrZero(devolucionesPorGrupo, valorNumerico);
+                //Se obtiene el valor para cada tipo de movimiento por grupo
+                decimal valventas = GetOrZero(venPorGrupo, cod_FPago);
+                decimal valBase = GetOrZero(basePorGrupo, cod_FPago);
+                decimal valRec = GetOrZero(recPorGrupo, cod_FPago);
+                decimal valEgreso = GetOrZero(egresoPorGrupo, cod_FPago);
+                decimal valDevoluciones = GetOrZero(devolucionesPorGrupo, cod_FPago);
 
+                //las devoluciones se suman o se restan dependiendo si son positivas o negativas
                 decimal total = 0;
                 if (valDevoluciones < 0)
                 {
@@ -459,20 +471,23 @@ namespace HGICtrlPos
                 }
                 else
                 {
-                    total = (valventas + valRec + valBase) - (valEgreso + valDevoluciones);
+                    total = (valventas + valRec + valBase + valDevoluciones) - (valEgreso);
                 }
 
-                if (valorNumerico == 1)
+                //Se obtiene el valor total de retiros para efectivo
+                if (cod_FPago == 1)
                 {
                     retirosEfectivoTotal += valEgreso;
                 }
 
+                //Se van acumulando los totales de cada tipo de movimiento
                 baseTotal += valBase;
                 ventasTotal += valventas;
                 recuadosTotal += valRec;
                 retirosTotal += valEgreso;
                 devolucionesTotal += valDevoluciones;
 
+                //Se agrega el total a un diccionario (NombreGrupo, ValorTotal)
                 totalesPorForma[nombre] = total;
             }
 
@@ -480,11 +495,11 @@ namespace HGICtrlPos
             //.Where(r => r.Field<string>("TipoMovimiento") == "Egreso")
             //.Sum(r => r.Field<decimal>("Valor"));
 
+            //Se agregan los totales al diccionario
             totalesPorForma["baseTotal"] = baseTotal;
             totalesPorForma["ventasTotal"] = ventasTotal;
             totalesPorForma["recuadosTotal"] = recuadosTotal;
-            totalesPorForma["retirosTotal"] = retirosTotal;//egresos.AsEnumerable()
-            //.Where(r => r.Field<string>("TipoMovimiento") == "Retiro")
+            totalesPorForma["retirosTotal"] = retirosTotal;
             totalesPorForma["devolucionesTotal"] = devolucionesTotal;
             totalesPorForma["retirosEfectivo"] = retirosEfectivoTotal;
 
@@ -500,8 +515,38 @@ namespace HGICtrlPos
             DataTable egresos = _bdErp.GetRecaudosxGrupo(caja, -1, Grupo);
             DataTable devoluciones = _bdErp.GetDevolucionesxGrupo(caja, -1, Grupo);
 
+            decimal totalVentasGrupo = SumValorGrupo(ventas);
+            decimal totalBasesGrupo = SumValorGrupo(bases);
+            decimal totalRecaudosGrupo = SumValorGrupo(recaudos);
+            decimal totalEgresosGrupo = SumValorGrupo(egresos);
+            decimal totalDevolucionesGrupo = SumValorGrupo(devoluciones);
+
+
+            if(Grupo != 1)
+            {
+                totalBasesGrupo = 0;
+            }
+
+            decimal totalGrupo = 0;
+
+            if(totalDevolucionesGrupo < 0)
+            {
+                totalGrupo = (totalBasesGrupo + totalVentasGrupo + totalRecaudosGrupo) - (totalEgresosGrupo - totalDevolucionesGrupo);
+            }
+            else
+            {
+                totalGrupo = (totalBasesGrupo + totalVentasGrupo + totalRecaudosGrupo + totalDevolucionesGrupo) - (totalEgresosGrupo);
+            }
+
+
             return new MovimientosDto
             {
+                totalBasesGrupo = totalBasesGrupo,
+                totalVentasGrupo = totalVentasGrupo,
+                totalRecaudosGrupo = totalRecaudosGrupo,
+                totalEgresosGrupo = totalEgresosGrupo,
+                totalDevolucionesGrupo = totalDevolucionesGrupo,
+                totalesGrupo = totalGrupo,
                 Ventas = MapDataTableToList<VentaDto>(ventas),
                 Recaudos = MapDataTableToList<RecaudoDto>(recaudos),
                 Egresos = MapDataTableToList<EgresoDto>(egresos),
@@ -544,6 +589,14 @@ namespace HGICtrlPos
                 list.Add(obj);
             }
             return list;
+        }
+        static decimal SumValorGrupo(DataTable dt, string col = "Valor")
+        {
+            if (dt == null || dt.Rows.Count == 0 || !dt.Columns.Contains(col))
+                return 0m;
+
+            object obj = dt.Compute($"SUM([{col}])", ""); // el filtro queda vacío porque ya pasas Grupo al método
+            return obj == DBNull.Value ? 0m : Convert.ToDecimal(obj);
         }
 
         #endregion
