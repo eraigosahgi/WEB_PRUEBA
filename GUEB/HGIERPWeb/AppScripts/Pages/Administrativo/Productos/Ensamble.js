@@ -257,6 +257,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                                 dataSource: DevExpress.data.AspNet.createStore({
                                     key: 'StrIdProducto',
                                     loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Productos/Obtener`,
+                                    loadParams: { select: "['StrIdProducto','StrDescripcion']" },
                                     onBeforeSend(method, ajaxOptions) {
                                         ajaxOptions.headers = {
                                             'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -279,9 +280,8 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                             lookup: {
                                 dataSource: DevExpress.data.AspNet.createStore({
                                     key: 'StrUnidad',
-
                                     loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Presentacion/ConsultarNew',
-
+                                    loadParams: { select: "['StrUnidad']" },
                                     onBeforeSend(method, ajaxOptions) {
                                         if (filtro_sec != null && filtro_sec != "" && filtro_sec != undefined) {
                                             ajaxOptions.data.filter = "['StrProducto','" + filtro_sec + "']"
@@ -349,7 +349,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                                 dataSource: DevExpress.data.AspNet.createStore({
                                     key: 'IntIdBodega',
                                     loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerListaNew',
-
+                                    loadParams: { select: "['IntIdBodega','StrBodega']" },
                                     onBeforeSend(method, ajaxOptions) {
 
                                         ajaxOptions.headers = {
