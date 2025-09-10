@@ -10827,11 +10827,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         if (existe == true && Grupo == 5) {
             if (TerceroNoBloqueaCupo) {
+                $('#PuntoDeVenta_Cartera').dxCheckBox({ value: 1 });
                 return Promise.resolve(true);
             } else {
                 if (valor > valor_cupo_dispo) {
                     return Promise.resolve(false);
                 } else {
+                    $('#PuntoDeVenta_Cartera').dxCheckBox({ value: 1 });
                     return Promise.resolve(true);
                 }
             }
