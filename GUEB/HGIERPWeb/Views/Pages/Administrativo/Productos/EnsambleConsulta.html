@@ -1,59 +1,33 @@
-<div id="popup">
-    <div class="popup-content col-12">
-        <br />
-        <div class="row">
-            <div class="col-3" style="margin-top:5px ;text-align:right">
-                <label>Producto:</label>
-            </div>
-            <div class="col-7">
-                <div id="Prod_Ensamble_Copiar"></div>
-            </div>
-            <div class="col-2"></div>
-        </div>
-    </div>
-</div>
-
-<div class="row">
-    
-    <div  class="col-md-12">
-        
-        <div class="card" ng-app="app" ng-controller="ConsultaEnsambleController">
-
-            <div>
-                <div data-ng-include="'/Views/Pages/General/F4_Productos.html'"></div>
-            </div>
-
-            
-
-            <div id="PnlGridEnsamble">
-                
-                <div class="card-header">
-                    <div class="col-12">
-                        <div class="row">
-
-                            <div class="col-4" style="margin-top:5px ;text-align:right">
-                                <label>Producto:</label>
-                            </div>
-
-                            <div class="col-4">
-                                <div id="Filtro_Ensamble_ProdPpal"></div>                               
-                            </div>
-
-                            <div class="col-4" style="text-align:left">
-                                <div id="ButtonOptionsCopiar"></div>
-                                    
-                            </div>
-
-                        </div>
-
+<div class="demo-container" ng-app="app" ng-controller="ConsultaEnsambleController">
+    <form id="frmEnsamble">
+        <div class="card">
+            <div class="dx-fieldset" id="PnlGridEnsamble">
+                <div class="row">
+                    <div class="col-4">
+                        <div class="editor_personalizado" id="Filtro_Ensamble_ProdPpal"></div>
                     </div>
-                </div>                                
-                
-                <div class="card-body">
-                    <div id="gridEnsamble"></div>
+
+                    <div class="col-4" style="text-align:left">
+                        <div id="ButtonOptionsCopiar"></div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <div id="gridEnsamble"></div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </form>
+</div>
 
+<div id="popup_ensamble">
+    <div class="popup-content col-12">
+        <div class="row mt-2 mb-2">
+            <div class="col-12">
+                <div class="editor_personalizado" id="Prod_Ensamble_Copiar"></div>
+            </div>
         </div>
     </div>
 </div>

@@ -21,6 +21,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
             // Cargar lista producto ppal
             var listaLookupProductos = CargarListaLookup("/api/Productos/Obtener?valida_permiso=false", "Filtro_Ensamble_ProdPpal", "Productos", "StrIdProducto", "StrDescripcion", 1);
             var listaEnsambleProdPpal = $("#Filtro_Ensamble_ProdPpal").dxLookup({
+                label: "Producto",
                 dropDownOptions: {
                     hideOnOutsideClick: true,
                     showTitle: true,
@@ -45,9 +46,8 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
             // Cargar lista copiar
             var listaLookupProductosCopiar = CargarListaLookup("/api/Productos/Obtener?valida_permiso=false", "Prod_Ensamble_Copiar", "Productos", "StrIdProducto", "StrDescripcion", 1);
             var listaCopiarProd = $("#Prod_Ensamble_Copiar").dxLookup({
-
+                label: "Producto",
                 dropDownOptions: {
-                    height: 250,
                     hideOnOutsideClick: true,
                     showTitle: true,
                 },
@@ -59,9 +59,9 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
 
             $("#Filtro_Ensamble_ProdPpal").dxLookup("instance").focus();
 
-            const popup = $('#popup').dxPopup({
-                width: 560,
-                height: 400,
+            const popup = $('#popup_ensamble').dxPopup({
+                width: 450,
+                height: 150,
                 container: '.content-wrapper',
                 showTitle: true,
                 title: 'Cargar Producto',
@@ -69,6 +69,12 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 dragEnabled: false,
                 hideOnOutsideClick: true,
                 showCloseButton: false,
+                position: {
+                    of: window,            
+                    my: "center top",      
+                    at: "center top",     
+                    offset: "0 150"         
+                },
                 toolbarItems: [{
                     widget: 'dxButton',
                     toolbar: 'bottom',
@@ -187,6 +193,19 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                         if (e.parentType === 'dataRow' && e.dataField === 'StrProductoSecundario') {
                             filtro_sec = e.row.data.StrProductoSecundario
                         }
+
+                        if (e.parentType === "dataRow" && e.dataField === "StrUnidad") {
+                            const hasProduct = !!e.row?.data?.StrProductoSecundario;
+
+                            e.editorOptions.disabled = !hasProduct;
+                            e.editorOptions.placeholder = hasProduct
+                                ? "Seleccione la unidad"
+                                : "Seleccione primero un producto";
+
+                            e.editorOptions.onFocusIn = () => {
+                                if (!hasProduct) e.component.blur();
+                            };
+                        }
                     },
 
                     onCellPrepared: function (options) {
@@ -254,18 +273,28 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                                 rowData.StrUnidad = null;
                             },
                             lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdProducto',
-                                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Productos/Obtener`,
-                                    loadParams: { select: "['StrIdProducto','StrDescripcion']" },
-                                    onBeforeSend(method, ajaxOptions) {
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
+                                dataSource: {
+                                    store: DevExpress.data.AspNet.createStore({
+                                        key: "StrIdProducto",
+                                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Productos/Obtener?valida_permiso=false&todos=false',
+                                        loadParams: { select: "[ 'StrIdProducto','StrDescripcion']" },
+                                        onBeforeSend: function (method, ajaxOptions) {
+                                            ajaxOptions.headers = {
+                                                "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                                            };
+                                        },
+                                    }),
+                                    paginate: true,
+                                    pageSize: 20
+                                },
+                                dropDownOptions: {
+                                    hideOnOutsideClick: true,
+                                    showTitle: true,
+                                },
                                 valueExpr: 'StrIdProducto',
-                                displayExpr: 'StrDescripcion',
+                                displayExpr: function (item) {
+                                    return item.StrIdProducto + ' - ' + item.StrDescripcion;
+                                },
                                 searchExpr: ['StrIdProducto', 'StrDescripcion']
                             },
                             validationRules: [{
@@ -278,20 +307,27 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                             caption: 'Unidad',
                             dataField: 'StrUnidad',
                             lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrUnidad',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Presentacion/ConsultarNew',
-                                    loadParams: { select: "['StrUnidad']" },
-                                    onBeforeSend(method, ajaxOptions) {
-                                        if (filtro_sec != null && filtro_sec != "" && filtro_sec != undefined) {
-                                            ajaxOptions.data.filter = "['StrProducto','" + filtro_sec + "']"
-                                        }
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
+                                dataSource: {
+                                    store: DevExpress.data.AspNet.createStore({
+                                        key: "StrUnidad",
+                                        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Presentacion/ConsultarNew',
+                                        loadParams: { select: "['StrUnidad']" },
+                                        onBeforeSend: function (method, ajaxOptions) {
+                                            if (filtro_sec != null && filtro_sec != "" && filtro_sec != undefined) {
+                                                ajaxOptions.data.filter = "['StrProducto','" + filtro_sec + "']"
+                                            }
+                                            ajaxOptions.headers = {
+                                                "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                                            };
+                                        },
+                                    }),
+                                    paginate: true,
+                                    pageSize: 20
+                                },
+                                dropDownOptions: {
+                                    hideOnOutsideClick: true,
+                                    showTitle: true,
+                                },
                                 valueExpr: 'StrUnidad',
                                 displayExpr: 'StrUnidad',
                                 searchExpr: ['StrUnidad']
@@ -346,19 +382,28 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                             caption: 'Bodega',
                             dataField: 'StrBodega',
                             lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'IntIdBodega',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerListaNew',
-                                    loadParams: { select: "['IntIdBodega','StrBodega']" },
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
+                                dataSource: {
+                                    store: DevExpress.data.AspNet.createStore({
+                                        key: "IntIdBodega",
+                                        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerListaNew',
+                                        loadParams: { select: "['IntIdBodega','StrBodega']" },
+                                        onBeforeSend: function (method, ajaxOptions) {
+                                            ajaxOptions.headers = {
+                                                "Authorization": "Bearer " + sessionStorage.getItem("Token")
+                                            };
+                                        },
+                                    }),
+                                    paginate: true,
+                                    pageSize: 20
+                                },
+                                dropDownOptions: {
+                                    hideOnOutsideClick: true,
+                                    showTitle: true,
+                                },
                                 valueExpr: 'IntIdBodega',
-                                displayExpr: 'StrBodega',
+                                displayExpr: function (item) {
+                                    return item.IntIdBodega + ' - ' + item.StrBodega;
+                                },
                                 searchExpr: ['IntIdBodega', 'StrBodega']
                             },
                             validationRules: [{
