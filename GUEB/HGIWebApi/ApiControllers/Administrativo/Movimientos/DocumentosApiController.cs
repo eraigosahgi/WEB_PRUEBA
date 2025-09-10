@@ -851,7 +851,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 documento.IntOtrosCobros,
                 documento.StrParametroDoc,
                 documento.IntPuntos,
-                detalles = documento.TblDetalleDocumentos.Where(det => det.IdProductoPpal == null).Select(det => new
+                detalles = documento.TblDetalleDocumentos.Where(det => det.IdProductoPpal == null || transaccion.IntManEnsamble == 0).Select(det => new
                 {
                     det.IntTransaccion,
                     det.IntDocumento,

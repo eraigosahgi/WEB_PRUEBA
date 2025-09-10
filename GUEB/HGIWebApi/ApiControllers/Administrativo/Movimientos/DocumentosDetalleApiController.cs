@@ -766,7 +766,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 StrSql =string.Format(@"
                             DECLARE @Emp  int        = {0};
-                            DECLARE @Tran varchar(2) = '{1}';
+                            DECLARE @Tran varchar(50) = '{1}';
                             DECLARE @Doc  int        = {2};
 
                             BEGIN TRAN;
