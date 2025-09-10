@@ -38,12 +38,38 @@ namespace HGICtrlUtilidades.Funciones
 			}
 		}
 
-		/// <summary>
-		/// Convierte el Archivo recibido en un arrglo de Byte
-		/// </summary>
-		/// <param name="RutaArchivo">Ruta fisica del Archivo</param>
-		/// <returns></returns>
-		public static byte[] ConvertirArchvoByte(string RutaArchivo)
+        public static string EjecutaInstruccionMSG(string PStrSql, byte PbytMensaje, string conexion_sql)
+        {
+            Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(conexion_sql);
+            Cl_Version.EstablecerConfiguracionRegional();
+            string Ejecuta;
+
+            try
+            {
+                Ejecuta = Cmd.EjecutarSqlMSG(PStrSql,true);
+
+                if (Ejecuta != "OK")
+                {
+                    if (PbytMensaje == 1)
+                    {                        
+                        throw new ApplicationException(Ejecuta);
+                    }
+                }
+                return Ejecuta;
+            }
+            catch (Exception ex)
+            {
+                Cmd.CerrarConexionSQL();
+                throw new ApplicationException(ex.Message, ex);
+            }
+        }
+
+        /// <summary>
+        /// Convierte el Archivo recibido en un arrglo de Byte
+        /// </summary>
+        /// <param name="RutaArchivo">Ruta fisica del Archivo</param>
+        /// <returns></returns>
+        public static byte[] ConvertirArchvoByte(string RutaArchivo)
 		{
 			byte[] bytes = new byte[] { };
 			try

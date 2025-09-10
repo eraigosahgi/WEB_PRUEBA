@@ -133,7 +133,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                         }
                         else
                         {
-                            return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                            if (e.Message.Contains("Advertencia"))
+                            {
+                                mensaje = e.Message;
+                            }
+                            else
+                            {
+                                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                            }
                         }
                     }
                 }

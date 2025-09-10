@@ -207,7 +207,7 @@ namespace HGICtrlAdministrativo.Movimientos
                                 objeto_retorno.IntCantidad.ToString().Replace(',', '.')  //14 - Cantidad
                             );
 
-                            HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(sql_sp, 1, conexion_sql);
+                            HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccionMSG(sql_sp, 1, conexion_sql);
                         }
                     }
 
