@@ -392,7 +392,11 @@ namespace HGICtrlGeneral.Configuracion
                     else
                     {
                         throw new ApplicationException(e.Message, e.InnerException);
-                    } 
+                    }
+                }
+                else
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
                 }
             }
 

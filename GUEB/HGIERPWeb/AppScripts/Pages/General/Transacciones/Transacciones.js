@@ -491,10 +491,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
         }, 500);
 
         $("#gridTransacciones").dxDataGrid({
-            //dataSource: {
-            //    store: AlmacenTransacciones,
-            //    reshapeOnPush: true
-            //},
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IntIdTransaccion',
                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarNew',
