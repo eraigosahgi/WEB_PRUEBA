@@ -984,7 +984,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 if (IntCostoxLote == 1)
                     Strsql += "And StrLote = '" + PStrLote + "'" + Environment.NewLine;
 
-                
+
                 try
                 {
                     ///Se agrega manejo de error para cuando el costo es null
@@ -1988,6 +1988,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
                 int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
                 int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+                decimal resultado = 0;
 
                 Strsql = "SELECT SUM(COALESCE(IntSaldoFinal, 0)) AS Saldo" + Environment.NewLine;
                 Strsql += "FROM QrySaldoPedidos " + Environment.NewLine;
@@ -2000,7 +2001,19 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
                 string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-                return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+                try
+                {
+                    resultado = Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    if (ex.ToString().ToLower().Contains("dbnull"))
+                    {
+                        return resultado;
+                    }
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
             }
             catch (Exception ex)
             {
@@ -6628,7 +6641,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             Strsql += "SUM((TblDocumentosPago.IntValor * TblTransacciones.IntOperacionDoc)) -" + Environment.NewLine;
             Strsql += "SUM(CASE WHEN TblFormasdePago.IntFpGrupo = 1 THEN TblDocumentos.IntCambio ELSE 0 END) AS Valor" + Environment.NewLine;
             Strsql += "FROM TblDocumentosPago INNER JOIN TblDocumentos ON TblDocumentosPago.IntDocumento = TblDocumentos.IntDocumento AND TblDocumentosPago.IntTransaccion = TblDocumentos.IntTransaccion AND TblDocumentosPago.IntEmpresa = TblDocumentos.IntEmpresa " + Environment.NewLine;
-           // Strsql += "INNER JOIN SumasPago ON SumasPago.IntDocumento = TblDocumentosPago.IntDocumento AND SumasPago.TotalPagos = (TblDocumentos.IntTotal + TblDocumentos.IntCambio)" + Environment.NewLine;
+            // Strsql += "INNER JOIN SumasPago ON SumasPago.IntDocumento = TblDocumentosPago.IntDocumento AND SumasPago.TotalPagos = (TblDocumentos.IntTotal + TblDocumentos.IntCambio)" + Environment.NewLine;
             Strsql += "INNER JOIN TblFormasdePago ON TblDocumentosPago.IntForPago = TblFormasdePago.IntidFormaPago" + Environment.NewLine;
             Strsql += "INNER JOIN TblCajas ON TblDocumentos.IntCaja = TblCajas.StrIdCaja AND TblDocumentos.IntTurno = TblCajas.Intturno" + Environment.NewLine;
             Strsql += "INNER JOIN TblTransacciones ON TblDocumentosPago.IntTransaccion = TblTransacciones.IntIdTransaccion AND TblDocumentosPago.IntEmpresa = TblTransacciones.IntEmpresa" + Environment.NewLine;
