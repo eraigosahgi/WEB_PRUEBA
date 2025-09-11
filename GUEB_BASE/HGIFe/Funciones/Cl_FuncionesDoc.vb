@@ -2938,76 +2938,76 @@ Public Class Cl_FuncionesDoc
 
             End If
 
-            If ControlExistencias = 2 And ConvierteFE = False Then
+			If (ControlExistencias = 2 Or ControlExistencias = 3) And ConvierteFE = False Then
 
-                'Se agrega validacion si la empresa maneja el inventario por lote
-                'Si estan enviando lote es por que lo asignan al momento de descargar el pedido
-                If SaldoXLote = True And PLote = "0" And PPedido = True And SaldoXTalla = False And SaldoXColor = False Then
+				'Se agrega validacion si la empresa maneja el inventario por lote
+				'Si estan enviando lote es por que lo asignan al momento de descargar el pedido
+				If SaldoXLote = True And PLote = "0" And PPedido = True And SaldoXTalla = False And SaldoXColor = False Then
 
-                    Strsql = "SELECT QrySaldosInvCant.StrProducto as Producto" & vbCrLf
-                    Strsql += ",QrySaldosInvCant.StrLote as Lote" & vbCrLf
-                    Strsql += ",QrySaldosInvCant.StrUbicacion as Ubicacion" & vbCrLf
-                    Strsql += ",QrySaldosInvCant.IntCantidadFinal as Cantidad" & vbCrLf
-                    Strsql += ",TblLotes.DatProduccion as Fecha_Produccion" & vbCrLf
-                    Strsql += ",TblLotes.DatVencimiento as Fecha_Vencimiento" & vbCrLf
-                    Strsql += "From QrySaldosInvCant" & vbCrLf
-                    Strsql += "inner join TblLotes on QrySaldosInvCant.StrProducto = TblLotes.StrProducto and QrySaldosInvCant.StrLote = TblLotes.StrLote" & vbCrLf
-                    Strsql += "Where QrySaldosInvCant.intempresa = " & EmpresaActual & vbCrLf
-                    Strsql += "And QrySaldosInvCant.IntAno = " & AgnoActual & vbCrLf
-                    Strsql += "And QrySaldosInvCant.Intperiodo = " & PeriodoActual & vbCrLf
-                    Strsql += "And QrySaldosInvCant.StrProducto = '" & PProducto & "'" & vbCrLf
-                    Strsql += "And QrySaldosInvCant.intbodega = '" & PstrBodega & "'" & vbCrLf
-                    Strsql += "And QrySaldosInvCant.IntCantidadFinal > 0" & vbCrLf
-                    'Segun opcion ordena los lotes para descargar el proximo a vencer o el primero que se hizo
-                    If Cl_FuncionesBD.GetEmpresaCampoInteger("IntFechaLote", obj_variables_globales) = 1 Then
-                        Strsql += "order by TblLotes.DatVencimiento" & vbCrLf
-                    Else
-                        Strsql += "order by TblLotes.DatProduccion" & vbCrLf
-                    End If
+					Strsql = "SELECT QrySaldosInvCant.StrProducto as Producto" & vbCrLf
+					Strsql += ",QrySaldosInvCant.StrLote as Lote" & vbCrLf
+					Strsql += ",QrySaldosInvCant.StrUbicacion as Ubicacion" & vbCrLf
+					Strsql += ",QrySaldosInvCant.IntCantidadFinal as Cantidad" & vbCrLf
+					Strsql += ",TblLotes.DatProduccion as Fecha_Produccion" & vbCrLf
+					Strsql += ",TblLotes.DatVencimiento as Fecha_Vencimiento" & vbCrLf
+					Strsql += "From QrySaldosInvCant" & vbCrLf
+					Strsql += "inner join TblLotes on QrySaldosInvCant.StrProducto = TblLotes.StrProducto and QrySaldosInvCant.StrLote = TblLotes.StrLote" & vbCrLf
+					Strsql += "Where QrySaldosInvCant.intempresa = " & EmpresaActual & vbCrLf
+					Strsql += "And QrySaldosInvCant.IntAno = " & AgnoActual & vbCrLf
+					Strsql += "And QrySaldosInvCant.Intperiodo = " & PeriodoActual & vbCrLf
+					Strsql += "And QrySaldosInvCant.StrProducto = '" & PProducto & "'" & vbCrLf
+					Strsql += "And QrySaldosInvCant.intbodega = '" & PstrBodega & "'" & vbCrLf
+					Strsql += "And QrySaldosInvCant.IntCantidadFinal > 0" & vbCrLf
+					'Segun opcion ordena los lotes para descargar el proximo a vencer o el primero que se hizo
+					If Cl_FuncionesBD.GetEmpresaCampoInteger("IntFechaLote", obj_variables_globales) = 1 Then
+						Strsql += "order by TblLotes.DatVencimiento" & vbCrLf
+					Else
+						Strsql += "order by TblLotes.DatProduccion" & vbCrLf
+					End If
 
-                    Cmd = New Cl_EjecutarSQL(1)
-                    If Not IsNothing(obj_variables_globales) Then
-                        Cmd.CerrarConexionSQL(obj_variables_globales)
-                        Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-                    End If
+					Cmd = New Cl_EjecutarSQL(1)
+					If Not IsNothing(obj_variables_globales) Then
+						Cmd.CerrarConexionSQL(obj_variables_globales)
+						Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+					End If
 
-                    Lector = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
-                    Try
-                        PintSaldo = Lector.Compute("Sum(Cantidad)", "Producto = Producto")
-                    Catch ex As Exception
-                        PintSaldo = 0
-                    End Try
+					Lector = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
+					Try
+						PintSaldo = Lector.Compute("Sum(Cantidad)", "Producto = Producto")
+					Catch ex As Exception
+						PintSaldo = 0
+					End Try
 
-                Else
-                    'PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, true)
-                    PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, StrUbicacion, True, True, True, True, obj_variables_globales)
-                End If
+				Else
+					'PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, true)
+					PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, StrUbicacion, True, True, True, True, obj_variables_globales)
+				End If
 
-                'No cambia la cantidad cuando se esta recalculando el detalle
-                If SoloRecalcula = False Then
-                    If PintSaldo >= 0 Then
-                        If PintCantidad > PintSaldo Then
-                            PintCantidad = PintSaldo
-                        End If
-                    Else
-                        PintCantidad = 0
-                        PmensajeRet = "Saldo Insuficiente"
-                        Return False
-                        Exit Function
-                    End If
-                End If
-            End If
-            'SE QUITA SEGUN CASO 430736
-            'If PintPrecio1 = 0 Then
-            '    If PActualizaPrecio0 Then
+				'No cambia la cantidad cuando se esta recalculando el detalle
+				If SoloRecalcula = False Then
+					If PintSaldo >= 0 Then
+						If PintCantidad > PintSaldo Then
+							PintCantidad = PintSaldo
+						End If
+					Else
+						PintCantidad = 0
+						PmensajeRet = "Saldo Insuficiente"
+						Return False
+						Exit Function
+					End If
+				End If
+			End If
+			'SE QUITA SEGUN CASO 430736
+			'If PintPrecio1 = 0 Then
+			'    If PActualizaPrecio0 Then
 
-            '        PintPrecio1 = Cl_FuncionesBD.GetProductoPrecio(PstrBodega, PstrTercero1, PProducto, 0, Date.Now)
-            '    End If
+			'        PintPrecio1 = Cl_FuncionesBD.GetProductoPrecio(PstrBodega, PstrTercero1, PProducto, 0, Date.Now)
+			'    End If
 
-            'End If
+			'End If
 
-            'Si se lleno el datatable es por que maneja lotes y se va empezar a descontar
-            If Lector IsNot Nothing And Lector.Rows.Count > 0 And PPedido = True Then
+			'Si se lleno el datatable es por que maneja lotes y se va empezar a descontar
+			If Lector IsNot Nothing And Lector.Rows.Count > 0 And PPedido = True Then
 
                 Dim cantidad_lote As Double
 
