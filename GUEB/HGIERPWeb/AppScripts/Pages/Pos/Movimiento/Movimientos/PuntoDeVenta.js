@@ -1775,7 +1775,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                         try {
                             //LlenarEncabezado_Documento_PuntoVenta(resp)
-                            ConsultarDetalleProductos_PuntoVenta(resp)                           
+                            ConsultarDetalleProductos_PuntoVenta(resp)
                         } catch (e) { }
                     })
                 }).catch(function (data) {
@@ -11191,6 +11191,27 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 },
             });
 
+        function PagoIncompleto(aceptar) {
+            if (aceptar) {
+                const grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
+                const rows = grid.getVisibleRows();
+
+                // Si no hay registros visibles en la grid
+                if (rows.length === 0) {
+                    setTimeout(() => {
+                        $("#txtPuntoDeVentaPagoPos_Detalle_Valor_cursor_1").focus();
+                    }, 500);
+
+                } else {
+                    setTimeout(() => {
+                        $("#txtPuntoDeVentaPagoPos_Detalle_FPago_cursor_1").focus();
+                    }, 500);
+                }
+            } else {
+                setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus(); }, 100);
+            }
+        }
+
 
         function AceptarPago(impresiones) {
             valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
@@ -11199,7 +11220,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 if (configuracion_transaccion_puntoventa.transaccion_maneja_puntos != 0) {
                     ConsultarPuntosPuntoVenta()
                 }
-                ErrorGeneral('El documento no ha sido cancelado en su totalidad');
+                LoadSwalConfirm3('warning', 'Notificación', 'El documento no ha sido cancelado en su totalidad', 'btn btn-warning', 'Aceptar', PagoIncompleto, true);
             } else {
                 var ObjActualizarCaja = ({
                     StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
@@ -11372,6 +11393,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         //Botón Aceptar
         $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({
+            tabIndex: 26070701,
             icon: "check",
             text: "Finalizar",
             type: "success",
@@ -11382,6 +11404,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         //Botón Cancelar
         $("#PuntoDeVenta_ModalPagoDocumento_BtnCancelar").dxButton({
+            tabIndex: 26070702,
             icon: "close",
             text: "Cancelar",
             type: "danger",
@@ -11394,8 +11417,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
-                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
+                    LoadSwalConfirm3('warning', 'Notificación', 'El documento no ha sido cancelado en su totalidad', 'btn btn-warning', 'Aceptar', PagoIncompleto, false);
                     $("#PuntoDeVenta_BtnDian").dxDropDownButton({ disabled: true });
+                    // Cerrar ventana de Pagos
+                    cerrarModalPagos();
+                    return;
                 }
 
                 $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
@@ -11415,7 +11441,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox({ value: 0 });
             $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({ value: 0 });
             $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox({ value: 0 });
-            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid({ dataSource: [] })
+            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid({ dataSource: [] })          
         } catch (e) {
 
         }
@@ -13339,17 +13365,21 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 return;
             }
 
-            if ($("#PuntoDeVenta_BtnPago").is(":visible")) {
+            if ($("#PuntoDeVenta_ModalPagoDocumento").is(":visible")) {
+                $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").focus()
+            } else {
+                if ($("#PuntoDeVenta_BtnPago").is(":visible")) {
 
-                abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
-                ConsultarGridCapturaPagosPOS();
-                ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
+                    abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
+                    ConsultarGridCapturaPagosPOS();
+                    ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
 
-                imagen_de_carga = false;
-                SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
-                    ConsultarDocumentosPagoPos(data);
-                    imagen_de_carga = true;
-                });
+                    imagen_de_carga = false;
+                    SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
+                        ConsultarDocumentosPagoPos(data);
+                        imagen_de_carga = true;
+                    });
+                }
             }
         } else {
             //Si el proceso aun no ha terminado, entonces espera medio segundo e intenta nuevamente
