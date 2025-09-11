@@ -1092,4 +1092,7 @@
   <data name="PosPromocion" xml:space="preserve">
     <value>2640617</value>
   </data>
+  <data name="PosRecaudos" xml:space="preserve">
+    <value>26402134</value>
+  </data>
 </root>

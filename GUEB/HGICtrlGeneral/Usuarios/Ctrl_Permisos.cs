@@ -2,6 +2,7 @@
 using HGICtrlUtilidades.Objetos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using HGIData.Objetos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,7 +32,7 @@ namespace HGICtrlGeneral.Usuarios
                                                        && Opcion.Aplicacion == this.autenticacion.App_Codigo //código de la aplicación en ejecución
                                                        && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
                                                                                                                   //&& !string.IsNullOrEmpty(Opcion.StrClaseCss)
-                                                       && (codigos.Contains(opcion_usuario) || !string.IsNullOrEmpty(Opcion.StrClaseCss))
+                                                       && (codigos_excluidos.Contains(opcion_usuario) || !string.IsNullOrEmpty(Opcion.StrClaseCss))
 
                                                        select new PermisoUsuario
                                                        {
@@ -812,12 +813,18 @@ namespace HGICtrlGeneral.Usuarios
             }
         }
 
-        public List<string> codigos = new List<string>
+        public List<string> codigos_excluidos = new List<string>
         {
             "2310531",
             "2420531",
             "2530531",
             "2640531",
+            "26402131",
+            "26402132",
+            "26402133",
+            "26402134",
+            "26402135",
+            "26402136",
             "2810531"
         };
 
@@ -839,7 +846,7 @@ namespace HGICtrlGeneral.Usuarios
                          && Opcion.Menu.Equals("Ppal")
                          && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
                                                                                     //&& !string.IsNullOrEmpty(Opcion.StrClaseCss)
-                         && (codigos.Contains(opcion_usuario) || !string.IsNullOrEmpty(Opcion.StrClaseCss))
+                         && (codigos_excluidos.Contains(opcion_usuario) || !string.IsNullOrEmpty(Opcion.StrClaseCss))
                          select new PermisoPerfil
                          {
                              Aplicacion = Opcion.Aplicacion.ToString(),
@@ -1354,7 +1361,7 @@ namespace HGICtrlGeneral.Usuarios
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
         /// <summary>
         /// Agrega las opciones de permiso del usuario.
         /// </summary>
@@ -1396,7 +1403,7 @@ namespace HGICtrlGeneral.Usuarios
             }
 
         }
-        
+
         /// <summary>
         /// Inserta un nuevo registro en TblOpcXUsuario
         /// </summary>
@@ -1665,7 +1672,7 @@ namespace HGICtrlGeneral.Usuarios
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
-        
+
         #endregion
 
     }
