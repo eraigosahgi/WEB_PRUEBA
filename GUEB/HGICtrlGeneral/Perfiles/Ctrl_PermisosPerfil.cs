@@ -55,12 +55,6 @@ namespace HGICtrlGeneral.Perfiles
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
-
-
-
-
-
-
         #endregion
 
         #region ConsultarOpcionesPorDefecto
