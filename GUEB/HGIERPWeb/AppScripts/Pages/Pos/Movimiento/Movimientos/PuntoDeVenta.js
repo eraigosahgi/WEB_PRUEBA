@@ -1674,7 +1674,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             IntCaja: Datos_PuntoDeVenta_StrIdCaja,
         });
 
-        SrvDocumentos.Guardar(ObjDocumento, false).then(function () {
+        SrvDocumentos.GuardarPOS(ObjDocumento, false).then(function () {
             DevExpress.ui.notify("Documento creado con exito", 'success', 3000);
         });
 
@@ -1722,10 +1722,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         if (txt_hgi_PuntodeVenta_idSeguridad == "" || txt_hgi_PuntodeVenta_idSeguridad == undefined) {
             $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
-            SrvDocumentos.Guardar(ObjDocumento, true).then(function (res_g) {
+            SrvDocumentos.GuardarPOS(ObjDocumento, true).then(function (res_g) {
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: res_g.IntDocumento });
                 txt_hgi_PuntoDeVenta_Documento = res_g.IntDocumento;
-                SrvDocumentos.CargarNotaCredito(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_PuntoDeVenta_Tercero, data.transaccion_ref, data.documento_ref, Datos_PuntoDeVenta_StrIdCaja).then(function (resp) {
+                SrvDocumentos.CargarNotaCreditoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_PuntoDeVenta_Tercero, data.transaccion_ref, data.documento_ref, Datos_PuntoDeVenta_StrIdCaja).then(function (resp) {
                     $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: resp.inactivar_btnimprimir });
                     $("#PuntoDeVenta_BtnPago").dxButton({ visible: resp.habilitar_btnpago, disabled: !resp.habilitar_btnpago });
 
@@ -1755,8 +1755,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 DevExpress.ui.notify("Documento invalido", 'error', 6000);
             } else {
                 $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
-                SrvDocumentos.Editar(ObjDocumento).then(function () {
-                    SrvDocumentos.CargarNotaCredito(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_PuntoDeVenta_Tercero, data.transaccion_ref, data.documento_ref, Datos_PuntoDeVenta_StrIdCaja).then(function (resp) {
+                SrvDocumentos.EditarPOS(ObjDocumento).then(function () {
+                    SrvDocumentos.CargarNotaCreditoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_PuntoDeVenta_Tercero, data.transaccion_ref, data.documento_ref, Datos_PuntoDeVenta_StrIdCaja).then(function (resp) {
                         $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: resp.inactivar_btnimprimir });
                         $("#PuntoDeVenta_BtnPago").dxButton({ visible: resp.habilitar_btnpago, disabled: !resp.habilitar_btnpago });
 
@@ -5190,7 +5190,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //Eliminar Detalle
     function EliminarDetalle(IdSeguridad) {
 
-        SrvDocumentos.EliminarDetalle(IdSeguridad).then(function (data) {
+        SrvDocumentos.EliminarDetallePOS(IdSeguridad).then(function (data) {
             AlmacenDocumentos.push([{
                 type: "remove",
                 key: IdSeguridad
@@ -5515,7 +5515,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Eliminar Documento
     function EliminarDocumento(IdSeguridad) {
-        SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
+        SrvDocumentos.EliminarPOS(IdSeguridad).then(function (data) {
             try {
                 if (data != "" && data != undefined) {
                     LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
@@ -8022,7 +8022,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (txt_hgi_PuntodeVenta_idSeguridad == "" || txt_hgi_PuntodeVenta_idSeguridad == undefined) {
             $("#wait2").show();
             $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
-            SrvDocumentos.Guardar(ObjDocumento, true).then(function (data) {
+            SrvDocumentos.GuardarPOS(ObjDocumento, true).then(function (data) {
                 DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
                 //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
@@ -8050,7 +8050,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             } else {
                 $("#wait2").show();
                 $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
-                SrvDocumentos.Editar(ObjDocumento).then(function (data) {
+                SrvDocumentos.EditarPOS(ObjDocumento).then(function (data) {
                     DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
                     //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
@@ -8124,7 +8124,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                     //Muestra el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
                     MuestraIndicadorEnTotal();
-                    SrvDocumentos.GuardarDetalle(detalle_enviar, bandera_obtiene_detalle, false).then(function (data) {
+                    SrvDocumentos.GuardarDetallePOS(detalle_enviar, bandera_obtiene_detalle, false).then(function (data) {
                         guardando_detalle_en_proceso_PuntoVenta = false;
                         bandera_vr_unitario_pv = false;
 
@@ -8162,7 +8162,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 limpiarFila_PuntoDeVentaCaptura();
                 //Muestra el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
                 MuestraIndicadorEnTotal();
-                SrvDocumentos.GuardarDetalle(detalle_enviar, bandera_obtiene_detalle, false).then(function (data) {
+                SrvDocumentos.GuardarDetallePOS(detalle_enviar, bandera_obtiene_detalle, false).then(function (data) {
                     guardando_detalle_en_proceso_PuntoVenta = false;
                     bandera_vr_unitario_pv = false;
 
@@ -8207,7 +8207,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     const detalle_editar = { ...detalle };
                     limpiarFila_PuntoDeVentaCaptura();
                     MuestraIndicadorEnTotal
-                    SrvDocumentos.EditarDetalle(detalle_editar).then(function (data) {
+                    SrvDocumentos.EditarDetallePOS(detalle_editar).then(function (data) {
                         guardando_detalle_en_proceso_PuntoVenta = false;
 
                         if (puntoDeVenta_valorTope != 0) {
@@ -8240,7 +8240,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 const detalle_editar = { ...detalle };
                 limpiarFila_PuntoDeVentaCaptura();
                 MuestraIndicadorEnTotal
-                SrvDocumentos.EditarDetalle(detalle_editar).then(function (data) {
+                SrvDocumentos.EditarDetallePOS(detalle_editar).then(function (data) {
                     guardando_detalle_en_proceso_PuntoVenta = false;
 
                     if (puntoDeVenta_valorTope != 0) {

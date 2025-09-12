@@ -26,17 +26,23 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
     {
         // Obtener código permiso
         private string CodigoOpcion = CodigosPermisos.Documentos;
-
+        IEnumerable<string> vals;
+        private string contexto = "admin"; // valor por defecto admin
         /// <summary>
         /// Método para actualizr el permiso según aplicativo
         /// </summary>
-        private void ActualizarPermisoAplicacion()
+        private void ActualizarPermisoAplicacion(bool PV = false)
         {
             int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
             switch (aplicacion)
             {
                 case 26:
+                    if (PV)
+                    {
+                        CodigoOpcion = CodigosPermisos.PosDocumentoPVDetalle; // POS
+                        break;
+                    }
                     CodigoOpcion = CodigosPermisos.PosDocumentos; // POS
                     break;
                 default:
@@ -101,19 +107,30 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
-                // Actualizar permiso
-                ActualizarPermisoAplicacion();
+
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = null;
                 string mensaje = "";
-                try
-                {
-                    auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-                }
-                catch (Exception)
-                {
-                    auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-                }
+                //try
+                //{
+                auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                //}
+                //catch (Exception)
+                //{
+                //    auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                //}
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
 
@@ -177,18 +194,28 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                // Actualizar permiso
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = null;
-                try
-                {
-                    auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-                }
-                catch (Exception)
-                {
-                    auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-                }
+                //try
+                //{
+                auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                //}
+                //catch (Exception)
+                //{
+                //    auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                //}
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
 
@@ -295,18 +322,28 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                // Actualizar permiso
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = null;
-                try
-                {
-                    auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-                }
-                catch (Exception)
-                {
-                    auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-                }
+                //try
+                //{
+                auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                //}
+                //catch (Exception)
+                //{
+                //    auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                //}
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -502,7 +539,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             {
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_Transacciones _trans = new Ctrl_Transacciones(auth);
                 Ctrl_Productos _prod = new Ctrl_Productos(auth);
@@ -578,10 +615,20 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                // Actualizar permiso
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 string StrSql = string.Empty;
 
@@ -764,7 +811,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
 
 
-                StrSql =string.Format(@"
+                StrSql = string.Format(@"
                             DECLARE @Emp  int        = {0};
                             DECLARE @Tran varchar(50) = '{1}';
                             DECLARE @Doc  int        = {2};
@@ -806,7 +853,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                               AND NOT (d.IdProductoPpal IS NULL OR d.IdProductoPpal='00000000-0000-0000-0000-000000000000');
 
                             COMMIT TRAN;
-                            ", auth.App_Parametros.UsuarioCodigoEmpresa, transaccion,documento);
+                            ", auth.App_Parametros.UsuarioCodigoEmpresa, transaccion, documento);
                 //Se actualizan los ids de seguridad cuando se maneja ensamble
                 HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
 
@@ -952,7 +999,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.DatFecha1,
                     det.DatFecha2,
                     det.IntDocRefD,
-                    det.IdProductoPpal,                    
+                    det.IdProductoPpal,
                     IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
                 }).OrderBy(d => d.IntId);
 
@@ -965,9 +1012,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
-
-
-
 
         [JwtAuthentication]
         [HttpPut]
