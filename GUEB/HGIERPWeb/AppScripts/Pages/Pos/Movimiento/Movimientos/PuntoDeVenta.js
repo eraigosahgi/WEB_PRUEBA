@@ -287,6 +287,7 @@ var GrupoValidarTerceroPV = "GrupoValidarTerceroPV";
 var bandera_obtiene_detalle = true;
 
 var ValidarMovimientosPV = "ValidarMovimientosPV";
+var GrupoValidarLoginSupervisor = "GrupoValidarLoginSupervisor";
 
 var valor_descuento_max = 0;
 
@@ -295,6 +296,9 @@ var Movimientos_Transaccion,
     Movimientos_FormaPago,
     Movimientos_Banco,
     Movimientos_Concepto;
+
+var Datos_Supervisor_Pass,
+    Datos_Supervisor_User;
 
 // Controlador de gestión de Punto de venta
 app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $compile, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales, SrvFormasPago, SrvMovimientosCaja, SrvOpcionesPorUsuario, SrvDenominaciones, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvListaGenerica, SrvDocPagos) {
@@ -408,6 +412,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     $("#summary_Movimientos_PV").dxValidationSummary({
         validationGroup: ValidarMovimientosPV
+    });
+
+    $("#GrupoValidarLoginSupervisor").dxValidationSummary({
+        validationGroup: GrupoValidarLoginSupervisor
     });
 
     var Lista_FormasPago = [];
@@ -4325,7 +4333,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             $("<div style='scale: 1.2;'>")
                                 .append($('<a style="visibility:' + Editar + '; text-decoration: none;" title="Editar Producto" class="dx-link dx-link-edit dx-icon-edit"></a>;').dxButton({
                                     onClick: function () {
-                                        EditarDetalle(options.data);
+                                        imagen_de_carga = false;
+                                        SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
+                                            imagen_de_carga = true;
+                                            var modal_permisosUsuario = resp;
+                                            // Validar si se obtuvieron permisos del usuario
+                                            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                                                // Validar si el usuario tiene permisos de consulta Estado Caja
+                                                if (modal_permisosUsuario[0].Editar == true) {
+                                                    EditarDetalle(options.data);
+                                                } else {
+                                                    AbrirModalSupervisor(options.data, true)
+                                                }
+                                            }
+                                        });
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                                 ).appendTo(container);
@@ -4343,7 +4364,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             $("<div style='scale: 1.2;'>")
                                 .append($('<a  style="visibility:' + Eliminar + '; text-decoration: none;" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
                                     onClick: function () {
-                                        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, options.data.IdSeguridad);
+                                        imagen_de_carga = false;
+                                        SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
+                                            imagen_de_carga = true;
+                                            var modal_permisosUsuario = resp;
+                                            // Validar si se obtuvieron permisos del usuario
+                                            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                                                // Validar si el usuario tiene permisos de consulta Estado Caja
+                                                if (modal_permisosUsuario[0].Eliminar == true) {
+                                                    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, options.data.IdSeguridad);
+                                                } else {
+                                                    AbrirModalSupervisor(options.data, false)
+                                                }
+                                            }
+                                        });
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                                 ).appendTo(container);
@@ -4840,6 +4874,58 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }, 100);
     }
 
+    //Accion true - Editar, false - Elminar
+    function AbrirModalSupervisor(data, accion) {
+        abrirModal('modal_supervisor')
+
+        LimpiarCamposSupervisor();
+
+        $("#Btn_Supervisor_Aceptar").dxButton({
+            icon: "check",
+            text: "Ingresar",
+            type: "success",
+            tabIndex: 26885503,
+            validationGroup: GrupoValidarLoginSupervisor,
+            onClick: function (e) {
+                // Usuario supervisor
+                $("#PuntoDeventa_Supervisor_User").dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarLoginSupervisor,
+                    validationRules: [{
+                        type: "required",
+                        message: "Usuario supervisor requerido."
+                    }]
+                });
+                // Pass supervisor
+                $('#PuntoDeventa_Supervisor_Pass').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarLoginSupervisor,
+                    validationRules: [{
+                        type: "required",
+                        message: "Contraseña requerida."
+                    }]
+                });
+
+                var result = e.validationGroup.validate();
+                if (result.isValid) {
+                    imagen_de_carga = false;
+                    SrvUsuarios.CambioSupervisor(Datos_Supervisor_User, Datos_Supervisor_Pass).then(function (res) {
+                        imagen_de_carga = true;
+                        sessionStorage.setItem("Token_add", res.JwtToken);
+                        cerrarModal("modal_supervisor")
+                        if (accion) {
+                            EditarDetalle(data);
+                        } else {
+                            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, data.IdSeguridad, CancelarEliminar);
+                        }
+                    })
+                }
+            }
+        })
+    }
+
+    function CancelarEliminar() {
+        sessionStorage.removeItem("Token_add");
+    }
+
     function limpiarFila_PuntoDeVenta(rowIndex) {
         var gridDetalle = $("#PuntoDeVenta_GridProductos").dxDataGrid("instance");
         var fila = gridDetalle.getVisibleRows()[rowIndex].data;
@@ -5189,8 +5275,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Eliminar Detalle
     function EliminarDetalle(IdSeguridad) {
-
+        MuestraIndicadorEnTotal();
+        imagen_de_carga = false;
         SrvDocumentos.EliminarDetallePOS(IdSeguridad).then(function (data) {
+            imagen_de_carga = true;
             AlmacenDocumentos.push([{
                 type: "remove",
                 key: IdSeguridad
@@ -5206,6 +5294,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             }
 
+            sessionStorage.removeItem("Token_add");
+            OcultaIndicadorEnTotal();
+        }).catch(function (data) {
+            OcultaIndicadorEnTotal();
         });
     }
 
@@ -8206,7 +8298,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     imagen_de_carga = false;
                     const detalle_editar = { ...detalle };
                     limpiarFila_PuntoDeVentaCaptura();
-                    MuestraIndicadorEnTotal
+                    MuestraIndicadorEnTotal();
+
+
                     SrvDocumentos.EditarDetallePOS(detalle_editar).then(function (data) {
                         guardando_detalle_en_proceso_PuntoVenta = false;
 
@@ -8239,7 +8333,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 imagen_de_carga = false;
                 const detalle_editar = { ...detalle };
                 limpiarFila_PuntoDeVentaCaptura();
-                MuestraIndicadorEnTotal
+                MuestraIndicadorEnTotal();
                 SrvDocumentos.EditarDetallePOS(detalle_editar).then(function (data) {
                     guardando_detalle_en_proceso_PuntoVenta = false;
 
@@ -8286,6 +8380,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Oculta el indicador de carga para que se pueda mirar que aun esta procesando algun detalle
         $("#PuntoDeVenta_Total").dxNumberBox('instance').option('buttons')[0].options.visible = false;
         $("#PuntoDeVenta_Total").dxNumberBox('instance').repaint();
+        sessionStorage.removeItem("Token_add");
     }
 
     function MuestraIndicadorEnRecibido() {
@@ -10326,7 +10421,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
     }
 
-
     var LimpiarCamposTercero = function () {
         $("#PuntoDeVenta_CrearTercero_Identificacion").dxTextBox({ value: '' }).dxValidator({ validationRules: [] });
         $("#PuntoDeVenta_CrearTercero_DV").dxTextBox({ value: '' });
@@ -10349,6 +10443,80 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#BtnTercero_ConsultaDatosDian_PuntoDeVenta").dxButton({ visible: true, disabled: true })
 
         $("#PuntoDeVenta_CrearTercero_DatosExtras").dxAccordion("instance").collapseItem(0);
+    }
+
+    //** Campo modal supervisor **/
+    $("#PuntoDeventa_Supervisor_User").dxTextBox({
+        label: "Supervisor",
+        tabIndex: 26885501,
+        onValueChanged: function (data) {
+            Datos_Supervisor_User = data.value;
+            // Validar campo
+            $("#PuntoDeventa_Supervisor_User").dxValidator({
+                validationGroup: GrupoValidarLoginSupervisor,
+                validationRules: [{
+                    type: "required",
+                    message: "Usuario supervisor requerido."
+                }]
+            });
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarLoginSupervisor,
+        validationRules: [{
+            type: "required",
+            message: "Usuario supervisor requerido."
+        }]
+    });
+
+    $("#PuntoDeventa_Supervisor_Pass").dxTextBox({
+        label: "Contraseña",
+        tabIndex: 26885502,
+        mode: 'password',
+        onValueChanged: function (data) {
+            Datos_Supervisor_Pass = data.value;
+            // Validar campo
+            $("#PuntoDeventa_Supervisor_Pass").dxValidator({
+                validationGroup: GrupoValidarLoginSupervisor,
+                validationRules: [{
+                    type: "required",
+                    message: "Contraseña requerida."
+                }]
+            });
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarLoginSupervisor,
+        validationRules: [{
+            type: "required",
+            message: "Contraseña requerida."
+        }]
+    });
+
+    $("#Btn_Supervisor_Cancelar").dxButton({
+        icon: "close",
+        text: "Cancelar",
+        type: "normal",
+        tabIndex: 26885504,
+        onClick: function (e) {
+            LimpiarCamposSupervisor();
+            cerrarModal("modal_supervisor")
+        }
+    })
+
+    $("#Btn_Supervisor_Aceptar").dxButton({
+        icon: "check",
+        text: "Ingresar",
+        type: "success",
+        tabIndex: 26885503,
+        validationGroup: GrupoValidarLoginSupervisor,
+    })
+
+    var LimpiarCamposSupervisor = function () {
+        $("#PuntoDeventa_Supervisor_User").dxTextBox({ value: '' }).dxValidator({ validationRules: [] });
+        $("#PuntoDeventa_Supervisor_Pass").dxTextBox({ value: '' }).dxValidator({ validationRules: [] });
+        $("#PuntoDeventa_Supervisor_User").dxTextBox("instance").focus();
+
+        Datos_Supervisor_Pass = '';
+        Datos_Supervisor_Pass = '';
     }
 
     function Concatenar() {
@@ -10890,7 +11058,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     function ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, tecla) {
         if (tecla == undefined || tecla == null) {
             tecla = false;
-        }    
+        }
 
         $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid({
             dataSource: DevExpress.data.AspNet.createStore({
@@ -11460,7 +11628,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox({ value: 0 });
             $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({ value: 0 });
             $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox({ value: 0 });
-            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid({ dataSource: [] })          
+            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid({ dataSource: [] })
         } catch (e) {
 
         }

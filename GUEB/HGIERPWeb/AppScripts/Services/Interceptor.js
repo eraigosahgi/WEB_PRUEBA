@@ -40,10 +40,19 @@ var myInterceptorToken = function ($q) {
 				$('#wait').show();
 			}
 
+			//selecciona token
+			var token = "";
+
+			if (sessionStorage.getItem("Token_add")) {
+				token = sessionStorage.getItem("Token_add")
+			} else {
+				token = sessionStorage.getItem("Token")
+			}
+
 			//Se anexa codigo para la administracion del token.
 			config.headers = config.headers || {};
 			//if ($localStorage.token) {
-			config.headers.Authorization = 'Bearer ' + sessionStorage.getItem("Token");
+			config.headers.Authorization = 'Bearer ' + token;
 			//}
 
 			return config;

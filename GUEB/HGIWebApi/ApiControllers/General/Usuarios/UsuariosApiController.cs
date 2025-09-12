@@ -234,6 +234,23 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpPut]
+        [Route("api/Usuarios/CambioSupervisor")]
+        public HttpResponseMessage CambioSupervisor(string usuario, string pass)
+        {
+            try
+            {
+                AutenticacionRespuesta respuesta_token = JwtManager.CambiarSupervisor(usuario, pass, User);
+
+                return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+            }
+            catch (Exception excepcion)
+            {
+                return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
         [Route("api/Usuarios/CambioModulo")]
         public HttpResponseMessage CambioModulo(string codigo_app)
         {

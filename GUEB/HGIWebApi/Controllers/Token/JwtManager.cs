@@ -31,15 +31,20 @@ namespace WebApi.Jwt
         /// </summary>
         private const string Secret = "db3OIsj+BXE9NZDy0t8W3TcNekrF+2d/1sFnWG4HnV8TZY30iTOdtVWJG8abWvB1GlOgJuQZdcF2Luqm/hccMw==";
 
+
         /// <summary>
-        /// Genera el token de autenticación del usuario.
+        /// Genera el token de autenticación del usuario
         /// </summary>
         /// <param name="respuesta_licenciamiento"></param>
         /// <param name="empresa_identificacion"></param>
         /// <param name="usuario_codigo"></param>
         /// <param name="usuario_clave"></param>
+        /// <param name="codigo_app"></param>
+        /// <param name="almacenar_licencia"></param>
+        /// <param name="cambio_modulo"></param>
+        /// <param name="usuario_add">para generar un segundo token con cambio de usuario</param> 
         /// <returns></returns>
-        public static AutenticacionRespuesta GenerateToken(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave, string codigo_app = "", bool almacenar_licencia = false, bool cambio_modulo = false)
+        public static AutenticacionRespuesta GenerateToken(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave, string codigo_app = "", bool almacenar_licencia = false, bool cambio_modulo = false, bool usuario_add = false)
         {
             AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
@@ -122,7 +127,7 @@ namespace WebApi.Jwt
 
                     if (datos_usuarios.IntUltAppAuth != null)
                     {
-                        if (datos_usuarios.IntUltAppAuth != authentication.App_Codigo)
+                        if ((datos_usuarios.IntUltAppAuth != authentication.App_Codigo) && !usuario_add)
                         {
                             licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.AplicacionCodigo.Equals(datos_usuarios.IntUltAppAuth.ToString())).FirstOrDefault();
 
@@ -157,7 +162,7 @@ namespace WebApi.Jwt
                     try
                     {
                         //creamos un nuevo guid en el campo idToken, para validar en los permisos si ingreso el mismo usuario en otra sesión.
-                        if (!cambio_modulo)
+                        if (!cambio_modulo && !usuario_add)
                         {
                             datos_usuarios.IntEstadoAdmWeb = 0;
                             datos_usuarios.IntEstadoCoWeb = 0;
@@ -301,6 +306,7 @@ namespace WebApi.Jwt
 
                         //Actualizamos la información del usaurio
                         ctrl_usuario.Actualizar(datos_usuarios);
+
                         //Proceso para validar la existencia de la empresa asociada al usuario según el modulo.
                         TblEmpresas empresa_usuario = ctrl_empresas.Consultar(empresa_actual_modulo);
 
@@ -469,9 +475,12 @@ namespace WebApi.Jwt
 
                         respuesta_token.JwtToken = token;
 
-                        Ctrl_Menu Menu = new Ctrl_Menu();
+                        if (!usuario_add)
+                        {
+                            Ctrl_Menu Menu = new Ctrl_Menu();
 
-                        respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
+                            respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
+                        }
                         respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(tiempo_token);
 
                     }
@@ -955,6 +964,51 @@ namespace WebApi.Jwt
             public DateTime? fecha { get; set; }
         }
 
+        /// <summary>
+        /// Metodo para logear usuario supervisor
+        /// </summary>
+        /// <param name="anyo"></param>
+        /// <param name="periodo"></param>
+        /// <param name="empresa_codigo"></param>
+        /// <param name="modo"></param>
+        /// <param name="valor_letras"></param>
+        /// <param name="User"></param>
+        /// <param name="codigo_app"></param>
+        /// <returns></returns>
+        public static AutenticacionRespuesta CambiarSupervisor(string usuario, string pass, System.Security.Principal.IPrincipal User = null)
+        {
+            AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
+
+            string mensaje = string.Empty;
+            try
+            {
+                TokenApiController clase = new TokenApiController();
+                var identity = User?.Identity as ClaimsIdentity;
+
+                ObjAuth datos_token = new ObjAuth();
+                datos_token = clase.ObtenerClaims(identity);
+
+                ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+
+                if (!string.IsNullOrEmpty(usuario))
+                {
+                    RespuestaLicenciaHappgi respuesta_licenciamiento = ObtenerLicencia(datos_token.IdentificacionEmpresa);
+                    respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, usuario, pass, modelo_autenticacion.App_Codigo.ToString(), false, false, true);
+
+                    if (String.IsNullOrEmpty(respuesta_token.JwtToken))
+                    {
+                        throw new ApplicationException(respuesta_token.Notificacion.Mensaje);
+                    }
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+
+            }
+
+            return respuesta_token;
+        }
 
         /// <summary>
         /// Realiza la actualización de la empresa en el usuario y refresca el token de usuario.
