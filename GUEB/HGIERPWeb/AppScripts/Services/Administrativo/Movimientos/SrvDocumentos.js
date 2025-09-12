@@ -43,6 +43,23 @@
                 return $q.reject(response.data);
             });
         }
+        this.ObtenerPorDocumentoPOS = function (codigo_transaccion, codigo_documento, codigo_caja = null) {
+            return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarPorDocumento', {
+                params: {
+                    codigo_transaccion: codigo_transaccion,
+                    codigo_documento: codigo_documento,
+                    codigo_caja: codigo_caja
+                },
+                headers: {
+                    'X-HGI-Contexto': 'pos'
+                }
+            }).then(function (response) {
+                return response.data;
+            }, function (response) {
+                ErrorGeneral(response.data);
+                return $q.reject(response.data);
+            });
+        }
 
         this.ObtenerConceptoClase = function (codigo_transaccion, codigo_documento) {
             return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarConceptoClase?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento).then(function (response) {
@@ -81,9 +98,31 @@
                 return $q.reject(response.data);
             });
         }
+        this.RecalcularValoresPOS = function (id_seguridad) {
+            return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/RecalcularValores', {
+                params: {
+                    id_seguridad: id_seguridad
+                },
+                headers: {
+                    'X-HGI-Contexto': 'pos'
+                }
+            }).then(function (response) {
+                return response.data;
+            }, function (response) {
+                ErrorGeneral(response.data);
+                return $q.reject(response.data);
+            });
+        }
 
         this.TotalizarDocumento = function (id_seguridad) {
-            return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/TotalizarDocumento?id_seguridad=' + id_seguridad).then(function (response) {
+            return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/TotalizarDocumento', {
+                params: {
+                    id_seguridad: id_seguridad
+                },
+                headers: {
+                    'X-HGI-Contexto': 'pos'
+                }
+            }).then(function (response) {
                 return response.data;
             }, function (response) {
                 ErrorGeneral(response.data);
@@ -433,7 +472,16 @@
 
         //Obtener Pago POS
         this.ObtenerPorDocumentoPagoPos = function (codigo_transaccion, codigo_documento) {
-            return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarPorDocumentoPagoPos?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento + '&valida_permiso=false').then(function (response) {
+            return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarPorDocumentoPagoPos', {
+                params: {
+                    codigo_transaccion: codigo_transaccion,
+                    codigo_documento: codigo_documento,
+                    valida_permiso: false
+                },
+                headers: {
+                    'X-HGI-Contexto': 'pos'
+                }
+            }).then(function (response) {
                 return response.data;
             }, function (response) {
                 ErrorGeneral(response.data);
@@ -464,6 +512,21 @@
         //Guardar Detalle del Pago del Documento
         this.GuardarPago = function (datos) {
             return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosPago/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+                return response.data;
+            }, function (response) {
+                ErrorGeneral(response.data);
+                return $q.reject(response.data);
+            });
+        }
+        this.GuardarPagoPOS = function (datos) {
+            return $http({
+                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosPago/Insertar/',
+                data: datos,
+                method: 'Post',
+                headers: {
+                    'X-HGI-Contexto': 'pos'
+                }
+            }).then(function (response) {
                 return response.data;
             }, function (response) {
                 ErrorGeneral(response.data);

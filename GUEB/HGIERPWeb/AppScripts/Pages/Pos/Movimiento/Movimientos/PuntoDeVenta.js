@@ -5652,7 +5652,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             Documento_impreso_pv = true;
             //Actualizar Documento antes de enviar a la DIAN
             try {
-                SrvDocumentos.RecalcularValores(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
+                SrvDocumentos.RecalcularValoresPOS(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
                     if (configuracion_transaccion_puntoventa.tipo_documento > 0) {
 
                         if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
@@ -5726,7 +5726,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //        //Documento_impreso_pv = true;
     //        //Actualizar Documento antes de enviar a la DIAN
     //        //try {
-    //        //    SrvDocumentos.RecalcularValores(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
+    //        //    SrvDocumentos.RecalcularValoresPOS(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
     //        //        if (configuracion_transaccion_puntoventa.tipo_documento > 0) {
 
     //        //            if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
@@ -6988,7 +6988,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             return false;
         }
 
-        SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, Datos_PuntoDeVenta_StrIdCaja).then(function (data) {
+        SrvDocumentos.ObtenerPorDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, Datos_PuntoDeVenta_StrIdCaja).then(function (data) {
             $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: data.inactivar_btnimprimir });
             $("#PuntoDeVenta_BtnPago").dxButton({ visible: data.habilitar_btnpago, disabled: !data.habilitar_btnpago });
 
@@ -8323,7 +8323,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             //Actualizar Documento antes de enviar a la DIAN
             try {
-                SrvDocumentos.RecalcularValores(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
+                SrvDocumentos.RecalcularValoresPOS(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
                     SrvDocumentosElectronicos.Enviar_FE(list_doc_idSeguridad, txt_hgi_PuntoDeVenta_Transaccion).then(function (data) {
                         if (data[0].Enviado == true) {
                             // Obtener ruta archivo PDF
@@ -8990,7 +8990,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 function Documento() {
                     if (!txt_hgi_PuntoDeVenta_Documento == "") {
-                        SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, Datos_PuntoDeVenta_StrIdCaja).then(function (datos) {
+                        SrvDocumentos.ObtenerPorDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, Datos_PuntoDeVenta_StrIdCaja).then(function (datos) {
                             txt_hgi_PuntoDeVenta_Vendedor = datos.StrDVendedor;
                             Set_PuntoDeVenta_Vendedor(datos.StrDVendedor);
                         });
@@ -11839,7 +11839,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         MuestraIndicadorEnRecibido();
 
         if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
-            SrvDocumentos.GuardarPago(detalle).then(function (data) {
+            SrvDocumentos.GuardarPagoPOS(detalle).then(function (data) {
                 imagen_de_carga = true;
                 ConsultarDocumentosPagoPos(data);
                 ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, tecla);
