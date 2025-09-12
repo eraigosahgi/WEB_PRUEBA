@@ -875,6 +875,26 @@ namespace HGIDataMigraciones
 
             }
 
+            //Version 2025.3 Rev4 (20253104)
+            if (Version < 20253104)
+            {
+                string sql = Version20253100.GetScript_20253104(auth);
+                EjcutarMigracion(empresa_identificacion, sql, "20253104", conexion_sql, Version, false);
+
+                GestionVistas.QryCarteraWeb(auth);
+                GestionVistas.QrySaldoPedidos(auth);
+                GestionProcedimientosA.Sp_Cartera(auth);
+                GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
+                GestionProcedimientosA.Sp_ObtenerDetalleCertRetencion(auth);
+                GestionProcedimientosA.sp_AgregarSecundariosDeEnsambleADetalle(auth);
+
+                //Insertar todas las opciones por perfil (activa las del perfil administrador)
+                ProcesosGenerales.PermisosXPerfilMasivo(auth);
+
+                //Insertar todas las opciones por usuario
+                ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+            }
+
         }
 
         /// <summary>
@@ -933,7 +953,7 @@ namespace HGIDataMigraciones
                 {
                     string script_usuarios = @"
 					UPDATE TblUsuarios SET IntEstadoAd = 0, IntEstadoAdmWeb = 0, IntEstadoCo = 0, IntEstadoCoWeb = 0, IntEstadoNo = 0, IntEstadoNoWeb = 0, IntEstadoPo = 0, IntEstadoPosWeb = 0, IntEstadoCrm = 0, IntEstadoWms = 0, IntEstadoPh = 0,
-					DatUaAd = GETDATE(), DatUaCo = GETDATE(), DatUaNo = GETDATE(), DatUaPo = GETDATE();";
+					DatUaAd = GETDATE(), DatUaCo = GETDATE(), DatUaNo = GETDATE(), DatUaPo = GETDATE(), StrUsuarioDesconecta = '';";
 
                     Cl_Funciones.EjecutaInstruccion(script_usuarios, 1, conexion_sql);
                 }

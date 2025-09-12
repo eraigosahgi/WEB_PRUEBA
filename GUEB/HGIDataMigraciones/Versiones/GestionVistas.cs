@@ -1731,7 +1731,7 @@ namespace HGIDataMigraciones
         {
             string StrSql;
             string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-            
+
             StrSql = "SELECT TblDocPagos.IntEmpresa" + Environment.NewLine;
             StrSql += ",TblDocPagos.IntAno" + Environment.NewLine;
             StrSql += ",TblDocPagos.IntPeriodo" + Environment.NewLine;
@@ -2161,6 +2161,136 @@ namespace HGIDataMigraciones
 
                 string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
                 Cl_FuncionesBD.ActualizaConsulta("QryAcumulados", Strsql, conexion_sql);
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+
+        public static void QrySaldoPedidos(ObjAutenticacion auth)
+        {
+            string StrSql = string.Empty;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+            bool PedidoXBodega = false, PedidoXLote = false, PedidoXTalla = false, PedidoXColor = false, PedidoXSerie = false, PedidoXDocRef = false,
+                PedidoXVinculado = false;
+
+            try
+            {
+                Cl_Version.EstablecerConfiguracionRegional();
+
+                DataTable dt_empresa = null;
+                try
+                {
+                    dt_empresa = GestionPermisos.ObtenerEmpresaUsuario(auth);
+                    PedidoXBodega = System.Convert.ToBoolean(dt_empresa.Rows[0]["IntPedidosXBodega"]);
+                    PedidoXLote = System.Convert.ToBoolean(dt_empresa.Rows[0]["IntPedidosXLote"]);
+                    PedidoXTalla = System.Convert.ToBoolean(dt_empresa.Rows[0]["IntPedidosXTalla"]);
+                    PedidoXColor = System.Convert.ToBoolean(dt_empresa.Rows[0]["IntPedidosXColor"]);
+                    PedidoXSerie = System.Convert.ToBoolean(dt_empresa.Rows[0]["IntPedidosXserie"]);
+                    PedidoXDocRef = System.Convert.ToBoolean(dt_empresa.Rows[0]["IntPedidosXDctoRef"]);
+                    PedidoXVinculado = System.Convert.ToBoolean(dt_empresa.Rows[0]["IntPedidosXVinculado"]);
+                }
+                catch (Exception) { }
+
+                StrSql = "select QrySaldoPedidosDet.intEmpresa" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.IntAno" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.IntPeriodo" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.IntTransaccion" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.IntDocumento" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.StrProducto" + Environment.NewLine;
+                // 822383 - Debe guardar o tomar siempre el ID del pedido original
+                StrSql += ",Min(QrySaldoPedidosDet.IntId) as IntId" + Environment.NewLine;
+                StrSql += ",TblDocumentos.StrTercero" + Environment.NewLine;
+                StrSql += ",TblDocumentos.StrDVendedor" + Environment.NewLine;
+                StrSql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+                StrSql += ",TblDocumentos.DatVencimiento as DatVence" + Environment.NewLine;
+                StrSql += ",TblDocumentos.IntGestion" + Environment.NewLine;
+
+                if (PedidoXBodega == true)
+                    StrSql += ",QrySaldoPedidosDet.IntBodega" + Environment.NewLine;
+                else
+                    StrSql += ",'0' as IntBodega" + Environment.NewLine;
+
+                if (PedidoXLote == true)
+                    StrSql += ",QrySaldoPedidosDet.StrLote" + Environment.NewLine;
+                else
+                    StrSql += ",0 as StrLote" + Environment.NewLine;
+
+                if (PedidoXTalla == true)
+                    StrSql += ",QrySaldoPedidosDet.StrTalla" + Environment.NewLine;
+                else
+                    StrSql += ",0 as StrTalla" + Environment.NewLine;
+
+                if (PedidoXColor == true)
+                    StrSql += ",QrySaldoPedidosDet.StrColor" + Environment.NewLine;
+                else
+                    StrSql += ",0 as StrColor" + Environment.NewLine;
+
+                if (PedidoXSerie == true)
+                    StrSql += ",QrySaldoPedidosDet.StrSerie" + Environment.NewLine;
+                else
+                    StrSql += ",0 as StrSerie" + Environment.NewLine;
+
+                if (PedidoXDocRef == true)
+                    StrSql += ",IntDocumentoRef" + Environment.NewLine;
+                else
+                    StrSql += ",0 as IntDocumentoRef" + Environment.NewLine;
+
+                if (PedidoXVinculado == true)
+                    StrSql += ",QrySaldoPedidosDet.StrVinculado" + Environment.NewLine;
+                else
+                    StrSql += ",0 as StrVinculado" + Environment.NewLine;
+                // StrSql += ",StrVendedor" & vbCrLf
+                // StrSql += ",TblDetalleDocumentos.StrVendedor as StrVendedor" & vbCrLf
+
+                StrSql += ",Max(QrySaldoPedidosDet.IntValor) as IntValor" + Environment.NewLine;
+                StrSql += ",Max(QrySaldoPedidosDet.IntPorDescuento) as IntPorDescuento" + Environment.NewLine;
+                StrSql += ",0 as IntPedidoInicial" + Environment.NewLine;
+                StrSql += ",Sum(QrySaldoPedidosDet.IntSaldoAnterior) as IntSaldoAnterior" + Environment.NewLine;
+                StrSql += ",Sum(QrySaldoPedidosDet.IntPedido) as IntPedido" + Environment.NewLine;
+                StrSql += ",Sum(QrySaldoPedidosDet.IntDespachado) as IntDespachado" + Environment.NewLine;
+                StrSql += ",Sum(QrySaldoPedidosDet.IntCancelado) as IntCancelado" + Environment.NewLine;
+                StrSql += ",Sum(QrySaldoPedidosDet.IntSaldoAnterior) + Sum(QrySaldoPedidosDet.IntPedido) - Sum(QrySaldoPedidosDet.IntDespachado) - Sum(QrySaldoPedidosDet.IntCancelado) as IntSaldoFinal" + Environment.NewLine;
+                StrSql += "From QrySaldoPedidosDet" + Environment.NewLine;
+                StrSql += "INNER JOIN TblDocumentos on QrySaldoPedidosDet.IntEmpresa = TblDocumentos.IntEmpresa and QrySaldoPedidosDet.IntTransaccion = TblDocumentos.IntTransaccion and QrySaldoPedidosDet.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
+                // StrSql += "INNER JOIN TblDetalleDocumentos on QrySaldoPedidosDet.IntEmpresa = TblDetalleDocumentos.IntEmpresa and QrySaldoPedidosDet.IntTransaccion = TblDetalleDocumentos.IntTransaccion and QrySaldoPedidosDet.IntDocumento = TblDetalleDocumentos.IntDocumento and QrySaldoPedidosDet.StrProducto = TblDetalleDocumentos.StrProducto" & vbCrLf
+                StrSql += "Group By QrySaldoPedidosDet.intEmpresa" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.IntAno" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.IntPeriodo" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.IntTransaccion" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.IntDocumento" + Environment.NewLine;
+                StrSql += ",QrySaldoPedidosDet.StrProducto" + Environment.NewLine;
+
+                if (PedidoXBodega == true)
+                    StrSql += ",QrySaldoPedidosDet.IntBodega" + Environment.NewLine;
+
+                if (PedidoXLote == true)
+                    StrSql += ",QrySaldoPedidosDet.StrLote" + Environment.NewLine;
+
+                if (PedidoXTalla == true)
+                    StrSql += ",QrySaldoPedidosDet.StrTalla" + Environment.NewLine;
+
+                if (PedidoXColor == true)
+                    StrSql += ",QrySaldoPedidosDet.StrColor" + Environment.NewLine;
+
+                if (PedidoXSerie == true)
+                    StrSql += ",QrySaldoPedidosDet.StrSerie" + Environment.NewLine;
+
+                if (PedidoXDocRef == true)
+                    StrSql += ",IntDocumentoRef" + Environment.NewLine;
+
+                if (PedidoXVinculado == true)
+                    StrSql += ",QrySaldoPedidosDet.StrVinculado" + Environment.NewLine;
+
+                StrSql += ",TblDocumentos.StrTercero" + Environment.NewLine;
+                StrSql += ",TblDocumentos.StrDVendedor" + Environment.NewLine;
+                StrSql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+                StrSql += ",TblDocumentos.DatVencimiento" + Environment.NewLine;
+                StrSql += ",TblDocumentos.IntGestion" + Environment.NewLine;
+
+                Cl_FuncionesBD.ActualizaConsulta("QrySaldoPedidos", StrSql, conexion_sql);
             }
             catch (Exception exception)
             {

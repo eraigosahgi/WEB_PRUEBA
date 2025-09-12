@@ -1049,37 +1049,56 @@ namespace HGIDataMigraciones
                         --------------------------------------------------------------------------------
                         -- Validación de existencias: BLOQUEA cuando @ControlExistencias = 2
                         --------------------------------------------------------------------------------
-                        IF @ControlExistencias = 2
-                        BEGIN
-                            IF EXISTS (SELECT 1 FROM #ConSaldo WHERE SaldoDisp < IntCantidadCalc)
-                            BEGIN
-                                DECLARE @MsgError NVARCHAR(MAX);
+                  IF @ControlExistencias IN (1,2)
+						BEGIN
+							IF EXISTS (SELECT 1 FROM #ConSaldo WHERE SaldoDisp < IntCantidadCalc)
+							BEGIN
+								DECLARE @Msg NVARCHAR(MAX);
 
-                                SELECT @MsgError =
-                                STUFF((
-                                    SELECT CHAR(10) +
-                                           N'  • Producto=' + ISNULL(CONVERT(NVARCHAR(200), cs.StrProductoSecundario), N'(null)') +
-                                           N' | Bod='      + ISNULL(CONVERT(NVARCHAR(50),  cs.BodegaEfectiva),   N'(null)') +
-                                           N' | Lote='     + ISNULL(CONVERT(NVARCHAR(100), cs.LoteSel),          N'(null)') +
-                                           N' | Talla='    + ISNULL(CONVERT(NVARCHAR(50),  cs.TallaSel),         N'(null)') +
-                                           N' | Color='    + ISNULL(CONVERT(NVARCHAR(50),  cs.ColorSel),         N'(null)') +
-                                           N' | Req='      + CONVERT(NVARCHAR(40), cs.IntCantidadCalc) +
-                                           N' | Saldo='    + CONVERT(NVARCHAR(40), cs.SaldoDisp)
-                                    FROM #ConSaldo cs
-                                    WHERE cs.SaldoDisp < cs.IntCantidadCalc
-                                    ORDER BY cs.StrProductoSecundario, cs.BodegaEfectiva, cs.LoteSel, cs.TallaSel, cs.ColorSel
-                                    FOR XML PATH(''), TYPE
-                                ).value('.', 'NVARCHAR(MAX)'), 1, 1, N'');
+								SELECT @Msg =
+								STUFF((
+									SELECT CHAR(10) +
+										   N'  • Producto=' + ISNULL(CONVERT(NVARCHAR(200), cs.StrProductoSecundario), N'(null)') +
+										   N' | Bod='      + ISNULL(CONVERT(NVARCHAR(50),  cs.BodegaEfectiva),   N'(null)') +
+										   N' | Lote='     + ISNULL(CONVERT(NVARCHAR(100), cs.LoteSel),          N'(null)') +
+										   N' | Talla='    + ISNULL(CONVERT(NVARCHAR(50),  cs.TallaSel),         N'(null)') +
+										   N' | Color='    + ISNULL(CONVERT(NVARCHAR(50),  cs.ColorSel),         N'(null)') +
+										   N' | Req='      + CONVERT(NVARCHAR(40), cs.IntCantidadCalc) +
+										   N' | Saldo='    + CONVERT(NVARCHAR(40), cs.SaldoDisp)
+									FROM #ConSaldo cs
+									WHERE cs.SaldoDisp < cs.IntCantidadCalc
+									ORDER BY cs.StrProductoSecundario, cs.BodegaEfectiva, cs.LoteSel, cs.TallaSel, cs.ColorSel
+									FOR XML PATH(''), TYPE
+								).value('.', 'NVARCHAR(MAX)'), 1, 1, N'');
 
-                                SET @MsgError = N'Saldo inexistente en componentes del ensamble de '
-                                                + CONVERT(NVARCHAR(200), @StrProductoPPal) + N':' + CHAR(10)
-                                                + ISNULL(@MsgError, N'');
+								SET @Msg =
+									CASE WHEN @ControlExistencias = 2
+										 THEN N'Saldo inexistente en componentes del ensamble de '
+										 ELSE N'Advertencia: saldo insuficiente en componentes del ensamble de '
+									END
+									+ CONVERT(NVARCHAR(200), @StrProductoPPal) + N':' + CHAR(10)
+									+ ISNULL(@Msg, N'');
 
-                                DROP TABLE #ConSaldo;
-
-                                THROW 51001, @MsgError, 1;
-                            END
-                        END
+								IF @ControlExistencias = 2
+								BEGIN
+									-- BLOQUEA
+									DROP TABLE #ConSaldo;
+									THROW 51001, @Msg, 1;
+								END
+								ELSE
+								BEGIN
+									-- ADVIERTE (no bloquea): emitir el mensaje en trozos por el límite de RAISERROR
+									DECLARE @chunk NVARCHAR(1024);
+									WHILE LEN(@Msg) > 0
+									BEGIN
+										SET @chunk = SUBSTRING(@Msg, 1, 1024);
+										RAISERROR(@chunk, 10, 1) WITH NOWAIT;  -- severidad informativa
+										SET @Msg = SUBSTRING(@Msg, 1025, 2147483647);
+									END
+									-- Continúa el flujo normal (inserta y COMMIT)
+								END
+							END
+						END
 
                         --------------------------------------------------------------------------------
                         -- Serie base (HHmmssfff) + correlativo por renglón
@@ -1090,6 +1109,7 @@ namespace HGIDataMigraciones
                             + RIGHT('0' + CAST(DATEPART(MINUTE, SYSDATETIME()) AS VARCHAR(2)), 2)
                             + RIGHT('0' + CAST(DATEPART(SECOND, SYSDATETIME()) AS VARCHAR(2)), 2)
                             + RIGHT('000' + CAST(DATEPART(MILLISECOND, SYSDATETIME()) AS VARCHAR(3)), 3);
+							DECLARE @SerieBaseInt INT = CONVERT(INT, @SerieBase);
 
                         ;WITH ParaInsertar AS
                         (
@@ -1100,7 +1120,7 @@ namespace HGIDataMigraciones
                                     ORDER BY cs.IntOrden, cs.IntId
                                 ) AS rn
                             FROM #ConSaldo cs
-                            WHERE (@ControlExistencias IN (0,1) OR cs.SaldoDisp >= cs.IntCantidadCalc)
+                            WHERE (@ControlExistencias IN (0,1,3) OR cs.SaldoDisp >= cs.IntCantidadCalc)
                         )
                         --------------------------------------------------------------------------------
                         -- INSERT en TblDetalleDocumentos
@@ -1130,7 +1150,12 @@ namespace HGIDataMigraciones
                             p.BodegaEfectiva,
 
                             -- Serie = HHmmssfff + correlativo (4 dígitos)
-                            @SerieBase + RIGHT('0000' + CAST(p.rn AS VARCHAR(4)), 4) AS StrSerie,
+                           -- 9 dígitos numéricos (luego lo CASTeamos a VARCHAR(9) para la columna texto)
+							CAST(
+								  ( (@SerieBaseInt / 1000) * 1000 )                                 -- HHmmss000
+								+ ( ( (@SerieBaseInt % 1000) + (p.rn - 1) ) % 1000 )                 -- miliseg + rn (mod 1000)
+								AS VARCHAR(9)
+							) AS StrSerie,
                             '' AS StrSerie1, '' AS StrSerie2, '' AS StrSerie3,
 
                             CAST(p.IntCantidadCalc AS NUMERIC(17,8)) AS IntCantidadDoc,
