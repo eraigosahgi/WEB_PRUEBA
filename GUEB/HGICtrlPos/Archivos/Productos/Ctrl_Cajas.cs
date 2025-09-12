@@ -417,7 +417,7 @@ namespace HGICtrlPos
             public List<RecaudoDto> Recaudos { get; set; }
             public List<EgresoDto> Egresos { get; set; }
             public List<DevolucionDto> Devoluciones { get; set; }
-        }
+		}
 
         public Dictionary<string, decimal> GetTotalesxGrupo(string caja)
         {
@@ -569,7 +569,10 @@ namespace HGICtrlPos
                      );
         }
         static decimal GetOrZero(Dictionary<int, decimal> dict, int key)
-            => (dict != null && dict.TryGetValue(key, out var v)) ? v : 0m;
+        {
+            decimal v;
+            return (dict != null && dict.TryGetValue(key, out v)) ? v : 0m;
+        }
 
         public static List<T> MapDataTableToList<T>(DataTable dt) where T : new()
         {
