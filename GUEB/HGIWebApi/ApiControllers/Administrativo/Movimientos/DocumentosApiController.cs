@@ -836,7 +836,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 {
                     habilitar_btndian = false;
                 }
-            }
+
+                //Se agrega para que no active el boton de la Dian hasta que se finalice el documento
+                if (documento.Impresiones == 0 && documento.IntActivacion == 0)
+                {
+					habilitar_btndian = false;
+				}
+            }            
 
             if (transaccion.IntManCuotas == 1)
             {
