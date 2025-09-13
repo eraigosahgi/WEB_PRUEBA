@@ -668,12 +668,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                 imagen_de_carga = true;
 
-                saldo_caja = resp.Datos.Efectivo;
+                saldo_caja = resp.Datos.EfectivoSaldo;
 
                 popup_abrircaja.show();
 
-                $(".EstadoMovimientosCaja_Base").dxNumberBox({ value: resp.Datos.Efectivo });
-                $(".EstadoMovimientosCaja_Saldo").dxNumberBox({ value: resp.Datos.Efectivo });
+                $(".EstadoMovimientosCaja_Base").dxNumberBox({ value: resp.Datos.EfectivoSaldo });
+                $(".EstadoMovimientosCaja_Saldo").dxNumberBox({ value: resp.Datos.EfectivoSaldo });
 
                 if (PerfilAdmin) {
                     $(".container_left").removeClass("col-12").addClass("col-6");
@@ -809,7 +809,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     popup_retirocaja.show();
 
                     $(".EstadoMovimientosCaja_Base").dxNumberBox({ value: resp.Datos.IntBase });
-                    $(".EstadoMovimientosCaja_EfectivoCaja").dxNumberBox({ value: resp.Datos.Efectivo });
+                    $(".EstadoMovimientosCaja_EfectivoCaja").dxNumberBox({ value: resp.Datos.EfectivoSaldo });
                     $(".EstadoMovimientosCaja_Ventas").dxNumberBox({ value: resp.Datos.IntVentas });
                     $(".EstadoMovimientosCaja_Recaudos").dxNumberBox({ value: resp.Datos.IntRecaudos });
                     $(".EstadoMovimientosCaja_Retiros").dxNumberBox({ value: resp.Datos.RetirosEfectivo });
@@ -951,7 +951,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 popup_cerrarcaja.show();
 
                 $(".EstadoMovimientosCaja_Base").dxNumberBox({ value: resp.Datos.IntBase });
-                $(".EstadoMovimientosCaja_EfectivoCaja").dxNumberBox({ value: resp.Datos.Efectivo });
+                $(".EstadoMovimientosCaja_EfectivoCaja").dxNumberBox({ value: resp.Datos.EfectivoSaldo });
                 $(".EstadoMovimientosCaja_Ventas").dxNumberBox({ value: resp.Datos.IntVentas });
                 $(".EstadoMovimientosCaja_Recaudos").dxNumberBox({ value: resp.Datos.IntRecaudos });
                 $(".EstadoMovimientosCaja_Retiros").dxNumberBox({ value: resp.Datos.RetirosEfectivo });
@@ -1388,7 +1388,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
         //Nuevo estado de caja
         $(".EstadoMovimientosCaja_Base").dxNumberBox({ value: estadoCaja.IntBase });
-        $(".EstadoMovimientosCaja_EfectivoCaja").dxNumberBox({ value: estadoCaja.Efectivo });
+        $(".EstadoMovimientosCaja_EfectivoCaja").dxNumberBox({ value: estadoCaja.EfectivoSaldo });
         $(".total_efectivo").text(FormatoHgi.monto(estadoCaja.Efectivo, ptro_gen_valor_decimales))
         $(".total_cheque").text(FormatoHgi.monto(estadoCaja.Cheque, ptro_gen_valor_decimales))
         $(".total_transferencia").text(FormatoHgi.monto(estadoCaja.Transferencia, ptro_gen_valor_decimales))

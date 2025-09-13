@@ -417,6 +417,22 @@ namespace HGICtrlPos
             public List<RecaudoDto> Recaudos { get; set; }
             public List<EgresoDto> Egresos { get; set; }
             public List<DevolucionDto> Devoluciones { get; set; }
+
+			public void Reset()
+			{
+				Ventas = new List<VentaDto>(); ;
+                Recaudos = new List<RecaudoDto>();
+				Egresos = new List<EgresoDto>();
+				Devoluciones = new List<DevolucionDto>();
+
+				totalBasesGrupo = 0m;
+				totalDevolucionesGrupo = 0m;
+				totalEgresosGrupo = 0m;
+				totalRecaudosGrupo = 0m;
+				totalVentasGrupo = 0m;
+				totalesGrupo = 0m;
+			}
+
 		}
 
         public Dictionary<string, decimal> GetTotalesxGrupo(string caja)
