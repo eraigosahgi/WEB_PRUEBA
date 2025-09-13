@@ -414,7 +414,9 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto.StrVendedor = !string.IsNullOrWhiteSpace(documento.StrDVendedor) ? documento.StrDVendedor : "0";
 
                 //JAFM
-                if (!obtiene_detalle)
+                if (!obtiene_detalle || ( transaccion.IntPrecioUnitario != 1 && transaccion.IntPrecioUnitario != 2))
+
+
                 {
                     Cl_FuncionesDocErp _ctrl = new Cl_FuncionesDocErp(autenticacion);
 
