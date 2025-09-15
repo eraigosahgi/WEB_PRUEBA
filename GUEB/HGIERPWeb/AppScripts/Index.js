@@ -37,6 +37,8 @@ const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
 //Controlador principal del route
 app.controller("indexController", function ($http, $scope, $routeParams, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas, SrvUsuariosPerfil, SrvCajas, SrvRegistro) {
 
+    sessionStorage.removeItem("Token_add");
+
     var HabilitarMovCajas = false;
 
     if (sessionStorage.getItem("AplicacionCodigo") == 26) {

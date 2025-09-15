@@ -2054,7 +2054,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     }
 
                     if (data.key === "Escape") {
-
+                        sessionStorage.removeItem("Token_add");
                         data.preventDefault();
 
                         //const tdElement = $(this);
@@ -3827,6 +3827,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             },
                             accessKey: "No",
                             onClick: function (e) {
+                                sessionStorage.removeItem("Token_add");
                                 limpiarFila_PuntoDeVentaCaptura(false);
                             },
                             onContentReady: function (e) {
@@ -4910,12 +4911,38 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     SrvUsuarios.CambioSupervisor(Datos_Supervisor_User, Datos_Supervisor_Pass).then(function (res) {
                         imagen_de_carga = true;
                         sessionStorage.setItem("Token_add", res.JwtToken);
-                        cerrarModal("modal_supervisor")
-                        if (accion) {
-                            EditarDetalle(data);
-                        } else {
-                            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, data.IdSeguridad, CancelarEliminar);
-                        }
+
+                        SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
+                            imagen_de_carga = true;
+                            var modal_permisosUsuario = resp;
+                            // Validar si se obtuvieron permisos del usuario
+                            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                                if (accion) {
+                                    // Validar si el nuevo usuario tiene permisos de edicion
+                                    if (modal_permisosUsuario[0].Editar == true) {
+                                        cerrarModal("modal_supervisor")
+                                        EditarDetalle(data);
+                                    } else {
+                                        cerrarModal("modal_supervisor")
+                                        limpiarFila_PuntoDeVentaCaptura();
+                                        LoadSwalBasic('warning', 'Notificacion', "El usuario no tiene permisos para esta ejecución.", 'btn btn-warning', 'Aceptar');
+                                    }
+                                } else {
+                                    // Validar si el nuevo usuario tiene permisos de eliminar
+                                    if (modal_permisosUsuario[0].Eliminar == true) {
+                                        cerrarModal("modal_supervisor")
+                                        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, data.IdSeguridad, CancelarEliminar);
+                                    } else {
+                                        cerrarModal("modal_supervisor")
+                                        limpiarFila_PuntoDeVentaCaptura();
+                                        LoadSwalBasic('warning', 'Notificacion', "El usuario no tiene permisos para esta ejecución.", 'btn btn-warning', 'Aceptar');
+                                    }
+                                }
+
+
+
+                            }
+                        });
                     })
                 }
             }
@@ -5575,6 +5602,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         type: "success",
         validationGroup: ValidarPuntoDeVenta,
         onClick: function (e) {
+            sessionStorage.removeItem("Token_add");
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarEncabezado_PuntoVenta();
@@ -5657,6 +5685,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         text: "Salir",
         type: "default",
         onClick: function (e) {
+            sessionStorage.removeItem("Token_add");
 
             // Salir de pantalla completa
             salirPantallaCompleta();
@@ -5725,6 +5754,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         text: "Nuevo",
         //type: "default",
         onClick: function (e) {
+            sessionStorage.removeItem("Token_add");
             if (txt_hgi_PuntoDeVenta_Transaccion != null && txt_hgi_PuntoDeVenta_Transaccion != '') {
                 $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
             } else {
@@ -13515,6 +13545,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 LoadSwalBasic('warning', 'Notificación', "El total del documento no puede ser cero (0).", 'btn btn-warning', 'Aceptar');
             }
         }
+
+        if (e.which === 27) {
+            e.preventDefault();
+            if ($("#modal_supervisor").is(":visible")) {
+                cerrarModal("modal_supervisor")
+                limpiarFila_PuntoDeVentaCaptura()
+            }
+        }
     });
 
     function ConsultarMovimientosPorGrupo(medio) {
@@ -13551,19 +13589,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             if ($("#PuntoDeVenta_ModalPagoDocumento").is(":visible")) {
                 $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").focus()
-            } else {
-                if ($("#PuntoDeVenta_BtnPago").is(":visible")) {
+            } else if ($("#modal_supervisor").is(":visible")) {
+            } else if ($("#PuntoDeVenta_BtnPago").is(":visible")) {
 
-                    abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
-                    ConsultarGridCapturaPagosPOS();
-                    ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
+                abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
+                ConsultarGridCapturaPagosPOS();
+                ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
 
-                    imagen_de_carga = false;
-                    SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
-                        ConsultarDocumentosPagoPos(data);
-                        imagen_de_carga = true;
-                    });
-                }
+                imagen_de_carga = false;
+                SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
+                    ConsultarDocumentosPagoPos(data);
+                    imagen_de_carga = true;
+                });
+
             }
         } else {
             //Si el proceso aun no ha terminado, entonces espera medio segundo e intenta nuevamente
