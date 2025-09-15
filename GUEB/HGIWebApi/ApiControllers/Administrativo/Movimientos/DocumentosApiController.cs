@@ -1434,7 +1434,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             try
             {
                 ActualizarPermisoAplicacion();
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_DocumentosPago docPago = new Ctrl_DocumentosPago(auth);
 
@@ -1625,7 +1625,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 ActualizarPermisoAplicacion();
 
                 // Obtener datos de autenticación
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Insertar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
 
                 // Instanciar objeto del controlador
                 Ctrl_DocumentosPago _pagos = new Ctrl_DocumentosPago(auth);
