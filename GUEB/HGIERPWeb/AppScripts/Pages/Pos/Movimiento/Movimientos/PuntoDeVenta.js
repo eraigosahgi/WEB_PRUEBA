@@ -4907,43 +4907,46 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 var result = e.validationGroup.validate();
                 if (result.isValid) {
-                    imagen_de_carga = false;
-                    SrvUsuarios.CambioSupervisor(Datos_Supervisor_User, Datos_Supervisor_Pass).then(function (res) {
-                        imagen_de_carga = true;
-                        sessionStorage.setItem("Token_add", res.JwtToken);
 
-                        SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
-                            imagen_de_carga = true;
-                            var modal_permisosUsuario = resp;
-                            // Validar si se obtuvieron permisos del usuario
-                            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
-                                if (accion) {
-                                    // Validar si el nuevo usuario tiene permisos de edicion
-                                    if (modal_permisosUsuario[0].Editar == true) {
-                                        cerrarModal("modal_supervisor")
-                                        EditarDetalle(data);
+                    if (Datos_Supervisor_User.toLowerCase().trim() != Datos_PuntoDeVenta_StrIdUsuario.toLowerCase().trim()) {
+                        imagen_de_carga = false;
+                        SrvUsuarios.CambioSupervisor(Datos_Supervisor_User, Datos_Supervisor_Pass).then(function (res) {
+                            sessionStorage.setItem("Token_add", res.JwtToken);
+                            imagen_de_carga = false;
+                            SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
+                                imagen_de_carga = true;
+                                var modal_permisosUsuario = resp;
+                                // Validar si se obtuvieron permisos del usuario
+                                if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                                    if (accion) {
+                                        // Validar si el nuevo usuario tiene permisos de edicion
+                                        if (modal_permisosUsuario[0].Editar == true) {
+                                            cerrarModal("modal_supervisor")
+                                            EditarDetalle(data);
+                                        } else {
+                                            cerrarModal("modal_supervisor")
+                                            limpiarFila_PuntoDeVentaCaptura();
+                                            LoadSwalBasic('warning', 'Notificacion', "El usuario no tiene permisos para esta ejecución.", 'btn btn-warning', 'Aceptar');
+                                        }
                                     } else {
-                                        cerrarModal("modal_supervisor")
-                                        limpiarFila_PuntoDeVentaCaptura();
-                                        LoadSwalBasic('warning', 'Notificacion', "El usuario no tiene permisos para esta ejecución.", 'btn btn-warning', 'Aceptar');
-                                    }
-                                } else {
-                                    // Validar si el nuevo usuario tiene permisos de eliminar
-                                    if (modal_permisosUsuario[0].Eliminar == true) {
-                                        cerrarModal("modal_supervisor")
-                                        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, data.IdSeguridad, CancelarEliminar);
-                                    } else {
-                                        cerrarModal("modal_supervisor")
-                                        limpiarFila_PuntoDeVentaCaptura();
-                                        LoadSwalBasic('warning', 'Notificacion', "El usuario no tiene permisos para esta ejecución.", 'btn btn-warning', 'Aceptar');
+                                        // Validar si el nuevo usuario tiene permisos de eliminar
+                                        if (modal_permisosUsuario[0].Eliminar == true) {
+                                            cerrarModal("modal_supervisor")
+                                            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, data.IdSeguridad, CancelarEliminar);
+                                        } else {
+                                            cerrarModal("modal_supervisor")
+                                            limpiarFila_PuntoDeVentaCaptura();
+                                            LoadSwalBasic('warning', 'Notificacion', "El usuario no tiene permisos para esta ejecución.", 'btn btn-warning', 'Aceptar');
+                                        }
                                     }
                                 }
+                            });
+                        })
+                    } else {
+                        LimpiarCamposSupervisor();
+                        LoadSwalBasic('warning', 'Notificacion', "Usuario actual sin permisos, favor ingresar un usuario con permisos", 'btn btn-warning', 'Aceptar');
 
-
-
-                            }
-                        });
-                    })
+                    }
                 }
             }
         })
