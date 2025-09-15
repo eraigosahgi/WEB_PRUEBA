@@ -1881,10 +1881,6 @@ namespace HGICtrlAdministrativo.Movimientos
                                 //Proceso Inventario
                                 Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
                             }
-                            else
-                            {
-                                mensaje = "No se encontró documento Auxiliar";
-                            }
                         }
                         catch (Exception e)
                         {
@@ -1904,10 +1900,6 @@ namespace HGICtrlAdministrativo.Movimientos
                             if (documento_aux != null)
                             {
                                 this.Delete(documento_aux);
-                            }
-                            else
-                            {
-                                mensaje = "No se encontró documento Auxiliar";
                             }
                         }
                         catch (Exception e)
