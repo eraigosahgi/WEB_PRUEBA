@@ -760,7 +760,47 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 string mensaje = "";
 
-                _documento.Eliminar(documento, out mensaje);
+                if (contexto == "pos")
+                {
+                    Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(auth);
+
+                    var permisos_detalle = ctrl_permisos.ConsultarPorCodigo(auth.App_Usuario, "26402130").ToList();                  
+
+                    if (permisos_detalle[0].Eliminar == true && auth.App_Opcion_Usuario.Gestion == true)
+                    {
+                        if (documento.IntEstado == 0)
+                        {
+                            _documento.Eliminar(documento, out mensaje);
+                        }
+                        else
+                        {
+                            throw new ApplicationException("No se puede eliminar el documento porque ya fue enviado a la DIAN");
+                        }
+                    }
+                    else if (permisos_detalle[0].Eliminar == true && documento.Impresiones == 0)
+                    {
+                        if (documento.TblDocumentosPago.Count == 0)
+                        {
+                            _documento.Eliminar(documento, out mensaje);
+                        }
+                        else
+                        {
+                            throw new ApplicationException("No se puede eliminar el documento porque tiene pagos");
+                        }
+                    }
+                    else if (permisos_detalle[0].Eliminar == false && documento.TblDetalleDocumentos.Count == 0 && documento.TblDocumentosPago.Count == 0 && documento.Impresiones == 0)
+                    {
+                        _documento.Eliminar(documento, out mensaje);
+                    }
+                    else
+                    {
+                        throw new ApplicationException("El usuario no cuenta con los permisos para eliminar el documento");
+                    }
+                }
+                else
+                {
+                    _documento.Eliminar(documento, out mensaje);
+                }
 
                 return Request.CreateResponse(HttpStatusCode.OK, mensaje);
             }
@@ -813,12 +853,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             var habilitar_btnpago = false;
             var habilitar_btncuotas = false;
+            var habilitar_btneliminar = false;
+
+            if (auth.App_Opcion_Usuario.Eliminar)
+            {
+                habilitar_btneliminar = true;
+            }
 
 
             if (documento_fe == null && (auth.App_Opcion_Usuario.Gestion == false) && (documento.Impresiones > 0 && (documento.IntNeto != 0 && documento.IntPago >= documento.IntNeto)))
             {
                 habilitar_documento = false;
                 habilitar_btnpago = false;
+                habilitar_btneliminar = false;
             }
 
             HGICtrlGeneral.Configuracion.Ctrl_Transacciones _tran = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
@@ -858,6 +905,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             {
                 habilitar_documento = false;
                 habilitar_btnpago = false;
+                habilitar_btneliminar = false;
             }
 
             var habilitar_btnajuste = false;
@@ -892,6 +940,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 habilitar_btnpago,
                 habilitar_btnajuste,
                 habilitar_btncuotas,
+                habilitar_btneliminar,
                 inactivar_btnimprimir,
                 nuevo_doc,
                 mensaje_contable = msg_excep,
@@ -1434,7 +1483,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             try
             {
                 ActualizarPermisoAplicacion();
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_DocumentosPago docPago = new Ctrl_DocumentosPago(auth);
 
@@ -1617,7 +1666,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         [JwtAuthentication]
         [HttpPost]
         [Route("api/DocumentosPago/InsertarPagoPuntos")]
-        public HttpResponseMessage InsertarPagoPuntos(TblDocumentosPago registro_pago, bool valida_permiso = true)
+        public HttpResponseMessage InsertarPagoPuntos(TblDocumentosPago registro_pago, bool valida_permiso = false)
         {
             try
             {
@@ -1625,7 +1674,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 ActualizarPermisoAplicacion();
 
                 // Obtener datos de autenticación
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Insertar, User);
 
                 // Instanciar objeto del controlador
                 Ctrl_DocumentosPago _pagos = new Ctrl_DocumentosPago(auth);

@@ -7152,7 +7152,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 });
             }
 
-            $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ visible: true });
+            $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ visible: data.habilitar_btneliminar });
 
             //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
             $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
@@ -7349,7 +7349,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ visible: data.Permiso.Imprimir, disabled: data.inactivar_btnimprimir });
 
-        $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ visible: true });
+        $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ visible: data.habilitar_btneliminar });
 
         //// Validar estado opción Impresión en Lote para de-habilitar botón en consecuencia
         //$("#BtnImprimirDocumentoLote").dxButton({
