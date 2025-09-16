@@ -76,7 +76,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -126,7 +137,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -513,7 +535,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
@@ -600,7 +633,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
@@ -1065,7 +1109,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -1101,7 +1156,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -1174,7 +1240,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -1320,7 +1397,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             try
             {
                 // Actualizar permiso aplicación
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
@@ -1388,7 +1476,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             try
             {
                 // Actualizar permiso aplicación
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
@@ -1415,7 +1514,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
@@ -1450,7 +1560,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
@@ -1482,7 +1603,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_DocumentosPago docPago = new Ctrl_DocumentosPago(auth);
@@ -1598,8 +1730,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                // Actualizar permiso de la aplicación
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Insertar, User);
@@ -1671,7 +1814,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             try
             {
                 // Actualizar permiso de la aplicación
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Insertar, User);
@@ -1718,7 +1872,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             try
             {
                 // Actualizar permiso de la aplicación
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Insertar, User);
@@ -1750,7 +1915,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso de la aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -1819,8 +1996,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                // Actualizar permiso para la aplicación actual
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
@@ -1870,7 +2058,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
@@ -1912,8 +2112,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                // Actualizar permiso para la aplicación actual
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
@@ -2004,7 +2215,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
@@ -2032,7 +2255,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -2067,7 +2301,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -2153,7 +2399,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -2193,7 +2451,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -2232,7 +2502,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
@@ -2287,7 +2569,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -2494,7 +2788,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -2547,7 +2853,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -2654,7 +2972,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
 
@@ -2711,8 +3041,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                //string transaccion_pedido, string pedido, string key_code, string transaccion, int documento, string tercero, string bodega
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
 
@@ -2743,8 +3084,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                //string transaccion_pedido, string pedido, string key_code, string transaccion, int documento, string tercero, string bodega
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
 
@@ -2867,7 +3219,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
@@ -2903,7 +3267,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
@@ -2929,7 +3304,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 

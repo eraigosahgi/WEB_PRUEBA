@@ -1586,7 +1586,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     let docRef = data.component.option("value");
                     imagen_de_carga = false;
                     if (txt_hgi_PuntoDeVenta_Transaccion) {
-                        SrvDocumentos.ValidarDocRef(txt_hgi_PuntoDeVenta_transaccion_ref, docRef, txt_hgi_PuntoDeVenta_Transaccion, configuracion_transaccion_puntoventa.tipo_documento, configuracion_transaccion_puntoventa.transaccion_referencia, txt_hgi_PuntoDeVenta_Tercero).then(function (resp) {
+                        SrvDocumentos.ValidarDocRefPOS(txt_hgi_PuntoDeVenta_transaccion_ref, docRef, txt_hgi_PuntoDeVenta_Transaccion, configuracion_transaccion_puntoventa.tipo_documento, configuracion_transaccion_puntoventa.transaccion_referencia, txt_hgi_PuntoDeVenta_Tercero).then(function (resp) {
                             imagen_de_carga = true;
 
                             if (resp == "OK") {
@@ -1622,7 +1622,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     if (txt_hgi_PuntoDeVenta_Transaccion) {
                         if (txt_hgi_PuntodeVenta_DocRef != null && txt_hgi_PuntoDeVenta_transaccion_ref) {
                             imagen_de_carga = false;
-                            SrvDocumentos.ValidarDocRef(txt_hgi_PuntoDeVenta_transaccion_ref, txt_hgi_PuntodeVenta_DocRef, txt_hgi_PuntoDeVenta_Transaccion, configuracion_transaccion_puntoventa.tipo_documento, configuracion_transaccion_puntoventa.transaccion_referencia, txt_hgi_PuntoDeVenta_Tercero).then(function (resp) {
+                            SrvDocumentos.ValidarDocRefPOS(txt_hgi_PuntoDeVenta_transaccion_ref, txt_hgi_PuntodeVenta_DocRef, txt_hgi_PuntoDeVenta_Transaccion, configuracion_transaccion_puntoventa.tipo_documento, configuracion_transaccion_puntoventa.transaccion_referencia, txt_hgi_PuntoDeVenta_Tercero).then(function (resp) {
                                 imagen_de_carga = true;
                                 if (resp == "OK") {
                                     var data_nota_credito = { documento_ref: txt_hgi_PuntodeVenta_DocRef, transaccion_ref: txt_hgi_PuntoDeVenta_transaccion_ref }
@@ -5696,7 +5696,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             if ((txt_hgi_PuntoDeVenta_Documento == null || txt_hgi_PuntoDeVenta_Documento == undefined || txt_hgi_PuntoDeVenta_Documento == '') || (txt_hgi_PuntoDeVenta_Transaccion == null || txt_hgi_PuntoDeVenta_Transaccion == undefined || txt_hgi_PuntoDeVenta_Transaccion == '')) {
                 $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
             } else {
-                SrvDocumentos.ObtenerDocTempSinDetalle(Datos_PuntoDeVenta_StrIdCaja, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (res) {
+                SrvDocumentos.ObtenerDocTempSinDetallePOS(Datos_PuntoDeVenta_StrIdCaja, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (res) {
                     $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
                 });
             }
@@ -6718,7 +6718,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     type: "success",
                     visible: true,
                     onClick: function (e) {
-                        SrvDocumentos.ObtenerDocPendientes(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
+                        SrvDocumentos.ObtenerDocPendientesPOS(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
                             if (res.Datos.length == 0) {
                                 if (caja_permiteCierreSalgo) {
                                     $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").saveEditData();
@@ -7059,7 +7059,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Ajuste Inventario Documento
     function AjusteDocumento(IdSeguridad) {
-        SrvDocumentos.AjusteDocumento(IdSeguridad).then(function (data) {
+        SrvDocumentos.AjusteDocumentoPOS(IdSeguridad).then(function (data) {
             DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
             //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
             $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
@@ -7816,7 +7816,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     $rootScope.CargarPedido = function () {
         var transaccion_pedido = configuracion_transaccion_puntoventa.encabezado_pedido_transaccion;
         var txt_hgi_PuntoDeVenta_Documento = $('#txtPuntoDeVenta_Documento').val();
-        SrvDocumentos.CargarPedido(transaccion_pedido, txt_hgi_PuntoDeVenta_Pedido, txt_hgi_PuntoDeVenta_Bodega, "119", txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_PuntoDeVenta_Tercero).then(function (data) {
+        SrvDocumentos.CargarPedidoPOS(transaccion_pedido, txt_hgi_PuntoDeVenta_Pedido, txt_hgi_PuntoDeVenta_Bodega, "119", txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_PuntoDeVenta_Tercero).then(function (data) {
             //Guardamos el documento para recalcularlo
             GuardarEncabezado_PuntoVenta();
         });
@@ -7830,7 +7830,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (txt_hgi_PuntoDeVenta_Documento == undefined || txt_hgi_PuntoDeVenta_Documento == "") {
             txt_hgi_PuntoDeVenta_Documento = 0;
         }
-        SrvDocumentos.CargarEncabezadoPedido(transaccion_pedido, documento_pedido, txt_hgi_PuntoDeVenta_Bodega, "119", txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, "0").then(function (data) {
+        SrvDocumentos.CargarEncabezadoPedidoPOS(transaccion_pedido, documento_pedido, txt_hgi_PuntoDeVenta_Bodega, "119", txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, "0").then(function (data) {
             try {
                 if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
                     LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
@@ -7854,7 +7854,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     $rootScope.PuntoDeVenta_CargarDocumentoF8 = function () {
         var PuntoDeVenta_ModalCargarDocumento_Documento = $('#PuntoDeVenta_ModalCargarDocumento_Documento').dxNumberBox("instance").option().value;
         var transaccion_carga = $('#PuntoDeVenta_ModalCargarDocumento_Transaccion').dxLookup("instance").option().value;
-        SrvDocumentos.CargarDocumentoF8(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento + 1, transaccion_carga, PuntoDeVenta_ModalCargarDocumento_Documento).then(function (data) {
+        SrvDocumentos.CargarDocumentoF8POS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento + 1, transaccion_carga, PuntoDeVenta_ModalCargarDocumento_Documento).then(function (data) {
             try {
                 if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
                     LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
@@ -8267,7 +8267,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         //665347
                         imagen_de_carga = false;
                         //LlenarEncabezado_Documento_PuntoVenta(data);
-                        SrvDocumentos.TotalizarDocumento(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
+                        SrvDocumentos.TotalizarDocumentoPOS(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
                             llenarSoloTotales_PuntoVenta(data);
                         });
 
@@ -8305,7 +8305,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     //665347
                     imagen_de_carga = false;
                     //LlenarEncabezado_Documento_PuntoVenta(data);
-                    SrvDocumentos.TotalizarDocumento(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
+                    SrvDocumentos.TotalizarDocumentoPOS(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
                         llenarSoloTotales_PuntoVenta(data);
                     });
 
@@ -9211,7 +9211,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         var id_doc_edit = sessionStorage.getItem("DocEdit");
 
         if (id_doc_edit != undefined && id_doc_edit != '') {
-            SrvDocumentos.ObtenerPorIdSeguridad(id_doc_edit).then(function (doc) {
+            SrvDocumentos.ObtenerPorIdSeguridadPOS(id_doc_edit).then(function (doc) {
 
                 CargarConfiguracionTransaccion_PuntoVenta(doc).then(function (documento) {
                     //Edición del formulario desde la lista de documentos
@@ -9254,7 +9254,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     function CargarConfiguracionTransaccion_PuntoVenta(documento) {
         return new Promise(function (resolve, reject) {
-            //SrvDocumentos.ObtenerPorIdSeguridad($routeParams.IdSeguridad).then(function (documento) {
+            //SrvDocumentos.ObtenerPorIdSeguridadPOS($routeParams.IdSeguridad).then(function (documento) {
             Tecla_Enter_Transaccion = false;
             Set_PuntoDeVenta_Transaccion(documento.IntTransaccion);
             txt_hgi_PuntoDeVenta_Transaccion = documento.IntTransaccion;
@@ -11270,7 +11270,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 $("<a style='scale: 1.2; display: inline-block; text-decoration: none;' class='dx-link dx-link-delete dx-icon-trash'></a>").dxButton({
                                     elementAttr: { title: "Eliminar" },
                                     onClick: function () {
-                                        SrvDocumentos.EliminarPagoPos(rowKey).then(function (data) {
+                                        SrvDocumentos.EliminarPagoPosPOS(rowKey).then(function (data) {
                                             grid.refresh();
                                             ConsultarDocumentosPagoPos(data);
                                         });
@@ -11668,7 +11668,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     function ConsultarPuntosPuntoVenta() {
-        SrvDocumentos.ObtenerPuntosDoc(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (resp) {
+        SrvDocumentos.ObtenerPuntosDocPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (resp) {
             $("#PuntoDeVenta_Puntos").dxNumberBox({ value: resp })
         })
     }
@@ -11724,7 +11724,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     IntDocumento: txt_hgi_PuntoDeVenta_Documento,
                     IntPuntos: txt_hgi_PuntoDeVenta_Puntos_Redimir
                 }
-                SrvDocumentos.InsertarPagoPuntos(data).then(function (data) {
+                SrvDocumentos.InsertarPagoPuntosPOS(data).then(function (data) {
                     ConsultarGridCapturaPagosPOS();
                     ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
                     ConsultarDocumentosPagoPos(data);
@@ -11756,7 +11756,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     function PuntoDeVenta_ConsultarAnticipos() {
         abrirModalNew("PuntoDeVenta_modal_anticipos");
         var anticiposSeleccionados = new Set();
-        SrvDocumentos.ObtenerAnticipos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Tercero).then(function (datos) {
+        SrvDocumentos.ObtenerAnticiposPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Tercero).then(function (datos) {
             $('#PuntoDeVenta_GridAnticipos').dxDataGrid({
                 dataSource: new DevExpress.data.DataSource({
                     store: new DevExpress.data.ArrayStore({
@@ -11957,7 +11957,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     }
 
                     if (data_pago.length > 0) {
-                        SrvDocumentos.InsertarAnticipos(data_pago).then(function (data) {
+                        SrvDocumentos.InsertarAnticiposPOS(data_pago).then(function (data) {
                             lista_anticipo_descarga = [];
                             ConsultarGridCapturaPagosPOS();
                             ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
@@ -12048,7 +12048,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 OcultaIndicadorEnRecibido()
             });
         } else {
-            SrvDocumentos.EditarPago(detalle).then(function (data) {
+            SrvDocumentos.EditarPagoPOS(detalle).then(function (data) {
                 imagen_de_carga = true;
                 ConsultarDocumentosPagoPos(data);
                 ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, tecla);
