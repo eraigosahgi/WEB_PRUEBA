@@ -1769,6 +1769,11 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				if (reversaCartera)
 				{
+                    if (documento_ref < 0)
+                    {
+                        return "El Documento Referencia no puede ser un documento temporal o negativo";
+                    }
+
 					TblDocumentos documento = this.ConsultarPorCodigo(transaccion_ref, documento_ref);
 
 					if (documento == null)

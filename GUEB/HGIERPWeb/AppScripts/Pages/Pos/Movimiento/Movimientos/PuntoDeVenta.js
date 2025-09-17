@@ -1749,9 +1749,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 							disabled: false
 						});
 					}
-
 					try {
-						//LlenarEncabezado_Documento_PuntoVenta(resp)
+						LlenarEncabezado_Documento_PuntoVenta(resp)
 						ConsultarDetalleProductos_PuntoVenta(resp)
 					} catch (e) { }
 				})
@@ -1782,7 +1781,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 						}
 
 						try {
-							//LlenarEncabezado_Documento_PuntoVenta(resp)
+							LlenarEncabezado_Documento_PuntoVenta(resp)
 							ConsultarDetalleProductos_PuntoVenta(resp)
 						} catch (e) { }
 					})
