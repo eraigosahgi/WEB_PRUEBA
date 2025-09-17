@@ -483,7 +483,7 @@ namespace HGIWebApi.ApiControllers
 				}
 				else
 				{
-					if (datos.StrIdUsuarioO != auth.App_Usuario)
+					if (datos.StrIdUsuarioO.ToLower().Trim() != auth.App_Usuario.ToLower().Trim())
 					{
 						mensaje = string.Format(@"La caja se encuentra en operación por:
                                               Usuario: {0}
