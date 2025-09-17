@@ -1174,10 +1174,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 				PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
 			}
 
-			// Abrir modal Cargar pedido
-			if (teclaPresionada == "F9") {
-				if (txt_hgi_PuntoDeVenta_Transaccion != "" && configuracion_transaccion_puntoventa.encabezado_maneja_pedido) {
-					abrirModal('modal_Documento_Pedidos');
+            // Abrir modal Cargar pedido
+            if (teclaPresionada == "F9") {
+                if (txt_hgi_PuntoDeVenta_Transaccion != "" && configuracion_transaccion_puntoventa.encabezado_maneja_pedido) {
+                    abrirModalNew('modal_Documento_Pedidos');
 
 					// Limpiar campos modal
 					Set_Documento_Transaccion_Pedido_PuntoVenta("");
@@ -1200,11 +1200,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 				}
 			}
 
-			// Al presionar F8 abrir modal Cargar documento
-			if (teclaPresionada == "F8") {
-				if (txt_hgi_PuntoDeVenta_Transaccion != "" && configuracion_transaccion_puntoventa.encabezado_carga_documento_F8) {
-					// Abrir modal
-					abrirModal('PuntoDeVenta_ModalCargarDocumento');
+            // Al presionar F8 abrir modal Cargar documento
+            if (teclaPresionada == "F8") {
+                if (txt_hgi_PuntoDeVenta_Transaccion != "" && configuracion_transaccion_puntoventa.encabezado_carga_documento_F8) {
+                    // Abrir modal
+                    abrirModalNew('PuntoDeVenta_ModalCargarDocumento');
 
 					///Actualiza_Maestro_PuntoDeVenta_ModalCargarDocumento_Transaccion(Datos_hgi_Documento_Transaccion);
 					//Set_PuntoDeVenta_ModalCargarDocumento_Transaccion(txt_hgi_PuntoDeVenta_Transaccion);
@@ -4875,9 +4875,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		}, 100);
 	}
 
-	//Accion true - Editar, false - Elminar
-	function AbrirModalSupervisor(data, accion) {
-		abrirModal('modal_supervisor')
+    //Accion true - Editar, false - Elminar
+    function AbrirModalSupervisor(data, accion) {
+        abrirModalNew('modal_supervisor')
 
 		LimpiarCamposSupervisor();
 
@@ -5598,43 +5598,43 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		}]
 	});
 
-	//Botón guardar
-	$("#PuntoDeVenta_BtnGuardarDocumento").dxButton({
-		icon: "save",
-		text: "Guardar",
-		type: "success",
-		validationGroup: ValidarPuntoDeVenta,
-		onClick: function (e) {
-			sessionStorage.removeItem("Token_add");
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
-				GuardarEncabezado_PuntoVenta();
-				//Se debe Validar si se va a colocar dentro del tecla enter del tercero
-				$rootScope.PuntoDeVenta_ConsultarProductos();
-				$rootScope.ConsultarLotes_PuntoDeVenta("");
-				$rootScope.ConsultarTallas_PuntoDeVenta("", "");
-				$rootScope.ConsultarColores_PuntoDeVenta("", "", "");
-			} else {
-				abrirModal("modal_Documento_validacion");
-			}
-		},
-	});
+    //Botón guardar
+    $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({
+        icon: "save",
+        text: "Guardar",
+        type: "success",
+        validationGroup: ValidarPuntoDeVenta,
+        onClick: function (e) {
+            sessionStorage.removeItem("Token_add");
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                GuardarEncabezado_PuntoVenta();
+                //Se debe Validar si se va a colocar dentro del tecla enter del tercero
+                $rootScope.PuntoDeVenta_ConsultarProductos();
+                $rootScope.ConsultarLotes_PuntoDeVenta("");
+                $rootScope.ConsultarTallas_PuntoDeVenta("", "");
+                $rootScope.ConsultarColores_PuntoDeVenta("", "", "");
+            } else {
+                abrirModalNew("modal_Documento_validacion");
+            }
+        },
+    });
 
-	$("#PuntoDeVenta_BtnEliminarDocumento").dxButton({
-		icon: "close",
-		text: "Eliminar",
-		type: "danger",
-		visible: false,
-		validationGroup: ValidarPuntoDeVenta,
-		onClick: function (e) {
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
-				LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, txt_hgi_PuntodeVenta_idSeguridad);
-			} else {
-				abrirModal("modal_Documento_validacion");
-			}
-		}
-	});
+    $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({
+        icon: "close",
+        text: "Eliminar",
+        type: "danger",
+        visible: false,
+        validationGroup: ValidarPuntoDeVenta,
+        onClick: function (e) {
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, txt_hgi_PuntodeVenta_idSeguridad);
+            } else {
+                abrirModalNew("modal_Documento_validacion");
+            }
+        }
+    });
 
 	//Eliminar Documento
 	function EliminarDocumento(IdSeguridad) {
@@ -7043,19 +7043,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		}
 	}
 
-	$("#PuntoDeVenta_BtnAjuste").dxButton({
-		text: "AJUSTE",
-		icon: "fieldchooser",
-		visible: false,
-		onClick: function (e) {
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
-				LoadSwalConfirm('error', 'Proceso', '¿Desea Realizar el Ajuste de Inventario ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', AjusteDocumento, txt_hgi_PuntodeVenta_idSeguridad);
-			} else {
-				abrirModal("modal_Documento_validacion");
-			}
-		}
-	});
+    $("#PuntoDeVenta_BtnAjuste").dxButton({
+        text: "AJUSTE",
+        icon: "fieldchooser",
+        visible: false,
+        onClick: function (e) {
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                LoadSwalConfirm('error', 'Proceso', '¿Desea Realizar el Ajuste de Inventario ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', AjusteDocumento, txt_hgi_PuntodeVenta_idSeguridad);
+            } else {
+                abrirModalNew("modal_Documento_validacion");
+            }
+        }
+    });
 
 	//Ajuste Inventario Documento
 	function AjusteDocumento(IdSeguridad) {
@@ -16018,14 +16018,14 @@ function PuntoDeVenta_AbrirModalDocumentoDetalleProductos(control, tipo) {
 
 	if (event.keyCode == "115" || tipo == "Boton") {
 
-		//Obtener_F4_Producto_PuntoVenta(0);
-		abrirModal("PuntoDeVenta_modalF4Productos");
-		//Envio el foco al filtro de busqueda
-		$('#txtFiltroCodigoPuntoVenta_F4Producto').val("");
-		var txtconId = $('#txtFiltroCodigoPuntoVenta_F4Producto');
-		if (txtconId.length == 0) {
-			$('#gridF4Productos_puntoDeVenta :input:first').attr('id', 'txtFiltroCodigoPuntoVenta_F4Producto');
-		}
+        //Obtener_F4_Producto_PuntoVenta(0);
+        abrirModalNew("PuntoDeVenta_modalF4Productos");
+        //Envio el foco al filtro de busqueda
+        $('#txtFiltroCodigoPuntoVenta_F4Producto').val("");
+        var txtconId = $('#txtFiltroCodigoPuntoVenta_F4Producto');
+        if (txtconId.length == 0) {
+            $('#gridF4Productos_puntoDeVenta :input:first').attr('id', 'txtFiltroCodigoPuntoVenta_F4Producto');
+        }
 
 		////*********Se agrega procedimiento para crear funciones de teclas en el grid
 		$('#gridF4Productos_puntoDeVenta :input:eq(1)').focus();
@@ -16072,9 +16072,9 @@ function PuntoDeVenta_AbrirModalDocumentoLotes(control, tipo) {
 
 	if (event.keyCode == "115" || tipo == "Boton") {
 
-		abrirModal("PuntoDeVenta_modal_F4_Lotes");
-		//Envio el foco al filtro de busqueda
-		$('#txtFiltroCodigoPuntoDeVenta_F4Lote').val("");
+        abrirModalNew("PuntoDeVenta_modal_F4_Lotes");
+        //Envio el foco al filtro de busqueda
+        $('#txtFiltroCodigoPuntoDeVenta_F4Lote').val("");
 
 		var txtconId = $('#txtFiltroCodigoPuntoDeVenta_F4Lote');
 		if (txtconId.length == 0) {
@@ -16128,9 +16128,9 @@ function PuntoDeVenta_AbrirModalDocumentoTallas(control, tipo) {
 
 	if (event.keyCode == "115" || tipo == "Boton") {
 
-		abrirModal("PuntoDeVenta_modal_F4_Tallas");
-		//Envio el foco al filtro de busqueda
-		$('#txtFiltroCodigoPuntoDeVenta_F4Talla').val("");
+        abrirModalNew("PuntoDeVenta_modal_F4_Tallas");
+        //Envio el foco al filtro de busqueda
+        $('#txtFiltroCodigoPuntoDeVenta_F4Talla').val("");
 
 		var txtconId = $('#txtFiltroCodigoPuntoDeVenta_F4Talla');
 		if (txtconId.length == 0) {
@@ -16183,9 +16183,9 @@ function PuntoDeVenta_AbrirModalDocumentoColores(control, tipo) {
 
 	if (event.keyCode == "115" || tipo == "Boton") {
 
-		abrirModal("PuntoDeVenta_modal_F4_Colores");
-		//Envio el foco al filtro de busqueda
-		$('#txtFiltroCodigoPuntoDeVenta_F4Color').val("");
+        abrirModalNew("PuntoDeVenta_modal_F4_Colores");
+        //Envio el foco al filtro de busqueda
+        $('#txtFiltroCodigoPuntoDeVenta_F4Color').val("");
 
 		var txtconId = $('#txtFiltroCodigoPuntoDeVenta_F4Color');
 		if (txtconId.length == 0) {
@@ -16240,7 +16240,7 @@ function PuntoDeVenta_AbrirModalDocumentoSaldosLotes(control, tipo) {
 
 	if (event.keyCode == "116" || tipo == "Boton") {
 
-		abrirModal("modal_F5_SaldosLotesPuntoDeVenta");
+        abrirModalNew("modal_F5_SaldosLotesPuntoDeVenta");
 
 		$("#gridF5SaldosLotes_PuntoDeVenta").dxDataGrid({
 			rowAlternationEnabled: true,
@@ -16332,7 +16332,7 @@ function PuntoDeVenta_AbrirModalDocumentoSucursales(control, tipo) {
 
 	if (event.keyCode == "115" || tipo == "Boton") {
 
-		abrirModal("PuntoDeVenta_modal_F4_Sucursales");
+        abrirModalNew("PuntoDeVenta_modal_F4_Sucursales");
 
 		$("#gridF4Sucursales_PuntoDeVenta").dxDataGrid({
 			rowAlternationEnabled: true,
@@ -16416,7 +16416,7 @@ function PuntoDeVenta_AbrirModalDocumentoCcosto(control, tipo) {
 
 	if (event.keyCode == "115" || tipo == "Boton") {
 
-		abrirModal("PuntoDeVenta_modal_F4_Ccosto");
+        abrirModalNew("PuntoDeVenta_modal_F4_Ccosto");
 
 		$("#gridF4Ccosto_PuntoDeVenta").dxDataGrid({
 			rowAlternationEnabled: true,
@@ -16499,7 +16499,7 @@ function PuntoDeVenta_AbrirModalDocumentoSubCcosto(control, tipo) {
 
 	if (event.keyCode == "115" || tipo == "Boton") {
 
-		abrirModal("PuntoDeVenta_modal_F4_SubCcosto");
+        abrirModalNew("PuntoDeVenta_modal_F4_SubCcosto");
 
 		$("#gridF4SubCcosto_PuntoDeVenta").dxDataGrid({
 			rowAlternationEnabled: true,
