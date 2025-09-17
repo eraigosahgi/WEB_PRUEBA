@@ -17,21 +17,29 @@ namespace HGIWebApi.ApiControllers
 {
     public class BalanzasController : ApiController
     {
+        // Obtener código permiso
         private string CodigoOpcion = CodigosPermisos.Documentos;
+        IEnumerable<string> vals;
+        private string contexto = "admin"; // valor por defecto admin        
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
         /// </summary>
-        private void ActualizarPermisoAplicacion()
+        private void ActualizarPermisoAplicacion(bool PV = false)
         {
             int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
             switch (aplicacion)
             {
                 case 26:
-                    CodigoOpcion = CodigosPermisos.PosDocumentos;//Permiso POS
+                    if (PV)
+                    {
+                        CodigoOpcion = CodigosPermisos.PosDocumentoPVDetalle; // POS
+                        break;
+                    }
+                    CodigoOpcion = CodigosPermisos.PosDocumentos; // POS
                     break;
                 default:
-                    CodigoOpcion = CodigosPermisos.Documentos; //Permiso administrativo
+                    CodigoOpcion = CodigosPermisos.Documentos; // Administrativo
                     break;
             }
         }
@@ -66,7 +74,19 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
                 Ctrl_BalanzaRegistros ctrl = new Ctrl_BalanzaRegistros(auth);
@@ -96,7 +116,19 @@ namespace HGIWebApi.ApiControllers
                 {
                     throw new ApplicationException("El Ticket no tiene la longitud de 13 caracteres");
                 }
-                ActualizarPermisoAplicacion();
+                // Actualizar permiso aplicación
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
                 Ctrl_BalanzaRegistros ctrl = new Ctrl_BalanzaRegistros(auth);
