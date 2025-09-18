@@ -413,10 +413,8 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto.IntImpresion = 0;
                 objeto.StrVendedor = !string.IsNullOrWhiteSpace(documento.StrDVendedor) ? documento.StrDVendedor : "0";
 
-                //JAFM
-                if (!obtiene_detalle || ( transaccion.IntPrecioUnitario != 1 && transaccion.IntPrecioUnitario != 2))
-
-
+                //JAFM 
+                if (!obtiene_detalle )
                 {
                     Cl_FuncionesDocErp _ctrl = new Cl_FuncionesDocErp(autenticacion);
 
