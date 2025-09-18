@@ -487,7 +487,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     variablesDinamicas[reporteKey + '_LimpiarConsulta'] = function () {
 
-        $("#" + reporteKey + "_GenerarPdf").dxButton({visible:false});
+        $("#" + reporteKey + "_GenerarPdf").dxButton({ visible: false });
 
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
             $("#" + reporteKey + "_GridReportes").addClass("GridReportes");
@@ -906,209 +906,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }
     });
 
-    //Consultar lista de " + reporteKey + " a los que tiene permiso	
-    //SrvReportes.ObtenerReportesXSubGrupo(reporteKey).then(function (result) {
-    //    console.log("Data : ",result);
-    //    if (!result.Ingresar) {
-    //        //Si no tiene permisos para crear, tampoco puede editar, o eliminar ningun reporte, ya que segun esto,
-    //        //Tiene permisos a mirar las del sistema o las copartidas, dependiendo de la edición
-    //        $('.plantilla_existe').hide();
-    //    }
-    //    if (result.Datos.length > 0) {
 
-    //        $("#" + reporteKey + "_columnaMedio").css("display", "block");
-    //        $("#" + reporteKey + "_rowAccordion").css("display", "block");
-
-    //        $('#' + reporteKey + '_Lista_Plantillas').dxLookup({
-    //            dropDownOptions: {
-    //                hideOnOutsideClick: true,
-    //                showTitle: true,
-    //                titleTemplate: function (container, options) {
-    //                    $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 28px'>")
-    //                    .append(
-    //                        $("<p style='font-size:18px; padding-top: 2px;'>Reportes</p>")
-    //                    )
-    //                    .append(
-    //                        $("<a style='display: inline-block; text-decoration: none; margin: 2px 0px 0px 2px;'></a>").dxButton({
-    //                            icon: "plus",
-    //                            elementAttr: { id: "" + reporteKey + "_CrearPlantillaInterno" },
-    //                            //type: "success",
-    //                            hint: 'Crear Reporte',
-    //                            visible: result.Ingresar, //Solo es visible si la edicion es erp, o happgi plus si el usuario tiene perfil administrador
-    //                            onClick: function () {
-    //                                $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").close();
-    //                                abrirModal(reporteKey + "_ModalCrearPlantilla");
-    //                                setTimeout(function () {
-    //                                    $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox("instance").focus()
-    //                                }, 200);
-    //                            }
-    //                        })
-    //                    )
-    //                    .appendTo(container);
-    //                }
-    //            }
-    //        });
-    //    }
-    //    else {
-
-    //        $("#" + reporteKey + "_columnaMedio").css("display", "none");
-    //        $("#" + reporteKey + "_rowAccordion").css("display", "none");
-
-    //        $("#" + reporteKey + "_Lista_Plantillas").dxLookup({
-    //            dropDownOptions: {
-    //                hideOnOutsideClick: true,
-    //                showTitle: true,
-    //                title: 'Reportes'
-    //            }
-    //        });
-
-    //    }
-
-    //    $("#" + reporteKey + "_Lista").dxSelectBox({
-    //        placeholder: "Seleccione el origen de datos",
-    //        dataSource: new DevExpress.data.ArrayStore({
-    //            data: result.Datos,
-    //            key: "StrIdReporte"
-    //        }),
-    //        displayExpr: "StrDescripcion",
-    //        valueExpr: "StrIdReporte",
-    //        label: "Origen de datos",
-    //        //value: result.Datos.length > 0 ? result.Datos[0].StrIdReporte : "",
-    //        onSelectionChanged: function (data) {
-
-    //            //Reiniciamos la lista de " + reporteKey + "
-    //            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
-
-    //            variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] = data.selectedItem.StrIdReporte;
-    //            datos_item = data.component.option('selectedItem');
-
-    //            Ingresar = datos_item.Ingresar;
-    //            Editar = datos_item.Editar;
-    //            Eliminar = datos_item.Eliminar;
-    //            titulo_Reporte_defecto = datos_item.StrDescripcion;
-    //            $("#" + reporteKey + '_Lista_Plantillas').dxLookup({ value: '' });
-
-    //            //Filtros por Fecha
-    //            if (datos_item.IntTipoFiltro == 0) {
-    //                $("#" + reporteKey + "_columnaMedio").css("display", "block");
-    //                var data_fechas = ["Periodo", "Rango", "Fecha"];
-    //                $("#" + reporteKey + "_RBFechas").dxRadioGroup({
-    //                    items: data_fechas,
-    //                    value: data_fechas[0],
-    //                    layout: "horizontal",
-    //                    onValueChanged: function (data) {
-    //                        $("#" + reporteKey + "_PnlFiltroFechas").show();
-    //                        $("#" + reporteKey + "_PnlFiltroPeriodos").hide();
-    //                        variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey] = data.value;
-    //                        if (data.value == "Periodo") {
-    //                            $("#" + reporteKey + "_FechaDesde").dxDateBox({ visible: false });
-    //                            $("#" + reporteKey + "_FechaHasta").dxDateBox({ visible: false });
-    //                        }
-    //                        if (data.value == "Rango") {
-    //                            $("#" + reporteKey + "_FechaDesde").dxDateBox({ visible: true });
-    //                            $("#" + reporteKey + "_FechaHasta").dxDateBox({ visible: true });
-    //                        }
-    //                        if (data.value == "Fecha") {
-    //                            $("#" + reporteKey + "_FechaDesde").dxDateBox({ visible: true });
-    //                            $("#" + reporteKey + "_FechaHasta").dxDateBox({ visible: false });
-    //                        }
-    //                    }
-    //                });
-    //            }
-
-    //            //Filtros por Periodos
-    //            if (datos_item.IntTipoFiltro == 1) {
-    //                $("#" + reporteKey + "_columnaMedio").css("display", "block");
-    //                $.ajax({
-    //                    url: sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
-    //                    headers:
-    //                    {
-    //                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-    //                    },
-    //                    success: function (datos) {
-
-    //                        datos.sort((a, b) => b.Codigo - a.Codigo);
-
-    //                        variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = new Date('01-01-' + datos[0].Codigo).toDateString();
-    //                        variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = new Date('01-01-' + datos[0].Codigo).toDateString();
-
-    //                        $("#" + reporteKey + "_AnioDesde").dxLookup({
-    //                            dropDownOptions: {
-    //                                hideOnOutsideClick: true,
-    //                                showTitle: false,
-    //                            },
-    //                            items: datos,
-    //                            displayExpr: 'Descripcion',
-    //                            valueExpr: 'Codigo',
-    //                            value: datos[0].Codigo,
-    //                            onValueChanged: function (data) {
-    //                                if (data.value == "" || data.value == null) {
-    //                                    variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = null;
-    //                                } else {
-    //                                    variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = new Date('01-01-' + data.value).toDateString();
-    //                                }
-    //                            }
-    //                        });
-
-    //                        $("#" + reporteKey + "_AnioHasta").dxLookup({
-    //                            dropDownOptions: {
-    //                                hideOnOutsideClick: true,
-    //                                showTitle: false,
-    //                            },
-    //                            items: datos,
-    //                            displayExpr: 'Descripcion',
-    //                            valueExpr: 'Codigo',
-    //                            value: datos[0].Codigo,
-    //                            onValueChanged: function (data) {
-    //                                if (data.value == "" || data.value == null) {
-    //                                    variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = null;
-    //                                } else {
-    //                                    variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = new Date('01-01-' + data.value).toDateString();
-    //                                }
-    //                            }
-    //                        });
-
-    //                    }, error: function (error) {
-    //                        LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
-    //                    }
-    //                });
-
-    //                var data_fechas = ["Periodo", "Rango", "Año"];
-    //                $("#" + reporteKey + "_RBFechas").dxRadioGroup({
-    //                    items: data_fechas,
-    //                    value: data_fechas[0],
-    //                    layout: "horizontal",
-    //                    onValueChanged: function (data) {
-    //                        $("#" + reporteKey + "_PnlFiltroFechas").hide();
-    //                        $("#" + reporteKey + "_PnlFiltroPeriodos").show();
-    //                        variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey] = data.value;
-    //                        if (data.value == "Periodo") {
-    //                            $("#" + reporteKey + "_AnioDesde").dxLookup({ visible: false });
-    //                            $("#" + reporteKey + "_AnioHasta").dxLookup({ visible: false });
-    //                        }
-    //                        if (data.value == "Rango") {
-    //                            $("#" + reporteKey + "_AnioDesde").dxLookup({ visible: true });
-    //                            $("#" + reporteKey + "_AnioHasta").dxLookup({ visible: true });
-    //                        }
-    //                        if (data.value == "Año") {
-    //                            $("#" + reporteKey + "_AnioDesde").dxLookup({ visible: true });
-    //                            $("#" + reporteKey + "_AnioHasta").dxLookup({ visible: false });
-    //                        }
-    //                    }
-    //                });
-    //            }
-
-    //            //Sin filtro
-    //            if (datos_item.IntTipoFiltro == 2) {
-    //                $("#" + reporteKey + "_columnaMedio").css("display", "none");
-    //            }
-    //            //*******************
-    //            variablesDinamicas[reporteKey + '_Evento_Lista']();
-    //        }
-    //    })
-    //});
-
-    // Botón Crear plantilla
     $("#" + reporteKey + "_BtnCrearPlantilla").dxButton({
         icon: "plus",
         hint: "Crear Reporte",
@@ -1263,6 +1061,64 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         itemTemplate: $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder({})
     });
 
+
+    // ===== helpers =====
+    function isDateField(f) {
+        // usa dataType si viene; si no, heurística por nombre
+        return f?.dataType === "date" || f?.dataType === "datetime" || /fecha|date/i.test(f?.dataField || "");
+    }
+
+    function patchDateFields(fields) {
+        return (fields || []).map(f => {
+            if (!isDateField(f)) return f;
+            return {
+                ...f,
+                dataType: "date",
+                format: "dd/MM/yyyy",
+                editorType: "dxDateBox",
+                editorOptions: {
+                    ...(f.editorOptions || {}),
+                    type: "date",
+                    displayFormat: "dd/MM/yyyy",
+                    dateSerializationFormat: "yyyy-MM-dd" // <<< sin hora
+                },
+                // (opcional) restringe operadores si quieres
+                // filterOperations: ["=", "<", ">", "<=", ">=", "between"]
+            };
+        });
+    }
+
+    function toDateOnly(v) {
+        if (v == null) return v;
+        if (v instanceof Date) return new Date(v.getFullYear(), v.getMonth(), v.getDate());
+        if (typeof v === "string") {
+            // "2025-09-01..." -> Date(YYYY,MM,DD) local
+            const m = v.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+            const d = new Date(v);
+            if (!isNaN(d)) return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        }
+        return v;
+    }
+
+    function normalizeFilterDates(expr, fields) {
+        const byName = Object.fromEntries((fields || []).map(f => [f.dataField, f]));
+        const walk = (node) => {
+            if (!Array.isArray(node)) return node;
+            // ["Campo","op",valor]  ó  ["and", [...], [...]]
+            if (node.length === 3 && typeof node[0] === "string" && isDateField(byName[node[0]])) {
+                const val = Array.isArray(node[2]) ? node[2].map(toDateOnly) : toDateOnly(node[2]);
+                return [node[0], node[1], val];
+            }
+            return node.map(walk);
+        };
+        return walk(expr);
+    }
+
+
+
+
+
     variablesDinamicas[reporteKey + '_Evento_Lista'] = function (datos_item) {
 
         $("#" + reporteKey + "_panelGenerar").show();
@@ -1290,7 +1146,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     }
                 });
 
-
+                datos = patchDateFields(datos);
 
                 DevExpress.localization.locale('es');
 
@@ -1299,13 +1155,24 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     groupOperationDescriptions: {
                         and: "Donde"
                     },
-                    //filterOperationDescriptions: {
-                    //    equal: "=",
-                    //},
+                    editorOptions: {
+                        type: "date",             // calendario de solo fecha
+                        displayFormat: "dd/MM/yyyy",
+                        dateSerializationFormat: "yyyy-MM-dd" // sin hora
+                    },
                     onInitialized: function (e) {
                         $('#' + reporteKey + '_BtnAccordion').dxAccordion({
                             selectedIndex: -1,
                         });
+                        const v = e.component.option("value");
+                        if (v) e.component.option("value", normalizeFilterDates(v, fields));
+                    },
+                    onValueChanged(e) {
+                        const n = normalizeFilterDates(e.value, fields);
+                        // re-asigna sólo si cambió algo (evita loops)
+                        if (JSON.stringify(n) !== JSON.stringify(e.value)) {
+                            e.component.option("value", n);
+                        }
                     },
                     maxGroupLevel: 0,
                     groupOperations: ['and'],
@@ -1355,66 +1222,66 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     function procesarLookup(lookup) {
         if (lookup?.isDynamicLookup) {
             const resultado = {
-            dataSource: {
-            store: DevExpress.data.AspNet.createStore({
-            key: lookup.key,
-            loadUrl: sessionStorage.getItem("RutaServicios") + lookup.loadUrl,
-            loadParams: {
-            select: `['${lookup.selectFields.join("','")}']`
-        },
-            onBeforeSend: function (method, ajaxOptions) {
+                dataSource: {
+                    store: DevExpress.data.AspNet.createStore({
+                        key: lookup.key,
+                        loadUrl: sessionStorage.getItem("RutaServicios") + lookup.loadUrl,
+                        loadParams: {
+                            select: `['${lookup.selectFields.join("','")}']`
+                        },
+                        onBeforeSend: function (method, ajaxOptions) {
                             ajaxOptions.headers = {
                                 "Authorization": "Bearer " + sessionStorage.getItem("Token")
-        };
-        },
-            paginate: true,
-            requireTotalCount: true
-        }),
-            paginate: true,
-            pageSize: 20,
-            sort: [{ selector: lookup.selectFields[1], desc: false }]
-        },
-            pageLoadMode: "scrollBottom", // scroll infinito
-            valueExpr: lookup.valueExpr,
-            displayExpr: lookup.displayExpr,
-            searchEnabled: true,
-            minSearchLength: 2,
-            showDataBeforeSearch: false,
-            searchExpr: [lookup.selectFields[0], lookup.selectFields[1]],
+                            };
+                        },
+                        paginate: true,
+                        requireTotalCount: true
+                    }),
+                    paginate: true,
+                    pageSize: 20,
+                    sort: [{ selector: lookup.selectFields[1], desc: false }]
+                },
+                pageLoadMode: "scrollBottom", // scroll infinito
+                valueExpr: lookup.valueExpr,
+                displayExpr: lookup.displayExpr,
+                searchEnabled: true,
+                minSearchLength: 2,
+                showDataBeforeSearch: false,
+                searchExpr: [lookup.selectFields[0], lookup.selectFields[1]],
 
-            // Templates con cierre de contexto (closure)
-            fieldTemplate: (function (lookup) {
+                // Templates con cierre de contexto (closure)
+                fieldTemplate: (function (lookup) {
                     return function (selectedItem) {
                         try {
                             if (!selectedItem) return "";
                             return `${selectedItem[lookup.selectFields[0]]} - ${selectedItem[lookup.selectFields[1]]}`;
-        } catch (e) {
+                        } catch (e) {
                             return "";
-        }
-        };
-        })(lookup),
+                        }
+                    };
+                })(lookup),
 
-            itemTemplate: (function (lookup) {
+                itemTemplate: (function (lookup) {
                     return function (itemData) {
                         try {
                             if (!itemData) return "";
                             return `${itemData[lookup.selectFields[0]]} - ${itemData[lookup.selectFields[1]]}`;
-        } catch (e) {
+                        } catch (e) {
                             return "";
-        }
-        };
-        })(lookup)
-        };
+                        }
+                    };
+                })(lookup)
+            };
 
-        return resultado;
-    } else if (lookup.dataSource) {
-        return {
-            dataSource: lookup.dataSource,
-            valueExpr: lookup.valueExpr,
-            displayExpr: lookup.displayExpr
-        };
+            return resultado;
+        } else if (lookup.dataSource) {
+            return {
+                dataSource: lookup.dataSource,
+                valueExpr: lookup.valueExpr,
+                displayExpr: lookup.displayExpr
+            };
+        }
     }
-}
 
 
 
@@ -1592,138 +1459,139 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }
     }
 
-variablesDinamicas[reporteKey + '_CargarPlantilla'] = function (datos_item) {
-
-    try {
-        var datos = JSON.parse(datos_item.StrPlantillaFiltros);
-    } catch (e) {
-
-    }
-
-    $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', datos);
-
-    $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: '' });
-
-    variablesDinamicas[reporteKey + '_LimpiarConsulta']();
-
-    gridDatos.clearSorting();
-    gridDatos.clearGrouping();
-    gridDatos.clearFilter();
-    gridDatos.clearSelection();
-
-}
-
-$("#" + reporteKey + "_BtnGenerar").dxButton({
-    stylingMode: "contained",
-    text: "Generar",
-    type: "success",
-    width: 120,
-    onClick: function (e) {
-
-
-        variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = true;
-        //// Obtener el objeto almacenado en sessionStorage
-        //var storedConfig = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')
-
-        var ordenJson = '';
-        //if (storedConfig && storedConfig != "{}") {
-
-        //    var gridInstance = $("#" + reporteKey + "_GridReportes").dxDataGrid("instance");
-
-        //    var groupedColumns = gridInstance.getVisibleColumns()
-        //     .filter(col => col.groupIndex !== undefined)
-        //     .map(col => ({
-        //         field: col.dataField,
-        //         groupIndex: col.groupIndex
-        //     }));
-
-        //    // Convertir a JSON y codificar la URL
-        //    var ordenJson = encodeURIComponent(JSON.stringify(groupedColumns));
-        //}
-
+    variablesDinamicas[reporteKey + '_CargarPlantilla'] = function (datos_item) {
 
         try {
-            // 1. Leer desde sessionStorage
-            const raw = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing');
-
-            // 2. Parsear JSON
-            const stored = JSON.parse(raw);
-
-            // 3. Obtener columnas (pueden tener groupIndex, sortOrder)
-            const columnas = stored.columns || [];
-
-            // 4. Filtrar y ordenar
-            const columnasOrdenadas = columnas
-                .filter(col => col.groupIndex !== undefined || col.sortOrder !== undefined)
-                .sort((a, b) => {
-                    // Ordenar primero por groupIndex
-                    if (a.groupIndex !== undefined && b.groupIndex !== undefined) {
-                        return a.groupIndex - b.groupIndex;
-                    }
-                    if (a.groupIndex !== undefined) return -1;
-                    if (b.groupIndex !== undefined) return 1;
-
-                    // Luego por sortIndex si existe
-                    if (a.sortIndex !== undefined && b.sortIndex !== undefined) {
-                        return a.sortIndex - b.sortIndex;
-                    }
-                    if (a.sortIndex !== undefined) return -1;
-                    if (b.sortIndex !== undefined) return 1;
-
-                    return 0;
-                })
-                .map(col => ({
-                    field: col.dataField,
-                    groupIndex: col.groupIndex,
-                    sortOrder: col.sortOrder,
-                    sortIndex: col.sortIndex
-                }));
-
-
-            ordenJson = encodeURIComponent(JSON.stringify(columnasOrdenadas));
+            var datos = JSON.parse(datos_item.StrPlantillaFiltros);
         } catch (e) {
 
         }
 
-        variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos'] = [];
-        variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'] = new DevExpress.data.ArrayStore({
-            //key: "StrIdSeguridad",
-            data: variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos']
-        });
+        $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', datos);
 
-        CantRegCargados = 1;
-
-        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
+        $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: '' });
 
         variablesDinamicas[reporteKey + '_LimpiarConsulta']();
-        variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
 
-        variablesDinamicas[reporteKey + '_GenerarReporte'](ordenJson, 20);
-    }
-});
+        gridDatos.clearSorting();
+        gridDatos.clearGrouping();
+        gridDatos.clearFilter();
+        gridDatos.clearSelection();
 
-// Convierte fechas en todo el árbol (objetos/arrays) a ISO o a "yyyy-MM-dd HH:mm:ss"
-function normalizeDates(node, toSql = false) {
-    if (node == null) return node;
-
-    if (node instanceof Date) {
-        return toSql ? toSqlDateTime(node) : node.toISOString();
     }
 
-    if (Array.isArray(node)) return node.map(n => normalizeDates(n, toSql));
+    $("#" + reporteKey + "_BtnGenerar").dxButton({
+        stylingMode: "contained",
+        text: "Generar",
+        type: "success",
+        width: 120,
+        onClick: function (e) {
 
-    if (typeof node === "object") {
-        const o = {};
-        for (const k in node) o[k] = normalizeDates(node[k], toSql);
-        return o;
+
+            variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = true;
+            //// Obtener el objeto almacenado en sessionStorage
+            //var storedConfig = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')
+
+            var ordenJson = '';
+            //if (storedConfig && storedConfig != "{}") {
+
+            //    var gridInstance = $("#" + reporteKey + "_GridReportes").dxDataGrid("instance");
+
+            //    var groupedColumns = gridInstance.getVisibleColumns()
+            //     .filter(col => col.groupIndex !== undefined)
+            //     .map(col => ({
+            //         field: col.dataField,
+            //         groupIndex: col.groupIndex
+            //     }));
+
+            //    // Convertir a JSON y codificar la URL
+            //    var ordenJson = encodeURIComponent(JSON.stringify(groupedColumns));
+            //}
+
+
+            try {
+                // 1. Leer desde sessionStorage
+                const raw = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing');
+
+                // 2. Parsear JSON
+                const stored = JSON.parse(raw);
+
+                // 3. Obtener columnas (pueden tener groupIndex, sortOrder)
+                const columnas = stored.columns || [];
+
+                // 4. Filtrar y ordenar
+                const columnasOrdenadas = columnas
+                    .filter(col => col.groupIndex !== undefined || col.sortOrder !== undefined)
+                    .sort((a, b) => {
+                        // Ordenar primero por groupIndex
+                        if (a.groupIndex !== undefined && b.groupIndex !== undefined) {
+                            return a.groupIndex - b.groupIndex;
+                        }
+                        if (a.groupIndex !== undefined) return -1;
+                        if (b.groupIndex !== undefined) return 1;
+
+                        // Luego por sortIndex si existe
+                        if (a.sortIndex !== undefined && b.sortIndex !== undefined) {
+                            return a.sortIndex - b.sortIndex;
+                        }
+                        if (a.sortIndex !== undefined) return -1;
+                        if (b.sortIndex !== undefined) return 1;
+
+                        return 0;
+                    })
+                    .map(col => ({
+                        field: col.dataField,
+                        groupIndex: col.groupIndex,
+                        sortOrder: col.sortOrder,
+                        sortIndex: col.sortIndex
+                    }));
+
+
+                ordenJson = encodeURIComponent(JSON.stringify(columnasOrdenadas));
+            } catch (e) {
+
+            }
+
+            variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos'] = [];
+            variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'] = new DevExpress.data.ArrayStore({
+                //key: "StrIdSeguridad",
+                data: variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos']
+            });
+
+            CantRegCargados = 1;
+
+            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
+
+            variablesDinamicas[reporteKey + '_LimpiarConsulta']();
+            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
+
+            variablesDinamicas[reporteKey + '_GenerarReporte'](ordenJson, 20);
+        }
+    });
+
+    // Convierte fechas en todo el árbol (objetos/arrays) a ISO o a "yyyy-MM-dd HH:mm:ss"
+    function normalizeDates(node, toSql = false) {
+        if (node == null) return node;
+
+        if (node instanceof Date) {
+            return toSql ? toSqlDateTime(node) : node.toISOString();
+        }
+
+        if (Array.isArray(node)) return node.map(n => normalizeDates(n, toSql));
+
+        if (typeof node === "object") {
+            const o = {};
+            for (const k in node) o[k] = normalizeDates(node[k], toSql);
+            return o;
+        }
+
+        return node;
     }
-
-    return node;
-}
 
     function toSqlDateTime(d) {
         const pad = n => String(n).padStart(2, "0");
-        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        //return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     }
 
     // Si tus variables dinámicas guardan string/Date indistinto, esto las normaliza
@@ -1735,156 +1603,155 @@ function normalizeDates(node, toSql = false) {
     }
 
 
-        //Metodo que consulta los datos del reporte en la api, la primera vez que seleccionan el boton de generar
-        variablesDinamicas[reporteKey + '_GenerarReporte'] = function (ordenJson, cantidad) {
-            if (variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != undefined && variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != "") {
-                //const parametros = $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value');
+    //Metodo que consulta los datos del reporte en la api, la primera vez que seleccionan el boton de generar
+    variablesDinamicas[reporteKey + '_GenerarReporte'] = function (ordenJson, cantidad) {
+        if (variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != undefined && variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != "") {
+            //const parametros = $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value');
 
-                const fb = $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance');
-                let parametros = fb.option('value');        // arreglo del FilterBuilder
-                const toSql = false; // pon true si prefieres "yyyy-MM-dd HH:mm:ss" en vez de ISO
+            const fb = $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance');
+            let parametros = fb.option('value');        // arreglo del FilterBuilder
+            const toSql = false; // pon true si prefieres "yyyy-MM-dd HH:mm:ss" en vez de ISO
 
-                // 1) Normaliza fechas dentro del filtro dinámico
-                parametros = normalizeDates(parametros, toSql);
+            // 1) Normaliza fechas dentro del filtro dinámico
+            parametros = normalizeDates(parametros, toSql);
 
 
-                var tipo_fecha = variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey];
+            var tipo_fecha = variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey];
 
-                try {
-                    if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                        tipo_fecha = 'AñoPeriodo';
-                    }
-
-                    if (datos_item.IntTipoFiltro == 2) {
-                        tipo_fecha = 'Ninguno';
-                    }
-                } catch (e) {
-
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
                 }
 
-                generar_analytics('reporte', 'generar " + reporteKey + "');
-                $('#wait').show();
+                if (datos_item.IntTipoFiltro == 2) {
+                    tipo_fecha = 'Ninguno';
+                }
+            } catch (e) {
 
-
-                // Construir la URL con los parámetros
-                var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarPag?' +
-                    'parametros=' + parametros +
-                    '&tipo_fecha=' + tipo_fecha +
-                    '&fecha_desde=' + variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] +
-                    '&fecha_hasta=' + variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] +
-                    '&reporte=' + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] +
-                    '&visor_gerencial=false' +
-                    '&orden=' + ordenJson + // 👈 Ahora enviamos el JSON de orden
-                    '&desde=' + CantRegCargados +
-                    '&cantidad=' + cantidad;
-
-                // Llamada a la API
-                $.ajax({
-                    url: urlApi,
-                    type: 'GET',
-                    headers: {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    },
-                    success: function (datos) {
-
-
-
-                        //variablesDinamicas[reporteKey + '_LimpiarConsulta']();
-                        //variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
-
-                        if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != "" && variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
-                            //SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']).then(function (filtros_columnas) {
-                            //$('#wait').hide();
-                            filtros_columnas = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing');
-                            if (CantRegCargados == 1) {
-                                variablesDinamicas[reporteKey + '_ConsultaDatos'](datos.data, filtros_columnas);
-                            }
-                            //});
-
-                            var resultado = JSON.parse(datos.data);
-                            CantRegCargados += resultado.length;
-
-                            if (datos.data != "[]") {
-                                cargarDocumentos(JSON.parse(datos.data));
-                                variablesDinamicas[reporteKey + '_GenerarReportePag'](datos.sql, datos.orderby, CantRegCargados, 50000);
-                            } else {
-                                variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
-                                $('#wait').hide();
-                                $("#" + reporteKey + "_loading-indicator").hide();
-                            }
-
-                        } else {
-                            variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
-                            $('#wait').hide();
-                            $("#" + reporteKey + "_loading-indicator").hide();
-                            variablesDinamicas[reporteKey + '_ConsultaDatos'](datos.data, '');
-                        }
-
-                    }, error: function (error) {
-                        variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
-                        $('#wait').hide();
-                        $("#" + reporteKey + "_loading-indicator").hide();
-                        LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
-                    }
-                });
-            } else {
-
-                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte ", 'btn btn-danger', 'Aceptar');
             }
 
-            $("#" + reporteKey + "_GenerarPdf").dxButton({visible:true});
+            generar_analytics('reporte', 'generar " + reporteKey + "');
+            $('#wait').show();
 
-        }
-
-        //Metodo que se usa para consulta de manera paginada
-        variablesDinamicas[reporteKey + '_GenerarReportePag'] = function (sql, ordenJson, CantRegCargados, cantidad) {
 
             // Construir la URL con los parámetros
-            var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarSoloPag';
+            var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarPag?' +
+                'parametros=' + parametros +
+                '&tipo_fecha=' + tipo_fecha +
+                '&fecha_desde=' + variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] +
+                '&fecha_hasta=' + variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] +
+                '&reporte=' + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] +
+                '&visor_gerencial=false' +
+                '&orden=' + ordenJson + // 👈 Ahora enviamos el JSON de orden
+                '&desde=' + CantRegCargados +
+                '&cantidad=' + cantidad;
 
-            var requestData = {
-                sql: sql,
-                orden: ordenJson,
-                desde: CantRegCargados,
-                cantidad: cantidad
-            };
-
-            // Llamada a la API usando POST
+            // Llamada a la API
             $.ajax({
                 url: urlApi,
-                type: 'POST', // Cambiamos de GET a POST
-                contentType: "application/json",
-                data: JSON.stringify(requestData), // Enviamos el Base64 en el cuerpo
+                type: 'GET',
                 headers: {
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                 },
                 success: function (datos) {
 
 
-                    var resultado = JSON.parse(datos);
-                    CantRegCargados += resultado.length;
 
-                    if (datos != "[]") {
+                    //variablesDinamicas[reporteKey + '_LimpiarConsulta']();
+                    //variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
 
-                        cargarDocumentos(JSON.parse(datos));
-                        variablesDinamicas[reporteKey + '_GenerarReportePag'](sql, ordenJson, CantRegCargados, cantidad);
+                    if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != "" && variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
+                        //SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']).then(function (filtros_columnas) {
+                        //$('#wait').hide();
+                        filtros_columnas = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing');
+                        if (CantRegCargados == 1) {
+                            variablesDinamicas[reporteKey + '_ConsultaDatos'](datos.data, filtros_columnas);
+                        }
+                        //});
+
+                        var resultado = JSON.parse(datos.data);
+                        CantRegCargados += resultado.length;
+
+                        if (datos.data != "[]") {
+                            cargarDocumentos(JSON.parse(datos.data));
+                            variablesDinamicas[reporteKey + '_GenerarReportePag'](datos.sql, datos.orderby, CantRegCargados, 50000);
+                        } else {
+                            variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
+                            $('#wait').hide();
+                            $("#" + reporteKey + "_loading-indicator").hide();
+                        }
+
                     } else {
                         variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
-                        $("#" + reporteKey + "_loading-indicator").hide();
                         $('#wait').hide();
+                        $("#" + reporteKey + "_loading-indicator").hide();
+                        variablesDinamicas[reporteKey + '_ConsultaDatos'](datos.data, '');
                     }
-                },
-                error: function (error) {
+
+                }, error: function (error) {
                     variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
                     $('#wait').hide();
                     $("#" + reporteKey + "_loading-indicator").hide();
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
                 }
             });
+        } else {
 
-
+            LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte ", 'btn btn-danger', 'Aceptar');
         }
 
+        $("#" + reporteKey + "_GenerarPdf").dxButton({ visible: true });
+
+    }
+
+    //Metodo que se usa para consulta de manera paginada
+    variablesDinamicas[reporteKey + '_GenerarReportePag'] = function (sql, ordenJson, CantRegCargados, cantidad) {
+
+        // Construir la URL con los parámetros
+        var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarSoloPag';
+
+        var requestData = {
+            sql: sql,
+            orden: ordenJson,
+            desde: CantRegCargados,
+            cantidad: cantidad
+        };
+
+        // Llamada a la API usando POST
+        $.ajax({
+            url: urlApi,
+            type: 'POST', // Cambiamos de GET a POST
+            contentType: "application/json",
+            data: JSON.stringify(requestData), // Enviamos el Base64 en el cuerpo
+            headers: {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (datos) {
+
+
+                var resultado = JSON.parse(datos);
+                CantRegCargados += resultado.length;
+
+                if (datos != "[]") {
+
+                    cargarDocumentos(JSON.parse(datos));
+                    variablesDinamicas[reporteKey + '_GenerarReportePag'](sql, ordenJson, CantRegCargados, cantidad);
+                } else {
+                    variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
+                    $("#" + reporteKey + "_loading-indicator").hide();
+                    $('#wait').hide();
+                }
+            },
+            error: function (error) {
+                variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
+                $('#wait').hide();
+                $("#" + reporteKey + "_loading-indicator").hide();
+                LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
+            }
+        });
+
+
+    }
 
 
 
@@ -1893,902 +1760,903 @@ function normalizeDates(node, toSql = false) {
 
 
 
-        let isSorted = false;
 
-        function restoreExpandedRowKeys(grid, expandedRowKeys) {
-            $('#wait').show();
-            expandedRowKeys.forEach(function (key) {
-                grid.expandRow(key);
+    let isSorted = false;
+
+    function restoreExpandedRowKeys(grid, expandedRowKeys) {
+        $('#wait').show();
+        expandedRowKeys.forEach(function (key) {
+            grid.expandRow(key);
+        });
+    }
+
+    function groupCellTemplate(element, info) {
+        var conteo;
+
+        if (info.data.items) {
+            conteo = info.data.items.length
+        } else {
+            conteo = info.data.collapsedItems.length
+        }
+
+        element.text(info.text + '  (' + conteo + ')');
+    }
+
+    function groupCellTemplatePaginado(element, info) {
+        element.text(info.text);
+    }
+
+
+    //Carga las empresas al array
+    function cargarDocumentos(data) {
+
+        if (data != "") {
+            data.forEach(function (d) {
+                Documentos = d;
+                try {
+                    variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'].push([{ type: "insert", data: Documentos }]);
+                } catch (e) {
+                }
             });
         }
+    }
 
-        function groupCellTemplate(element, info) {
-            var conteo;
+    variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
 
-            if (info.data.items) {
-                conteo = info.data.items.length
-            } else {
-                conteo = info.data.collapsedItems.length
-            }
+        variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
 
-            element.text(info.text + '  (' + conteo + ')');
+        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
+
+        if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
+            $("#" + reporteKey + "_GridReportes").addClass("GridReportes");
+        } else {
+            $("#" + reporteKey + "_GridReportes").removeClass("GridReportes");
         }
 
-        function groupCellTemplatePaginado(element, info) {
-            element.text(info.text);
-        }
+        gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
+            calculateSortValue: function (row) {
 
+                return row.HeadingSortValue;
+            },
+            //dataSource: JSON.parse(datos),
+            dataSource: {
+                store: variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'],
+                reshapeOnPush: true
+            },
+            filterRow: {
+                visible: true,
+                applyFilter: 'auto'
+            },
+            grouping: {
+                autoExpandAll: false,
+            },
+            groupPanel: {
+                allowColumnDragging: true,
+                visible: true
+            },
+            sorting: {
+                mode: "multiple",
+            },
+            onContentReady: function (e) {
 
-        //Carga las empresas al array
-        function cargarDocumentos(data) {
+                if (variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos']) {
+                    $("#" + reporteKey + "_loading-indicator").show();
+                } else {
+                    $("#" + reporteKey + "_loading-indicator").hide();
+                }
 
-            if (data != "") {
-                data.forEach(function (d) {
-                    Documentos = d;
+                var columns_storage;
+                if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) {
                     try {
-                        variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'].push([{ type: "insert", data: Documentos }]);
-                    } catch (e) {
-                    }
-                });
-            }
-        }
-
-        variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
-
-            variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
-
-            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
-
-            if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
-                $("#" + reporteKey + "_GridReportes").addClass("GridReportes");
-            } else {
-                $("#" + reporteKey + "_GridReportes").removeClass("GridReportes");
-            }
-
-            gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
-                calculateSortValue: function (row) {
-
-                    return row.HeadingSortValue;
-                },
-                //dataSource: JSON.parse(datos),
-                dataSource: {
-                    store: variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'],
-                    reshapeOnPush: true
-                },
-                filterRow: {
-                    visible: true,
-                    applyFilter: 'auto'
-                },
-                grouping: {
-                    autoExpandAll: false,
-                },
-                groupPanel: {
-                    allowColumnDragging: true,
-                    visible: true
-                },
-                sorting: {
-                    mode: "multiple",
-                },
-                onContentReady: function (e) {
-
-                    if (variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos']) {
-                        $("#" + reporteKey + "_loading-indicator").show();
-                    } else {
-                        $("#" + reporteKey + "_loading-indicator").hide();
-                    }
-
-                    var columns_storage;
-                    if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) {
-                        try {
-                            if (!isSorted) {
-                                setTimeout(function () {
-                                    columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
-                                    const result = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex')) : null;
-                                    const result_group = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('groupIndex')) : null;
-                                    if (result) {
-                                        if (result_group) {
-                                            $('#wait').show();
-                                            $("#" + reporteKey + "_GridReportes").dxDataGrid({
-                                                stateStoring: {
-                                                    savingTimeout: 10,
-                                                    enabled: true,
-                                                    type: "custom",
-                                                    customLoad: function () {
-                                                        try {
-                                                            if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
-                                                                return '';
-                                                            } else {
-                                                                return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
-                                                            }
-                                                        } catch (e) {
+                        if (!isSorted) {
+                            setTimeout(function () {
+                                columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
+                                const result = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex')) : null;
+                                const result_group = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('groupIndex')) : null;
+                                if (result) {
+                                    if (result_group) {
+                                        $('#wait').show();
+                                        $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                                            stateStoring: {
+                                                savingTimeout: 10,
+                                                enabled: true,
+                                                type: "custom",
+                                                customLoad: function () {
+                                                    try {
+                                                        if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
+                                                            return '';
+                                                        } else {
+                                                            return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
                                                         }
-                                                    },
-                                                    customSave: function (state) {
-                                                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-                                                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                                                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                                                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                                                    } catch (e) {
                                                     }
                                                 },
-                                                sortByGroupSummaryInfo: [{
-                                                    summaryItem: result.dataField,
-                                                    sortOrder: result.sortOrder
-                                                }]
-                                            });
-                                            isSorted = true;
-                                        } else {
-                                            e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
-                                        }
-                                    }
-                                }, 20)
-                            }
-                        } catch (e) {
-                        }
-                        try {
-                            variablesDinamicas['expandedRowKeys_' + reporteKey] = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys ? JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys : [];
-                        } catch (e) {
-                        }
-                        setTimeout(function () {
-                            restoreExpandedRowKeys(e.component, variablesDinamicas['expandedRowKeys_' + reporteKey]);
-                            $('#wait').hide();
-                        }, 2000)
-                    }
-                },
-                onOptionChanged: function (e) {
-
-                    if (e.fullName.includes('.sortOrder')) {
-                        $('#wait').show();
-                        setTimeout(function () {
-
-                            let regex = /\[(\d+)\]/;
-                            let match = regex.exec(e.fullName);
-                            let i = match[1];
-                            let columns = $("#" + reporteKey + "_GridReportes").dxDataGrid('instance').option('columns');
-                            let columna = columns[i];
-                            let columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
-
-                            const result = columns_storage.find(obj => obj.hasOwnProperty('groupIndex'));
-
-
-                            if (result) {
-                                $("#" + reporteKey + "_GridReportes").dxDataGrid({
-                                    stateStoring: {
-                                        savingTimeout: 10,
-                                        enabled: true,
-                                        type: "custom",
-                                        customLoad: function () {
-                                            try {
-
-                                                if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
-                                                    return '';
-                                                } else {
-                                                    return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
+                                                customSave: function (state) {
+                                                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                                                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                                                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                                                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                                                 }
-
-                                            } catch (e) {
-
-                                            }
-                                        },
-                                        customSave: function (state) {
-                                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-                                            var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                                            storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-                                        }
-                                    },
-                                    sortByGroupSummaryInfo: [{
-                                        summaryItem: columna.name,
-                                        sortOrder: e.value
-                                    }]
-                                });
-                            } else {
-                                e.component.columnOption(columna.name, "sortOrder", e.value);
-                            }
-                        }, 20)
-                    }
-                },
-                columnResizingMode: "widget",
-                columnAutoWidth: true,
-                rowAlternationEnabled: false,
-                showRowLines: true,
-                showColumnLines: true,
-                showBorders: true,
-                hoverStateEnabled: true,
-                headerFilter: {
-                    visible: true
-                },
-                onRowExpanded: function (e) {
-                    try {
-                        var key = e.key
-                        var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
-                        var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
-
-                        const inExpand = expandstorage.some(subarray =>
-                            JSON.stringify(subarray) === JSON.stringify(key)
-                        );
-
-                        const inStorage = expandVar.some(subarray =>
-                            JSON.stringify(subarray) === JSON.stringify(key)
-                        );
-
-                        if (!inExpand && !inStorage) {
-                            variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
-                            var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                            storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                                            },
+                                            sortByGroupSummaryInfo: [{
+                                                summaryItem: result.dataField,
+                                                sortOrder: result.sortOrder
+                                            }]
+                                        });
+                                        isSorted = true;
+                                    } else {
+                                        e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
+                                    }
+                                }
+                            }, 20)
                         }
                     } catch (e) {
+                    }
+                    try {
+                        variablesDinamicas['expandedRowKeys_' + reporteKey] = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys ? JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys : [];
+                    } catch (e) {
+                    }
+                    setTimeout(function () {
+                        restoreExpandedRowKeys(e.component, variablesDinamicas['expandedRowKeys_' + reporteKey]);
                         $('#wait').hide();
-                    }
-                },
-                onRowCollapsed: function (e) {
-                    var index = variablesDinamicas['expandedRowKeys_' + reporteKey].findIndex(function (item) {
-                        return JSON.stringify(item) === JSON.stringify(e.key);
-                    });
+                    }, 2000)
+                }
+            },
+            onOptionChanged: function (e) {
 
-                    if (index > -1) {
-                        variablesDinamicas['expandedRowKeys_' + reporteKey].splice(index, 1);
-                    }
+                if (e.fullName.includes('.sortOrder')) {
+                    $('#wait').show();
+                    setTimeout(function () {
 
-                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-                },
-                onRowPrepared: function (e) {
-                    if (e.rowType === "group" && e.isExpanded == true) {
+                        let regex = /\[(\d+)\]/;
+                        let match = regex.exec(e.fullName);
+                        let i = match[1];
+                        let columns = $("#" + reporteKey + "_GridReportes").dxDataGrid('instance').option('columns');
+                        let columna = columns[i];
+                        let columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
 
-                        var key = e.key
-                        var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
-                        var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                        const result = columns_storage.find(obj => obj.hasOwnProperty('groupIndex'));
 
-                        const inExpand = expandstorage.some(subarray =>
-                            JSON.stringify(subarray) === JSON.stringify(key)
-                        );
 
-                        const inStorage = expandVar.some(subarray =>
-                            JSON.stringify(subarray) === JSON.stringify(key)
-                        );
+                        if (result) {
+                            $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                                stateStoring: {
+                                    savingTimeout: 10,
+                                    enabled: true,
+                                    type: "custom",
+                                    customLoad: function () {
+                                        try {
 
-                        if (!inExpand && !inStorage) {
-                            variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
-                            var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                            storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-                        }
-                    }
+                                            if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
+                                                return '';
+                                            } else {
+                                                return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
+                                            }
 
-                    if (e.rowType === "data" || e.rowType === "group") {
-                        var clase = e.loadIndex % 2 === 0 ? "par" : "impar";
-                        e.rowElement.addClass(clase);
-                    }
-                },
-                allowColumnResizing: true,
-                allowColumnReordering: true,
-                scrolling: {
-                    scrollByContent: true,
-                    scrollByThumb: true,
-                    showScrollbar: "always",
-                    preloadEnabled: false,
-                    renderAsync: false,
-                    useNative: false,
-                    mode: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 'virtual' : 'standard',
-                },
-                columnChooser: {
-                    enabled: true,
-                    allowSearch: true,
-                    mode: "select",
-                    title: "Selector de columnas"
-                },
-                "export": {
-                    enabled: true,
-                    fileName: "Reporte",
-                    id: reporteKey + "_BtnExportar",
-                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-                },
-                //searchPanel: {
-                //    visible: true,
-                //},
-                paging: {
-                    pageSize: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 20000000 : 20,
-                },
-                pager: {
-                    showPageSizeSelector: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true,
-                    allowedPageSizes: [20, 50, 100, 1000],
-                    showInfo: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true
-                },
-                onToolbarPreparing: function (e) {
-                    e.toolbarOptions.items.unshift(
-                        {
-                            location: "after",
-                            template: function () {
-                                var $container = $("<div>").addClass("dx-toolbar-item");
+                                        } catch (e) {
 
-                                // Crear la imagen GIF de carga
-                                var $loadingGif = $("<img>")
-                                    .attr("src", "../../assets/img/LoadingERP.gif") // Asegúrate de que la ruta es accesible
-                                    .attr("id", reporteKey + "_loading-indicator")
-                                    .attr("title", "Buscando mas registros...")
-                                    .css({
-                                        width: "24px",
-                                        height: "24px",
-                                        display: "none", // Se ocultará inicialmente
-                                        marginRight: "10px"
-                                    });
-
-                                // Añadir el GIF al contenedor
-                                $container.append($loadingGif);
-                                return $container;
-                            }
-                        },
-                        //{
-                        //    location: "after",
-                        //    widget: "dxButton",
-                        //    options: {
-                        //        icon: "exportpdf",
-                        //        text: "Exportar a PDF",
-                        //        visible: true,
-                        //        onClick() {
-
-                        //            // ---- Datos de cabecera ----
-                        //            const lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
-                        //            const datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-                        //            let empresa = "", IntPeriodoAd = "", IntAnoAd = "", StrNit = "", StrTipoId = "";
-
-                        //            if (lista_empresas && datos_usuario) {
-                        //                IntPeriodoAd = datos_usuario[0].IntPeriodoAd;
-                        //                IntAnoAd = datos_usuario[0].IntAnoAd;
-                        //                const emp = lista_empresas.find(x => x.IntIdEmpresa === datos_usuario[0].IntEmpresaAd);
-                        //                if (emp) { empresa = emp.StrEmpresa; StrNit = emp.StrNit; StrTipoId = emp.StrTipoId; }
-                        //            }
-
-                        //            const grid = e.component;
-
-                        //            // (Opcional) exportar todas las visibles
-                        //            const visibles = grid.getVisibleRows();
-                        //            grid.selectRowsByIndexes(visibles.map((r, i) => i), true);
-
-                        //            // ---- jsPDF en puntos (pt) ----
-                        //            const orientacion = ($("#" + reporteKey + "_Orientacion").dxCheckBox("instance").option("value")) ? "landscape" : "portrait";
-                        //            const doc = new jsPDF({ orientation: orientacion, unit: "pt", format: "a4" });
-
-                        //            // Si tus márgenes vienen en mm desde UI, conviértelos a pt
-                        //            const mmToPt = (mm) => (mm || 0) * 72 / 25.4;
-
-                        //            const mLeftPt = mmToPt($("#" + reporteKey + "_MargenIzquierdo").dxNumberBox("instance").option("value"));
-                        //            const mRightPt = mmToPt($("#" + reporteKey + "_MargenDerecho").dxNumberBox("instance").option("value"));
-                        //            const GRID_TOP_PT = mmToPt(40);     // ← Altura total reservada para el encabezado del reporte
-                        //            //    (ajústalo según tu logo/títulos). El grid SIEMPRE
-                        //            //    arrancará debajo de este margen en TODAS las páginas.
-
-                        //            // Para no pintar el header más de una vez por página
-                        //            const pagesWithHeader = new Set();
-                        //            let logoBase64 = "";
-
-                        //            // ===== Paginación =====
-                        //            const TOTAL_PAGES_EXP = "{Pº7}";
-                        //            let canUseTotal = false;
-                        //            try { canUseTotal = typeof doc.putTotalPages === "function"; } catch { canUseTotal = false; }
-
-                        //            function drawHeaderForPage(pageNumber) {
-                        //                if (pagesWithHeader.has(pageNumber)) return;
-                        //                pagesWithHeader.add(pageNumber);
-
-                        //                const pageW = doc.internal.pageSize.getWidth();
-
-                        //                // Fuente/tamaño desde UI
-                        //                const fontName = $("#" + reporteKey + "_Fuente").dxSelectBox("instance").option("value") || "helvetica";
-                        //                const fz = +($("#" + reporteKey + "_Tamanio").dxTextBox("instance").option("value") || 10);
-                        //                doc.setFont(fontName, "normal");
-                        //                doc.setFontSize(fz);
-                        //                doc.setTextColor(0);
-
-                        //                // Logo
-                        //                try {
-                        //                    doc.addImage(logoBase64, "PNG", mLeftPt, mmToPt(10), mmToPt(30), mmToPt(15));
-                        //                } catch { }
-
-                        //                const xTitle = mLeftPt + mmToPt(35);
-
-                        //                // Empresa y NIT
-                        //                doc.text(empresa, xTitle, mmToPt(15));
-                        //                doc.text(`${StrTipoId}: ${StrNit}`, xTitle, mmToPt(22));
-
-                        //                // Título
-                        //                let header = "";
-                        //                try { header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || ""; } catch { }
-                        //                doc.text(header, xTitle, mmToPt(29));
-
-                        //                // Rango/Periodo/Fecha
-                        //                try {
-                        //                    const fecha = new Date($("#" + reporteKey + "_FechaDesde").dxDateBox("instance").option("value"));
-                        //                    const yyyy = fecha.getFullYear();
-                        //                    const mm = String(fecha.getMonth() + 1).padStart(2, "0");
-                        //                    const dd = String(fecha.getDate()).padStart(2, "0");
-                        //                    const fecha_desde = `${yyyy}-${mm}-${dd}`;
-
-                        //                    const fecha2 = new Date($("#" + reporteKey + "_FechaDesde").dxDateBox("instance").option("value"));
-                        //                    const yyyy2 = fecha2.getFullYear();
-                        //                    const mm2 = String(fecha2.getMonth() + 1).padStart(2, "0");
-                        //                    const dd2 = String(fecha2.getDate()).padStart(2, "0");
-                        //                    const fecha_hasta = `${yyyy2}-${mm2}-${dd2}`;
-
-                        //                    const yLinea4 = mmToPt(36);
-                        //                    const radioVal = $("#" + reporteKey + "_RBFechas").dxRadioGroup("instance").option().value;
-                        //                    if (radioVal === "Periodo") doc.text(`PERIODO ${IntPeriodoAd} DE ${IntAnoAd}`, xTitle, yLinea4);
-                        //                    else if (radioVal === "Rango") doc.text(`ENTRE ${fecha_desde} Y ${fecha_hasta}`, xTitle, yLinea4);
-                        //                    else if (radioVal === "Fecha") doc.text(`FECHA ${fecha_desde}`, xTitle, yLinea4);
-                        //                    else doc.text(`PERIODO ${IntPeriodoAd} DE ${IntAnoAd}`, xTitle, yLinea4);
-                        //                } catch (err) {
-                        //                    console.error("Fechas header:", err);
-                        //                }
-
-                        //                // Fecha/hora arriba derecha
-                        //                const now = new Date();
-                        //                const formattedDate = now.toISOString().split("T")[0];
-                        //                const hours = now.getHours();
-                        //                const minutes = String(now.getMinutes()).padStart(2, "0");
-                        //                const ampm = hours >= 12 ? "Pm" : "Am";
-                        //                const hour12 = hours % 12 === 0 ? 12 : hours % 12;
-                        //                const formattedTime = `${hour12}:${minutes} ${ampm}`;
-                        //                doc.text(`${formattedDate}\n${formattedTime}`, pageW - mRightPt, mmToPt(18), { align: "right" });
-
-                        //                const xRight = pageW - mRightPt;
-                        //                const yDateTop = mmToPt(18);
-                        //                const dateBlock = `${formattedDate}\n${formattedTime}`;
-                        //                doc.text(dateBlock, xRight, yDateTop, { align: "right" });
-
-                        //                const dateBlockH = doc.getTextDimensions(dateBlock).h;
-                        //                if (canUseTotal) {
-                        //                    const curr = doc.internal.getCurrentPageInfo().pageNumber;
-                        //                    const yPage = yDateTop + dateBlockH + mmToPt(6);
-                        //                    doc.text(`Página ${curr} de ${TOTAL_PAGES_EXP}`, xRight + 14, yPage, { align: "right" });
-                        //                }
-
-                        //                // (Opcional) línea separadora
-                        //                doc.setDrawColor(220);
-                        //                doc.line(mLeftPt, mmToPt(38), pageW - mRightPt, mmToPt(38));
-                        //            }
-
-                        //            SrvEmpresas.ConsultarImagen(1).then(function (data) {
-                        //                logoBase64 = "data:image/png;base64," + data.Logo;
-
-                        //                DevExpress.pdfExporter.exportDataGrid({
-                        //                    jsPDFDocument: doc,
-                        //                    component: grid,
-
-                        //                    // ⬇️ La clave: usar margin en lugar de topLeft/paddingTop
-                        //                    margin: { top: GRID_TOP_PT, left: mLeftPt, right: mRightPt },
-
-                        //                    // Estilos de celdas
-                        //                    customizeCell({ pdfCell, gridCell }) {
-                        //                        if (!gridCell) return;
-
-                        //                        const size = +($("#" + reporteKey + "_Tamanio").dxTextBox("instance").option("value") || 10);
-                        //                        const name = $("#" + reporteKey + "_Fuente").dxSelectBox("instance").option("value") || "helvetica";
-                        //                        pdfCell.font = { size, name };
-
-                        //                        if (gridCell.rowType === "header") {
-                        //                            pdfCell.backgroundColor = "#f0f0f0";
-                        //                            pdfCell.textColor = "#000";
-                        //                            pdfCell.font = { size, style: "bold", name };
-                        //                            pdfCell.text = (pdfCell.text || "").toUpperCase();
-                        //                        } else if (gridCell.rowType === "group") {
-                        //                            pdfCell.backgroundColor = "#BEDFE6";
-                        //                            pdfCell.font = { size, style: "bold", name };
-                        //                        } else if (gridCell.rowType === "totalFooter") {
-                        //                            pdfCell.font = { size, style: "bold", name };
-                        //                        }
-                        //                        pdfCell.borderColor = "#fafafa";
-                        //                    },
-
-                        //                    // Dibuja el encabezado UNA vez por página dentro del margen superior
-                        //                    customDrawCell() {
-                        //                        const page = doc.internal.getCurrentPageInfo().pageNumber;
-                        //                        drawHeaderForPage(page);
-                        //                    }
-                        //                }).then(() => {
-                        //                    try {
-                        //                        if (canUseTotal) {
-                        //                            doc.putTotalPages(TOTAL_PAGES_EXP);
-                        //                        } else {
-                        //                            const total = doc.getNumberOfPages ? doc.getNumberOfPages() : 1;
-                        //                            for (let p = 1; p <= total; p++) {
-                        //                                doc.setPage(p);
-                        //                                const pageW = doc.internal.pageSize.getWidth();
-
-                        //                                const now = new Date();
-                        //                                const formattedDate = now.toISOString().split("T")[0];
-                        //                                const hours = now.getHours();
-                        //                                const minutes = String(now.getMinutes()).padStart(2, "0");
-                        //                                const ampm = hours >= 12 ? "Pm" : "Am";
-                        //                                const hour12 = hours % 12 === 0 ? 12 : hours % 12;
-                        //                                const formattedTime = `${hour12}:${minutes} ${ampm}`;
-
-                        //                                const xRight = pageW - mRightPt;
-                        //                                const yDateTop = mmToPt(18);
-                        //                                const dateBlock = `${formattedDate}\n${formattedTime}`;
-                        //                                const dateBlockH = doc.getTextDimensions(dateBlock).h;
-                        //                                const yPage = yDateTop + dateBlockH + mmToPt(2);
-                        //                                doc.text(`Página ${p} de ${total}`, xRight, yPage, { align: "right" });
-                        //                            }
-                        //                        }
-                        //                    } catch (e) {
-                        //                        console.warn("Numeración de páginas: fallback no disponible.", e);
-                        //                    }
-
-                        //                    let nombre_archivo = "Reporte";
-                        //                    try { nombre_archivo = $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || "Reporte"; } catch { }
-                        //                    doc.save(nombre_archivo + ".pdf");
-                        //                });
-                        //            });
-                        //        }
-                        //    }
-                        //},                    
-                        {
-                            location: "after",
-                            locateInMenu: "auto",
-                            widget: "dxCheckBox",
-                            options: {
-                                text: 'Paginación',
-                                visible: true,
-                                value: variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'],
-                                onValueChanged: function (data) {
-                                    variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = data.value;
-                                },
-                            }
-                        },
-                        {
-                            location: "after",
-                            locateInMenu: "auto",
-                            widget: "dxCheckBox",
-                            options: {
-                                text: 'Contraer',
-                                visible: true,
-                                value: false,
-                                onValueChanged: function (data) {
-                                    $('#wait').show();
-
-                                    if (data.value) {
-
-                                        gridDatos.collapseAll();
-
-                                        variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
+                                        }
+                                    },
+                                    customSave: function (state) {
+                                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
                                         var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
                                         storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
                                         sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-                                    } else {
-                                        gridDatos.expandAll();
                                     }
-
-                                    setTimeout(function () {
-                                        $('#wait').hide();
-                                    }, 2000)
                                 },
-                            }
-                        },
-                        {
-                            location: "after",
-                            widget: "dxTextBox",
-                            locateInMenu: "auto",
-                            options: {
-                                mode: 'search',
-                                placeholder: 'Buscar...',
-                                onValueChanged: function (e) {
-                                    gridDatos.searchByText(e.value);
-                                }
-                            }
-                        }
-                    )
-                },
-                customizeColumns: function (columns) {
-                    columns.forEach(function (column) {
-                        //if (column.dataField == "Tercero" || column.dataField == "StrTercero") {
-                        //    column.width = 350
-                        //} else {
-                        //    if (column.dataType == "datetime") {
-                        //        column.width = 150
-                        //    } else {
-                        //        column.width = 120
-                        //    }
-                        //}
-                        if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
-                            column.groupCellTemplate = groupCellTemplate;
-
+                                sortByGroupSummaryInfo: [{
+                                    summaryItem: columna.name,
+                                    sortOrder: e.value
+                                }]
+                            });
                         } else {
-                            column.groupCellTemplate = groupCellTemplatePaginado;
+                            e.component.columnOption(columna.name, "sortOrder", e.value);
                         }
-                    });
+                    }, 20)
                 }
-                //columns: cargar_columnas
-                //*************************************
+            },
+            columnResizingMode: "widget",
+            columnAutoWidth: true,
+            rowAlternationEnabled: false,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            hoverStateEnabled: true,
+            headerFilter: {
+                visible: true
+            },
+            onRowExpanded: function (e) {
+                try {
+                    var key = e.key
+                    var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
+                    var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
 
-            }).dxDataGrid('instance');
+                    const inExpand = expandstorage.some(subarray =>
+                        JSON.stringify(subarray) === JSON.stringify(key)
+                    );
+
+                    const inStorage = expandVar.some(subarray =>
+                        JSON.stringify(subarray) === JSON.stringify(key)
+                    );
+
+                    if (!inExpand && !inStorage) {
+                        variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
+                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                    }
+                } catch (e) {
+                    $('#wait').hide();
+                }
+            },
+            onRowCollapsed: function (e) {
+                var index = variablesDinamicas['expandedRowKeys_' + reporteKey].findIndex(function (item) {
+                    return JSON.stringify(item) === JSON.stringify(e.key);
+                });
+
+                if (index > -1) {
+                    variablesDinamicas['expandedRowKeys_' + reporteKey].splice(index, 1);
+                }
+
+                var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+            },
+            onRowPrepared: function (e) {
+                if (e.rowType === "group" && e.isExpanded == true) {
+
+                    var key = e.key
+                    var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
+                    var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
+
+                    const inExpand = expandstorage.some(subarray =>
+                        JSON.stringify(subarray) === JSON.stringify(key)
+                    );
+
+                    const inStorage = expandVar.some(subarray =>
+                        JSON.stringify(subarray) === JSON.stringify(key)
+                    );
+
+                    if (!inExpand && !inStorage) {
+                        variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
+                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                    }
+                }
+
+                if (e.rowType === "data" || e.rowType === "group") {
+                    var clase = e.loadIndex % 2 === 0 ? "par" : "impar";
+                    e.rowElement.addClass(clase);
+                }
+            },
+            allowColumnResizing: true,
+            allowColumnReordering: true,
+            scrolling: {
+                scrollByContent: true,
+                scrollByThumb: true,
+                showScrollbar: "always",
+                preloadEnabled: false,
+                renderAsync: false,
+                useNative: false,
+                mode: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 'virtual' : 'standard',
+            },
+            columnChooser: {
+                enabled: true,
+                allowSearch: true,
+                mode: "select",
+                title: "Selector de columnas"
+            },
+            "export": {
+                enabled: true,
+                fileName: "Reporte",
+                id: reporteKey + "_BtnExportar",
+                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+            },
+            //searchPanel: {
+            //    visible: true,
+            //},
+            paging: {
+                pageSize: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 20000000 : 20,
+            },
+            pager: {
+                showPageSizeSelector: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true,
+                allowedPageSizes: [20, 50, 100, 1000],
+                showInfo: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true
+            },
+            onToolbarPreparing: function (e) {
+                e.toolbarOptions.items.unshift(
+                    {
+                        location: "after",
+                        template: function () {
+                            var $container = $("<div>").addClass("dx-toolbar-item");
+
+                            // Crear la imagen GIF de carga
+                            var $loadingGif = $("<img>")
+                                .attr("src", "../../assets/img/LoadingERP.gif") // Asegúrate de que la ruta es accesible
+                                .attr("id", reporteKey + "_loading-indicator")
+                                .attr("title", "Buscando mas registros...")
+                                .css({
+                                    width: "24px",
+                                    height: "24px",
+                                    display: "none", // Se ocultará inicialmente
+                                    marginRight: "10px"
+                                });
+
+                            // Añadir el GIF al contenedor
+                            $container.append($loadingGif);
+                            return $container;
+                        }
+                    },
+                    //{
+                    //    location: "after",
+                    //    widget: "dxButton",
+                    //    options: {
+                    //        icon: "exportpdf",
+                    //        text: "Exportar a PDF",
+                    //        visible: true,
+                    //        onClick() {
+
+                    //            // ---- Datos de cabecera ----
+                    //            const lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
+                    //            const datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+                    //            let empresa = "", IntPeriodoAd = "", IntAnoAd = "", StrNit = "", StrTipoId = "";
+
+                    //            if (lista_empresas && datos_usuario) {
+                    //                IntPeriodoAd = datos_usuario[0].IntPeriodoAd;
+                    //                IntAnoAd = datos_usuario[0].IntAnoAd;
+                    //                const emp = lista_empresas.find(x => x.IntIdEmpresa === datos_usuario[0].IntEmpresaAd);
+                    //                if (emp) { empresa = emp.StrEmpresa; StrNit = emp.StrNit; StrTipoId = emp.StrTipoId; }
+                    //            }
+
+                    //            const grid = e.component;
+
+                    //            // (Opcional) exportar todas las visibles
+                    //            const visibles = grid.getVisibleRows();
+                    //            grid.selectRowsByIndexes(visibles.map((r, i) => i), true);
+
+                    //            // ---- jsPDF en puntos (pt) ----
+                    //            const orientacion = ($("#" + reporteKey + "_Orientacion").dxCheckBox("instance").option("value")) ? "landscape" : "portrait";
+                    //            const doc = new jsPDF({ orientation: orientacion, unit: "pt", format: "a4" });
+
+                    //            // Si tus márgenes vienen en mm desde UI, conviértelos a pt
+                    //            const mmToPt = (mm) => (mm || 0) * 72 / 25.4;
+
+                    //            const mLeftPt = mmToPt($("#" + reporteKey + "_MargenIzquierdo").dxNumberBox("instance").option("value"));
+                    //            const mRightPt = mmToPt($("#" + reporteKey + "_MargenDerecho").dxNumberBox("instance").option("value"));
+                    //            const GRID_TOP_PT = mmToPt(40);     // ← Altura total reservada para el encabezado del reporte
+                    //            //    (ajústalo según tu logo/títulos). El grid SIEMPRE
+                    //            //    arrancará debajo de este margen en TODAS las páginas.
+
+                    //            // Para no pintar el header más de una vez por página
+                    //            const pagesWithHeader = new Set();
+                    //            let logoBase64 = "";
+
+                    //            // ===== Paginación =====
+                    //            const TOTAL_PAGES_EXP = "{Pº7}";
+                    //            let canUseTotal = false;
+                    //            try { canUseTotal = typeof doc.putTotalPages === "function"; } catch { canUseTotal = false; }
+
+                    //            function drawHeaderForPage(pageNumber) {
+                    //                if (pagesWithHeader.has(pageNumber)) return;
+                    //                pagesWithHeader.add(pageNumber);
+
+                    //                const pageW = doc.internal.pageSize.getWidth();
+
+                    //                // Fuente/tamaño desde UI
+                    //                const fontName = $("#" + reporteKey + "_Fuente").dxSelectBox("instance").option("value") || "helvetica";
+                    //                const fz = +($("#" + reporteKey + "_Tamanio").dxTextBox("instance").option("value") || 10);
+                    //                doc.setFont(fontName, "normal");
+                    //                doc.setFontSize(fz);
+                    //                doc.setTextColor(0);
+
+                    //                // Logo
+                    //                try {
+                    //                    doc.addImage(logoBase64, "PNG", mLeftPt, mmToPt(10), mmToPt(30), mmToPt(15));
+                    //                } catch { }
+
+                    //                const xTitle = mLeftPt + mmToPt(35);
+
+                    //                // Empresa y NIT
+                    //                doc.text(empresa, xTitle, mmToPt(15));
+                    //                doc.text(`${StrTipoId}: ${StrNit}`, xTitle, mmToPt(22));
+
+                    //                // Título
+                    //                let header = "";
+                    //                try { header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || ""; } catch { }
+                    //                doc.text(header, xTitle, mmToPt(29));
+
+                    //                // Rango/Periodo/Fecha
+                    //                try {
+                    //                    const fecha = new Date($("#" + reporteKey + "_FechaDesde").dxDateBox("instance").option("value"));
+                    //                    const yyyy = fecha.getFullYear();
+                    //                    const mm = String(fecha.getMonth() + 1).padStart(2, "0");
+                    //                    const dd = String(fecha.getDate()).padStart(2, "0");
+                    //                    const fecha_desde = `${yyyy}-${mm}-${dd}`;
+
+                    //                    const fecha2 = new Date($("#" + reporteKey + "_FechaDesde").dxDateBox("instance").option("value"));
+                    //                    const yyyy2 = fecha2.getFullYear();
+                    //                    const mm2 = String(fecha2.getMonth() + 1).padStart(2, "0");
+                    //                    const dd2 = String(fecha2.getDate()).padStart(2, "0");
+                    //                    const fecha_hasta = `${yyyy2}-${mm2}-${dd2}`;
+
+                    //                    const yLinea4 = mmToPt(36);
+                    //                    const radioVal = $("#" + reporteKey + "_RBFechas").dxRadioGroup("instance").option().value;
+                    //                    if (radioVal === "Periodo") doc.text(`PERIODO ${IntPeriodoAd} DE ${IntAnoAd}`, xTitle, yLinea4);
+                    //                    else if (radioVal === "Rango") doc.text(`ENTRE ${fecha_desde} Y ${fecha_hasta}`, xTitle, yLinea4);
+                    //                    else if (radioVal === "Fecha") doc.text(`FECHA ${fecha_desde}`, xTitle, yLinea4);
+                    //                    else doc.text(`PERIODO ${IntPeriodoAd} DE ${IntAnoAd}`, xTitle, yLinea4);
+                    //                } catch (err) {
+                    //                    console.error("Fechas header:", err);
+                    //                }
+
+                    //                // Fecha/hora arriba derecha
+                    //                const now = new Date();
+                    //                const formattedDate = now.toISOString().split("T")[0];
+                    //                const hours = now.getHours();
+                    //                const minutes = String(now.getMinutes()).padStart(2, "0");
+                    //                const ampm = hours >= 12 ? "Pm" : "Am";
+                    //                const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+                    //                const formattedTime = `${hour12}:${minutes} ${ampm}`;
+                    //                doc.text(`${formattedDate}\n${formattedTime}`, pageW - mRightPt, mmToPt(18), { align: "right" });
+
+                    //                const xRight = pageW - mRightPt;
+                    //                const yDateTop = mmToPt(18);
+                    //                const dateBlock = `${formattedDate}\n${formattedTime}`;
+                    //                doc.text(dateBlock, xRight, yDateTop, { align: "right" });
+
+                    //                const dateBlockH = doc.getTextDimensions(dateBlock).h;
+                    //                if (canUseTotal) {
+                    //                    const curr = doc.internal.getCurrentPageInfo().pageNumber;
+                    //                    const yPage = yDateTop + dateBlockH + mmToPt(6);
+                    //                    doc.text(`Página ${curr} de ${TOTAL_PAGES_EXP}`, xRight + 14, yPage, { align: "right" });
+                    //                }
+
+                    //                // (Opcional) línea separadora
+                    //                doc.setDrawColor(220);
+                    //                doc.line(mLeftPt, mmToPt(38), pageW - mRightPt, mmToPt(38));
+                    //            }
+
+                    //            SrvEmpresas.ConsultarImagen(1).then(function (data) {
+                    //                logoBase64 = "data:image/png;base64," + data.Logo;
+
+                    //                DevExpress.pdfExporter.exportDataGrid({
+                    //                    jsPDFDocument: doc,
+                    //                    component: grid,
+
+                    //                    // ⬇️ La clave: usar margin en lugar de topLeft/paddingTop
+                    //                    margin: { top: GRID_TOP_PT, left: mLeftPt, right: mRightPt },
+
+                    //                    // Estilos de celdas
+                    //                    customizeCell({ pdfCell, gridCell }) {
+                    //                        if (!gridCell) return;
+
+                    //                        const size = +($("#" + reporteKey + "_Tamanio").dxTextBox("instance").option("value") || 10);
+                    //                        const name = $("#" + reporteKey + "_Fuente").dxSelectBox("instance").option("value") || "helvetica";
+                    //                        pdfCell.font = { size, name };
+
+                    //                        if (gridCell.rowType === "header") {
+                    //                            pdfCell.backgroundColor = "#f0f0f0";
+                    //                            pdfCell.textColor = "#000";
+                    //                            pdfCell.font = { size, style: "bold", name };
+                    //                            pdfCell.text = (pdfCell.text || "").toUpperCase();
+                    //                        } else if (gridCell.rowType === "group") {
+                    //                            pdfCell.backgroundColor = "#BEDFE6";
+                    //                            pdfCell.font = { size, style: "bold", name };
+                    //                        } else if (gridCell.rowType === "totalFooter") {
+                    //                            pdfCell.font = { size, style: "bold", name };
+                    //                        }
+                    //                        pdfCell.borderColor = "#fafafa";
+                    //                    },
+
+                    //                    // Dibuja el encabezado UNA vez por página dentro del margen superior
+                    //                    customDrawCell() {
+                    //                        const page = doc.internal.getCurrentPageInfo().pageNumber;
+                    //                        drawHeaderForPage(page);
+                    //                    }
+                    //                }).then(() => {
+                    //                    try {
+                    //                        if (canUseTotal) {
+                    //                            doc.putTotalPages(TOTAL_PAGES_EXP);
+                    //                        } else {
+                    //                            const total = doc.getNumberOfPages ? doc.getNumberOfPages() : 1;
+                    //                            for (let p = 1; p <= total; p++) {
+                    //                                doc.setPage(p);
+                    //                                const pageW = doc.internal.pageSize.getWidth();
+
+                    //                                const now = new Date();
+                    //                                const formattedDate = now.toISOString().split("T")[0];
+                    //                                const hours = now.getHours();
+                    //                                const minutes = String(now.getMinutes()).padStart(2, "0");
+                    //                                const ampm = hours >= 12 ? "Pm" : "Am";
+                    //                                const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+                    //                                const formattedTime = `${hour12}:${minutes} ${ampm}`;
+
+                    //                                const xRight = pageW - mRightPt;
+                    //                                const yDateTop = mmToPt(18);
+                    //                                const dateBlock = `${formattedDate}\n${formattedTime}`;
+                    //                                const dateBlockH = doc.getTextDimensions(dateBlock).h;
+                    //                                const yPage = yDateTop + dateBlockH + mmToPt(2);
+                    //                                doc.text(`Página ${p} de ${total}`, xRight, yPage, { align: "right" });
+                    //                            }
+                    //                        }
+                    //                    } catch (e) {
+                    //                        console.warn("Numeración de páginas: fallback no disponible.", e);
+                    //                    }
+
+                    //                    let nombre_archivo = "Reporte";
+                    //                    try { nombre_archivo = $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || "Reporte"; } catch { }
+                    //                    doc.save(nombre_archivo + ".pdf");
+                    //                });
+                    //            });
+                    //        }
+                    //    }
+                    //},                    
+                    {
+                        location: "after",
+                        locateInMenu: "auto",
+                        widget: "dxCheckBox",
+                        options: {
+                            text: 'Paginación',
+                            visible: true,
+                            value: variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'],
+                            onValueChanged: function (data) {
+                                variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = data.value;
+                            },
+                        }
+                    },
+                    {
+                        location: "after",
+                        locateInMenu: "auto",
+                        widget: "dxCheckBox",
+                        options: {
+                            text: 'Contraer',
+                            visible: true,
+                            value: false,
+                            onValueChanged: function (data) {
+                                $('#wait').show();
+
+                                if (data.value) {
+
+                                    gridDatos.collapseAll();
+
+                                    variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
+                                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                                } else {
+                                    gridDatos.expandAll();
+                                }
+
+                                setTimeout(function () {
+                                    $('#wait').hide();
+                                }, 2000)
+                            },
+                        }
+                    },
+                    {
+                        location: "after",
+                        widget: "dxTextBox",
+                        locateInMenu: "auto",
+                        options: {
+                            mode: 'search',
+                            placeholder: 'Buscar...',
+                            onValueChanged: function (e) {
+                                gridDatos.searchByText(e.value);
+                            }
+                        }
+                    }
+                )
+            },
+            customizeColumns: function (columns) {
+                columns.forEach(function (column) {
+                    //if (column.dataField == "Tercero" || column.dataField == "StrTercero") {
+                    //    column.width = 350
+                    //} else {
+                    //    if (column.dataType == "datetime") {
+                    //        column.width = 150
+                    //    } else {
+                    //        column.width = 120
+                    //    }
+                    //}
+                    if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
+                        column.groupCellTemplate = groupCellTemplate;
+
+                    } else {
+                        column.groupCellTemplate = groupCellTemplatePaginado;
+                    }
+                });
+            }
+            //columns: cargar_columnas
+            //*************************************
+
+        }).dxDataGrid('instance');
 
 
 
 
-        }
+    }
 
-        const formatDate = (date) => {
-            const d = new Date(date);
-            const year = d.getFullYear();
-            const month = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
+    const formatDate = (date) => {
+        const d = new Date(date);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+
+    variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (IdSeguridad, plantilla_usuario, tipo, dataType, method, data) {
+        var deferred = new $.Deferred;
+        var storageRequestSettings = {
+            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?IdSeguridad=' + IdSeguridad + '&plantilla_usuario=' + plantilla_usuario + '&tipo=' + tipo,
+            headers: {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            method: method,
+            data: data ? data : null,
+            dataType: dataType,
+            success: function (data) {
+                deferred.resolve(data);
+            },
+            fail: function (error) {
+                deferred.reject();
+            }
+        };
+        $.ajax(storageRequestSettings);
+        return deferred.promise();
+    }
+
+
+    //******************************Estado del Filtro
+    variablesDinamicas[reporteKey + '_ConsultarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, data) {
+
+        var storageRequestSettings = {
+            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            method: method,
+            dataType: dataType,
+            success: function (data) {
+                return data;
+            },
+            fail: function (error) {
+                return error;
+            }
         };
 
-        variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (IdSeguridad, plantilla_usuario, tipo, dataType, method, data) {
-            var deferred = new $.Deferred;
-            var storageRequestSettings = {
-                url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?IdSeguridad=' + IdSeguridad + '&plantilla_usuario=' + plantilla_usuario + '&tipo=' + tipo,
-                headers: {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                },
-                method: method,
-                data: data ? data : null,
-                dataType: dataType,
-                success: function (data) {
-                    deferred.resolve(data);
-                },
-                fail: function (error) {
-                    deferred.reject();
-                }
-            };
-            $.ajax(storageRequestSettings);
-            return deferred.promise();
-        }
+        $.ajax(storageRequestSettings);
+    }
 
 
-        //******************************Estado del Filtro
-        variablesDinamicas[reporteKey + '_ConsultarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, data) {
+    variablesDinamicas[reporteKey + '_ActualizarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, datos) {
 
-            var storageRequestSettings = {
-                url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
-                headers:
-                {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                },
-                method: method,
-                dataType: dataType,
-                success: function (data) {
-                    return data;
-                },
-                fail: function (error) {
-                    return error;
-                }
-            };
-
-            $.ajax(storageRequestSettings);
-        }
-
-
-        variablesDinamicas[reporteKey + '_ActualizarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, datos) {
-
-            var deferred = new $.Deferred;
-            var storageRequestSettings = {
-                url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
-                headers:
-                {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                },
-                method: method,
-                dataType: dataType,
-                success: function (data) {
-                    deferred.resolve(data);
-                },
-                fail: function (error) {
-                    deferred.reject();
-                }
-            };
-            if (datos) {
-                storageRequestSettings.data = JSON.stringify(datos);
+        var deferred = new $.Deferred;
+        var storageRequestSettings = {
+            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            method: method,
+            dataType: dataType,
+            success: function (data) {
+                deferred.resolve(data);
+            },
+            fail: function (error) {
+                deferred.reject();
             }
-            $.ajax(storageRequestSettings);
-            return deferred.promise();
+        };
+        if (datos) {
+            storageRequestSettings.data = JSON.stringify(datos);
         }
+        $.ajax(storageRequestSettings);
+        return deferred.promise();
+    }
 
-        const fuentesExtendidas = [
-            { name: 'Arial', value: 'arial' },
-            { name: 'Helvetica', value: 'helvetica' },
-            { name: 'Times', value: 'times' },
-            { name: 'Courier', value: 'courier' }
-        ];
+    const fuentesExtendidas = [
+        { name: 'Arial', value: 'arial' },
+        { name: 'Helvetica', value: 'helvetica' },
+        { name: 'Times', value: 'times' },
+        { name: 'Courier', value: 'courier' }
+    ];
 
 
-        $("#" + reporteKey + "_Fuente").dxSelectBox({
-            dataSource: fuentesExtendidas,
-            displayExpr: 'name',
-            valueExpr: 'value',
-            placeholder: 'Selecciona una fuente',
-            value: 'arial',
-            label: "Fuente",
-        });
+    $("#" + reporteKey + "_Fuente").dxSelectBox({
+        dataSource: fuentesExtendidas,
+        displayExpr: 'name',
+        valueExpr: 'value',
+        placeholder: 'Selecciona una fuente',
+        value: 'arial',
+        label: "Fuente",
+    });
 
-        $("#" + reporteKey + "_Tamanio").dxTextBox({
-            label: "Tamaño",
-            value: 8
-        });
+    $("#" + reporteKey + "_Tamanio").dxTextBox({
+        label: "Tamaño",
+        value: 8
+    });
 
-        
 
-        $("#" + reporteKey + "_MargenIzquierdo").dxNumberBox({
-            label: "Margen Izquierdo",
-            value: 10
-        });
 
-        $("#" + reporteKey + "_MargenDerecho").dxNumberBox({
-            label: "Margen Derecho",
-            value: 10
-        });
+    $("#" + reporteKey + "_MargenIzquierdo").dxNumberBox({
+        label: "Margen Izquierdo",
+        value: 10
+    });
 
-        $("#" + reporteKey + "_Orientacion").dxCheckBox({
-            value: false,
-            text: 'Horizontal',
-        });
+    $("#" + reporteKey + "_MargenDerecho").dxNumberBox({
+        label: "Margen Derecho",
+        value: 10
+    });
 
-        $("#" + reporteKey + "_GenerarPdf").dxButton({
-            tabIndex: CodigoPermiso + 1,
-            icon: "exportpdf",
-            text: "Exportar",           
-            visible:false,
-            onClick: function (e) {
-                // ---- Datos de cabecera ----
-                const lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
-                const datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-                let empresa = "", IntPeriodoAd = "", IntAnoAd = "", StrNit = "", StrTipoId = "";
+    $("#" + reporteKey + "_Orientacion").dxCheckBox({
+        value: false,
+        text: 'Horizontal',
+    });
 
-                if (lista_empresas && datos_usuario) {
-                    IntPeriodoAd = datos_usuario[0].IntPeriodoAd;
-                    IntAnoAd = datos_usuario[0].IntAnoAd;
-                    const emp = lista_empresas.find(x => x.IntIdEmpresa === datos_usuario[0].IntEmpresaAd);
-                    if (emp) { empresa = emp.StrEmpresa; StrNit = emp.StrNit; StrTipoId = emp.StrTipoId; }
+    $("#" + reporteKey + "_GenerarPdf").dxButton({
+        tabIndex: CodigoPermiso + 1,
+        icon: "exportpdf",
+        text: "Exportar",
+        visible: false,
+        onClick: function (e) {
+            // ---- Datos de cabecera ----
+            const lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
+            const datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+            let empresa = "", IntPeriodoAd = "", IntAnoAd = "", StrNit = "", StrTipoId = "";
+
+            if (lista_empresas && datos_usuario) {
+                IntPeriodoAd = datos_usuario[0].IntPeriodoAd;
+                IntAnoAd = datos_usuario[0].IntAnoAd;
+                const emp = lista_empresas.find(x => x.IntIdEmpresa === datos_usuario[0].IntEmpresaAd);
+                if (emp) { empresa = emp.StrEmpresa; StrNit = emp.StrNit; StrTipoId = emp.StrTipoId; }
+            }
+
+            const grid = $("#" + reporteKey + "_GridReportes").dxDataGrid("instance");
+
+            // (Opcional) exportar todas las visibles
+            const visibles = grid.getVisibleRows();
+            grid.selectRowsByIndexes(visibles.map((r, i) => i), true);
+
+            // ---- jsPDF en puntos (pt) ----
+            const orientacion = ($("#" + reporteKey + "_Orientacion").dxCheckBox("instance").option("value")) ? "landscape" : "portrait";
+            const doc = new jsPDF({ orientation: orientacion, unit: "pt", format: "a4" });
+
+            // Si tus márgenes vienen en mm desde UI, conviértelos a pt
+            const mmToPt = (mm) => (mm || 0) * 72 / 25.4;
+
+            const mLeftPt = mmToPt($("#" + reporteKey + "_MargenIzquierdo").dxNumberBox("instance").option("value"));
+            const mRightPt = mmToPt($("#" + reporteKey + "_MargenDerecho").dxNumberBox("instance").option("value"));
+            const GRID_TOP_PT = mmToPt(40);     // ← Altura total reservada para el encabezado del reporte
+            //    (ajústalo según tu logo/títulos). El grid SIEMPRE
+            //    arrancará debajo de este margen en TODAS las páginas.
+
+            // Para no pintar el header más de una vez por página
+            const pagesWithHeader = new Set();
+            let logoBase64 = "";
+
+            // ===== Paginación =====
+            const TOTAL_PAGES_EXP = "{Pº7}";
+            let canUseTotal = false;
+            try { canUseTotal = typeof doc.putTotalPages === "function"; } catch { canUseTotal = false; }
+
+            function drawHeaderForPage(pageNumber) {
+                if (pagesWithHeader.has(pageNumber)) return;
+                pagesWithHeader.add(pageNumber);
+
+                const pageW = doc.internal.pageSize.getWidth();
+
+                // Fuente/tamaño desde UI
+                const fontName = $("#" + reporteKey + "_Fuente").dxSelectBox("instance").option("value") || "helvetica";
+                const fz = +($("#" + reporteKey + "_Tamanio").dxTextBox("instance").option("value") || 10);
+                doc.setFont(fontName, "normal");
+                doc.setFontSize(fz);
+                doc.setTextColor(0);
+
+                // Logo
+                try {
+                    doc.addImage(logoBase64, "PNG", mLeftPt, mmToPt(10), mmToPt(30), mmToPt(15));
+                } catch { }
+
+                const xTitle = mLeftPt + mmToPt(35);
+
+                // Empresa y NIT
+                doc.text(empresa, xTitle, mmToPt(15));
+                doc.text(`${StrTipoId}: ${StrNit}`, xTitle, mmToPt(22));
+
+                // Título
+                let header = "";
+                try { header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || ""; } catch { }
+                doc.text(header, xTitle, mmToPt(29));
+
+                // Rango/Periodo/Fecha
+                try {
+                    const fecha = new Date($("#" + reporteKey + "_FechaDesde").dxDateBox("instance").option("value"));
+                    const yyyy = fecha.getFullYear();
+                    const mm = String(fecha.getMonth() + 1).padStart(2, "0");
+                    const dd = String(fecha.getDate()).padStart(2, "0");
+                    const fecha_desde = `${yyyy}-${mm}-${dd}`;
+
+                    const fecha2 = new Date($("#" + reporteKey + "_FechaDesde").dxDateBox("instance").option("value"));
+                    const yyyy2 = fecha2.getFullYear();
+                    const mm2 = String(fecha2.getMonth() + 1).padStart(2, "0");
+                    const dd2 = String(fecha2.getDate()).padStart(2, "0");
+                    const fecha_hasta = `${yyyy2}-${mm2}-${dd2}`;
+
+                    const yLinea4 = mmToPt(36);
+                    const radioVal = $("#" + reporteKey + "_RBFechas").dxRadioGroup("instance").option().value;
+                    if (radioVal === "Periodo") doc.text(`PERIODO ${IntPeriodoAd} DE ${IntAnoAd}`, xTitle, yLinea4);
+                    else if (radioVal === "Rango") doc.text(`ENTRE ${fecha_desde} Y ${fecha_hasta}`, xTitle, yLinea4);
+                    else if (radioVal === "Fecha") doc.text(`FECHA ${fecha_desde}`, xTitle, yLinea4);
+                    else doc.text(`PERIODO ${IntPeriodoAd} DE ${IntAnoAd}`, xTitle, yLinea4);
+                } catch (err) {
+
                 }
 
-                const grid = $("#" + reporteKey + "_GridReportes").dxDataGrid("instance");
+                // Fecha/hora arriba derecha
+                const now = new Date();
+                const formattedDate = now.toISOString().split("T")[0];
+                const hours = now.getHours();
+                const minutes = String(now.getMinutes()).padStart(2, "0");
+                const ampm = hours >= 12 ? "Pm" : "Am";
+                const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+                const formattedTime = `${hour12}:${minutes} ${ampm}`;
+                doc.text(`${formattedDate}\n${formattedTime}`, pageW - mRightPt, mmToPt(18), { align: "right" });
 
-                // (Opcional) exportar todas las visibles
-                const visibles = grid.getVisibleRows();
-                grid.selectRowsByIndexes(visibles.map((r, i) => i), true);
+                const xRight = pageW - mRightPt;
+                const yDateTop = mmToPt(18);
+                const dateBlock = `${formattedDate}\n${formattedTime}`;
+                doc.text(dateBlock, xRight, yDateTop, { align: "right" });
 
-                // ---- jsPDF en puntos (pt) ----
-                const orientacion = ($("#" + reporteKey + "_Orientacion").dxCheckBox("instance").option("value")) ? "landscape" : "portrait";
-                const doc = new jsPDF({ orientation: orientacion, unit: "pt", format: "a4" });
-
-                // Si tus márgenes vienen en mm desde UI, conviértelos a pt
-                const mmToPt = (mm) => (mm || 0) * 72 / 25.4;
-
-                const mLeftPt = mmToPt($("#" + reporteKey + "_MargenIzquierdo").dxNumberBox("instance").option("value"));
-                const mRightPt = mmToPt($("#" + reporteKey + "_MargenDerecho").dxNumberBox("instance").option("value"));
-                const GRID_TOP_PT = mmToPt(40);     // ← Altura total reservada para el encabezado del reporte
-                //    (ajústalo según tu logo/títulos). El grid SIEMPRE
-                //    arrancará debajo de este margen en TODAS las páginas.
-
-                // Para no pintar el header más de una vez por página
-                const pagesWithHeader = new Set();
-                let logoBase64 = "";
-
-                // ===== Paginación =====
-                const TOTAL_PAGES_EXP = "{Pº7}";
-                let canUseTotal = false;
-                try { canUseTotal = typeof doc.putTotalPages === "function"; } catch { canUseTotal = false; }
-
-                function drawHeaderForPage(pageNumber) {
-                    if (pagesWithHeader.has(pageNumber)) return;
-                    pagesWithHeader.add(pageNumber);
-
-                    const pageW = doc.internal.pageSize.getWidth();
-
-                    // Fuente/tamaño desde UI
-                    const fontName = $("#" + reporteKey + "_Fuente").dxSelectBox("instance").option("value") || "helvetica";
-                    const fz = +($("#" + reporteKey + "_Tamanio").dxTextBox("instance").option("value") || 10);
-                    doc.setFont(fontName, "normal");
-                    doc.setFontSize(fz);
-                    doc.setTextColor(0);
-
-                    // Logo
-                    try {
-                        doc.addImage(logoBase64, "PNG", mLeftPt, mmToPt(10), mmToPt(30), mmToPt(15));
-                    } catch { }
-
-                    const xTitle = mLeftPt + mmToPt(35);
-
-                    // Empresa y NIT
-                    doc.text(empresa, xTitle, mmToPt(15));
-                    doc.text(`${StrTipoId}: ${StrNit}`, xTitle, mmToPt(22));
-
-                    // Título
-                    let header = "";
-                    try { header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || ""; } catch { }
-                    doc.text(header, xTitle, mmToPt(29));
-
-                    // Rango/Periodo/Fecha
-                    try {
-                        const fecha = new Date($("#" + reporteKey + "_FechaDesde").dxDateBox("instance").option("value"));
-                        const yyyy = fecha.getFullYear();
-                        const mm = String(fecha.getMonth() + 1).padStart(2, "0");
-                        const dd = String(fecha.getDate()).padStart(2, "0");
-                        const fecha_desde = `${yyyy}-${mm}-${dd}`;
-
-                        const fecha2 = new Date($("#" + reporteKey + "_FechaDesde").dxDateBox("instance").option("value"));
-                        const yyyy2 = fecha2.getFullYear();
-                        const mm2 = String(fecha2.getMonth() + 1).padStart(2, "0");
-                        const dd2 = String(fecha2.getDate()).padStart(2, "0");
-                        const fecha_hasta = `${yyyy2}-${mm2}-${dd2}`;
-
-                        const yLinea4 = mmToPt(36);
-                        const radioVal = $("#" + reporteKey + "_RBFechas").dxRadioGroup("instance").option().value;
-                        if (radioVal === "Periodo") doc.text(`PERIODO ${IntPeriodoAd} DE ${IntAnoAd}`, xTitle, yLinea4);
-                        else if (radioVal === "Rango") doc.text(`ENTRE ${fecha_desde} Y ${fecha_hasta}`, xTitle, yLinea4);
-                        else if (radioVal === "Fecha") doc.text(`FECHA ${fecha_desde}`, xTitle, yLinea4);
-                        else doc.text(`PERIODO ${IntPeriodoAd} DE ${IntAnoAd}`, xTitle, yLinea4);
-                    } catch (err) {
-                        
-                    }
-
-                    // Fecha/hora arriba derecha
-                    const now = new Date();
-                    const formattedDate = now.toISOString().split("T")[0];
-                    const hours = now.getHours();
-                    const minutes = String(now.getMinutes()).padStart(2, "0");
-                    const ampm = hours >= 12 ? "Pm" : "Am";
-                    const hour12 = hours % 12 === 0 ? 12 : hours % 12;
-                    const formattedTime = `${hour12}:${minutes} ${ampm}`;
-                    doc.text(`${formattedDate}\n${formattedTime}`, pageW - mRightPt, mmToPt(18), { align: "right" });
-
-                    const xRight = pageW - mRightPt;
-                    const yDateTop = mmToPt(18);
-                    const dateBlock = `${formattedDate}\n${formattedTime}`;
-                    doc.text(dateBlock, xRight, yDateTop, { align: "right" });
-
-                    const dateBlockH = doc.getTextDimensions(dateBlock).h;
-                    if (canUseTotal) {
-                        const curr = doc.internal.getCurrentPageInfo().pageNumber;
-                        const yPage = yDateTop + dateBlockH + mmToPt(6);
-                        doc.text(`Página ${curr} de ${TOTAL_PAGES_EXP}`, xRight + 14, yPage, { align: "right" });
-                    }
-
-                    // (Opcional) línea separadora
-                    doc.setDrawColor(220);
-                    doc.line(mLeftPt, mmToPt(38), pageW - mRightPt, mmToPt(38));
+                const dateBlockH = doc.getTextDimensions(dateBlock).h;
+                if (canUseTotal) {
+                    const curr = doc.internal.getCurrentPageInfo().pageNumber;
+                    const yPage = yDateTop + dateBlockH + mmToPt(6);
+                    doc.text(`Página ${curr} de ${TOTAL_PAGES_EXP}`, xRight + 14, yPage, { align: "right" });
                 }
 
-                SrvEmpresas.ConsultarImagen(1).then(function (data) {
-                    logoBase64 = "data:image/png;base64," + data.Logo;
+                // (Opcional) línea separadora
+                doc.setDrawColor(220);
+                doc.line(mLeftPt, mmToPt(38), pageW - mRightPt, mmToPt(38));
+            }
 
-                    DevExpress.pdfExporter.exportDataGrid({
-                        jsPDFDocument: doc,
-                        component: grid,
+            SrvEmpresas.ConsultarImagen(1).then(function (data) {
+                logoBase64 = "data:image/png;base64," + data.Logo;
 
-                        // ⬇️ La clave: usar margin en lugar de topLeft/paddingTop
-                        margin: { top: GRID_TOP_PT, left: mLeftPt, right: mRightPt },
+                DevExpress.pdfExporter.exportDataGrid({
+                    jsPDFDocument: doc,
+                    component: grid,
 
-                        // Estilos de celdas
-                        customizeCell({ pdfCell, gridCell }) {
-                            if (!gridCell) return;
+                    // ⬇️ La clave: usar margin en lugar de topLeft/paddingTop
+                    margin: { top: GRID_TOP_PT, left: mLeftPt, right: mRightPt },
 
-                            const size = +($("#" + reporteKey + "_Tamanio").dxTextBox("instance").option("value") || 10);
-                            const name = $("#" + reporteKey + "_Fuente").dxSelectBox("instance").option("value") || "helvetica";
-                            pdfCell.font = { size, name };
+                    // Estilos de celdas
+                    customizeCell({ pdfCell, gridCell }) {
+                        if (!gridCell) return;
 
-                            if (gridCell.rowType === "header") {
-                                pdfCell.backgroundColor = "#f0f0f0";
-                                pdfCell.textColor = "#000";
-                                pdfCell.font = { size, style: "bold", name };
-                                pdfCell.text = (pdfCell.text || "").toUpperCase();
-                            } else if (gridCell.rowType === "group") {
-                                pdfCell.backgroundColor = "#BEDFE6";
-                                pdfCell.font = { size, style: "bold", name };
-                                } else if (gridCell.rowType === "totalFooter") {
-                                    pdfCell.font = { size, style: "bold", name };
-                                    }
-                                pdfCell.borderColor = "#fafafa";
-                        },
+                        const size = +($("#" + reporteKey + "_Tamanio").dxTextBox("instance").option("value") || 10);
+                        const name = $("#" + reporteKey + "_Fuente").dxSelectBox("instance").option("value") || "helvetica";
+                        pdfCell.font = { size, name };
+
+                        if (gridCell.rowType === "header") {
+                            pdfCell.backgroundColor = "#f0f0f0";
+                            pdfCell.textColor = "#000";
+                            pdfCell.font = { size, style: "bold", name };
+                            pdfCell.text = (pdfCell.text || "").toUpperCase();
+                        } else if (gridCell.rowType === "group") {
+                            pdfCell.backgroundColor = "#BEDFE6";
+                            pdfCell.font = { size, style: "bold", name };
+                        } else if (gridCell.rowType === "totalFooter") {
+                            pdfCell.font = { size, style: "bold", name };
+                        }
+                        pdfCell.borderColor = "#fafafa";
+                    },
 
                     // Dibuja el encabezado UNA vez por página dentro del margen superior
-                        customDrawCell() {
-                            const page = doc.internal.getCurrentPageInfo().pageNumber;
-                            drawHeaderForPage(page);
-                        }
+                    customDrawCell() {
+                        const page = doc.internal.getCurrentPageInfo().pageNumber;
+                        drawHeaderForPage(page);
+                    }
                 }).then(() => {
                     try {
                         if (canUseTotal) {
@@ -2824,10 +2692,10 @@ function normalizeDates(node, toSql = false) {
                     doc.save(nombre_archivo + ".pdf");
                 });
             });
-    }
+        }
 
-            
-});
+
+    });
 
 
 });
