@@ -1,4 +1,5 @@
-﻿using DevExtreme.AspNet.Mvc;
+﻿using DevExpress.CodeParser.Diagnostics;
+using DevExtreme.AspNet.Mvc;
 using FworkHgi;
 using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
@@ -16,6 +17,7 @@ using HGIWebApi.Properties;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -139,10 +141,55 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			}
 
 		}
-		#endregion
 
-		#region Actualizar
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Productos/SubirImagenPresentacion")]
+        public HttpResponseMessage SubirImagenPresentacion(string codigo_producto)
+        {
+            try
+            {
+
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                byte[] bytes = null;
+
+                var file = HttpContext.Current.Request.Files.Count > 0 ? HttpContext.Current.Request.Files[0] : null;
+
+                if (file != null && file.ContentLength > 0)
+                {
+                    Ctrl_Imagenes _ctrl = new Ctrl_Imagenes(auth);
+
+                    using (var stream = new MemoryStream())
+                    {
+                        file.InputStream.CopyTo(stream);
+                        bytes = stream.ToArray();
+                    }
+
+                    TblImagenes imagen = _ctrl.ActualizarImagenPresentacion(codigo_producto, bytes);
+
+                }
+                else
+                {
+                    throw new ApplicationException("Debe cargar una imagen");
+                }
+
+                string Resultado = Convert.ToBase64String(bytes);
+
+
+                return Request.CreateResponse(HttpStatusCode.OK, Resultado);
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
 		[HttpPut]
 		[Route("api/Productos/Actualizar")]
 		public HttpResponseMessage Actualizar(TblProductos TblProductos)
@@ -224,10 +271,37 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			}
 
 		}
-		#endregion
 
-		#region Consultar
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/Productos/EliminarImagenPresentacion")]
+        public HttpResponseMessage EliminarImagenPresentacion(string codigo_producto)
+        {
+            try
+            {
+
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Eliminar, User);
+
+                Ctrl_Imagenes _ctrl = new Ctrl_Imagenes(auth);
+
+                _ctrl.EliminarPresentacionProducto(codigo_producto);
+
+                return Request.CreateResponse(HttpStatusCode.OK, true);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        #endregion
+
+        #region Consultar
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Productos/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -1247,11 +1321,42 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			}
 		}
 
-		#endregion
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Productos/ConsultarImagenPresentacion")]
+        public HttpResponseMessage ConsultarImagenPresentacion(string producto)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-		#region Ecommerce
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_Imagenes _ctrl = new Ctrl_Imagenes(auth);
 
-		[JwtAuthentication]
+                TblImagenes imagen = _ctrl.ConsultarPorTablaCodigoOrden("TblProductos", producto, 0);
+
+				string imagen_prod = "";
+
+				if (imagen != null)
+				{
+					imagen_prod = (imagen.Imagen != null) ? Convert.ToBase64String(imagen.Imagen) : "";
+				}
+
+                return Request.CreateResponse(HttpStatusCode.OK, imagen_prod);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        #endregion
+
+        #region Ecommerce
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Productos/ConsultarEcommerce")]
 		public HttpResponseMessage ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, string descripcion_url_ecomerce = "*")

@@ -69,6 +69,32 @@ Proceso = "Nuevo";
 Datos_Producto_IntImpConsumo = 0;
 var ConsecutivoProductoProveedor = 0, Producto_Proveedor_Indice = 100;
 
+var img_placeholder =
+    'data:image/svg+xml;utf8,' + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="213" height="160" viewBox="0 0 213 160">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3f4f6"/>
+      <stop offset="1" stop-color="#e5e7eb"/>
+    </linearGradient>
+  </defs>
+  <!-- fondo -->
+  <rect width="213" height="160" rx="12" fill="url(#g)"/>
+  
+  <!-- marco / icono -->
+  <g stroke="#9aa0a6" fill="none" stroke-width="3">
+    <!-- marco interior centrado -->
+    <rect x="20" y="25" width="173" height="110" rx="10"/>
+    
+    <!-- sol -->
+    <circle cx="70" cy="60" r="16"/>
+    
+    <!-- montañas -->
+    <path d="M25,120 L80,85 L130,125 L190,95"/>
+  </g>
+</svg>
+`);
+
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaProductosController', function ConsultaProductosController($scope, $rootScope, $location, SrvProductos) {
 
@@ -209,6 +235,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
                                     $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
                                         elementAttr: { title: "Ver" },
                                         onClick: function () {
+                                            CodigoProductoGlobal = options.data.StrIdProducto;
                                             ProductosIrAGestion();
                                             var data = $rootScope.convertir_producto_a_formulario(options.data);
 
@@ -220,6 +247,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
                                     $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                         elementAttr: { title: "Editar" },
                                         onClick: function () {
+                                            CodigoProductoGlobal = options.data.StrIdProducto;
                                             ProductosIrAGestion();
                                             var data = $rootScope.convertir_producto_a_formulario(options.data);
 
@@ -1931,14 +1959,58 @@ app.controller('GestionProductosController', function GestionProductosController
     //Editar
     $rootScope.editarProducto = function (data, solo_ver) {
 
+        CodigoProductoGlobal = data.StrIdProducto;
         //Se agrega este proceso para validar si el usuario le dio ver o editar
         if (solo_ver == undefined) {
             solo_ver = false;
         }
+
+        $("#BtnEliminar_ImagenPresentacion").dxButton({
+            icon: 'trash',
+            type: "normal",
+            onClick: function (e) {
+                SrvProductos.EliminarImagenPresentacion(CodigoProductoGlobal).then(function (data) {
+                    $('#imagen_empresa').removeAttr("src");
+                    $("#ImagenPresentacion_Producto").attr("src", img_placeholder);
+                    $("#BtnEliminar_ImagenPresentacion").dxButton({ visible: false });
+                });
+            }
+        });
+
+        $("#txtProductos_ImagenPresentacion").dxFileUploader({
+            disabled: solo_ver,
+            multiple: false,
+            accept: "image/*",
+            name: "file",
+            showFileList: false,
+            allowedFileExtensions: [".jpg", ".jpeg", ".png"],
+            maxFileSize: 5 * 1024 * 1024,
+            uploadMode: "instantly",
+            uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Productos/SubirImagenPresentacion?codigo_producto=" + CodigoProductoGlobal,
+            uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+            onUploaded: function (e) {
+                $("#BtnEliminar_ImagenPresentacion").dxButton({ visible: true });
+                SrvProductos.ConsultarImagenPresentacion(CodigoProductoGlobal).then(function (data) {
+                    $('#ImagenPresentacion_Producto').removeAttr("src");
+                    if (data != undefined && data != "") {
+                        $('#ImagenPresentacion_Producto').attr("src", "data:image/png;base64, " + data);
+                    } else {
+                        $("#ImagenPresentacion_Producto").attr("src", img_placeholder);
+                    }
+                });
+
+                DevExpress.ui.notify("Imagen cargada correctamente.", "success", 3000);
+            },
+            onUploadError: function (e) {
+                $("#BtnEliminar_ImagenPresentacion").dxButton({ visible: false });
+                DevExpress.ui.notify("Error subiendo la imagen.", "error", 3000);
+            }
+        });
+
         function ConsultarEquivalentes(idProducto, solo_ver) {
 
             $("#gridProductosEquivalentes").dxDataGrid({
-                height: 165,
+                height: 192,
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'IdSeguridad',
                     loadUrl: sessionStorage.getItem("RutaServicios") + '/api/ProductosEquivalentes/ConsultarNew',
@@ -2776,7 +2848,6 @@ app.controller('GestionProductosController', function GestionProductosController
             //$("#gridProductosProveedores").dxDataGrid("instance").refresh();
         }
 
-
         CodigoProductoGlobal = data.StrIdProducto;
         $("#txtIdProducto").dxTextBox({ value: data.StrIdProducto, disabled: solo_ver });
         $("#txtProducto_Descripcion").dxTextBox({ value: data.StrDescripcion, disabled: solo_ver });
@@ -2866,8 +2937,18 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_ProductoPrincipal").dxLookup({ value: data.StrProductoPpal, disabled: solo_ver });
             $("#txtProductos_StrConceptoPago").dxLookup({ value: data.StrConceptoPago, disabled: solo_ver });
 
-
-
+            SrvProductos.ConsultarImagenPresentacion(CodigoProductoGlobal).then(function (imagen) {
+                if (imagen != '') {
+                    $("#BtnEliminar_ImagenPresentacion").dxButton({ visible: true, disabled: solo_ver });
+                    $('#ImagenPresentacion_Producto').removeAttr("src");
+                    $('#ImagenPresentacion_Producto').attr("src", "data:image/png;base64, " + imagen);
+                } else {
+                    $("#BtnEliminar_ImagenPresentacion").dxButton({ visible: false, disabled: solo_ver });
+                    $('#ImagenPresentacion_Producto').removeAttr("src");
+                    $("#ImagenPresentacion_Producto").attr("src", img_placeholder);
+                }
+            })
+           
             //Maestro_ProductosTercero_Obtener();
 
         } else if ($rootScope.Edicion == -1) {
@@ -2877,6 +2958,7 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_ImpPlasticos").dxCheckBox({ value: data.IntImpPlastico, disabled: solo_ver });
 
         }
+
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
             $('input[name="controlDescripcion"]').focus();
@@ -2989,7 +3071,11 @@ app.controller('GestionProductosController', function GestionProductosController
 
     //Limpia la pantalla para crear nuevo registro
     limpiarProducto = function () {
-       
+
+        $('#ImagenPresentacion_Producto').removeAttr("src");
+        $("#ImagenPresentacion_Producto").attr("src", img_placeholder);
+        $("#BtnEliminar_ImagenPresentacion").dxButton({ visible: false });
+
         $("#txtIdProducto").dxTextBox({ disabled: false });
         $("#txtIdProducto").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtProducto_Descripcion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
@@ -3563,8 +3649,6 @@ app.controller('GestionProductosController', function GestionProductosController
 
     }
 
-    /// PESTAÑA CONTROL ///
-
     $("#txtProductos_IntPeso").dxNumberBox({
         label: "Peso",
         value: 0,
@@ -4048,8 +4132,6 @@ app.controller('GestionProductosController', function GestionProductosController
     /// Salidas ///
     function LimpiarSalidas(idProducto) {
 
-
-
         //Cargar Grid gridProductos
         $("#gridProductosSalidas").dxDataGrid({
             dataSource: "",
@@ -4136,8 +4218,6 @@ app.controller('GestionProductosController', function GestionProductosController
     }
 
     function ObtenerSalidas(idProducto) {
-
-
         SrvProductos.ObtenerSalidas(idProducto).then(function (response) {
 
             //var costo = response[0].Mostrar_Costo;

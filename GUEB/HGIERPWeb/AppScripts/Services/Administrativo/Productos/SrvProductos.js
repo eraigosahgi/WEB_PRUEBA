@@ -61,6 +61,17 @@
         });
     }
 
+    this.ConsultarImagenPresentacion = function (codigo_producto) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarImagenPresentacion?producto=' + codigo_producto).then(function (response) {
+            return response.data;
+            imagen_de_carga = true;
+        }, function (response) {
+            imagen_de_carga = true;
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Obtener Saldos
     this.ObtenerSaldos = function (id_producto) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto + '&valida_permiso=false').then(function (response) {
@@ -178,7 +189,6 @@
     //Editar  Producto
     this.Editar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Actualizar', data: datos, method: 'Put' }).then(function (response) {
-            //DevExpress.ui.notify("Producto Actualizado con exito", 'success', 3000);
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -189,7 +199,17 @@
     //Eliminar Producto
     this.Eliminar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/Eliminar?codigo_producto=' + datos, method: 'DELETE' }).then(function (response) {
-            //DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
+    //Eliminar Imagen Presentación
+    this.EliminarImagenPresentacion = function (codigo) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/EliminarImagenPresentacion?codigo_producto=' + codigo, method: 'DELETE' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
