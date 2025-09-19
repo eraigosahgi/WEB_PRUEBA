@@ -537,6 +537,7 @@
     <Content Include="AppScripts\Services\General\Terceros\SrvVendedores.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvVinculados.js" />
     <Content Include="AppScripts\Services\General\Transacciones\SrvRegimenTrib.js" />
+    <Content Include="AppScripts\Services\General\Transacciones\SrvRetRegimen.js" />
     <Content Include="AppScripts\Services\General\Transacciones\SrvTransacciones.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvOpcionesPorUsuario.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvUsuarios.js" />

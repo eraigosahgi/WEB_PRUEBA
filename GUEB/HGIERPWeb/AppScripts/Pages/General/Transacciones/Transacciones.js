@@ -1143,12 +1143,13 @@ var impuestos_en_blanco = [{
     "IntRestaRetIva": null,
     "IntRestaRetIca": null,
     "IntPersonaReg": null,
+    "IdSeguridad": null
 }];
 
 
 var CampoProdDet = [];
 
-app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvListaGenerica, SrvTransacciones, SrvRegimenTrib, SrvFEResolucion, SrvDatosFijos, SrvTiposTerceros, SrvTerceros, SrvClases, SrvFormasPago, SrvBodegas, SrvSucursales, SrvCentrosCostos, SrvSubCentrosCostos, SrvConceptosDocAdicionalDIAN, SrvFormatosNet, SrvConceptosPago, SrvParametrosGenerales, SrvRegistro) {
+app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvListaGenerica, SrvTransacciones, SrvRegimenTrib, SrvFEResolucion, SrvDatosFijos, SrvTiposTerceros, SrvTerceros, SrvClases, SrvFormasPago, SrvBodegas, SrvSucursales, SrvCentrosCostos, SrvSubCentrosCostos, SrvConceptosDocAdicionalDIAN, SrvFormatosNet, SrvConceptosPago, SrvParametrosGenerales, SrvRegistro, SrvRetRegimen) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
@@ -8719,47 +8720,53 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxLookup({ value: data.IntOpcionEnvioDianPos, disabled: solo_ver });
 
         //Deshabilitamos el control de cogido
-        AlmacenImpuestos.clear();
-        if (data.TblRetRegimen != "") {
-            CargarGridImpuestos(data.TblRetRegimen, solo_ver);
 
-            var Exite_item_blanco = false;
-            //Evalua si ya esta el Item en blanco para no agregarlo mas de una vez
-            AlmacenImpuestos.load().done(function (result) {
-                result.forEach(function callback(item) {
-                    if (item.IntTerceroReg === "" || item.IntTerceroReg === null) {
-                        Exite_item_blanco = true;
+        SrvRetRegimen.ObtenerPorTransaccion(data.IntIdTransaccion).then(function (data_reg) {
+
+            AlmacenImpuestos.clear();
+            if (data_reg != "") {
+                CargarGridImpuestos(data_reg, solo_ver);
+
+                var Exite_item_blanco = false;
+                //Evalua si ya esta el Item en blanco para no agregarlo mas de una vez
+                AlmacenImpuestos.load().done(function (result) {
+                    result.forEach(function callback(item) {
+                        if (item.IntTerceroReg === "" || item.IntTerceroReg === null) {
+                            Exite_item_blanco = true;
+                        }
+                    });
+                    if (!Exite_item_blanco) {
+                        NuevoImpuesto.IntEmpresa = data.IntEmpresa;
+                        NuevoImpuesto.IntTransaccion = data.IntIdTransaccion;
+                        NuevoImpuesto.IdSeguridad = "1";//(new Date(Date.now() - tzoffset)).toISOString().slice(0, -1);
+                        AlmacenImpuestos.push([{ type: "insert", data: NuevoImpuesto }]);
                     }
                 });
-                if (!Exite_item_blanco) {
-                    NuevoImpuesto.IntEmpresa = data.IntEmpresa;
-                    NuevoImpuesto.IntTransaccion = data.IntIdTransaccion;
-                    NuevoImpuesto.IdSeguridad = "1";//(new Date(Date.now() - tzoffset)).toISOString().slice(0, -1);
-                    AlmacenImpuestos.push([{ type: "insert", data: NuevoImpuesto }]);
-                }
-            });
 
-        } else {
+            } else {
 
-            var Exite_item_blanco = false;
-            //Evalua si ya esta el Item en blanco para no agregarlo mas de una vez
-            AlmacenImpuestos.load().done(function (result) {
-                result.forEach(function callback(item) {
-                    if (item.IntTerceroReg === "" || item.IntTerceroReg === null) {
-                        Exite_item_blanco = true;
+                var Exite_item_blanco = false;
+                //Evalua si ya esta el Item en blanco para no agregarlo mas de una vez
+                AlmacenImpuestos.load().done(function (result) {
+                    result.forEach(function callback(item) {
+                        if (item.IntTerceroReg === "" || item.IntTerceroReg === null) {
+                            Exite_item_blanco = true;
+                        }
+                    });
+                    if (!Exite_item_blanco) {
+                        NuevoImpuesto.IntEmpresa = data.IntEmpresa;
+                        NuevoImpuesto.IntTransaccion = data.IntIdTransaccion;
+                        NuevoImpuesto.IdSeguridad = "1",//(new Date(Date.now() - tzoffset)).toISOString().slice(0, -1);
+                            AlmacenImpuestos.push([{ type: "insert", data: NuevoImpuesto }]);
                     }
                 });
-                if (!Exite_item_blanco) {
-                    NuevoImpuesto.IntEmpresa = data.IntEmpresa;
-                    NuevoImpuesto.IntTransaccion = data.IntIdTransaccion;
-                    NuevoImpuesto.IdSeguridad = "1",//(new Date(Date.now() - tzoffset)).toISOString().slice(0, -1);
-                    AlmacenImpuestos.push([{ type: "insert", data: NuevoImpuesto }]);
-                }
-            });
-            var Datos = [];
-            Datos.push(NuevoImpuesto);
-            CargarGridImpuestos(Datos, solo_ver);
-        }
+                var Datos = [];
+                Datos.push(NuevoImpuesto);
+                CargarGridImpuestos(Datos, solo_ver);
+            }
+        })
+
+
 
         CambiarTab("General", $rootScope.Edicion);
         ConsultarTransaccionesRestriccion(data.IntIdTransaccion, data.IntTipo, solo_ver);
