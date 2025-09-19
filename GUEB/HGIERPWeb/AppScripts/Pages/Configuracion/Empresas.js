@@ -1889,7 +1889,8 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		});
 
 		$("#logo_empresa").dxFileUploader({
-		    multiple: false,
+			multiple: false,
+			showFileList: false,
             disabled: solo_ver,
 			allowedFileExtensions: [".png"],
 			uploadMode: "instantly",

@@ -9,6 +9,7 @@ using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -285,7 +286,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
                         bytes = stream.ToArray();
                     }
 
-                    TblEmpresas empresa = _empresa.ActualizarLogo(id_empresa, bytes);
+                    _empresa.ActualizarLogo(id_empresa, bytes);
 
                 }
                 else

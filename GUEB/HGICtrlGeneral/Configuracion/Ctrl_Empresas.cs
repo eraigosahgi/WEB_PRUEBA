@@ -11,6 +11,7 @@ using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -131,15 +132,27 @@ namespace HGICtrlGeneral
         /// <param name="objeto">datos del objeto</param>
         /// <param name="codigo">código actual</param>
         /// <returns>objeto</returns>
-        public TblEmpresas ActualizarLogo(int id_empresa, byte[] imagen)
+        public void ActualizarLogo(int id_empresa, byte[] imagen)
         {
+            try
+            {
+                DataTable dt = new DataTable();
 
-            var objeto_retorno = Consultar(id_empresa);
+                string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-            objeto_retorno.Logo = imagen;
-            this.Edit(objeto_retorno);
+                string hex = (imagen == null || imagen.Length == 0) ? "NULL" : "0x" + BitConverter.ToString(imagen).Replace("-", string.Empty);
 
-            return objeto_retorno;
+                string StrSql = "";
+                StrSql += "UPDATE TblEmpresas" + Environment.NewLine;
+                StrSql += "   SET Logo = " + hex + Environment.NewLine;
+                StrSql += " WHERE IntIdEmpresa = " + id_empresa + ";" + Environment.NewLine;
+
+                HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message, ex.InnerException);
+            }
         }
 
 
@@ -1352,7 +1365,7 @@ namespace HGICtrlGeneral
                 throw;
             }
         }
-        
+
         ///estacomentado porque falta algo que tiene que ver con la clave que no esta llegando en la autenticación 
         public ParametrosSmart ObtenerParametros(string rutaWS, string nit)
         {
