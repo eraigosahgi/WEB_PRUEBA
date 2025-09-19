@@ -1979,6 +1979,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		}
 	});
 
+	$(' #PuntoDeVenta_BtnNuevoDocumento, #PuntoDeVenta_BtnEliminarDocumento, #PuntoDeVenta_BtnImprimirDocumento, #PuntoDeVenta_BtnGuardarDocumento, #PuntoDeVenta_BtnDian, #PuntoDeVenta_BtnPago, #PuntoDeVenta_BtnAjuste, #PuntoDeVenta_BtnDetalleTotales, #PuntoDeVenta_BtnSalir, #BtnPuntoDeVenta_Movimientos, #BtnPuntoDeVenta_EstadoCaja, #BtnPuntoDeVenta_RetiroParcial, #BtnPuntoDeVenta_CerrarCaja').on('pointerdown', (ev) => {
+		sessionStorage.removeItem("Token_add");
+		limpiarFila_PuntoDeVentaCaptura();
+	});
+
 	//Detalle documento			
 	function ConsultarCargaProductos_PuntoVenta(data) {
 		$("#PuntoDeVenta_GridProductos").dxDataGrid({
@@ -4339,6 +4344,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 								.append($('<a style="visibility:' + Editar + '; text-decoration: none;" title="Editar Producto" class="dx-link dx-link-edit dx-icon-edit"></a>;').dxButton({
 									onClick: function () {
 										imagen_de_carga = false;
+										sessionStorage.removeItem("Token_add");
 										SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
 											imagen_de_carga = true;
 											var modal_permisosUsuario = resp;
@@ -4370,6 +4376,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 								.append($('<a  style="visibility:' + Eliminar + '; text-decoration: none;" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
 									onClick: function () {
 										imagen_de_carga = false;
+										sessionStorage.removeItem("Token_add");
 										SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
 											imagen_de_carga = true;
 											var modal_permisosUsuario = resp;
@@ -13599,6 +13606,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 				$("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").focus()
 			} else if ($("#modal_supervisor").is(":visible")) {
 			} else if ($("#PuntoDeVenta_BtnPago").is(":visible")) {
+
+				sessionStorage.removeItem("Token_add");
+				limpiarFila_PuntoDeVentaCaptura();
 
 				abrirModalNew('PuntoDeVenta_ModalPagoDocumento');
 				ConsultarGridCapturaPagosPOS();
