@@ -4,6 +4,7 @@ using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
+using HgiNetContable;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using System;
@@ -80,6 +81,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                             d.StrTercero,
                             d.IntEstado,
                             d.IntListaPrecio,
+                            d.IntVisibleEnConsulta,
                             d.IntEcommerce
                         })
                     };
@@ -271,8 +273,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                         bodega.StrTercero,
                         bodega.IntEstado,
                         bodega.IntListaPrecio,
-
-
+                        bodega.IntVisibleEnConsulta
                     }
                 };
 
@@ -325,6 +326,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                         datos.StrTercero,
                         datos.IntEstado,
                         datos.IntListaPrecio,
+                        datos.IntVisibleEnConsulta
                     }
                 };
                 //Respuesta correcta
@@ -386,6 +388,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                         datos.StrTercero,
                         datos.IntEstado,
                         datos.IntListaPrecio,
+                        datos.IntVisibleEnConsulta
                     }
                 };
 
@@ -437,6 +440,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                         datos.StrTercero,
                         datos.IntEstado,
                         datos.IntListaPrecio,
+                        datos.IntVisibleEnConsulta
 
                     }
                 };

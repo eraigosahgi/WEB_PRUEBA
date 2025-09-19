@@ -186,6 +186,8 @@ namespace HGICtrlGeneral.Localizacion
                 objeto_retorno.StrTercero = objeto.StrTercero;
                 objeto_retorno.IntEstado = objeto.IntEstado;
                 objeto_retorno.IntListaPrecio = objeto.IntListaPrecio;
+                objeto_retorno.IntVisibleEnConsulta = objeto.IntVisibleEnConsulta;
+
 
                 objeto_retorno = this.Edit(objeto_retorno);
             }
