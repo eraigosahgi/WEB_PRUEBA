@@ -6258,6 +6258,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	function GuardaOActualiza(options) {
 		if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+
+			var serie = "Null"
+			if (configuracion_transaccion_documento.det_mostrar_serie == true) {
+				serie = detalle.StrSerie
+			}
+
 			//Crear Nuevo Detalle
 			detalle = {
 				"IntTransaccion": txt_hgi_Documento_Transaccion,
@@ -6280,7 +6286,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				"StrTalla": detalle.StrTalla,
 				"StrColor": detalle.StrColor,
 				"IntFactor": detalle.IntFactor,
-				"StrSerie": detalle.StrSerie,
+				"StrSerie": serie,
 				"StrSerie1": detalle.StrSerie1,
 				"StrSerie2": detalle.StrSerie2,
 				"StrSerie3": detalle.StrSerie3,
