@@ -577,6 +577,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
             case "GestionOfertas":
                 PageInfo = { templateUrl: "../Pages/General/Utilitarios/PromocionConsulta.html", tituloPagina: "Ofertas", rutaPagina: "GestionOfertas" };
                 break;
+            case "ImpresionEtiquetas":
+                PageInfo = { templateUrl: "../Pages/General/Utilitarios/ImpresionEtiquetas.html", tituloPagina: "Impresión de etiquetas", rutaPagina: "ImpresionEtiquetas" };
+                break;
 
                 /*TRANSACCIONES*/
             case "Transacciones":

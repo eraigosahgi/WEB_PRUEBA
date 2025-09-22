@@ -351,6 +351,7 @@
     <Content Include="AppScripts\Pages\General\Usuarios\Usuarios.js" />
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\ActivarDocumentos.js" />
+    <Content Include="AppScripts\Pages\General\Utilitarios\ImpresionEtiquetas.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\ParametrizacionPuntos.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\Promocion.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\UtilidadesGenerales.js" />
@@ -542,6 +543,7 @@
     <Content Include="AppScripts\Services\General\Usuarios\SrvOpcionesPorUsuario.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvUsuarios.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvActivarDocumentos.js" />
+    <Content Include="AppScripts\Services\General\Utilitarios\SrvImpresionEtiqueta.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvOfertas.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvParametrizacionPuntos.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvPromocion.js" />
@@ -3777,6 +3779,7 @@
     <Content Include="Views\Pages\General\Usuarios\UsuariosGestion.html" />
     <Content Include="Views\Pages\General\Usuarios\UsuariosPermisos.html" />
     <Content Include="Views\Pages\General\Utilitarios\ActivarDocumentos.html" />
+    <Content Include="Views\Pages\General\Utilitarios\ImpresionEtiquetas.html" />
     <Content Include="Views\Pages\General\Utilitarios\ParametrizacionPuntos.html" />
     <Content Include="Views\Pages\General\Utilitarios\PromocionConsulta.html" />
     <Content Include="Views\Pages\General\Utilitarios\PromocionGestion.html" />
@@ -3961,7 +3964,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53660/</IISUrl>
+          <IISUrl>http://localhost:53616/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
