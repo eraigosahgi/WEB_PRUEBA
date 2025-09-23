@@ -389,13 +389,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntCoef" Type="numeric" Precision="17" Scale="8" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
-        <!--Errores durante la generación:
-advertencia 6013: La tabla o vista 'QA_Hgi.dbo.TblAuditoriaEliminacion' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
-        <EntityType Name="TblAuditoriaEliminacion">
-          <Property Name="StrUsuario" Type="varchar" MaxLength="50" />
-          <Property Name="DatFechaInicio" Type="date" />
-          <Property Name="DatFechaFinal" Type="date" />
-        </EntityType>-->
         <EntityType Name="TblBalanzaCOM">
           <Key>
             <PropertyRef Name="StrUsuario" />
@@ -8839,8 +8832,6 @@ advertencia 6013: La tabla o vista 'QA_Hgi.dbo.TblAuditoriaEliminacion' no tiene
           <Property Name="StrDescripcion" Type="varchar" MaxLength="50" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
-        <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'QA_Hgi.dbo.Tmp' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="TmpAcumulados">
           <Key>
             <PropertyRef Name="StrEmpleado" />
