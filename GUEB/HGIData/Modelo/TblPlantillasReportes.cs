@@ -25,5 +25,6 @@ namespace HGIData.Modelo
         public bool IntVisible { get; set; }
         public string StrPlantillaCamposVisor { get; set; }
         public int IntModoCo { get; set; }
+        public string StrPlantillaAgrupaciones { get; set; }
     }
 }

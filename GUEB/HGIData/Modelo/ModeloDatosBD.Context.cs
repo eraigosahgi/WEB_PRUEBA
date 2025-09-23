@@ -484,6 +484,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblBalanzaCOM> TblBalanzaCOM { get; set; }
         public virtual DbSet<TblOfertas> TblOfertas { get; set; }
         public virtual DbSet<TblAnos> TblAnos { get; set; }
+        public virtual DbSet<Tmp> Tmp { get; set; }
     
         public virtual ObjectResult<Sp_EntradasProductos_Result> Sp_EntradasProductos(string strProducto, Nullable<int> intEmpresa)
         {

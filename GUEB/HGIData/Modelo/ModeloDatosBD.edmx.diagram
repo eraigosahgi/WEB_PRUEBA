@@ -776,6 +776,7 @@
         <EntityTypeShape EntityType="ModelBD.TblOfertas" Width="1.5" PointX="55" PointY="34.625" />
         <AssociationConnector Association="ModelBD.FK_TblPromocion_TblOfertas" />
         <EntityTypeShape EntityType="ModelBD.TblAnos" Width="1.5" PointX="9.375" PointY="8.75" />
+        <EntityTypeShape EntityType="ModelBD.Tmp" Width="1.5" PointX="55.375" PointY="39.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
