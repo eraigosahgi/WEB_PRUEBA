@@ -929,7 +929,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 }
 
                 //Se agrega para que no active el boton de la Dian hasta que se finalice el documento
-                if (documento.Impresiones == 0 && documento.IntActivacion == 0)
+                if (documento.Impresiones == 0 && documento.IntActivacion == 0 && auth.App_Codigo == 26)
                 {
 					habilitar_btndian = false;
 				}
