@@ -119,6 +119,12 @@ namespace HGIData.Modelo
         public short IntEstadoCoWeb { get; set; }
         public short IntEstadoNoWeb { get; set; }
         public short IntEstadoPosWeb { get; set; }
+        public short IntMuestraImagenPv { get; set; }
+        public short IntMuestraListaPrPv { get; set; }
+        public short IntListaPrecioPv { get; set; }
+        public short IntMuestraExistenciaTotalPv { get; set; }
+        public short IntMuestraBodegaPv { get; set; }
+        public short IntTiempoVistaConsultaPv { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblCitas> TblCitas { get; set; }

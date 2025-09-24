@@ -689,10 +689,10 @@ namespace HGIDataMigraciones
 
                 Strsql += ",TblDocumentos.DatFecha Desc" + Environment.NewLine;
 
-                if (Convert.ToInt16(dt_empresa.Rows[0]["IntProcesaPEntradas"]) == 0)
+                if (Convert.ToInt16(dt_empresa.Rows[0]["IntProcesaPEntradas"]) == 0 || Convert.ToInt16(dt_empresa.Rows[0]["IntValuacionInventario"]) == 1)
                     Strsql += ",TblDocumentos.DatFechaGra Desc" + Environment.NewLine;
 
-                Strsql += ",TblTransacciones.IntTipoTransaccion Desc" + Environment.NewLine;
+               Strsql += ",TblTransacciones.IntTipoTransaccion Desc" + Environment.NewLine;
                 Strsql += ",TblDocumentos.IntTransaccion Desc" + Environment.NewLine;
                 Strsql += ",TblDocumentos.IntDocumento  Desc" + Environment.NewLine;
                 Strsql += ",TblDetalleDocumentos.StrSerie Desc" + Environment.NewLine;

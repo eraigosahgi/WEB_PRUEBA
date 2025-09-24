@@ -310,5 +310,81 @@ namespace HGIDataMigraciones
 
             return sql;
         }
+
+        /// <summary>
+        /// Script versión 2025.3 Rev5
+        /// Código Versión: 20253105
+        /// </summary>
+        /// <returns></returns>
+        public static string GetScript_20253105(ObjAutenticacion auth)
+        {
+            string sql = @"
+				/**************************************** VERSIÓN 2025.3 REV5 ****************************************/
+
+                /********** Nuevo Campo TblPlantillasReportes **********/
+				IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE COLUMN_NAME = 'StrPlantillaAgrupaciones' AND TABLE_NAME = 'TblPlantillasReportes')
+                BEGIN
+	                ALTER TABLE TblPlantillasReportes
+	                ADD StrPlantillaAgrupaciones varchar(MAX) NULL;
+                END
+
+
+                /********** Nuevos Campos TblUsuarios **********/
+                IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE COLUMN_NAME = 'IntMuestraImagenPv' AND TABLE_NAME = 'TblUsuarios')
+                BEGIN
+	                ALTER TABLE TblUsuarios
+	                ADD IntMuestraImagenPv smallint NOT NULL DEFAULT(0);
+                END
+
+                IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE COLUMN_NAME = 'IntMuestraListaPrPv' AND TABLE_NAME = 'TblUsuarios')
+                BEGIN
+	                ALTER TABLE TblUsuarios
+	                ADD IntMuestraListaPrPv smallint NOT NULL DEFAULT(0);
+                END
+
+                IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE COLUMN_NAME = 'IntListaPrecioPv' AND TABLE_NAME = 'TblUsuarios')
+                BEGIN
+	                ALTER TABLE TblUsuarios
+	                ADD IntListaPrecioPv smallint NOT NULL DEFAULT(1);
+                END
+
+                IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE COLUMN_NAME = 'IntMuestraExistenciaTotalPv' AND TABLE_NAME = 'TblUsuarios')
+                BEGIN
+	                ALTER TABLE TblUsuarios
+	                ADD IntMuestraExistenciaTotalPv smallint NOT NULL DEFAULT(1);
+                END
+
+                IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE COLUMN_NAME = 'IntMuestraBodegaPv' AND TABLE_NAME = 'TblUsuarios')
+                BEGIN
+	                ALTER TABLE TblUsuarios
+	                ADD IntMuestraBodegaPv smallint NOT NULL DEFAULT(1);
+                END
+
+                IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE COLUMN_NAME = 'IntTiempoVistaConsultaPv' AND TABLE_NAME = 'TblUsuarios')
+                BEGIN
+	                ALTER TABLE TblUsuarios
+	                ADD IntTiempoVistaConsultaPv smallint NOT NULL DEFAULT(1);
+                END
+
+
+                /*Se Inahiblitan todos los trigger de la tabla*/
+                ALTER TABLE TblEmpresas DISABLE TRIGGER ALL;"
+
+               + GestionPermisos.PermisosHappgiPos(auth)
+
+               + @"/*Se Habilitan todos los trigger de la tabla*/
+                ALTER TABLE TblEmpresas ENABLE TRIGGER ALL;";
+
+            return sql;
+        }
+
+
     }
 }

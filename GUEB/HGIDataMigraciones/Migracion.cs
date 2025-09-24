@@ -895,6 +895,27 @@ namespace HGIDataMigraciones
                 ProcesosGenerales.PermisosXUsuarioMasivo(auth);
             }
 
+            //Version 2025.3 Rev5 (20253105)
+            if (Version < 20253105)
+            {
+                string sql = Version20253100.GetScript_20253105(auth);
+                EjcutarMigracion(empresa_identificacion, sql, "20253105", conexion_sql, Version, false);
+
+                GestionVistas.QrySaldosInvCosto(auth);
+                GestionVistas.QryCarteraWeb(auth);
+                GestionVistas.QrySaldoPedidos(auth);
+                GestionProcedimientosA.Sp_Cartera(auth);
+                GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
+                GestionProcedimientosA.Sp_ObtenerDetalleCertRetencion(auth);
+                GestionProcedimientosA.sp_AgregarSecundariosDeEnsambleADetalle(auth);
+
+                //Insertar todas las opciones por perfil (activa las del perfil administrador)
+                ProcesosGenerales.PermisosXPerfilMasivo(auth);
+
+                //Insertar todas las opciones por usuario
+                ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+            }
+
         }
 
         /// <summary>

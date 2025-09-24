@@ -8478,6 +8478,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntEstadoCoWeb" Type="smallint" Nullable="false" />
           <Property Name="IntEstadoNoWeb" Type="smallint" Nullable="false" />
           <Property Name="IntEstadoPosWeb" Type="smallint" Nullable="false" />
+          <Property Name="IntMuestraImagenPv" Type="smallint" Nullable="false" />
+          <Property Name="IntMuestraListaPrPv" Type="smallint" Nullable="false" />
+          <Property Name="IntListaPrecioPv" Type="smallint" Nullable="false" />
+          <Property Name="IntMuestraExistenciaTotalPv" Type="smallint" Nullable="false" />
+          <Property Name="IntMuestraBodegaPv" Type="smallint" Nullable="false" />
+          <Property Name="IntTiempoVistaConsultaPv" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -25685,6 +25691,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IntEstadoCoWeb" Type="Int16" Nullable="false" />
           <Property Name="IntEstadoNoWeb" Type="Int16" Nullable="false" />
           <Property Name="IntEstadoPosWeb" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraImagenPv" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraListaPrPv" Type="Int16" Nullable="false" />
+          <Property Name="IntListaPrecioPv" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraExistenciaTotalPv" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraBodegaPv" Type="Int16" Nullable="false" />
+          <Property Name="IntTiempoVistaConsultaPv" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -39170,6 +39182,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblUsuarios">
             <EntityTypeMapping TypeName="ModelBD.TblUsuarios">
               <MappingFragment StoreEntitySet="TblUsuarios">
+                <ScalarProperty Name="IntTiempoVistaConsultaPv" ColumnName="IntTiempoVistaConsultaPv" />
+                <ScalarProperty Name="IntMuestraBodegaPv" ColumnName="IntMuestraBodegaPv" />
+                <ScalarProperty Name="IntMuestraExistenciaTotalPv" ColumnName="IntMuestraExistenciaTotalPv" />
+                <ScalarProperty Name="IntListaPrecioPv" ColumnName="IntListaPrecioPv" />
+                <ScalarProperty Name="IntMuestraListaPrPv" ColumnName="IntMuestraListaPrPv" />
+                <ScalarProperty Name="IntMuestraImagenPv" ColumnName="IntMuestraImagenPv" />
                 <ScalarProperty Name="IntEstadoPosWeb" ColumnName="IntEstadoPosWeb" />
                 <ScalarProperty Name="IntEstadoNoWeb" ColumnName="IntEstadoNoWeb" />
                 <ScalarProperty Name="IntEstadoCoWeb" ColumnName="IntEstadoCoWeb" />
