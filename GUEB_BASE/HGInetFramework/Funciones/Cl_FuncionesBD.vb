@@ -3444,7 +3444,7 @@ Public Class Cl_FuncionesBD
 
 
 		Dim Strsql As String
-		If GetTerceroIva(PstrTercero, StrCodTransaccion) = 0 And PstrTercero <> "0" Then
+		If GetTerceroIva(PstrTercero, StrCodTransaccion, obj_variables_globales) = 0 And PstrTercero <> "0" Then
 			Return 0
 			Exit Function
 		End If
