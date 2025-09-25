@@ -405,7 +405,6 @@
         <EntityTypeShape EntityType="ModelBD.TblUbicaciones" Width="1.5" PointX="5.25" PointY="118.375" />
         <EntityTypeShape EntityType="ModelBD.TblUGPP" Width="1.5" PointX="25.75" PointY="85.125" />
         <EntityTypeShape EntityType="ModelBD.TblUnidades" Width="1.5" PointX="6" PointY="268.375" />
-        <EntityTypeShape EntityType="ModelBD.TblUsuarios" Width="1.5" PointX="5.25" PointY="101.625" />
         <EntityTypeShape EntityType="ModelBD.TblUsuariosCaja" Width="1.5" PointX="7.5" PointY="165.75" />
         <EntityTypeShape EntityType="ModelBD.TblUsuariosContraseñas" Width="1.5" PointX="7.5" PointY="183.875" />
         <EntityTypeShape EntityType="ModelBD.TblUsuariosMesas" Width="1.5" PointX="7.5" PointY="176.375" />
@@ -506,7 +505,6 @@
         <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblCCosto" />
         <AssociationConnector Association="ModelBD.FK_TblCesantiasAno_TblEmpleados" />
         <AssociationConnector Association="ModelBD.FK_TblCitas_TblTerceros" />
-        <AssociationConnector Association="ModelBD.FK_TblCitas_TblUsuarios" />
         <AssociationConnector Association="ModelBD.FK_TblCiudades_TblZonas" />
         <AssociationConnector Association="ModelBD.FK_TblContactos_TblCiudades" />
         <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblCiudades" />
@@ -634,7 +632,6 @@
         <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblEncuestas" />
         <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblReferencias" />
         <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblTerceros" />
-        <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblUsuarios" />
         <AssociationConnector Association="ModelBD.FK_TblEncDetalle_TblEncCabeza" />
         <AssociationConnector Association="ModelBD.FK_TblEncPreguntas_TblEncTipoPreguntas" />
         <AssociationConnector Association="ModelBD.FK_TblEncuestas_TblEncTipoEncuestas" />
@@ -662,7 +659,6 @@
         <AssociationConnector Association="ModelBD.FK_TblFormatosTransaccion_TblTransacciones" />
         <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblFuentes" />
         <AssociationConnector Association="ModelBD.FK_TblProductos_TblGrupos" />
-        <AssociationConnector Association="ModelBD.FK_TblHistoricoClics_TblUsuarios" />
         <AssociationConnector Association="ModelBD.FK_TblProductos_TblImpuesto1" />
         <AssociationConnector Association="ModelBD.FK_TblProductos_TblIvas" />
         <AssociationConnector Association="ModelBD.FK_TblListaChequeo_TblLineas" />
@@ -683,7 +679,6 @@
         <AssociationConnector Association="ModelBD.FK_TblNovedadesTurnoP_TblTurnos" />
         <AssociationConnector Association="ModelBD.FK_TblOpcXPerfil_TblOpciones" />
         <AssociationConnector Association="ModelBD.FK_TblOpcXUsuario_TblOpciones" />
-        <AssociationConnector Association="ModelBD.FK_TblOpcXUsuario_TblUsuarios" />
         <AssociationConnector Association="ModelBD.FK_TblOportunidades_TblResultados" />
         <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblOportunidades" />
         <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblOportunidadesEdades" />
@@ -742,11 +737,6 @@
         <AssociationConnector Association="ModelBD.FK_TblTransaccionesCaja_TblTransacciones" />
         <AssociationConnector Association="ModelBD.FK_TblTransaccionesRestriccion_TblTransacciones" />
         <AssociationConnector Association="ModelBD.FK_TblTransaccionUsuario_TblTransacciones" />
-        <AssociationConnector Association="ModelBD.FK_TblUsuariosCaja_TblUsuarios" />
-        <AssociationConnector Association="ModelBD.FK_TblUsuariosContraseñas_TblUsuarios" />
-        <AssociationConnector Association="ModelBD.FK_TblUsuariosMesas_TblUsuarios" />
-        <AssociationConnector Association="ModelBD.FK_TblUsuariosTemporales_TblUsuarios" />
-        <AssociationConnector Association="ModelBD.FK_TblUsuariosXPerfil_TblUsuarios" />
         <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblVariables" />
         <AssociationConnector Association="ModelBD.FK_TblVendedoresCaja_TblVendedores" />
         <AssociationConnector Association="ModelBD.FK_TblVinculados_TblVendedores" />
@@ -776,6 +766,16 @@
         <EntityTypeShape EntityType="ModelBD.TblOfertas" Width="1.5" PointX="55" PointY="34.625" />
         <AssociationConnector Association="ModelBD.FK_TblPromocion_TblOfertas" />
         <EntityTypeShape EntityType="ModelBD.TblAnos" Width="1.5" PointX="9.375" PointY="8.75" />
+        <EntityTypeShape EntityType="ModelBD.TblUsuarios" Width="1.5" PointX="0.75" PointY="113.125" />
+        <AssociationConnector Association="ModelBD.FK_TblCitas_TblUsuarios" />
+        <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblUsuarios" />
+        <AssociationConnector Association="ModelBD.FK_TblHistoricoClics_TblUsuarios" />
+        <AssociationConnector Association="ModelBD.FK_TblOpcXUsuario_TblUsuarios" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosCaja_TblUsuarios" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosContraseñas_TblUsuarios" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosMesas_TblUsuarios" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosTemporales_TblUsuarios" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosXPerfil_TblUsuarios" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

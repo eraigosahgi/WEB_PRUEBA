@@ -356,21 +356,21 @@ namespace HGIDataMigraciones
                 WHERE COLUMN_NAME = 'IntMuestraExistenciaTotalPv' AND TABLE_NAME = 'TblUsuarios')
                 BEGIN
 	                ALTER TABLE TblUsuarios
-	                ADD IntMuestraExistenciaTotalPv smallint NOT NULL DEFAULT(1);
+	                ADD IntMuestraExistenciaTotalPv smallint NOT NULL DEFAULT(0);
                 END
 
                 IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
                 WHERE COLUMN_NAME = 'IntMuestraBodegaPv' AND TABLE_NAME = 'TblUsuarios')
                 BEGIN
 	                ALTER TABLE TblUsuarios
-	                ADD IntMuestraBodegaPv smallint NOT NULL DEFAULT(1);
+	                ADD IntMuestraBodegaPv smallint NOT NULL DEFAULT(0);
                 END
 
                 IF not exists(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
                 WHERE COLUMN_NAME = 'IntTiempoVistaConsultaPv' AND TABLE_NAME = 'TblUsuarios')
                 BEGIN
 	                ALTER TABLE TblUsuarios
-	                ADD IntTiempoVistaConsultaPv smallint NOT NULL DEFAULT(1);
+	                ADD IntTiempoVistaConsultaPv smallint NOT NULL DEFAULT(10);
                 END
 
 

@@ -32,8 +32,8 @@ namespace HGIData.Modelo
         public virtual TblEncuestas TblEncuestas { get; set; }
         public virtual TblReferencias TblReferencias { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }
-        public virtual TblUsuarios TblUsuarios { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblEncDetalle> TblEncDetalle { get; set; }
+        public virtual TblUsuarios TblUsuarios { get; set; }
     }
 }

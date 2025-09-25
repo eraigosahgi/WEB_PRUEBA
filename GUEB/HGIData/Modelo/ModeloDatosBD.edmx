@@ -16033,7 +16033,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySet Name="TblUbicaciones" EntityType="ModelBD.TblUbicaciones" />
           <EntitySet Name="TblUGPP" EntityType="ModelBD.TblUGPP" />
           <EntitySet Name="TblUnidades" EntityType="ModelBD.TblUnidades" />
-          <EntitySet Name="TblUsuarios" EntityType="ModelBD.TblUsuarios" />
           <EntitySet Name="TblUsuariosCaja" EntityType="ModelBD.TblUsuariosCaja" />
           <EntitySet Name="TblUsuariosContraseñas" EntityType="ModelBD.TblUsuariosContraseñas" />
           <EntitySet Name="TblUsuariosMesas" EntityType="ModelBD.TblUsuariosMesas" />
@@ -16309,10 +16308,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           </AssociationSet>
           <AssociationSet Name="FK_TblCitas_TblTerceros" Association="ModelBD.FK_TblCitas_TblTerceros">
             <End Role="TblTerceros" EntitySet="TblTerceros" />
-            <End Role="TblCitas" EntitySet="TblCitas" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblCitas_TblUsuarios" Association="ModelBD.FK_TblCitas_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
             <End Role="TblCitas" EntitySet="TblCitas" />
           </AssociationSet>
           <AssociationSet Name="FK_TblCiudades_TblZonas" Association="ModelBD.FK_TblCiudades_TblZonas">
@@ -16823,10 +16818,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblEncCabeza" EntitySet="TblEncCabeza" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblEncCabeza_TblUsuarios" Association="ModelBD.FK_TblEncCabeza_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblEncCabeza" EntitySet="TblEncCabeza" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblEncDetalle_TblEncCabeza" Association="ModelBD.FK_TblEncDetalle_TblEncCabeza">
             <End Role="TblEncCabeza" EntitySet="TblEncCabeza" />
             <End Role="TblEncDetalle" EntitySet="TblEncDetalle" />
@@ -16935,10 +16926,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             <End Role="TblGrupos" EntitySet="TblGrupos" />
             <End Role="TblProductos" EntitySet="TblProductos" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblHistoricoClics_TblUsuarios" Association="ModelBD.FK_TblHistoricoClics_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblHistoricoClics" EntitySet="TblHistoricoClics" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblProductos_TblImpuesto1" Association="ModelBD.FK_TblProductos_TblImpuesto1">
             <End Role="TblImpuesto1" EntitySet="TblImpuesto1" />
             <End Role="TblProductos" EntitySet="TblProductos" />
@@ -17017,10 +17004,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           </AssociationSet>
           <AssociationSet Name="FK_TblOpcXUsuario_TblOpciones" Association="ModelBD.FK_TblOpcXUsuario_TblOpciones">
             <End Role="TblOpciones" EntitySet="TblOpciones" />
-            <End Role="TblOpcXUsuario" EntitySet="TblOpcXUsuario" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblOpcXUsuario_TblUsuarios" Association="ModelBD.FK_TblOpcXUsuario_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
             <End Role="TblOpcXUsuario" EntitySet="TblOpcXUsuario" />
           </AssociationSet>
           <AssociationSet Name="FK_TblOportunidades_TblResultados" Association="ModelBD.FK_TblOportunidades_TblResultados">
@@ -17255,26 +17238,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             <End Role="TblTransacciones" EntitySet="TblTransacciones" />
             <End Role="TblTransaccionUsuario" EntitySet="TblTransaccionUsuario" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblUsuariosCaja_TblUsuarios" Association="ModelBD.FK_TblUsuariosCaja_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblUsuariosCaja" EntitySet="TblUsuariosCaja" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblUsuariosContraseñas_TblUsuarios" Association="ModelBD.FK_TblUsuariosContraseñas_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblUsuariosContraseñas" EntitySet="TblUsuariosContraseñas" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblUsuariosMesas_TblUsuarios" Association="ModelBD.FK_TblUsuariosMesas_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblUsuariosMesas" EntitySet="TblUsuariosMesas" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblUsuariosTemporales_TblUsuarios" Association="ModelBD.FK_TblUsuariosTemporales_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblUsuariosTemporales" EntitySet="TblUsuariosTemporales" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblUsuariosXPerfil_TblUsuarios" Association="ModelBD.FK_TblUsuariosXPerfil_TblUsuarios">
-            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
-            <End Role="TblUsuariosXPerfil" EntitySet="TblUsuariosXPerfil" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblVariablesDetalle_TblVariables" Association="ModelBD.FK_TblVariablesDetalle_TblVariables">
             <End Role="TblVariables" EntitySet="TblVariables" />
             <End Role="TblVariablesDetalle" EntitySet="TblVariablesDetalle" />
@@ -17346,6 +17309,43 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             <End Role="TblPromocion" EntitySet="TblPromocion" />
           </AssociationSet>
           <EntitySet Name="TblAnos" EntityType="ModelBD.TblAnos" />
+          <EntitySet Name="TblUsuarios" EntityType="ModelBD.TblUsuarios" />
+          <AssociationSet Name="FK_TblCitas_TblUsuarios" Association="ModelBD.FK_TblCitas_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblCitas" EntitySet="TblCitas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblEncCabeza_TblUsuarios" Association="ModelBD.FK_TblEncCabeza_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblEncCabeza" EntitySet="TblEncCabeza" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblHistoricoClics_TblUsuarios" Association="ModelBD.FK_TblHistoricoClics_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblHistoricoClics" EntitySet="TblHistoricoClics" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblOpcXUsuario_TblUsuarios" Association="ModelBD.FK_TblOpcXUsuario_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblOpcXUsuario" EntitySet="TblOpcXUsuario" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblUsuariosCaja_TblUsuarios" Association="ModelBD.FK_TblUsuariosCaja_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblUsuariosCaja" EntitySet="TblUsuariosCaja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblUsuariosContraseñas_TblUsuarios" Association="ModelBD.FK_TblUsuariosContraseñas_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblUsuariosContraseñas" EntitySet="TblUsuariosContraseñas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblUsuariosMesas_TblUsuarios" Association="ModelBD.FK_TblUsuariosMesas_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblUsuariosMesas" EntitySet="TblUsuariosMesas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblUsuariosTemporales_TblUsuarios" Association="ModelBD.FK_TblUsuariosTemporales_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblUsuariosTemporales" EntitySet="TblUsuariosTemporales" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblUsuariosXPerfil_TblUsuarios" Association="ModelBD.FK_TblUsuariosXPerfil_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblUsuariosXPerfil" EntitySet="TblUsuariosXPerfil" />
+          </AssociationSet>
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -20055,8 +20055,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <NavigationProperty Name="TblEncuestas" Relationship="ModelBD.FK_TblEncCabeza_TblEncuestas" FromRole="TblEncCabeza" ToRole="TblEncuestas" />
           <NavigationProperty Name="TblReferencias" Relationship="ModelBD.FK_TblEncCabeza_TblReferencias" FromRole="TblEncCabeza" ToRole="TblReferencias" />
           <NavigationProperty Name="TblTerceros" Relationship="ModelBD.FK_TblEncCabeza_TblTerceros" FromRole="TblEncCabeza" ToRole="TblTerceros" />
-          <NavigationProperty Name="TblUsuarios" Relationship="ModelBD.FK_TblEncCabeza_TblUsuarios" FromRole="TblEncCabeza" ToRole="TblUsuarios" />
           <NavigationProperty Name="TblEncDetalle" Relationship="ModelBD.FK_TblEncDetalle_TblEncCabeza" FromRole="TblEncCabeza" ToRole="TblEncDetalle" />
+          <NavigationProperty Name="TblUsuarios" Relationship="ModelBD.FK_TblEncCabeza_TblUsuarios" FromRole="TblEncCabeza" ToRole="TblUsuarios" />
         </EntityType>
         <EntityType Name="TblEncDetalle">
           <Key>
@@ -25587,117 +25587,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <NavigationProperty Name="TblProductos" Relationship="ModelBD.FK_TblProductos_TblUnidades" FromRole="TblUnidades" ToRole="TblProductos" />
           <Property Name="IntDivideLecturaTicket" Type="Int16" Nullable="false" />
         </EntityType>
-        <EntityType Name="TblUsuarios">
-          <Key>
-            <PropertyRef Name="StrIdUsuario" />
-          </Key>
-          <Property Name="StrIdUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrNombre" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrClave" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="StrMail" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="IntPerfil" Type="Int16" Nullable="false" />
-          <Property Name="IntMensajeEnNuevo" Type="Int16" Nullable="false" />
-          <Property Name="IntExportacion" Type="Int16" Nullable="false" />
-          <Property Name="IntImpresionDos" Type="Int32" Nullable="false" />
-          <Property Name="StrImpresora" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="IntCargarDatos" Type="Int16" Nullable="false" />
-          <Property Name="StrMoneda" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrArea" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrVendedor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntCosto" Type="Int16" Nullable="false" />
-          <Property Name="IntAnulaDocumentos" Type="Int16" Nullable="false" />
-          <Property Name="IntEliminaDocumentos" Type="Int16" Nullable="false" />
-          <Property Name="IntCapturaImpresora" Type="Int16" Nullable="false" />
-          <Property Name="IntEmpresaAd" Type="Int16" Nullable="false" />
-          <Property Name="IntAnoAd" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodoAd" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoAd" Type="Int16" Nullable="false" />
-          <Property Name="StrEstacionAd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DatUaAd" Type="DateTime" Precision="3" />
-          <Property Name="IntEmpresaCo" Type="Int16" Nullable="false" />
-          <Property Name="IntAnoCo" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodoCo" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoCo" Type="Int16" Nullable="false" />
-          <Property Name="StrEstacionCo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DatUaCo" Type="DateTime" Precision="3" />
-          <Property Name="IntModoCo" Type="Int16" Nullable="false" />
-          <Property Name="IntEmpresaNo" Type="Int16" Nullable="false" />
-          <Property Name="IntAnoNo" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodoNo" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoNo" Type="Int16" Nullable="false" />
-          <Property Name="StrEstacionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DatUaNo" Type="DateTime" Precision="3" />
-          <Property Name="IntEmpresaPo" Type="Int16" Nullable="false" />
-          <Property Name="IntAnoPo" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodoPo" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoPo" Type="Int16" Nullable="false" />
-          <Property Name="StrEstacionPo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DatUaPo" Type="DateTime" Precision="3" />
-          <Property Name="StrTerceroSmart" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Grafico" Type="Int16" Nullable="false" />
-          <Property Name="ImgUsuario" Type="Binary" MaxLength="Max" FixedLength="false" />
-          <Property Name="ColorUsuario" Type="Int32" Nullable="false" />
-          <Property Name="IntEstadoUsuario" Type="Int16" Nullable="false" />
-          <Property Name="ExportarInformes" Type="Int16" Nullable="false" />
-          <Property Name="OtrosUsuarios" Type="Int16" Nullable="false" />
-          <Property Name="IntProcesos" Type="Int16" Nullable="false" />
-          <Property Name="IntTiempo" Type="Int32" Nullable="false" />
-          <Property Name="IntUsuarioExterno" Type="Int16" Nullable="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <Property Name="IdToken" Type="Guid" />
-          <Property Name="DatFechaToken" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaSeguridad" Type="DateTime" Precision="3" />
-          <Property Name="IntClick" Type="Int16" Nullable="false" />
-          <Property Name="StrCelular" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrNombreRemitente" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrEmailRemitente" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntEnvioEmail" Type="Int32" Nullable="false" />
-          <Property Name="StrPinEstacionAd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrPinEstacionCo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrPinEstacionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrPinEstacionPo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrUsuarioDesconecta" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntUltAppAuth" Type="Int16" />
-          <NavigationProperty Name="TblCitas" Relationship="ModelBD.FK_TblCitas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblCitas" />
-          <NavigationProperty Name="TblEncCabeza" Relationship="ModelBD.FK_TblEncCabeza_TblUsuarios" FromRole="TblUsuarios" ToRole="TblEncCabeza" />
-          <NavigationProperty Name="TblHistoricoClics" Relationship="ModelBD.FK_TblHistoricoClics_TblUsuarios" FromRole="TblUsuarios" ToRole="TblHistoricoClics" />
-          <NavigationProperty Name="TblOpcXUsuario" Relationship="ModelBD.FK_TblOpcXUsuario_TblUsuarios" FromRole="TblUsuarios" ToRole="TblOpcXUsuario" />
-          <NavigationProperty Name="TblUsuariosCaja" Relationship="ModelBD.FK_TblUsuariosCaja_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosCaja" />
-          <NavigationProperty Name="TblUsuariosContraseñas" Relationship="ModelBD.FK_TblUsuariosContraseñas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosContraseñas" />
-          <NavigationProperty Name="TblUsuariosMesas" Relationship="ModelBD.FK_TblUsuariosMesas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosMesas" />
-          <NavigationProperty Name="TblUsuariosTemporales" Relationship="ModelBD.FK_TblUsuariosTemporales_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosTemporales" />
-          <NavigationProperty Name="TblUsuariosXPerfil" Relationship="ModelBD.FK_TblUsuariosXPerfil_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosXPerfil" />
-          <Property Name="DatExpiracionTokenWS" Type="DateTime" Precision="3" />
-          <Property Name="IntTipoLecturaTicket" Type="Int16" Nullable="false" />
-          <Property Name="IdTokenCo" Type="Guid" />
-          <Property Name="IdTokenNo" Type="Guid" />
-          <Property Name="IdTokenPos" Type="Guid" />
-          <Property Name="IntEmpresaCrm" Type="Int16" Nullable="false" />
-          <Property Name="IntAnoCrm" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodoCrm" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoCrm" Type="Int16" Nullable="false" />
-          <Property Name="IdTokenCrm" Type="Guid" />
-          <Property Name="IntEmpresaWms" Type="Int16" Nullable="false" />
-          <Property Name="IntAnoWms" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodoWms" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoWms" Type="Int16" Nullable="false" />
-          <Property Name="IdTokenWms" Type="Guid" />
-          <Property Name="IntEmpresaPh" Type="Int16" Nullable="false" />
-          <Property Name="IntAnoPh" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodoPh" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoPh" Type="Int16" Nullable="false" />
-          <Property Name="IdTokenPh" Type="Guid" />
-          <Property Name="IntEstadoAdmWeb" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoCoWeb" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoNoWeb" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoPosWeb" Type="Int16" Nullable="false" />
-          <Property Name="IntMuestraImagenPv" Type="Int16" Nullable="false" />
-          <Property Name="IntMuestraListaPrPv" Type="Int16" Nullable="false" />
-          <Property Name="IntListaPrecioPv" Type="Int16" Nullable="false" />
-          <Property Name="IntMuestraExistenciaTotalPv" Type="Int16" Nullable="false" />
-          <Property Name="IntMuestraBodegaPv" Type="Int16" Nullable="false" />
-          <Property Name="IntTiempoVistaConsultaPv" Type="Int16" Nullable="false" />
-        </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
             <PropertyRef Name="StrIdCaja" />
@@ -27279,18 +27168,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             </Principal>
             <Dependent Role="TblCitas">
               <PropertyRef Name="StrTercero" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblCitas_TblUsuarios">
-          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
-          <End Type="ModelBD.TblCitas" Role="TblCitas" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblCitas">
-              <PropertyRef Name="StrUsuario" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -28994,20 +28871,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblEncCabeza_TblUsuarios">
-          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="0..1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="ModelBD.TblEncCabeza" Role="TblEncCabeza" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblEncCabeza">
-              <PropertyRef Name="StrUsuario" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblEncDetalle_TblEncCabeza">
           <End Type="ModelBD.TblEncCabeza" Role="TblEncCabeza" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -29368,18 +29231,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblHistoricoClics_TblUsuarios">
-          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
-          <End Type="ModelBD.TblHistoricoClics" Role="TblHistoricoClics" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblHistoricoClics">
-              <PropertyRef Name="StrUsuario" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblProductos_TblImpuesto1">
           <End Type="ModelBD.TblImpuesto1" Role="TblImpuesto1" Multiplicity="0..1" />
           <End Type="ModelBD.TblProductos" Role="TblProductos" Multiplicity="*" />
@@ -29643,20 +29494,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             <Dependent Role="TblOpcXUsuario">
               <PropertyRef Name="Aplicacion" />
               <PropertyRef Name="Opcion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblOpcXUsuario_TblUsuarios">
-          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="ModelBD.TblOpcXUsuario" Role="TblOpcXUsuario" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblOpcXUsuario">
-              <PropertyRef Name="Usuario" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -30419,70 +30256,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             <Dependent Role="TblTransaccionUsuario">
               <PropertyRef Name="IntEmpresa" />
               <PropertyRef Name="IntTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblUsuariosCaja_TblUsuarios">
-          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="ModelBD.TblUsuariosCaja" Role="TblUsuariosCaja" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblUsuariosCaja">
-              <PropertyRef Name="strIdUsuario" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblUsuariosContraseñas_TblUsuarios">
-          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
-          <End Type="ModelBD.TblUsuariosContraseñas" Role="TblUsuariosContraseñas" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblUsuariosContraseñas">
-              <PropertyRef Name="StrUsuario" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblUsuariosMesas_TblUsuarios">
-          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
-          <End Type="ModelBD.TblUsuariosMesas" Role="TblUsuariosMesas" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblUsuariosMesas">
-              <PropertyRef Name="StrUsuario" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblUsuariosTemporales_TblUsuarios">
-          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
-          <End Type="ModelBD.TblUsuariosTemporales" Role="TblUsuariosTemporales" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblUsuariosTemporales">
-              <PropertyRef Name="StrUsuario" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblUsuariosXPerfil_TblUsuarios">
-          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="ModelBD.TblUsuariosXPerfil" Role="TblUsuariosXPerfil" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUsuarios">
-              <PropertyRef Name="StrIdUsuario" />
-            </Principal>
-            <Dependent Role="TblUsuariosXPerfil">
-              <PropertyRef Name="Usuario" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -31644,6 +31417,233 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IntHoraIni" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
           <Property Name="IntHoraFin" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="TblUsuarios">
+          <Key>
+            <PropertyRef Name="StrIdUsuario" />
+          </Key>
+          <Property Name="StrIdUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrNombre" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrClave" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="StrMail" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="IntPerfil" Type="Int16" Nullable="false" />
+          <Property Name="IntMensajeEnNuevo" Type="Int16" Nullable="false" />
+          <Property Name="IntExportacion" Type="Int16" Nullable="false" />
+          <Property Name="IntImpresionDos" Type="Int32" Nullable="false" />
+          <Property Name="StrImpresora" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="IntCargarDatos" Type="Int16" Nullable="false" />
+          <Property Name="StrMoneda" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrArea" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrVendedor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCosto" Type="Int16" Nullable="false" />
+          <Property Name="IntAnulaDocumentos" Type="Int16" Nullable="false" />
+          <Property Name="IntEliminaDocumentos" Type="Int16" Nullable="false" />
+          <Property Name="IntCapturaImpresora" Type="Int16" Nullable="false" />
+          <Property Name="IntEmpresaAd" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoAd" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoAd" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoAd" Type="Int16" Nullable="false" />
+          <Property Name="StrEstacionAd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatUaAd" Type="DateTime" Precision="3" />
+          <Property Name="IntEmpresaCo" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoCo" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoCo" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoCo" Type="Int16" Nullable="false" />
+          <Property Name="StrEstacionCo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatUaCo" Type="DateTime" Precision="3" />
+          <Property Name="IntModoCo" Type="Int16" Nullable="false" />
+          <Property Name="IntEmpresaNo" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoNo" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoNo" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoNo" Type="Int16" Nullable="false" />
+          <Property Name="StrEstacionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatUaNo" Type="DateTime" Precision="3" />
+          <Property Name="IntEmpresaPo" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoPo" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoPo" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoPo" Type="Int16" Nullable="false" />
+          <Property Name="StrEstacionPo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatUaPo" Type="DateTime" Precision="3" />
+          <Property Name="StrTerceroSmart" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Grafico" Type="Int16" Nullable="false" />
+          <Property Name="ImgUsuario" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="ColorUsuario" Type="Int32" Nullable="false" />
+          <Property Name="IntEstadoUsuario" Type="Int16" Nullable="false" />
+          <Property Name="ExportarInformes" Type="Int16" Nullable="false" />
+          <Property Name="OtrosUsuarios" Type="Int16" Nullable="false" />
+          <Property Name="IntProcesos" Type="Int16" Nullable="false" />
+          <Property Name="IntTiempo" Type="Int32" Nullable="false" />
+          <Property Name="IntUsuarioExterno" Type="Int16" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IdToken" Type="Guid" />
+          <Property Name="DatFechaToken" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaSeguridad" Type="DateTime" Precision="3" />
+          <Property Name="IntClick" Type="Int16" Nullable="false" />
+          <Property Name="StrCelular" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrNombreRemitente" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrEmailRemitente" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEnvioEmail" Type="Int32" Nullable="false" />
+          <Property Name="StrPinEstacionAd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPinEstacionCo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPinEstacionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPinEstacionPo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrUsuarioDesconecta" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntUltAppAuth" Type="Int16" />
+          <Property Name="DatExpiracionTokenWS" Type="DateTime" Precision="3" />
+          <Property Name="IntTipoLecturaTicket" Type="Int16" Nullable="false" />
+          <Property Name="IdTokenCo" Type="Guid" />
+          <Property Name="IdTokenNo" Type="Guid" />
+          <Property Name="IdTokenPos" Type="Guid" />
+          <Property Name="IntEmpresaCrm" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoCrm" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoCrm" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoCrm" Type="Int16" Nullable="false" />
+          <Property Name="IdTokenCrm" Type="Guid" />
+          <Property Name="IntEmpresaWms" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoWms" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoWms" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoWms" Type="Int16" Nullable="false" />
+          <Property Name="IdTokenWms" Type="Guid" />
+          <Property Name="IntEmpresaPh" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoPh" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoPh" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoPh" Type="Int16" Nullable="false" />
+          <Property Name="IdTokenPh" Type="Guid" />
+          <Property Name="IntEstadoAdmWeb" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoCoWeb" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoNoWeb" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoPosWeb" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraImagenPv" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraListaPrPv" Type="Int16" Nullable="false" />
+          <Property Name="IntListaPrecioPv" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraExistenciaTotalPv" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraBodegaPv" Type="Int16" Nullable="false" />
+          <Property Name="IntTiempoVistaConsultaPv" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="TblCitas" Relationship="ModelBD.FK_TblCitas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblCitas" />
+          <NavigationProperty Name="TblEncCabeza" Relationship="ModelBD.FK_TblEncCabeza_TblUsuarios" FromRole="TblUsuarios" ToRole="TblEncCabeza" />
+          <NavigationProperty Name="TblHistoricoClics" Relationship="ModelBD.FK_TblHistoricoClics_TblUsuarios" FromRole="TblUsuarios" ToRole="TblHistoricoClics" />
+          <NavigationProperty Name="TblOpcXUsuario" Relationship="ModelBD.FK_TblOpcXUsuario_TblUsuarios" FromRole="TblUsuarios" ToRole="TblOpcXUsuario" />
+          <NavigationProperty Name="TblUsuariosCaja" Relationship="ModelBD.FK_TblUsuariosCaja_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosCaja" />
+          <NavigationProperty Name="TblUsuariosContraseñas" Relationship="ModelBD.FK_TblUsuariosContraseñas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosContraseñas" />
+          <NavigationProperty Name="TblUsuariosMesas" Relationship="ModelBD.FK_TblUsuariosMesas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosMesas" />
+          <NavigationProperty Name="TblUsuariosTemporales" Relationship="ModelBD.FK_TblUsuariosTemporales_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosTemporales" />
+          <NavigationProperty Name="TblUsuariosXPerfil" Relationship="ModelBD.FK_TblUsuariosXPerfil_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosXPerfil" />
+        </EntityType>
+        <Association Name="FK_TblCitas_TblUsuarios">
+          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
+          <End Type="ModelBD.TblCitas" Role="TblCitas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblCitas">
+              <PropertyRef Name="StrUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblEncCabeza_TblUsuarios">
+          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ModelBD.TblEncCabeza" Role="TblEncCabeza" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblEncCabeza">
+              <PropertyRef Name="StrUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblHistoricoClics_TblUsuarios">
+          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
+          <End Type="ModelBD.TblHistoricoClics" Role="TblHistoricoClics" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblHistoricoClics">
+              <PropertyRef Name="StrUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblOpcXUsuario_TblUsuarios">
+          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ModelBD.TblOpcXUsuario" Role="TblOpcXUsuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblOpcXUsuario">
+              <PropertyRef Name="Usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblUsuariosCaja_TblUsuarios">
+          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ModelBD.TblUsuariosCaja" Role="TblUsuariosCaja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblUsuariosCaja">
+              <PropertyRef Name="strIdUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblUsuariosContraseñas_TblUsuarios">
+          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
+          <End Type="ModelBD.TblUsuariosContraseñas" Role="TblUsuariosContraseñas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblUsuariosContraseñas">
+              <PropertyRef Name="StrUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblUsuariosMesas_TblUsuarios">
+          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
+          <End Type="ModelBD.TblUsuariosMesas" Role="TblUsuariosMesas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblUsuariosMesas">
+              <PropertyRef Name="StrUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblUsuariosTemporales_TblUsuarios">
+          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
+          <End Type="ModelBD.TblUsuariosTemporales" Role="TblUsuariosTemporales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblUsuariosTemporales">
+              <PropertyRef Name="StrUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblUsuariosXPerfil_TblUsuarios">
+          <End Type="ModelBD.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ModelBD.TblUsuariosXPerfil" Role="TblUsuariosXPerfil" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblUsuariosXPerfil">
+              <PropertyRef Name="Usuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -39179,109 +39179,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TblUsuarios">
-            <EntityTypeMapping TypeName="ModelBD.TblUsuarios">
-              <MappingFragment StoreEntitySet="TblUsuarios">
-                <ScalarProperty Name="IntTiempoVistaConsultaPv" ColumnName="IntTiempoVistaConsultaPv" />
-                <ScalarProperty Name="IntMuestraBodegaPv" ColumnName="IntMuestraBodegaPv" />
-                <ScalarProperty Name="IntMuestraExistenciaTotalPv" ColumnName="IntMuestraExistenciaTotalPv" />
-                <ScalarProperty Name="IntListaPrecioPv" ColumnName="IntListaPrecioPv" />
-                <ScalarProperty Name="IntMuestraListaPrPv" ColumnName="IntMuestraListaPrPv" />
-                <ScalarProperty Name="IntMuestraImagenPv" ColumnName="IntMuestraImagenPv" />
-                <ScalarProperty Name="IntEstadoPosWeb" ColumnName="IntEstadoPosWeb" />
-                <ScalarProperty Name="IntEstadoNoWeb" ColumnName="IntEstadoNoWeb" />
-                <ScalarProperty Name="IntEstadoCoWeb" ColumnName="IntEstadoCoWeb" />
-                <ScalarProperty Name="IntEstadoAdmWeb" ColumnName="IntEstadoAdmWeb" />
-                <ScalarProperty Name="IdTokenPh" ColumnName="IdTokenPh" />
-                <ScalarProperty Name="IntEstadoPh" ColumnName="IntEstadoPh" />
-                <ScalarProperty Name="IntPeriodoPh" ColumnName="IntPeriodoPh" />
-                <ScalarProperty Name="IntAnoPh" ColumnName="IntAnoPh" />
-                <ScalarProperty Name="IntEmpresaPh" ColumnName="IntEmpresaPh" />
-                <ScalarProperty Name="IdTokenWms" ColumnName="IdTokenWms" />
-                <ScalarProperty Name="IntEstadoWms" ColumnName="IntEstadoWms" />
-                <ScalarProperty Name="IntPeriodoWms" ColumnName="IntPeriodoWms" />
-                <ScalarProperty Name="IntAnoWms" ColumnName="IntAnoWms" />
-                <ScalarProperty Name="IntEmpresaWms" ColumnName="IntEmpresaWms" />
-                <ScalarProperty Name="IdTokenCrm" ColumnName="IdTokenCrm" />
-                <ScalarProperty Name="IntEstadoCrm" ColumnName="IntEstadoCrm" />
-                <ScalarProperty Name="IntPeriodoCrm" ColumnName="IntPeriodoCrm" />
-                <ScalarProperty Name="IntAnoCrm" ColumnName="IntAnoCrm" />
-                <ScalarProperty Name="IntEmpresaCrm" ColumnName="IntEmpresaCrm" />
-                <ScalarProperty Name="IdTokenPos" ColumnName="IdTokenPos" />
-                <ScalarProperty Name="IdTokenNo" ColumnName="IdTokenNo" />
-                <ScalarProperty Name="IdTokenCo" ColumnName="IdTokenCo" />
-                <ScalarProperty Name="IntTipoLecturaTicket" ColumnName="IntTipoLecturaTicket" />
-                <ScalarProperty Name="DatExpiracionTokenWS" ColumnName="DatExpiracionTokenWS" />
-                <ScalarProperty Name="IntUltAppAuth" ColumnName="IntUltAppAuth" />
-                <ScalarProperty Name="StrUsuarioDesconecta" ColumnName="StrUsuarioDesconecta" />
-                <ScalarProperty Name="StrPinEstacionPo" ColumnName="StrPinEstacionPo" />
-                <ScalarProperty Name="StrPinEstacionNo" ColumnName="StrPinEstacionNo" />
-                <ScalarProperty Name="StrPinEstacionCo" ColumnName="StrPinEstacionCo" />
-                <ScalarProperty Name="StrPinEstacionAd" ColumnName="StrPinEstacionAd" />
-                <ScalarProperty Name="IntEnvioEmail" ColumnName="IntEnvioEmail" />
-                <ScalarProperty Name="StrEmailRemitente" ColumnName="StrEmailRemitente" />
-                <ScalarProperty Name="StrNombreRemitente" ColumnName="StrNombreRemitente" />
-                <ScalarProperty Name="StrCelular" ColumnName="StrCelular" />
-                <ScalarProperty Name="IntClick" ColumnName="IntClick" />
-                <ScalarProperty Name="DatFechaSeguridad" ColumnName="DatFechaSeguridad" />
-                <ScalarProperty Name="DatFechaToken" ColumnName="DatFechaToken" />
-                <ScalarProperty Name="IdToken" ColumnName="IdToken" />
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntUsuarioExterno" ColumnName="IntUsuarioExterno" />
-                <ScalarProperty Name="IntTiempo" ColumnName="IntTiempo" />
-                <ScalarProperty Name="IntProcesos" ColumnName="IntProcesos" />
-                <ScalarProperty Name="OtrosUsuarios" ColumnName="OtrosUsuarios" />
-                <ScalarProperty Name="ExportarInformes" ColumnName="ExportarInformes" />
-                <ScalarProperty Name="IntEstadoUsuario" ColumnName="IntEstadoUsuario" />
-                <ScalarProperty Name="ColorUsuario" ColumnName="ColorUsuario" />
-                <ScalarProperty Name="ImgUsuario" ColumnName="ImgUsuario" />
-                <ScalarProperty Name="Grafico" ColumnName="Grafico" />
-                <ScalarProperty Name="StrTerceroSmart" ColumnName="StrTerceroSmart" />
-                <ScalarProperty Name="DatUaPo" ColumnName="DatUaPo" />
-                <ScalarProperty Name="StrEstacionPo" ColumnName="StrEstacionPo" />
-                <ScalarProperty Name="IntEstadoPo" ColumnName="IntEstadoPo" />
-                <ScalarProperty Name="IntPeriodoPo" ColumnName="IntPeriodoPo" />
-                <ScalarProperty Name="IntAnoPo" ColumnName="IntAnoPo" />
-                <ScalarProperty Name="IntEmpresaPo" ColumnName="IntEmpresaPo" />
-                <ScalarProperty Name="DatUaNo" ColumnName="DatUaNo" />
-                <ScalarProperty Name="StrEstacionNo" ColumnName="StrEstacionNo" />
-                <ScalarProperty Name="IntEstadoNo" ColumnName="IntEstadoNo" />
-                <ScalarProperty Name="IntPeriodoNo" ColumnName="IntPeriodoNo" />
-                <ScalarProperty Name="IntAnoNo" ColumnName="IntAnoNo" />
-                <ScalarProperty Name="IntEmpresaNo" ColumnName="IntEmpresaNo" />
-                <ScalarProperty Name="IntModoCo" ColumnName="IntModoCo" />
-                <ScalarProperty Name="DatUaCo" ColumnName="DatUaCo" />
-                <ScalarProperty Name="StrEstacionCo" ColumnName="StrEstacionCo" />
-                <ScalarProperty Name="IntEstadoCo" ColumnName="IntEstadoCo" />
-                <ScalarProperty Name="IntPeriodoCo" ColumnName="IntPeriodoCo" />
-                <ScalarProperty Name="IntAnoCo" ColumnName="IntAnoCo" />
-                <ScalarProperty Name="IntEmpresaCo" ColumnName="IntEmpresaCo" />
-                <ScalarProperty Name="DatUaAd" ColumnName="DatUaAd" />
-                <ScalarProperty Name="StrEstacionAd" ColumnName="StrEstacionAd" />
-                <ScalarProperty Name="IntEstadoAd" ColumnName="IntEstadoAd" />
-                <ScalarProperty Name="IntPeriodoAd" ColumnName="IntPeriodoAd" />
-                <ScalarProperty Name="IntAnoAd" ColumnName="IntAnoAd" />
-                <ScalarProperty Name="IntEmpresaAd" ColumnName="IntEmpresaAd" />
-                <ScalarProperty Name="IntCapturaImpresora" ColumnName="IntCapturaImpresora" />
-                <ScalarProperty Name="IntEliminaDocumentos" ColumnName="IntEliminaDocumentos" />
-                <ScalarProperty Name="IntAnulaDocumentos" ColumnName="IntAnulaDocumentos" />
-                <ScalarProperty Name="IntCosto" ColumnName="IntCosto" />
-                <ScalarProperty Name="StrVendedor" ColumnName="StrVendedor" />
-                <ScalarProperty Name="StrArea" ColumnName="StrArea" />
-                <ScalarProperty Name="StrMoneda" ColumnName="StrMoneda" />
-                <ScalarProperty Name="IntCargarDatos" ColumnName="IntCargarDatos" />
-                <ScalarProperty Name="StrImpresora" ColumnName="StrImpresora" />
-                <ScalarProperty Name="IntImpresionDos" ColumnName="IntImpresionDos" />
-                <ScalarProperty Name="IntExportacion" ColumnName="IntExportacion" />
-                <ScalarProperty Name="IntMensajeEnNuevo" ColumnName="IntMensajeEnNuevo" />
-                <ScalarProperty Name="IntPerfil" ColumnName="IntPerfil" />
-                <ScalarProperty Name="StrMail" ColumnName="StrMail" />
-                <ScalarProperty Name="StrClave" ColumnName="StrClave" />
-                <ScalarProperty Name="StrNombre" ColumnName="StrNombre" />
-                <ScalarProperty Name="StrIdUsuario" ColumnName="StrIdUsuario" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TblUsuariosCaja">
             <EntityTypeMapping TypeName="ModelBD.TblUsuariosCaja">
               <MappingFragment StoreEntitySet="TblUsuariosCaja">
@@ -40902,6 +40799,109 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
                 <ScalarProperty Name="IntPeriodosAdm" ColumnName="IntPeriodosAdm" />
                 <ScalarProperty Name="IntDiasCalendario" ColumnName="IntDiasCalendario" />
                 <ScalarProperty Name="IntIdAno" ColumnName="IntIdAno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblUsuarios">
+            <EntityTypeMapping TypeName="ModelBD.TblUsuarios">
+              <MappingFragment StoreEntitySet="TblUsuarios">
+                <ScalarProperty Name="IntTiempoVistaConsultaPv" ColumnName="IntTiempoVistaConsultaPv" />
+                <ScalarProperty Name="IntMuestraBodegaPv" ColumnName="IntMuestraBodegaPv" />
+                <ScalarProperty Name="IntMuestraExistenciaTotalPv" ColumnName="IntMuestraExistenciaTotalPv" />
+                <ScalarProperty Name="IntListaPrecioPv" ColumnName="IntListaPrecioPv" />
+                <ScalarProperty Name="IntMuestraListaPrPv" ColumnName="IntMuestraListaPrPv" />
+                <ScalarProperty Name="IntMuestraImagenPv" ColumnName="IntMuestraImagenPv" />
+                <ScalarProperty Name="IntEstadoPosWeb" ColumnName="IntEstadoPosWeb" />
+                <ScalarProperty Name="IntEstadoNoWeb" ColumnName="IntEstadoNoWeb" />
+                <ScalarProperty Name="IntEstadoCoWeb" ColumnName="IntEstadoCoWeb" />
+                <ScalarProperty Name="IntEstadoAdmWeb" ColumnName="IntEstadoAdmWeb" />
+                <ScalarProperty Name="IdTokenPh" ColumnName="IdTokenPh" />
+                <ScalarProperty Name="IntEstadoPh" ColumnName="IntEstadoPh" />
+                <ScalarProperty Name="IntPeriodoPh" ColumnName="IntPeriodoPh" />
+                <ScalarProperty Name="IntAnoPh" ColumnName="IntAnoPh" />
+                <ScalarProperty Name="IntEmpresaPh" ColumnName="IntEmpresaPh" />
+                <ScalarProperty Name="IdTokenWms" ColumnName="IdTokenWms" />
+                <ScalarProperty Name="IntEstadoWms" ColumnName="IntEstadoWms" />
+                <ScalarProperty Name="IntPeriodoWms" ColumnName="IntPeriodoWms" />
+                <ScalarProperty Name="IntAnoWms" ColumnName="IntAnoWms" />
+                <ScalarProperty Name="IntEmpresaWms" ColumnName="IntEmpresaWms" />
+                <ScalarProperty Name="IdTokenCrm" ColumnName="IdTokenCrm" />
+                <ScalarProperty Name="IntEstadoCrm" ColumnName="IntEstadoCrm" />
+                <ScalarProperty Name="IntPeriodoCrm" ColumnName="IntPeriodoCrm" />
+                <ScalarProperty Name="IntAnoCrm" ColumnName="IntAnoCrm" />
+                <ScalarProperty Name="IntEmpresaCrm" ColumnName="IntEmpresaCrm" />
+                <ScalarProperty Name="IdTokenPos" ColumnName="IdTokenPos" />
+                <ScalarProperty Name="IdTokenNo" ColumnName="IdTokenNo" />
+                <ScalarProperty Name="IdTokenCo" ColumnName="IdTokenCo" />
+                <ScalarProperty Name="IntTipoLecturaTicket" ColumnName="IntTipoLecturaTicket" />
+                <ScalarProperty Name="DatExpiracionTokenWS" ColumnName="DatExpiracionTokenWS" />
+                <ScalarProperty Name="IntUltAppAuth" ColumnName="IntUltAppAuth" />
+                <ScalarProperty Name="StrUsuarioDesconecta" ColumnName="StrUsuarioDesconecta" />
+                <ScalarProperty Name="StrPinEstacionPo" ColumnName="StrPinEstacionPo" />
+                <ScalarProperty Name="StrPinEstacionNo" ColumnName="StrPinEstacionNo" />
+                <ScalarProperty Name="StrPinEstacionCo" ColumnName="StrPinEstacionCo" />
+                <ScalarProperty Name="StrPinEstacionAd" ColumnName="StrPinEstacionAd" />
+                <ScalarProperty Name="IntEnvioEmail" ColumnName="IntEnvioEmail" />
+                <ScalarProperty Name="StrEmailRemitente" ColumnName="StrEmailRemitente" />
+                <ScalarProperty Name="StrNombreRemitente" ColumnName="StrNombreRemitente" />
+                <ScalarProperty Name="StrCelular" ColumnName="StrCelular" />
+                <ScalarProperty Name="IntClick" ColumnName="IntClick" />
+                <ScalarProperty Name="DatFechaSeguridad" ColumnName="DatFechaSeguridad" />
+                <ScalarProperty Name="DatFechaToken" ColumnName="DatFechaToken" />
+                <ScalarProperty Name="IdToken" ColumnName="IdToken" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="IntUsuarioExterno" ColumnName="IntUsuarioExterno" />
+                <ScalarProperty Name="IntTiempo" ColumnName="IntTiempo" />
+                <ScalarProperty Name="IntProcesos" ColumnName="IntProcesos" />
+                <ScalarProperty Name="OtrosUsuarios" ColumnName="OtrosUsuarios" />
+                <ScalarProperty Name="ExportarInformes" ColumnName="ExportarInformes" />
+                <ScalarProperty Name="IntEstadoUsuario" ColumnName="IntEstadoUsuario" />
+                <ScalarProperty Name="ColorUsuario" ColumnName="ColorUsuario" />
+                <ScalarProperty Name="ImgUsuario" ColumnName="ImgUsuario" />
+                <ScalarProperty Name="Grafico" ColumnName="Grafico" />
+                <ScalarProperty Name="StrTerceroSmart" ColumnName="StrTerceroSmart" />
+                <ScalarProperty Name="DatUaPo" ColumnName="DatUaPo" />
+                <ScalarProperty Name="StrEstacionPo" ColumnName="StrEstacionPo" />
+                <ScalarProperty Name="IntEstadoPo" ColumnName="IntEstadoPo" />
+                <ScalarProperty Name="IntPeriodoPo" ColumnName="IntPeriodoPo" />
+                <ScalarProperty Name="IntAnoPo" ColumnName="IntAnoPo" />
+                <ScalarProperty Name="IntEmpresaPo" ColumnName="IntEmpresaPo" />
+                <ScalarProperty Name="DatUaNo" ColumnName="DatUaNo" />
+                <ScalarProperty Name="StrEstacionNo" ColumnName="StrEstacionNo" />
+                <ScalarProperty Name="IntEstadoNo" ColumnName="IntEstadoNo" />
+                <ScalarProperty Name="IntPeriodoNo" ColumnName="IntPeriodoNo" />
+                <ScalarProperty Name="IntAnoNo" ColumnName="IntAnoNo" />
+                <ScalarProperty Name="IntEmpresaNo" ColumnName="IntEmpresaNo" />
+                <ScalarProperty Name="IntModoCo" ColumnName="IntModoCo" />
+                <ScalarProperty Name="DatUaCo" ColumnName="DatUaCo" />
+                <ScalarProperty Name="StrEstacionCo" ColumnName="StrEstacionCo" />
+                <ScalarProperty Name="IntEstadoCo" ColumnName="IntEstadoCo" />
+                <ScalarProperty Name="IntPeriodoCo" ColumnName="IntPeriodoCo" />
+                <ScalarProperty Name="IntAnoCo" ColumnName="IntAnoCo" />
+                <ScalarProperty Name="IntEmpresaCo" ColumnName="IntEmpresaCo" />
+                <ScalarProperty Name="DatUaAd" ColumnName="DatUaAd" />
+                <ScalarProperty Name="StrEstacionAd" ColumnName="StrEstacionAd" />
+                <ScalarProperty Name="IntEstadoAd" ColumnName="IntEstadoAd" />
+                <ScalarProperty Name="IntPeriodoAd" ColumnName="IntPeriodoAd" />
+                <ScalarProperty Name="IntAnoAd" ColumnName="IntAnoAd" />
+                <ScalarProperty Name="IntEmpresaAd" ColumnName="IntEmpresaAd" />
+                <ScalarProperty Name="IntCapturaImpresora" ColumnName="IntCapturaImpresora" />
+                <ScalarProperty Name="IntEliminaDocumentos" ColumnName="IntEliminaDocumentos" />
+                <ScalarProperty Name="IntAnulaDocumentos" ColumnName="IntAnulaDocumentos" />
+                <ScalarProperty Name="IntCosto" ColumnName="IntCosto" />
+                <ScalarProperty Name="StrVendedor" ColumnName="StrVendedor" />
+                <ScalarProperty Name="StrArea" ColumnName="StrArea" />
+                <ScalarProperty Name="StrMoneda" ColumnName="StrMoneda" />
+                <ScalarProperty Name="IntCargarDatos" ColumnName="IntCargarDatos" />
+                <ScalarProperty Name="StrImpresora" ColumnName="StrImpresora" />
+                <ScalarProperty Name="IntImpresionDos" ColumnName="IntImpresionDos" />
+                <ScalarProperty Name="IntExportacion" ColumnName="IntExportacion" />
+                <ScalarProperty Name="IntMensajeEnNuevo" ColumnName="IntMensajeEnNuevo" />
+                <ScalarProperty Name="IntPerfil" ColumnName="IntPerfil" />
+                <ScalarProperty Name="StrMail" ColumnName="StrMail" />
+                <ScalarProperty Name="StrClave" ColumnName="StrClave" />
+                <ScalarProperty Name="StrNombre" ColumnName="StrNombre" />
+                <ScalarProperty Name="StrIdUsuario" ColumnName="StrIdUsuario" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
