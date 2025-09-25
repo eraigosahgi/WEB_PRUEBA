@@ -1970,7 +1970,7 @@ app.controller('GestionProductosController', function GestionProductosController
             type: "normal",
             onClick: function (e) {
                 SrvProductos.EliminarImagenPresentacion(CodigoProductoGlobal).then(function (data) {
-                    $('#imagen_empresa').removeAttr("src");
+                    $('#ImagenPresentacion_Producto').removeAttr("src");
                     $("#ImagenPresentacion_Producto").attr("src", img_placeholder);
                     $("#BtnEliminar_ImagenPresentacion").dxButton({ visible: false });
                 });

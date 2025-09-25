@@ -23,6 +23,15 @@
         });
     }
 
+    this.ConsultaProductosGeneral = function (codigo_producto) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultaProductosGeneral?codigo_producto=' + codigo_producto).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Obtener 
     this.ConsultarExistencia = function (codigo_producto, transaccion, bodega) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&transaccion=' + transaccion + '&bodega=' + bodega).then(function (response) {

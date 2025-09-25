@@ -1,0 +1,188 @@
+﻿<style>
+
+    #body_consulta_producto {
+        min-height: calc(100vh - 80px);
+    }
+
+    :root {
+        --hgi-blue: #194aa6;
+        --hgi-blue-600: #1f57bf;
+        --hgi-blue-50: #e9f0ff;
+        --hgi-blue-100: #dbe6ff;
+        --bg: #f6f8fc;
+        --panel: #ffffff;
+        --border: #e2e8f0;
+        --shadow: 0 6px 16px rgba(2,6,23,.06);
+        --text: #0f172a;
+        --muted: #475569;
+    }
+
+    #cont_ppal_consulta_prod {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.45 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    }
+
+    .titulo_personalizado {
+        font-size: 22px;
+        font-weight: 800;
+        margin: 4px 0 10px;
+        font-family: system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    }
+
+    .nombre_personalizado {
+        font-size: 18px;
+        font-weight: 800;
+        font-family: system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    }
+
+    #txtCodigo_ConsultaProductos {
+        padding: 5px 5px;
+        border-radius: 10px;
+        outline: none;
+        min-width: 300px;
+        max-width: 360px;
+    }
+
+    .columnas_contenido {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 20px 20px 20px 20px;
+        min-width: 300px;
+        min-height: 402px;
+    }
+
+    .columna_interna {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 20px 20px 20px 20px;
+    }
+
+    #BtnConsultar_ConsultaProductos {
+        width: 35px;
+        border-radius: 10px;
+        margin-left: 3px;
+    }
+
+    .btniconsearch .dx-icon.dx-icon-search {
+        font-size: 17px !important;
+        margin-right: 3px !important;
+        margin-top: 2px !important;
+    }
+
+    #GridBodegas_ConsultaProductos .dx-datagrid-headers.dx-datagrid-nowrap {
+        color: white;
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        font-family: system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif !important;
+        background: linear-gradient(0deg, var(--hgi-blue) 0%, var(--hgi-blue-600) 100%) !important;
+    }
+
+    .hgi-grid {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden; /* recorta las esquinas internas */
+        background: #fff;
+        box-shadow: 0 6px 16px rgba(2,6,23,.06);
+    }
+</style>
+
+<div id="cont_ppal_consulta_prod" class="row">
+    <div class="col-md-12">
+        <div style="border: none !important" class="card" ng-app="app" ng-controller="PosConsultaProductosController">
+            <div class="card-body" id="body_consulta_producto">
+                <div style="display: flex; flex-wrap: nowrap; justify-content: space-between">
+                    <div class="titulo_personalizado">Consulta de producto</div>
+                    <div id="BtnSalirAdmin_ConsultaProductos" style=" height: 32px; padding: 5px 4px 5px 5px; border-radius: 10px;"></div>
+                </div>
+
+                <!-- Búsqueda -->
+                <div style="display: flex; flex-wrap: nowrap">
+                    <div id="txtCodigo_ConsultaProductos"></div>
+                    <div id="BtnConsultar_ConsultaProductos"></div>
+                </div>
+
+                <!-- Contenido -->
+                <div class="row" style="margin-top: 14px; margin-left: 0px;">
+                    <div class="col-md-6 mb-2">
+                        <div class="row columnas_contenido">
+                            <div class="col-lg-6 mb-2">
+                                <div id="lblNombre_ConsultaProductos" class="nombre_personalizado"> ---</div>
+                                <div id="lblCodigo_ConsultaProductos">Código: ---</div>
+                                <div id="lblLinea_ConsultaProductos">Línea: ---</div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div id="panelImagen_ConsultaProductos" style="text-align: center">
+                                    <img id="ImagenProd_ConsultaProductos" class="img-fluid" style="width: 100%; border-radius: 10px;" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <div class="columnas_contenido" style="height: 100%;">
+                            <div class="row mb-2">
+                                <div class="col-lg-6 mb-2">
+                                    <div class="columna_interna">
+                                        <div id="lblPrecio_ConsultaProductos" class="nombre_personalizado"> ---</div>
+                                        <div> Precio</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="columna_interna">
+                                        <div id="lblExistencia_ConsultaProductos" class="nombre_personalizado"> ---</div>
+                                        <div> Existencia Total</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row" style="padding: 10px">
+                                <div class="hgi-grid">
+                                    <div id="GridBodegas_ConsultaProductos"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal_supervisor_cp" class="modal fade" style="display: none;">
+            <div class="modal-dialog" style="width: 350px !important; margin-top: 100px !important;">
+                <div class="modal-content">
+                    <div id="EncabezadoModal" class="modal-header" style="border-bottom: 1px solid gainsboro; display: flex; justify-content: center">
+                        <h4>Autorización Supervisor</h4>
+                    </div>
+                    <div>
+                        <div class="card-body">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="ConsultaProductos_Supervisor_User"></div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="ConsultaProductos_Supervisor_Pass"></div>
+                            </div>
+
+                            <div id="summary_login_supervisor_cp"></div>
+
+                            <div class="col-md-12 text-center">
+                                <div style="margin: 10px -10px; z-index:9999;">
+                                    <div id="Btn_Supervisor_Aceptar_cp"></div>
+                                    <div id="Btn_Supervisor_Cancelar_cp"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

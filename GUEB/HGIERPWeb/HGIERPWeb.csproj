@@ -363,6 +363,7 @@
     <Content Include="AppScripts\Pages\Pos\Archivos\Productos\Cajas.js" />
     <Content Include="AppScripts\Pages\Pos\Archivos\Productos\POSParametro1.js" />
     <Content Include="AppScripts\Pages\Pos\Archivos\Productos\POSParametro2.js" />
+    <Content Include="AppScripts\Pages\Pos\Movimiento\Movimientos\ConsultaProductos.js" />
     <Content Include="AppScripts\Pages\Pos\Movimiento\Movimientos\MovimientosCaja.js" />
     <Content Include="AppScripts\Pages\Pos\Movimiento\Movimientos\PuntoDeVenta.js" />
     <Content Include="AppScripts\Pages\Suscripcion\Planes.js" />
@@ -3797,6 +3798,7 @@
     <Content Include="Views\Pages\Pos\Archivos\Productos\POSParametro1Gestion.html" />
     <Content Include="Views\Pages\Pos\Archivos\Productos\POSParametro2Consulta.html" />
     <Content Include="Views\Pages\Pos\Archivos\Productos\POSParametro2Gestion.html" />
+    <Content Include="Views\Pages\Pos\Movimiento\Movimientos\ConsultaProductos.html" />
     <Content Include="Views\Pages\Pos\Movimiento\Movimientos\MovimientosCajaConsulta.html" />
     <Content Include="Views\Pages\Pos\Movimiento\Movimientos\PuntoDeVenta.html" />
     <Content Include="Views\Pages\Suscripcion\Planes.html" />
@@ -3964,7 +3966,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53616/</IISUrl>
+          <IISUrl>http://localhost:53660/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

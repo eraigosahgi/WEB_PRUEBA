@@ -1077,10 +1077,13 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
                 break;
                 // Movimientos
             case "MovimientosDeCaja":
-                PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/MovimientosCajaConsulta.html", tituloPagina: "Movimientos de caja", rutaPagina: "Movimientos de caja" };
+                PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/MovimientosCajaConsulta.html", tituloPagina: "Movimientos de Caja", rutaPagina: "Movimientos de Caja" };
                 break;
             case "PuntoDeVenta":
-                PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/PuntoDeVenta.html", tituloPagina: "Punto de venta", rutaPagina: "Punto de venta" };
+                PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/PuntoDeVenta.html", tituloPagina: "Punto de Venta", rutaPagina: "Punto de Venta" };
+                break;
+            case "ConsultaProductos":
+                PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/ConsultaProductos.html", tituloPagina: "Consulta de Productos", rutaPagina: "Consulta de Productos" };
                 break;
             case "DocParametro1":
                 PageInfo = { templateUrl: "../Pages/General/Localizacion/DocParametro1Consulta.html", tituloPagina: "Parámetro 1", rutaPagina: "Parámetro 1" };
