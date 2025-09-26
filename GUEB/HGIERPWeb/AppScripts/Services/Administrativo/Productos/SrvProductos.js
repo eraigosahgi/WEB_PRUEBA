@@ -23,8 +23,8 @@
         });
     }
 
-    this.ConsultaProductosGeneral = function (codigo_producto) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultaProductosGeneral?codigo_producto=' + codigo_producto).then(function (response) {
+    this.ConsultaProductosGeneral = function (codigo_producto, muestraImagen, puedeVerExistTotal, noMuestraBodega, listaPrecio) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultaProductosGeneral?codigo_producto=' + codigo_producto + '&muestraImagen=' + muestraImagen + '&puedeVerExistTotal=' + puedeVerExistTotal + '&noMuestraBodega=' + noMuestraBodega + '&listaPrecio=' + listaPrecio).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

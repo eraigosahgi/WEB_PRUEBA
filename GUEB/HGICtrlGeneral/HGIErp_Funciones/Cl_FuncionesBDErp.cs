@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.OleDb;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -4398,11 +4399,11 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                         if (grupo_Fpago == 1 && cambio > 0)
                         {
                             decimal valor = obj_pago.IntValor;
-                            StrSql1 += "," + Convert.ToDouble((valor - cambio)) + Environment.NewLine;
+                            StrSql1 += "," + (Convert.ToDouble((valor - cambio))).ToString(CultureInfo.InvariantCulture) + Environment.NewLine;
                         }
                         else
                         {
-                            StrSql1 += "," + obj_pago.IntValor + Environment.NewLine;
+                            StrSql1 += "," + (obj_pago.IntValor).ToString(CultureInfo.InvariantCulture) + Environment.NewLine;
                         }
 
                         StrSql1 += ", " + IntNaturaleza + Environment.NewLine;
@@ -4421,12 +4422,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
                         if (grupo_Fpago == 1 && cambio > 0)
                         {
+                            
                             decimal valor = obj_pago.IntValor;
-                            Strsql += ", IntValor = " + Convert.ToDouble((valor - cambio)) + Environment.NewLine;
+                            Strsql += ", IntValor = " + (Convert.ToDouble((valor - cambio))).ToString(CultureInfo.InvariantCulture) + Environment.NewLine;
                         }
                         else
                         {
-                            Strsql += ", IntValor = " + obj_pago.IntValor + Environment.NewLine;
+                            Strsql += ", IntValor = " + (obj_pago.IntValor).ToString(CultureInfo.InvariantCulture) + Environment.NewLine;
                         }
                         Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
                         Strsql += "AND IntTipoRecibo = '" + objetoBD.IntTransaccion + "'" + Environment.NewLine;

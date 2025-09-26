@@ -363,7 +363,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/ConsultaProductosGeneral")]
-        public HttpResponseMessage ConsultaProductosGeneral(string codigo_producto)
+        public HttpResponseMessage ConsultaProductosGeneral(string codigo_producto, short muestraImagen = 0, short puedeVerExistTotal = 0, short noMuestraBodega = 0, int listaPrecio = 1)
         {
             try
             {
@@ -371,52 +371,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
                 
                 string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, 1, auth.App_Usuario);
-
 
                 string StrSql = string.Empty;
                 decimal cantidad_total = 0m;
                 DataTable dt_saldos_bodega = new DataTable();
                 string imagen_prod = "";
-
-                StrSql += "SELECT " + Environment.NewLine;
-                StrSql += "    IntMuestraImagenPv, " + Environment.NewLine;
-                StrSql += "    IntMuestraListaPrPv, " + Environment.NewLine;
-                StrSql += "    IntListaPrecioPv, " + Environment.NewLine;
-                StrSql += "    IntMuestraExistenciaTotalPv, " + Environment.NewLine;
-                StrSql += "    IntMuestraBodegaPv " + Environment.NewLine;
-                StrSql += "FROM TblUsuarios " + Environment.NewLine;
-                StrSql += "WHERE StrIdUsuario = '" + auth.App_Usuario + "'" + Environment.NewLine;
-
-                var CMD1 = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, auth.App_Codigo, auth.App_Usuario);
-                DataTable dt_usuario = CMD1.SelectSqlDataSet(StrSql, "TB1").Tables["TB1"];
-
-                short muestraImagen = 0;
-                if (dt_usuario.Rows.Count > 0 && dt_usuario.Rows[0]["IntMuestraImagenPv"] != DBNull.Value)
-                {
-                    muestraImagen = Convert.ToInt16(dt_usuario.Rows[0]["IntMuestraImagenPv"]);
-                }
-
-                short puedeVerExistTotal = 0;
-                if (dt_usuario.Rows.Count > 0 && dt_usuario.Rows[0]["IntMuestraExistenciaTotalPv"] != DBNull.Value)
-                {
-                    puedeVerExistTotal = Convert.ToInt16(dt_usuario.Rows[0]["IntMuestraExistenciaTotalPv"]);
-                }
-
-                short noMuestraBodega = 0;
-                if (dt_usuario.Rows.Count > 0 && dt_usuario.Rows[0]["IntMuestraBodegaPv"] != DBNull.Value)
-                {
-                    puedeVerExistTotal = Convert.ToInt16(dt_usuario.Rows[0]["IntMuestraBodegaPv"]);
-                }
-
-                int listaPrecio = 1;
-                if (dt_usuario.Rows.Count > 0 && dt_usuario.Rows[0]["IntListaPrecioPv"] != DBNull.Value)
-                {
-                    listaPrecio = Convert.ToInt32(dt_usuario.Rows[0]["IntListaPrecioPv"]);
-                }
-
                 string colPrecio = "IntPrecio" + listaPrecio;
 
                 StrSql = string.Empty;
@@ -494,7 +455,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     dt_producto,
                     cantidad_total,
                     dt_saldos_bodega,
-                    imagen_prod
+                    imagen_prod,
                 };
 
                 //Respuesta exitosa

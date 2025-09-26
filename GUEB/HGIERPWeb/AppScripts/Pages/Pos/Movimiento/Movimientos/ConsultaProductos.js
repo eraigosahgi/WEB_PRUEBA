@@ -1,189 +1,381 @@
 ﻿app.controller('PosConsultaProductosController', function PosConsultaProductosController($scope, $rootScope, $location, SrvUsuarios, SrvOpcionesPorUsuario, SrvProductos) {
+    SrvUsuarios.ObtenerUsuarioCP().then(function (resp_user) {
 
-    var elementoHtml = document.documentElement;
-    PantallaCompleta_ConsultaProd(elementoHtml)
+        var data_usuario = resp_user[0];
 
-    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-    sessionStorage.removeItem("Token_add");
+        var elementoHtml = document.documentElement;
+        PantallaCompleta_ConsultaProd(elementoHtml)
 
-    var Datos_Codigo_Producto_cp = '';
+        var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+        sessionStorage.removeItem("Token_add");
 
-    var Datos_Supervisor_Pass_cp = '',
-        Datos_Supervisor_Pass_cp = '';
+        var datos_empresa = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
 
-    var GrupoValidarLoginSupervisor = "GrupoValidarLoginSupervisor";
+        var img_placeholder = ""
 
-    $("#GrupoValidarLoginSupervisor").dxValidationSummary({
-        validationGroup: GrupoValidarLoginSupervisor
-    });
+        if (datos_empresa != undefined || datos_empresa != null) {
 
-    var img_placeholder =
-        'data:image/svg+xml;utf8,' + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f3f4f6"/>
-              <stop offset="1" stop-color="#e5e7eb"/>
-            </linearGradient>
-          </defs>
+            for (var i = 0; i < datos_empresa.length; i++) {
+                if (datos_empresa[i].IntIdEmpresa == datos_usuario[0].IntEmpresaAd) {
+                    if (datos_empresa[i].Logo != null) {
+                        img_placeholder = datos_empresa[i].Logo;
+                    } else {
+                        img_placeholder =
+                            'data:image/svg+xml;utf8,' + encodeURIComponent(`
+                                <svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+                                  <defs>
+                                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                                      <stop offset="0" stop-color="#f3f4f6"/>
+                                      <stop offset="1" stop-color="#e5e7eb"/>
+                                    </linearGradient>
+                                  </defs>
           
-          <!-- fondo -->
-          <rect width="360" height="360" rx="16" fill="url(#g)"/>
+                                  <!-- fondo -->
+                                  <rect width="360" height="360" rx="16" fill="url(#g)"/>
 
-          <!-- marco / icono -->
-          <g stroke="#9aa0a6" fill="none" stroke-width="4">
-            <!-- marco interior centrado -->
-            <rect x="30" y="50" width="300" height="200" rx="16"/>
+                                  <!-- marco / icono -->
+                                  <g stroke="#9aa0a6" fill="none" stroke-width="4">
+                                    <!-- marco interior centrado -->
+                                    <rect x="30" y="50" width="300" height="200" rx="16"/>
 
-            <!-- sol -->
-            <circle cx="110" cy="110" r="25"/>
+                                    <!-- sol -->
+                                    <circle cx="110" cy="110" r="25"/>
 
-            <!-- montañas (ajustadas) -->
-            <path d="M40,230 L130,180 L210,240 L320,200"/>
-          </g>
-        </svg>
-    `);
-
-    LimpiarConsultaProducto();
-
-    $("#txtCodigo_ConsultaProductos").dxTextBox({
-        placeholder: "Código / Alterno / EAN",
-        onValueChanged: function (e) {
-            Datos_Codigo_Producto_cp = e.value;
-        },
-        onKeyDown: function (data) {
-            if (data.event.key == "Enter") {
-                setTimeout(function () {
-                    ConsultarProducto($("#txtCodigo_ConsultaProductos").dxTextBox('instance').option('value'))
-                }, 100);
+                                    <!-- montañas (ajustadas) -->
+                                    <path d="M40,230 L130,180 L210,240 L320,200"/>
+                                  </g>
+                                </svg>
+                            `);
+                    }
+                    break;
+                }
             }
         }
-    });
 
-    $("#BtnConsultar_ConsultaProductos").dxButton({
-        icon: 'search',
-        text: "",
-        type: "default",
-        elementAttr: { class: "btniconsearch" },
-        onClick: function (e) {
-            ConsultarProducto(Datos_Codigo_Producto_cp)
-        }
-    });
+        var Datos_Codigo_Producto_cp = '';
 
-    $("#BtnSalirAdmin_ConsultaProductos").dxButton({
-        icon: "fas fa-sign-out-alt",
-        text: "",
-        type: "default",
-        onClick: function (e) {
-            imagen_de_carga = false;
-            sessionStorage.removeItem("Token_add");
-            SrvOpcionesPorUsuario.ConsultarPorCodigo('2640216').then(function (resp) {
-                imagen_de_carga = true;
-                var modal_permisosUsuario = resp;
-                // Validar si se obtuvieron permisos del usuario
-                if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
-                    // Validar si el usuario tiene permisos de consulta Estado Caja
-                    if (modal_permisosUsuario[0].Gestion == true) {
-                        cerrarModal("modal_supervisor_cp")
-                        SalirVista_ConsultaProd();
-                    } else {
-                        AbrirModalSupervisor_cp();
-                    }
-                }
-            });
-        }
-    });
+        var Datos_Supervisor_Pass_cp = '',
+            Datos_Supervisor_Pass_cp = '';
 
-    $('#GridBodegas_ConsultaProductos').dxDataGrid({
-        height: 210,
-        dataSource: [],
-        paging: {
-            pageSize: 10000000,
-        },
-        remoteOperations: true,
-        rowAlternationEnabled: true,
-        showBorders: false,
-        columns: [
-            {
-                dataField: 'IntBodega',
-                caption: 'Bodega',
-            },
-            {
-                dataField: 'Bodega',
-                caption: 'Descripción',
-            },
-            {
-                dataField: 'CantidadFinal',
-                caption: 'Cantidad',
-                format: { type: "fixedPoint", precision: ptro_gen_cantidad_decimales },
-                customizeText: function (e) {
-                    if (e.value == null) return "Sin Existencia";
-                    return (Number(e.value) <= 0) ? "Sin Existencia" : e.valueText;
-                }
-            },
-        ],
-    });
+        var GrupoValidarLoginSupervisor = "GrupoValidarLoginSupervisor";
 
-    function ConsultarProducto(codigo_producto) {
+        $("#GrupoValidarLoginSupervisor").dxValidationSummary({
+            validationGroup: GrupoValidarLoginSupervisor
+        });
+
         LimpiarConsultaProducto();
-        var cod_prod = codigo_producto;
-        if (cod_prod != null && cod_prod != '' && cod_prod != undefined) {
-            imagen_de_carga = false;
-            SrvProductos.ConsultaProductosGeneral(cod_prod).then(function (resp) {
-                console.log(resp)
-                imagen_de_carga = true;
-                if (resp && resp.dt_producto.length != 0) {
-                    var datos_prod = resp.dt_producto[0];
 
-                    $("#lblNombre_ConsultaProductos").text(datos_prod.StrDescripcion);
-                    $("#lblCodigo_ConsultaProductos").text("Código: " + datos_prod.StrIdProducto);
-                    $("#lblLinea_ConsultaProductos").text("Línea: " + datos_prod.StrLinea);
+        $("#txtCodigo_ConsultaProductos").dxTextBox({
+            placeholder: "Código / Alterno / EAN",
+            onValueChanged: function (e) {
+                Datos_Codigo_Producto_cp = e.value;
+            },
+            onKeyDown: function (data) {
+                if (data.event.key == "Enter") {
+                    setTimeout(function () {
+                        ConsultarProducto($("#txtCodigo_ConsultaProductos").dxTextBox('instance').option('value'))
+                    }, 100);
+                }
+            }
+        });
 
-                    $("#lblPrecio_ConsultaProductos").text(FormatoHgi.monto(datos_prod.PrecioLista, ptro_gen_valor_decimales));
-                    if (resp.cantidad_total <= 0) {
-                        $("#lblExistencia_ConsultaProductos").text("Sin existencia");
-                    } else {
-                        $("#lblExistencia_ConsultaProductos").text(FormatoHgi.monto(resp.cantidad_total, ptro_gen_cantidad_decimales));
+        $("#BtnConsultar_ConsultaProductos").dxButton({
+            icon: 'search',
+            text: "",
+            type: "default",
+            elementAttr: { class: "btniconsearch" },
+            onClick: function (e) {
+                ConsultarProducto(Datos_Codigo_Producto_cp)
+            }
+        });
+
+        $("#BtnSalirAdmin_ConsultaProductos").dxButton({
+            icon: "fas fa-sign-out-alt",
+            text: "",
+            type: "default",
+            onClick: function (e) {
+                imagen_de_carga = false;
+                sessionStorage.removeItem("Token_add");
+                SrvOpcionesPorUsuario.ConsultarPorCodigo('2640216').then(function (resp) {
+                    imagen_de_carga = true;
+                    var modal_permisosUsuario = resp;
+                    // Validar si se obtuvieron permisos del usuario
+                    if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                        // Validar si el usuario tiene permisos de consulta Estado Caja
+                        if (modal_permisosUsuario[0].Gestion == true) {
+                            cerrarModal("modal_supervisor_cp")
+                            SalirVista_ConsultaProd();
+                        } else {
+                            AbrirModalSupervisor_cp();
+                        }
                     }
+                });
+            }
+        });
 
-                    $('#GridBodegas_ConsultaProductos').dxDataGrid({ dataSource: resp.dt_saldos_bodega });
-
-                    $('#ImagenPresentacion_Producto').removeAttr("src");
-                    if (resp.imagen_prod != undefined && resp.imagen_prod != "") {
-                        $('#ImagenProd_ConsultaProductos').attr("src", "data:image/png;base64, " + resp.imagen_prod);
-                    } else {
-                        $("#ImagenProd_ConsultaProductos").attr("src", img_placeholder);
+        $('#GridBodegas_ConsultaProductos').dxDataGrid({
+            height: 210,
+            dataSource: [],
+            paging: {
+                pageSize: 10000000,
+            },
+            visible: (data_usuario.IntMuestraBodegaPv != 0) ? true : false,
+            remoteOperations: true,
+            rowAlternationEnabled: true,
+            showBorders: false,
+            columns: [
+                {
+                    dataField: 'IntBodega',
+                    caption: 'Bodega',
+                },
+                {
+                    dataField: 'Bodega',
+                    caption: 'Descripción',
+                },
+                {
+                    dataField: 'CantidadFinal',
+                    caption: 'Cantidad',
+                    visible: (data_usuario.IntMuestraBodegaPv == 2) ? true : false,
+                    format: { type: "fixedPoint", precision: ptro_gen_cantidad_decimales },
+                    customizeText: function (e) {
+                        if (e.value == null) return "Sin Existencia";
+                        return (Number(e.value) <= 0) ? "Sin Existencia" : e.valueText;
                     }
-                } else {
-                    console.log("producto no existe")
+                },
+            ],
+        });
+
+        let limpiarTimerId = null;
+        function programarLimpieza() {
+            if (limpiarTimerId !== null) {
+                clearTimeout(limpiarTimerId);
+                limpiarTimerId = null;
+            }
+            limpiarTimerId = setTimeout(() => {
+                LimpiarConsultaProducto();
+                limpiarTimerId = null;
+            }, (data_usuario.IntTiempoVistaConsultaPv * 1000));
+        }
+
+        function ConsultarProducto(codigo_producto) {
+
+            if (limpiarTimerId !== null) {
+                clearTimeout(limpiarTimerId);
+                limpiarTimerId = null;
+            }
+
+            var cod_prod = codigo_producto;
+            $("#txtCodigo_ConsultaProductos").dxTextBox({ value: "" });
+            if (cod_prod != null && cod_prod != '' && cod_prod != undefined) {
+                imagen_de_carga = false;
+                SrvProductos.ConsultaProductosGeneral(cod_prod, data_usuario.IntMuestraImagenPv, data_usuario.IntMuestraExistenciaTotalPv, data_usuario.IntMuestraBodegaPv, data_usuario.IntListaPrecioPv).then(function (resp) {
+                    imagen_de_carga = true;
+                    if (resp && resp.dt_producto.length != 0) {
+                        var datos_prod = resp.dt_producto[0];
+
+                        $("#lblNombre_ConsultaProductos").text(datos_prod.StrDescripcion);
+                        $("#lblCodigo_ConsultaProductos").text("Código: " + datos_prod.StrIdProducto);
+                        $("#lblLinea_ConsultaProductos").text("Línea: " + datos_prod.StrLinea);
+
+                        if (data_usuario.IntMuestraListaPrPv == 1) {
+                            $("#lblPrecio_ConsultaProductos").text(FormatoHgi.monto(datos_prod.PrecioLista, ptro_gen_valor_decimales));
+                        } else {
+                            $("#lblPrecio_ConsultaProductos").text("No disponible");
+                        }
+
+                        if (data_usuario.IntMuestraExistenciaTotalPv == 1) {
+                            if (resp.cantidad_total <= 0) {
+                                $("#lblExistencia_ConsultaProductos").text("Sin existencia");
+                            } else {
+                                $("#lblExistencia_ConsultaProductos").text(FormatoHgi.monto(resp.cantidad_total, ptro_gen_cantidad_decimales));
+                            }
+                        } else {
+                            $("#lblExistencia_ConsultaProductos").text("No disponible");
+                        }
+
+
+                        $('#GridBodegas_ConsultaProductos').dxDataGrid({ dataSource: resp.dt_saldos_bodega });
+
+                        $('#ImagenPresentacion_Producto').removeAttr("src");
+
+                        if (data_usuario.IntMuestraImagenPv == 1) {
+                            if (resp.imagen_prod != undefined && resp.imagen_prod != "") {
+                                $('#ImagenProd_ConsultaProductos').attr("src", "data:image/png;base64, " + resp.imagen_prod);
+                            } else {
+                                if (esSVGTexto(img_placeholder)) {
+                                    $("#ImagenProd_ConsultaProductos").attr("src", img_placeholder);
+                                } else {
+                                    $('#ImagenProd_ConsultaProductos').attr("src", "data:image/png;base64, " + img_placeholder);
+                                }
+
+                            }
+                        } else {
+                            if (esSVGTexto(img_placeholder)) {
+                                $("#ImagenProd_ConsultaProductos").attr("src", img_placeholder);
+                            } else {
+                                $('#ImagenProd_ConsultaProductos').attr("src", "data:image/png;base64, " + img_placeholder);
+                            }                        }
+
+                        programarLimpieza();
+
+                    } else {
+                        LimpiarConsultaProducto();
+                        DevExpress.ui.notify("Producto no existe", 'warning', 3000);
+
+                    }
+                })
+            }
+        }
+        function esSVGTexto(v) {
+            const s = v.trim().toLowerCase();;
+
+            if (s.includes("data:image/svg+xml")) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        function LimpiarConsultaProducto() {
+            $("#txtCodigo_ConsultaProductos").dxTextBox({ value: "" });
+            $('#ImagenProd_ConsultaProductos').removeAttr("src");
+            if (esSVGTexto(img_placeholder)) {
+                $("#ImagenProd_ConsultaProductos").attr("src", img_placeholder);
+            } else {
+                $('#ImagenProd_ConsultaProductos').attr("src", "data:image/png;base64, " + img_placeholder);
+            }
+
+            $("#lblNombre_ConsultaProductos").text("---");
+            $("#lblCodigo_ConsultaProductos").text("Código: ---");
+            $("#lblLinea_ConsultaProductos").text("Línea: ---");
+
+            $("#lblPrecio_ConsultaProductos").text("---");
+            $("#lblExistencia_ConsultaProductos").text("---");
+
+            $('#GridBodegas_ConsultaProductos').dxDataGrid({ dataSource: [] });
+
+            $("#txtCodigo_ConsultaProductos").dxTextBox("instance").focus();
+        }
+
+        function AbrirModalSupervisor_cp() {
+            abrirModalNew('modal_supervisor_cp')
+
+            LimpiarCamposSupervisor_cp();
+
+            $("#Btn_Supervisor_Aceptar_cp").dxButton({
+                icon: "check",
+                text: "Ingresar",
+                type: "success",
+                tabIndex: 264021603,
+                validationGroup: GrupoValidarLoginSupervisor,
+                onClick: function (e) {
+                    // Usuario supervisor
+                    $("#ConsultaProductos_Supervisor_User").dxTextBox({}).dxValidator({
+                        validationGroup: GrupoValidarLoginSupervisor,
+                        validationRules: [{
+                            type: "required",
+                            message: "Usuario supervisor requerido."
+                        }]
+                    });
+                    // Pass supervisor
+                    $('#ConsultaProductos_Supervisor_Pass').dxTextBox({}).dxValidator({
+                        validationGroup: GrupoValidarLoginSupervisor,
+                        validationRules: [{
+                            type: "required",
+                            message: "Contraseña requerida."
+                        }]
+                    });
+
+                    var result = e.validationGroup.validate();
+                    if (result.isValid) {
+
+                        if (Datos_Supervisor_User_cp.toLowerCase().trim() != datos_usuario[0].StrIdUsuario.toLowerCase().trim()) {
+                            imagen_de_carga = false;
+                            SrvUsuarios.CambioSupervisor(Datos_Supervisor_User_cp, Datos_Supervisor_Pass_cp).then(function (res) {
+                                sessionStorage.setItem("Token_add", res.JwtToken);
+                                imagen_de_carga = false;
+                                SrvOpcionesPorUsuario.ConsultarPorCodigo('2640216').then(function (resp) {
+                                    imagen_de_carga = true;
+                                    var modal_permisosUsuario = resp;
+                                    // Validar si se obtuvieron permisos del usuario
+                                    if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                                        // Validar si el nuevo usuario tiene permisos de edicion
+                                        if (modal_permisosUsuario[0].Gestion == true) {
+                                            cerrarModal("modal_supervisor_cp")
+                                            SalirVista_ConsultaProd();
+                                        } else {
+                                            cerrarModal("modal_supervisor_cp")
+                                            LoadSwalBasic('warning', 'Notificacion', "El usuario no tiene permisos para esta ejecución.", 'btn btn-warning', 'Aceptar');
+                                            sessionStorage.removeItem("Token_add");
+                                        }
+                                    }
+                                });
+                            })
+                        } else {
+                            LimpiarCamposSupervisor_cp();
+                            LoadSwalBasic('warning', 'Notificacion', "Usuario actual sin permisos, favor ingresar un usuario con permisos", 'btn btn-warning', 'Aceptar');
+                        }
+                    }
                 }
             })
         }
-    }
 
-    function LimpiarConsultaProducto() {
-        $("#txtCodigo_ConsultaProductos").dxTextBox({ value: "" });
-        $('#ImagenProd_ConsultaProductos').removeAttr("src");
-        $("#ImagenProd_ConsultaProductos").attr("src", img_placeholder);
+        //** Campo modal supervisor **/
+        $("#ConsultaProductos_Supervisor_User").dxTextBox({
+            label: "Supervisor",
+            tabIndex: 264021601,
+            onValueChanged: function (data) {
+                Datos_Supervisor_User_cp = data.value;
+                // Validar campo
+                $("#ConsultaProductos_Supervisor_User").dxValidator({
+                    validationGroup: GrupoValidarLoginSupervisor,
+                    validationRules: [{
+                        type: "required",
+                        message: "Usuario supervisor requerido."
+                    }]
+                });
+            }
+        }).dxValidator({
+            validationGroup: GrupoValidarLoginSupervisor,
+            validationRules: [{
+                type: "required",
+                message: "Usuario supervisor requerido."
+            }]
+        });
 
-        $("#lblNombre_ConsultaProductos").text("---");
-        $("#lblCodigo_ConsultaProductos").text("Código: ---");
-        $("#lblLinea_ConsultaProductos").text("Línea: ---");
+        $("#ConsultaProductos_Supervisor_Pass").dxTextBox({
+            label: "Contraseña",
+            tabIndex: 264021602,
+            mode: 'password',
+            onValueChanged: function (data) {
+                Datos_Supervisor_Pass_cp = data.value;
+                // Validar campo
+                $("#ConsultaProductos_Supervisor_Pass").dxValidator({
+                    validationGroup: GrupoValidarLoginSupervisor,
+                    validationRules: [{
+                        type: "required",
+                        message: "Contraseña requerida."
+                    }]
+                });
+            }
+        }).dxValidator({
+            validationGroup: GrupoValidarLoginSupervisor,
+            validationRules: [{
+                type: "required",
+                message: "Contraseña requerida."
+            }]
+        });
 
-        $("#lblPrecio_ConsultaProductos").text("---");
-        $("#lblExistencia_ConsultaProductos").text("---");
-
-        $('#GridBodegas_ConsultaProductos').dxDataGrid({ dataSource: [] });
-
-        $("#txtCodigo_ConsultaProductos").dxTextBox("instance").focus();
-    }
-
-
-
-    function AbrirModalSupervisor_cp() {
-        abrirModalNew('modal_supervisor_cp')
-
-        LimpiarCamposSupervisor_cp();
+        $("#Btn_Supervisor_Cancelar_cp").dxButton({
+            icon: "close",
+            text: "Cancelar",
+            type: "normal",
+            tabIndex: 264021604,
+            onClick: function (e) {
+                LimpiarCamposSupervisor_cp();
+                cerrarModal("modal_supervisor_cp")
+            }
+        })
 
         $("#Btn_Supervisor_Aceptar_cp").dxButton({
             icon: "check",
@@ -191,187 +383,72 @@
             type: "success",
             tabIndex: 264021603,
             validationGroup: GrupoValidarLoginSupervisor,
-            onClick: function (e) {
-                // Usuario supervisor
-                $("#ConsultaProductos_Supervisor_User").dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarLoginSupervisor,
-                    validationRules: [{
-                        type: "required",
-                        message: "Usuario supervisor requerido."
-                    }]
-                });
-                // Pass supervisor
-                $('#ConsultaProductos_Supervisor_Pass').dxTextBox({}).dxValidator({
-                    validationGroup: GrupoValidarLoginSupervisor,
-                    validationRules: [{
-                        type: "required",
-                        message: "Contraseña requerida."
-                    }]
-                });
-
-                var result = e.validationGroup.validate();
-                if (result.isValid) {
-
-                    if (Datos_Supervisor_User_cp.toLowerCase().trim() != datos_usuario[0].StrIdUsuario.toLowerCase().trim()) {
-                        imagen_de_carga = false;
-                        SrvUsuarios.CambioSupervisor(Datos_Supervisor_User_cp, Datos_Supervisor_Pass_cp).then(function (res) {
-                            sessionStorage.setItem("Token_add", res.JwtToken);
-                            imagen_de_carga = false;
-                            SrvOpcionesPorUsuario.ConsultarPorCodigo('2640216').then(function (resp) {
-                                imagen_de_carga = true;
-                                var modal_permisosUsuario = resp;
-                                // Validar si se obtuvieron permisos del usuario
-                                if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
-                                    // Validar si el nuevo usuario tiene permisos de edicion
-                                    if (modal_permisosUsuario[0].Gestion == true) {
-                                        cerrarModal("modal_supervisor_cp")
-                                        SalirVista_ConsultaProd();
-                                    } else {
-                                        cerrarModal("modal_supervisor_cp")
-                                        LoadSwalBasic('warning', 'Notificacion', "El usuario no tiene permisos para esta ejecución.", 'btn btn-warning', 'Aceptar');
-                                        sessionStorage.removeItem("Token_add");
-                                    }
-                                }
-                            });
-                        })
-                    } else {
-                        LimpiarCamposSupervisor_cp();
-                        LoadSwalBasic('warning', 'Notificacion', "Usuario actual sin permisos, favor ingresar un usuario con permisos", 'btn btn-warning', 'Aceptar');
-                    }
-                }
-            }
         })
-    }
 
-    //** Campo modal supervisor **/
-    $("#ConsultaProductos_Supervisor_User").dxTextBox({
-        label: "Supervisor",
-        tabIndex: 264021601,
-        onValueChanged: function (data) {
-            Datos_Supervisor_User_cp = data.value;
-            // Validar campo
-            $("#ConsultaProductos_Supervisor_User").dxValidator({
-                validationGroup: GrupoValidarLoginSupervisor,
-                validationRules: [{
-                    type: "required",
-                    message: "Usuario supervisor requerido."
-                }]
-            });
-        }
-    }).dxValidator({
-        validationGroup: GrupoValidarLoginSupervisor,
-        validationRules: [{
-            type: "required",
-            message: "Usuario supervisor requerido."
-        }]
-    });
+        var LimpiarCamposSupervisor_cp = function () {
+            sessionStorage.removeItem("Token_add");
 
-    $("#ConsultaProductos_Supervisor_Pass").dxTextBox({
-        label: "Contraseña",
-        tabIndex: 264021602,
-        mode: 'password',
-        onValueChanged: function (data) {
-            Datos_Supervisor_Pass_cp = data.value;
-            // Validar campo
-            $("#ConsultaProductos_Supervisor_Pass").dxValidator({
-                validationGroup: GrupoValidarLoginSupervisor,
-                validationRules: [{
-                    type: "required",
-                    message: "Contraseña requerida."
-                }]
-            });
-        }
-    }).dxValidator({
-        validationGroup: GrupoValidarLoginSupervisor,
-        validationRules: [{
-            type: "required",
-            message: "Contraseña requerida."
-        }]
-    });
+            $("#ConsultaProductos_Supervisor_User").dxTextBox({ value: '' }).dxValidator({ validationRules: [] });
+            $("#ConsultaProductos_Supervisor_Pass").dxTextBox({ value: '' }).dxValidator({ validationRules: [] });
+            $("#ConsultaProductos_Supervisor_User").dxTextBox("instance").focus();
 
-    $("#Btn_Supervisor_Cancelar_cp").dxButton({
-        icon: "close",
-        text: "Cancelar",
-        type: "normal",
-        tabIndex: 264021604,
-        onClick: function (e) {
-            LimpiarCamposSupervisor_cp();
-            cerrarModal("modal_supervisor_cp")
-        }
-    })
-
-    $("#Btn_Supervisor_Aceptar_cp").dxButton({
-        icon: "check",
-        text: "Ingresar",
-        type: "success",
-        tabIndex: 264021603,
-        validationGroup: GrupoValidarLoginSupervisor,
-    })
-
-    var LimpiarCamposSupervisor_cp = function () {
-        sessionStorage.removeItem("Token_add");
-
-        $("#ConsultaProductos_Supervisor_User").dxTextBox({ value: '' }).dxValidator({ validationRules: [] });
-        $("#ConsultaProductos_Supervisor_Pass").dxTextBox({ value: '' }).dxValidator({ validationRules: [] });
-        $("#ConsultaProductos_Supervisor_User").dxTextBox("instance").focus();
-
-        Datos_Supervisor_User_cp = '';
-        Datos_Supervisor_Pass_cp = '';
-    }
-
-    $("#cont_ppal_consulta_prod").on("keydown", function (e) {
-        if (e.which === 27) {
-            e.preventDefault();
-            if ($("#modal_supervisor_cp").is(":visible")) {
-                LimpiarCamposSupervisor_cp()
-                cerrarModal("modal_supervisor_cp")
-            }
-        }
-    });
-
-    function PantallaCompleta_ConsultaProd(elementoHtml) {
-
-
-        // Abrir pantalla completa
-        if (elementoHtml.requestFullscreen) {
-            elementoHtml.requestFullscreen();
-        } else if (elementoHtml.webkitRequestFullscreen) { /* Safari */
-            elementoHtml.webkitRequestFullscreen();
-        } else if (elementoHtml.msRequestFullscreen) { /* IE11 */
-            elementoHtml.msRequestFullscreen();
+            Datos_Supervisor_User_cp = '';
+            Datos_Supervisor_Pass_cp = '';
         }
 
-        // Ocultar topbar
-        $("#divpanelmaster").hide();
-
-        //Ocultar tabs
-        $("#TabsMenu .dx-tabpanel-tabs").hide();
-
-        // Ocultar menú de navegación
-        $(".navbar.navbar-expand-md.navbar-light").hide();
-
-        sessionStorage.removeItem("Token_add");
-    }
-
-    function SalirVista_ConsultaProd() {
-
-        $("#divpanelmaster").show();
-        $("#TabsMenu .dx-tabpanel-tabs").show();
-        $(".navbar.navbar-expand-md.navbar-light").show();
-
-        $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
-
-        try {
-            if (document.exitFullscreen) {
-                if (document.fullscreen) {
-                    document.exitFullscreen();
+        $("#cont_ppal_consulta_prod").on("keydown", function (e) {
+            if (e.which === 27) {
+                e.preventDefault();
+                if ($("#modal_supervisor_cp").is(":visible")) {
+                    LimpiarCamposSupervisor_cp()
+                    cerrarModal("modal_supervisor_cp")
                 }
-            } else if (document.webkitExitFullscreen) { /* Safari */
-                document.webkitExitFullscreen();
-            } else if (document.msExitFullscreen) { /* IE11 */
-                document.msExitFullscreen();
             }
-        } catch (e) { }
-    }
+        });
 
+        function PantallaCompleta_ConsultaProd(elementoHtml) {
+
+
+            // Abrir pantalla completa
+            if (elementoHtml.requestFullscreen) {
+                elementoHtml.requestFullscreen();
+            } else if (elementoHtml.webkitRequestFullscreen) { /* Safari */
+                elementoHtml.webkitRequestFullscreen();
+            } else if (elementoHtml.msRequestFullscreen) { /* IE11 */
+                elementoHtml.msRequestFullscreen();
+            }
+
+            // Ocultar topbar
+            $("#divpanelmaster").hide();
+
+            //Ocultar tabs
+            $("#TabsMenu .dx-tabpanel-tabs").hide();
+
+            // Ocultar menú de navegación
+            $(".navbar.navbar-expand-md.navbar-light").hide();
+
+            sessionStorage.removeItem("Token_add");
+        }
+
+        function SalirVista_ConsultaProd() {
+
+            $("#divpanelmaster").show();
+            $("#TabsMenu .dx-tabpanel-tabs").show();
+            $(".navbar.navbar-expand-md.navbar-light").show();
+
+            $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
+
+            try {
+                if (document.exitFullscreen) {
+                    if (document.fullscreen) {
+                        document.exitFullscreen();
+                    }
+                } else if (document.webkitExitFullscreen) { /* Safari */
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) { /* IE11 */
+                    document.msExitFullscreen();
+                }
+            } catch (e) { }
+        }
+    })
 });

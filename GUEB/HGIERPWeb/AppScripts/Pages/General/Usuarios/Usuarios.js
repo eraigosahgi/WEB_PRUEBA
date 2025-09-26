@@ -14,21 +14,39 @@ AlmacenUsuarios = new DevExpress.data.ArrayStore({
 
 // Inicializar variables
 var txt_hgi_usuario_id,
-	txt_hgi_usuario_nombre,
-	txt_hgi_usuario_mail,
+    txt_hgi_usuario_nombre,
+    txt_hgi_usuario_mail,
     Datos_Usuarios_Vendedor,
     Datos_Usuarios_Area,
-	txt_hgi_usuario_clave,
+    txt_hgi_usuario_clave,
     Datos_Usuarios_Color,
-	txt_hgi_usuario_activo,
+    txt_hgi_usuario_activo,
     txt_hgi_usuario_MuestraUsuarios,
     Datos_us_IntTipoLecturaTicket,
-	txt_hgi_usuario_Proceso = "Nuevo",
-	txt_hgi_usuario_IdSeguridad;
+    txt_hgi_usuario_Proceso = "Nuevo",
+    txt_hgi_usuario_IdSeguridad,
+    Datos_Usuarios_IntMuestraImagenPv = 0,
+    Datos_Usuarios_IntMuestraExistenciaTotalPv = 0,
+    Datos_Usuarios_IntMuestraListaPrPv = 0,
+    Datos_Usuarios_IntListaPrecioPv = 1,
+    Datos_Usuarios_IntMuestraBodegaPv = 0,
+    Datos_Usuarios_IntTiempoVistaConsultaPv = 10;
 
 // Controlador para listar Usuarios
 app.controller('ConsultaUsuariosController', function ConsultaUsuariosController($scope, $rootScope, $location, SrvUsuarios, SrvComboTabla) {
 
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    $rootScope.Aplicativo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
+
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+    }
 
     MaestroUsuarios_Obtener();
 
@@ -36,6 +54,12 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
         Usuarios_Storage = [];
 
         SrvUsuarios.Obtener().then(function (response) {
+
+            try {
+                $rootScope.ValidaEdicionAplicativoUsuarios($rootScope.Edicion);
+            } catch (e) {
+
+            }
 
             Agregar = response.Ingresar;
             Editar = response.Editar;
@@ -101,18 +125,18 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
                             }
                         }
                     },
-                    {
-                        location: "after",
-                        widget: "dxButton",
-                        visible: Agregar,
-                        options: {
-                            icon: "add", elementAttr: { title: "Nuevo" },
-                            onClick: function () {
-                                UsuariosIrAGestion();
-                                $rootScope.nuevaUsuario();
+                        {
+                            location: "after",
+                            widget: "dxButton",
+                            visible: Agregar,
+                            options: {
+                                icon: "add", elementAttr: { title: "Nuevo" },
+                                onClick: function () {
+                                    UsuariosIrAGestion();
+                                    $rootScope.nuevaUsuario();
+                                }
                             }
-                        }
-                    })
+                        })
                 },
                 onFocusedRowChanged: function (e) {
                     try {
@@ -132,31 +156,31 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
                             Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
                             $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
-                            .append(
-                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Ver" },
-                                    onClick: function () {
-                                        UsuariosIrAGestion();
-                                        $rootScope.editarUsuario(options.data, true);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                             )
-                            .append(
-                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Editar" },
-                                    onClick: function () {
-                                        UsuariosIrAGestion();
-                                        $rootScope.editarUsuario(options.data);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                            ).append(
-                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
-                                    elementAttr: { title: "Eliminar" },
-                                    onClick: function () {
-                                        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el usuario ' + options.data.StrIdUsuario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUsuario, options.data.IdSeguridad);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                            ).append($("")).appendTo(container);
+                                .append(
+                                    $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            UsuariosIrAGestion();
+                                            $rootScope.editarUsuario(options.data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                                )
+                                .append(
+                                    $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Editar" },
+                                        onClick: function () {
+                                            UsuariosIrAGestion();
+                                            $rootScope.editarUsuario(options.data);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                                ).append(
+                                    $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                                        elementAttr: { title: "Eliminar" },
+                                        onClick: function () {
+                                            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el usuario ' + options.data.StrIdUsuario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUsuario, options.data.IdSeguridad);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                                ).append($("")).appendTo(container);
                         }
                     },
                     {
@@ -238,15 +262,82 @@ var CampoTemporalesUsuario = false;
 // Controlador para gestionar Usuarios
 app.controller('GestionUsuariosController', function GestionUsuariosController($scope, $rootScope, $location, SrvUsuarios, SrvComboTabla, SrvListaGenerica, SrvParametrosGenerales) {
 
+    $scope.Edicion;
+    $rootScope.Aplicativo;
 
-    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
-    if (lista_modulos != undefined || lista_modulos != null) {
+    //Validar Edición
+    $rootScope.ValidaEdicionAplicativoUsuarios = function (edicion) {
+        $scope.Edicion = edicion;
+        switch (edicion) {
+            case -1:
+                //General
+                $("#txtUsuarios_StrIdUsuario").dxTextBox({ tabIndex: 10511000 });
+                $("#txtUsuarios_StrNombre").dxTextBox({ tabIndex: 10511001 });
+                $("#txtUsuarios_StrMail").dxTextBox({ tabIndex: 10511002 });
+                $('#Usuarios_Vendedor').dxLookup({ tabIndex: 10511003 });
+                $("#txtUsuarios_StrClave").dxTextBox({ tabIndex: 10511004 });
+                $("#txtUsuario_Activo").dxCheckBox({ tabIndex: 10511005 });
 
-        for (var i = 0; i < lista_modulos.length; i++) {
-            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
-                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                //Botones
+                $("#BtnGuardarUsuario").dxButton({ tabIndex: 10511006 });
+                $("#BtnCancelarUsuario").dxButton({ tabIndex: 10511007 });
                 break;
-            }
+
+            case 1:
+                //General
+                $("#txtUsuarios_StrIdUsuario").dxTextBox({ tabIndex: 10511000 });
+                $("#txtUsuarios_StrNombre").dxTextBox({ tabIndex: 10511001 });
+                $("#txtUsuarios_StrMail").dxTextBox({ tabIndex: 10511002 });
+                $('#Usuarios_Vendedor').dxLookup({ tabIndex: 10511003 });
+                $("#txtUsuarios_StrClave").dxTextBox({ tabIndex: 10511004 });
+                $("#txtUsuario_Activo").dxCheckBox({ tabIndex: 10511005 });
+
+                //Botones
+                $("#BtnGuardarUsuario").dxButton({ tabIndex: 10511006 });
+                $("#BtnCancelarUsuario").dxButton({ tabIndex: 10511007 });
+                break;
+            case 2:
+            case 3:
+                //General
+                $("#txtUsuarios_StrIdUsuario").dxTextBox({ tabIndex: 10511000 });
+                $("#txtUsuarios_StrNombre").dxTextBox({ tabIndex: 10511001 });
+
+                $('#txtUsuarios_StrNombre').keydown(function (data) {
+                    if (data.keyCode == 13 || data.keyCode == 113) {
+                        CambiarTab_Usuarios("General", $scope.Edicion)
+                    }
+                });
+
+                $("#txtUsuarios_StrMail").dxTextBox({ tabIndex: 10511002 });
+                $('#Usuarios_Vendedor').dxLookup({ tabIndex: 10511003 });
+                $("#txtUsuarios_StrClave").dxTextBox({ tabIndex: 10511004 });
+                $('#Usuarios_Area').dxLookup({ tabIndex: 10511005 });
+                $("#txtUsuarios_Color").dxColorBox({ tabIndex: 10511006 });
+                $("#txtUsuario_Activo").dxCheckBox({ tabIndex: 10511007 });
+                $("#txtUsuario_MuestraUsuarios").dxCheckBox({ tabIndex: 10511008 });
+                $('#txtUsuarios_IntTipoLecturaTicket').dxLookup({
+                    tabIndex: 10511009,
+                    onClosed: function (e) {
+                        CambiarTab_Usuarios("ConsultaProd", $scope.Edicion)
+                        envia_foco_al_siguiente_campo(10511009);
+                    }
+                });
+
+                //Consulta Productos
+                $("#txtUsuarios_ConsultaProd_IntMuestraImagenPv").dxCheckBox({ tabIndex: 10511010 });
+                $("#txtUsuarios_ConsultaProd_IntMuestraExistenciaTotalPv").dxCheckBox({ tabIndex: 10511011 });
+                $("#txtUsuarios_ConsultaProd_IntMuestraListaPrPv").dxCheckBox({ tabIndex: 10511012 });
+                $("#txtUsuarios_ConsultaProd_IntListaPrecioPv").dxLookup({ tabIndex: 10511013 });
+                $("#txtUsuarios_ConsultaProd_IntMuestraBodegaPv").dxLookup({ tabIndex: 10511014 });
+                $("#txtUsuarios_ConsultaProd_IntTiempoVistaConsultaPv").dxNumberBox({ tabIndex: 10511015 });
+
+                //Botones
+                $("#BtnGuardarUsuario").dxButton({ tabIndex: 10511016 });
+                $("#BtnCancelarUsuario").dxButton({ tabIndex: 10511017 });
+
+                break;
+            default:
+                break;
         }
     }
 
@@ -263,7 +354,6 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     // Código
     $("#txtUsuarios_StrIdUsuario").dxTextBox({
         label: "Código",
-        tabIndex: 10511000,
         accesskey: "StrIdUsuario",
         inputAttr: {
             id: "StrIdUsuario",
@@ -295,29 +385,28 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios,
         validationRules: [
-        {
-            type: "pattern",
-            pattern: /^[^\u00F1\u00D1]*$/,  // Expresión regular para evitar "ñ" y "Ñ"
-            message: "Código no puede contener la letra 'ñ'."
-        }, {
-            type: "required",
-            message: "Código requerido."
-        }, {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Código no puede ser mayor a 50 caracteres."
-        }, {
-            type: "pattern",
-            pattern: "^[a-zA-Z0-9]+$",
-            message: "Código no permite caracteres especiales."
-        }]
+            {
+                type: "pattern",
+                pattern: /^[^\u00F1\u00D1]*$/,  // Expresión regular para evitar "ñ" y "Ñ"
+                message: "Código no puede contener la letra 'ñ'."
+            }, {
+                type: "required",
+                message: "Código requerido."
+            }, {
+                type: "stringLength",
+                max: 50,
+                min: 1,
+                message: "Código no puede ser mayor a 50 caracteres."
+            }, {
+                type: "pattern",
+                pattern: "^[a-zA-Z0-9]+$",
+                message: "Código no permite caracteres especiales."
+            }]
     });
 
     // Nombre
     $("#txtUsuarios_StrNombre").dxTextBox({
         label: "Nombre",
-        tabIndex: 10511001,
         accessKey: "StrNombre",
         inputAttr: {
             id: "Gestion_Usuario_Nombre",
@@ -354,21 +443,20 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     // Correo
     $("#txtUsuarios_StrMail").dxTextBox({
         label: "Correo",
-        tabIndex: 10511002,
         onValueChanged: function (data) {
             txt_hgi_usuario_mail = data.value;
 
             $("#txtUsuarios_StrMail").dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionUsuarios,
                 validationRules: [
-		            {
-		                type: "required",
-		                message: "Correo requerido."
-		            },
-		            {
-		                type: "email",
-		                message: "Correo no es válido."
-		            },
+                    {
+                        type: "required",
+                        message: "Correo requerido."
+                    },
+                    {
+                        type: "email",
+                        message: "Correo no es válido."
+                    },
                     {
                         type: "stringLength",
                         max: 50,
@@ -381,14 +469,14 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios,
         validationRules: [
-		    {
-		        type: "required",
-		        message: "Correo requerido."
-		    },
-		    {
-		        type: "email",
-		        message: "Correo no es válido."
-		    },
+            {
+                type: "required",
+                message: "Correo requerido."
+            },
+            {
+                type: "email",
+                message: "Correo no es válido."
+            },
             {
                 type: "stringLength",
                 max: 50,
@@ -402,7 +490,6 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     $("#Usuarios_Vendedor").dxLookup({
         label: "Vendedor",
         accessKey: 'Usuarios_Vendedor',
-        tabIndex: 10511003,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -410,12 +497,11 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         onValueChanged: function (e) {
             // Obtener valor del campo
             Datos_Usuarios_Vendedor = e.value;
-            TeclaEnterUsuarios("Usuarios_Vendedor");
-
         },
         onClosed: function (e) {
-            TeclaEnterUsuarios("Usuarios_Vendedor");
-        },
+            var index = $("#Usuarios_Vendedor").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios
     });
@@ -423,18 +509,10 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     // Clave
     $("#txtUsuarios_StrClave").dxTextBox({
         label: "Clave",
-        tabIndex: 10511004,
         mode: "password",
         placeholder: "Contraseña",
         onValueChanged: function (data) {
             txt_hgi_usuario_clave = data.value;
-        },
-        onContentReady: function (data) {
-            $('#txtUsuarios_StrClave').keydown(function (data) {
-                if (data.keyCode == 13 || data.keyCode == 113) {
-                    TeclaEnterUsuarios("txtUsuarios_StrClave");
-                }
-            });
         },
         inputAttr: {
             id: "txtUsuarios_StrClave_cursor_",
@@ -453,23 +531,18 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios,
         validationRules: [
-		//{
-		//	type: "required",
-		//	message: "La contraseña es requerida."
-		//},
-		{
-		    type: "stringLength",
-		    max: 50,
-		    min: 0,
-		    message: "Clave no puede ser mayor a 50 caracteres"
-		}]
+            {
+                type: "stringLength",
+                max: 50,
+                min: 0,
+                message: "Clave no puede ser mayor a 50 caracteres"
+            }]
     });
 
     CargarListaLookup("/api/Areas/ObtenerLista?valida_permiso=false", "Usuarios_Area", "", "StrIdArea", "StrDescripcion");
     $("#Usuarios_Area").dxLookup({
         label: "Área",
         accessKey: 'Usuarios_Area',
-        tabIndex: 10511005,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -477,18 +550,17 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         onValueChanged: function (e) {
             // Obtener valor del campo
             Datos_Usuarios_Area = e.value;
-            TeclaEnterUsuarios("Usuarios_Area");
         },
         onClosed: function (e) {
-            TeclaEnterUsuarios("Usuarios_Area");
-        },
+            var index = $("#Usuarios_Area").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios
     });
 
     $('#txtUsuarios_Color').dxColorBox({
         label: "Color",
-        tabIndex: 10511006,
         accessKey: 'Colores_Color',
         editAlphaChannel: true,
         onValueChanged: function (data) {
@@ -501,36 +573,18 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
     // Activo
     $("#txtUsuario_Activo").dxCheckBox({
-        //value: data.Datos.IntEstadoUsuario,
-        tabIndex: 10511007,
         text: "Activo",
         onValueChanged: function (data) {
             txt_hgi_usuario_activo = data.value;
         },
-        onContentReady: function (data) {
-            $('#txtUsuario_Activo').keydown(function (data) {
-                if (data.keyCode == 13 || data.keyCode == 113) {
-                    TeclaEnterUsuarios("txtUsuario_Activo");
-                }
-            });
-        }
     });
 
     // Muestra Usuarios
     $("#txtUsuario_MuestraUsuarios").dxCheckBox({
-        //value: data.Datos.OtrosUsuarios,
-        tabIndex: 10511008,
         text: "Muestra Usuarios",
         onValueChanged: function (data) {
             txt_hgi_usuario_MuestraUsuarios = data.value;
         },
-        onContentReady: function (data) {
-            $('#txtUsuario_MuestraUsuarios').keydown(function (data) {
-                if (data.keyCode == 13 || data.keyCode == 113) {
-                    TeclaEnterUsuarios("txtUsuario_MuestraUsuarios");
-                }
-            });
-        }
     });
 
     CargarListaLookupC("", "txtUsuarios_IntTipoLecturaTicket", "", "ID", "Descripcion");
@@ -546,66 +600,62 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         onValueChanged: function (data) {
             Datos_us_IntTipoLecturaTicket = data.value;
         },
-        onClosed: function (data) {
-            TeclaEnterUsuarios("txtUsuarios_IntTipoLecturaTicket");
-        }
     });
 
     //Botón guardar
     $("#BtnGuardarUsuario").dxButton({
-        tabIndex: 10511010,
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionUsuarios,
         onClick: function (e) {
 
-                $('#txtUsuarios_StrIdUsuario').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionUsuarios,
-                    validationRules: [{
-                        type: "pattern",
-                        pattern: /^[^\u00F1\u00D1]*$/,  // Expresión regular para evitar "ñ" y "Ñ"
-                        message: "El código no puede contener la letra 'ñ'."
-                    }, {
-                        type: "required",
-                        message: "Código requerido."
-                    }, {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código no puede ser mayor a 50 caracteres."
-                    }, {
-                        type: "pattern",
-                        pattern: "^[a-zA-Z0-9]+$",
-                        message: "Código no permite caracteres especiales."
-                    }]
-                });
+            $('#txtUsuarios_StrIdUsuario').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionUsuarios,
+                validationRules: [{
+                    type: "pattern",
+                    pattern: /^[^\u00F1\u00D1]*$/,  // Expresión regular para evitar "ñ" y "Ñ"
+                    message: "El código no puede contener la letra 'ñ'."
+                }, {
+                    type: "required",
+                    message: "Código requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código no puede ser mayor a 50 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "Código no permite caracteres especiales."
+                }]
+            });
 
-                $('#txtUsuarios_StrNombre').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionUsuarios,
-                    validationRules: [{
-                        type: "required",
-                        message: "Nombre requerido."
-                    }, {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Nombre no puede ser mayor a 50 caracteres."
-                    }]
-                });
+            $('#txtUsuarios_StrNombre').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionUsuarios,
+                validationRules: [{
+                    type: "required",
+                    message: "Nombre requerido."
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Nombre no puede ser mayor a 50 caracteres."
+                }]
+            });
 
             // Validar campo vacío
             $('#txtUsuarios_StrMail').dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionUsuarios,
                 validationRules: [
-		            {
-		                type: "required",
-		                message: "Correo requerido."
-		            },
-		            {
-		                type: "email",
-		                message: "Correo no válido."
-		            },
+                    {
+                        type: "required",
+                        message: "Correo requerido."
+                    },
+                    {
+                        type: "email",
+                        message: "Correo no válido."
+                    },
                     {
                         type: "stringLength",
                         max: 50,
@@ -640,6 +690,12 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 IntEstadoUsuario: (txt_hgi_usuario_activo) ? 1 : 0,
                 OtrosUsuarios: (txt_hgi_usuario_MuestraUsuarios) ? 1 : 0,
                 IntTipoLecturaTicket: Datos_us_IntTipoLecturaTicket,
+                IntMuestraImagenPv: Datos_Usuarios_IntMuestraImagenPv,
+                IntMuestraExistenciaTotalPv: Datos_Usuarios_IntMuestraExistenciaTotalPv,
+                IntMuestraListaPrPv: Datos_Usuarios_IntMuestraListaPrPv,
+                IntListaPrecioPv: Datos_Usuarios_IntListaPrecioPv,
+                IntMuestraBodegaPv: Datos_Usuarios_IntMuestraBodegaPv,
+                IntTiempoVistaConsultaPv: Datos_Usuarios_IntTiempoVistaConsultaPv
             });
 
             SrvUsuarios.Guardar(ObjUsuarios).then(function (data) {
@@ -657,6 +713,12 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     IntEstadoUsuario: data.IntEstadoUsuario,
                     OtrosUsuarios: data.OtrosUsuarios,
                     IntTipoLecturaTicket: data.IntTipoLecturaTicket,
+                    IntMuestraImagenPv: data.IntMuestraImagenPv,
+                    IntMuestraExistenciaTotalPv: data.IntMuestraExistenciaTotalPv,
+                    IntMuestraListaPrPv: data.IntMuestraListaPrPv,
+                    IntListaPrecioPv: data.IntListaPrecioPv,
+                    IntMuestraBodegaPv: data.IntMuestraBodegaPv,
+                    IntTiempoVistaConsultaPv: data.IntTiempoVistaConsultaPv,
                     Permiso: {
                         Agregar: Agregar,
                         Editar: Editar,
@@ -668,17 +730,8 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 $rootScope.cargarUsuarios(NuevaUsuario);
                 FocoRegistro(data.IdSeguridad);
 
-                //$("#gridUsuarios").dxDataGrid("instance").refresh();
-                //$("#gridUsuarios").dxDataGrid("instance").focus();
-
                 DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
-                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-                // Cerrar formulario de gestión y abrir grid con lista Usuarios
-                //UsuariosIrAConsulta();
-
-                //Habilita pestaña para agregar temporales
-                //$rootScope.HabilitarPestañas(NuevaUsuario[0]);
                 if ($rootScope.Edicion >= 1 && CampoTemporalesUsuario == true) {
                     $rootScope.editarUsuario(data);
                 } else {
@@ -706,6 +759,12 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 IntEstadoUsuario: (txt_hgi_usuario_activo) ? 1 : 0,
                 OtrosUsuarios: (txt_hgi_usuario_MuestraUsuarios) ? 1 : 0,
                 IntTipoLecturaTicket: Datos_us_IntTipoLecturaTicket,
+                IntMuestraImagenPv: Datos_Usuarios_IntMuestraImagenPv,
+                IntMuestraExistenciaTotalPv: Datos_Usuarios_IntMuestraExistenciaTotalPv,
+                IntMuestraListaPrPv: Datos_Usuarios_IntMuestraListaPrPv,
+                IntListaPrecioPv: Datos_Usuarios_IntListaPrecioPv,
+                IntMuestraBodegaPv: Datos_Usuarios_IntMuestraBodegaPv,
+                IntTiempoVistaConsultaPv: Datos_Usuarios_IntTiempoVistaConsultaPv
             });
 
             SrvUsuarios.Editar(ObjUsuarios, CodigoUsuarioGlobal).then(function (data) {
@@ -722,6 +781,12 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     IntEstadoUsuario: data.IntEstadoUsuario,
                     OtrosUsuarios: data.OtrosUsuarios,
                     IntTipoLecturaTicket: data.IntTipoLecturaTicket,
+                    IntMuestraImagenPv: data.IntMuestraImagenPv,
+                    IntMuestraExistenciaTotalPv: data.IntMuestraExistenciaTotalPv,
+                    IntMuestraListaPrPv: data.IntMuestraListaPrPv,
+                    IntListaPrecioPv: data.IntListaPrecioPv,
+                    IntMuestraBodegaPv: data.IntMuestraBodegaPv,
+                    IntTiempoVistaConsultaPv: data.IntTiempoVistaConsultaPv,
                     Permiso: {
                         Agregar: Agregar,
                         Editar: Editar,
@@ -750,12 +815,9 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 CodigoUsuarioGlobal = data.StrIdUsuario;
                 limpiarUsuario();
                 FocoRegistro(data.StrIdUsuario);
-                //$("#gridUsuarios").dxDataGrid("instance").refresh();
-                //$("#gridUsuarios").dxDataGrid("instance").focus();
 
                 // Mostrar 
                 DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
-                ////LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
                 // Cerrar formulario de gestión y abrir grid con lista Usuarios
                 UsuariosIrAConsulta();
@@ -780,6 +842,8 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     $rootScope.nuevaUsuario = function () {
         limpiarUsuario();
 
+        CambiarTab_Usuarios("General", $scope.Edicion)
+
         txt_hgi_usuario_Proceso = "Nuevo";
 
         $('input[accesskey="StrIdUsuario"]').attr('id', 'txtStrIdUsuario');
@@ -799,6 +863,11 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
     //Editar
     $rootScope.editarUsuario = function (data, solo_ver) {
+
+        CambiarTab_Usuarios("General", $scope.Edicion)
+
+        txt_hgi_usuario_Proceso = "Editar";
+
         //Se agrega este proceso para validar si el usuario le dio ver o editar
         if (solo_ver == undefined) {
             solo_ver = false;
@@ -817,6 +886,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             $("#txtUsuario_Activo").dxCheckBox({ value: data.IntEstadoUsuario, disabled: solo_ver });
         }
 
+        //General
         txt_hgi_usuario_IdSeguridad = data.IdSeguridad;
         $("#txtUsuarios_StrIdUsuario").dxTextBox({ value: data.StrIdUsuario, disabled: true }).dxValidator({ validationRules: [] });
         $("#txtUsuarios_StrNombre").dxTextBox({ value: data.StrNombre, disabled: solo_ver }).dxValidator({ validationRules: [] });
@@ -827,7 +897,21 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         $("#txtUsuarios_Color").dxColorBox({ value: data.Color, disabled: solo_ver });
         $("#txtUsuario_MuestraUsuarios").dxCheckBox({ value: data.OtrosUsuarios, disabled: solo_ver });
         Set_Usuarios_TipoLecturaTicket(data.IntTipoLecturaTicket, solo_ver);
-        txt_hgi_usuario_Proceso = "Editar";
+
+        //Consulta Productos
+        $("#txtUsuarios_ConsultaProd_IntMuestraImagenPv").dxCheckBox({ value: data.IntMuestraImagenPv, disabled: solo_ver });
+        $("#txtUsuarios_ConsultaProd_IntMuestraExistenciaTotalPv").dxCheckBox({ value: data.IntMuestraExistenciaTotalPv, disabled: solo_ver });
+        $("#txtUsuarios_ConsultaProd_IntMuestraListaPrPv").dxCheckBox({ value: data.IntMuestraListaPrPv, disabled: solo_ver });
+
+        if (data.IntMuestraListaPrPv == 1) {
+            $("#txtUsuarios_ConsultaProd_IntListaPrecioPv").dxLookup({ value: data.IntListaPrecioPv, disabled: solo_ver });
+        } else {
+            $("#txtUsuarios_ConsultaProd_IntListaPrecioPv").dxLookup({ value: data.IntListaPrecioPv, disabled: true });
+        }
+
+        $("#txtUsuarios_ConsultaProd_IntMuestraBodegaPv").dxLookup({ value: data.IntMuestraBodegaPv, disabled: solo_ver });
+        $("#txtUsuarios_ConsultaProd_IntTiempoVistaConsultaPv").dxNumberBox({ value: data.IntTiempoVistaConsultaPv, disabled: solo_ver });
+
 
         $('input[accesskey="StrIdUsuario"]').attr('id', 'txtStrIdUsuario');
         setTimeout(function () {
@@ -856,6 +940,9 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
     // Limpiar formulario de gestión de usuarios
     limpiarUsuario = function () {
+        txt_hgi_usuario_Proceso = "Nuevo";
+
+        //General
         $("#txtUsuarios_StrIdUsuario").dxTextBox({ disabled: false, value: "" }).dxValidator({ validationRules: [] });
         $("#txtUsuarios_StrNombre").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtUsuarios_StrMail").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
@@ -863,10 +950,18 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         $("#txtUsuarios_Color").dxColorBox({ value: "rgba(255, 255, 255, 1)" });
         $("#txtUsuario_Activo").dxCheckBox({ value: "" });
         $("#txtUsuario_MuestraUsuarios").dxCheckBox({ value: "" });
-        Set_Usuarios_TipoLecturaTicket('', false);
         Set_Usuarios_StrArea('', false);
         Set_Usuarios_StrVendedor('', false);
-        txt_hgi_usuario_Proceso = "Nuevo";
+        Set_Usuarios_TipoLecturaTicket('', false);
+
+        //Consulta Productos
+        $("#txtUsuarios_ConsultaProd_IntMuestraImagenPv").dxCheckBox({ value: 0 });
+        $("#txtUsuarios_ConsultaProd_IntMuestraExistenciaTotalPv").dxCheckBox({ value: 0 });
+        $("#txtUsuarios_ConsultaProd_IntMuestraListaPrPv").dxCheckBox({ value: 0 });
+        $("#txtUsuarios_ConsultaProd_IntListaPrecioPv").dxLookup({ value: 1, disabled: true });
+        $("#txtUsuarios_ConsultaProd_IntMuestraBodegaPv").dxLookup({ value: 0 });
+        $("#txtUsuarios_ConsultaProd_IntTiempoVistaConsultaPv").dxNumberBox({ value: 10 });
+
         $('.validation-summary-errors').remove();
     }
 
@@ -880,7 +975,6 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
     // Botón Cerrar
     $("#BtnCancelarUsuario").dxButton({
-        tabIndex: 10511011,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -888,47 +982,9 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             UsuariosIrAConsulta();
             setTimeout(() => {
                 $("#gridUsuarios").dxDataGrid("instance").refresh();
-            }, 500);
-            //$("#gridUsuarios").dxDataGrid("instance").focus();
+            }, 300);
         }
     });
-
-    function TeclaEnterUsuarios(campo) {
-        var intervalo_cambio = 100;
-        switch (campo) {
-
-            case "Usuarios_Vendedor":
-                envia_foco_al_siguiente_campo(10511003)
-                break;
-
-            case "txtUsuarios_StrClave":
-                if ($rootScope.Edicion <= 1) {
-                    envia_foco_al_siguiente_campo(10511006)
-                    break;
-                } else {
-                    envia_foco_al_siguiente_campo(10511004)
-                    break;
-                }
-
-            case "Usuarios_Area":
-                envia_foco_al_siguiente_campo(10511005)
-                break;
-
-            case "txtUsuario_Activo":
-                if ($rootScope.Edicion > 1) {
-                    setTimeout(function () { $('#txtUsuario_MuestraUsuarios').focus(); }, intervalo_cambio);
-                    break;
-                } else {
-                    setTimeout(function () { $('#BtnGuardarUsuario').focus(); }, intervalo_cambio);
-                    break;
-                }
-
-            case "txtUsuarios_IntTipoLecturaTicket":
-                setTimeout(function () { $('#BtnGuardarUsuario').focus(); }, intervalo_cambio);
-                break;
-        }
-
-    }
 
     // 
     document.addEventListener('keyup', function (evt) {
@@ -937,13 +993,13 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             //Validamos si la clave primaria del maestro esta llena
             if (CodigoUsuarioGlobal != undefined && CodigoUsuarioGlobal != "") {
                 AlmacenUsuarios.byKey(CodigoUsuarioGlobal)
-					.done(function (data) {
-					    UsuariosIrAGestion();
-					    $rootScope.editarUsuario(data);
-					})
-					.fail(function (error) {
-					    console.log(error);
-					});
+                    .done(function (data) {
+                        UsuariosIrAGestion();
+                        $rootScope.editarUsuario(data);
+                    })
+                    .fail(function (error) {
+                        console.log(error);
+                    });
             }
         }
     });
@@ -1090,6 +1146,87 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         });
 
     }
+
+    /// ************** ///
+
+    /// PESTAÑA CONSULTA PROD ///
+    $("#txtUsuarios_ConsultaProd_IntMuestraImagenPv").dxCheckBox({
+        text: "Muestra Imagen",
+        onValueChanged: function (data) {
+            Datos_Usuarios_IntMuestraImagenPv = data.value ? 1 : 0;
+        },
+    });
+
+    $("#txtUsuarios_ConsultaProd_IntMuestraExistenciaTotalPv").dxCheckBox({
+        text: "Muestra Existencia Total",
+        onValueChanged: function (data) {
+            Datos_Usuarios_IntMuestraExistenciaTotalPv = data.value ? 1 : 0;
+        },
+    });
+
+    $("#txtUsuarios_ConsultaProd_IntMuestraListaPrPv").dxCheckBox({
+        text: "Muestra Lista de Precios",
+        onValueChanged: function (data) {
+            Datos_Usuarios_IntMuestraListaPrPv = data.value ? 1 : 0;
+
+            if (Datos_Usuarios_IntMuestraListaPrPv == 1) {
+                $("#txtUsuarios_ConsultaProd_IntListaPrecioPv").dxLookup({ disabled: false })
+            } else {
+                $("#txtUsuarios_ConsultaProd_IntListaPrecioPv").dxLookup({ disabled: true })
+            }
+        },
+        onContentReady: function (data) {
+            $('#txtUsuarios_ConsultaProd_IntMuestraListaPrPv').keydown(function (data) {
+                if (data.keyCode == 13 || data.keyCode == 113) {
+                    var index = $("#txtUsuarios_ConsultaProd_IntMuestraListaPrPv").dxCheckBox("instance").option().tabIndex;
+
+                    if (Datos_Usuarios_IntMuestraListaPrPv == 1) {
+                        envia_foco_al_siguiente_campo(Number(index));
+                    } else {
+                        envia_foco_al_siguiente_campo(Number(index) + 1);
+                    }
+                }
+            });
+        }
+    });
+
+    CargarListaLookupC("", "txtUsuarios_ConsultaProd_IntListaPrecioPv", "", "ID", "Descripcion");
+    $("#txtUsuarios_ConsultaProd_IntListaPrecioPv").dxLookup({
+        label: "Lista de Precios",
+        items: listaPreciosB_Usuarios,
+        placeholder: '',
+        onValueChanged: function (data) {
+            Datos_Usuarios_IntListaPrecioPv = data.value;
+        },
+        onClosed: function (e) {
+            var index = $("#txtUsuarios_ConsultaProd_IntListaPrecioPv").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    });
+
+    CargarListaLookupC("", "txtUsuarios_ConsultaProd_IntMuestraBodegaPv", "", "Codigo", "Descripcion");
+    $("#txtUsuarios_ConsultaProd_IntMuestraBodegaPv").dxLookup({
+        label: "Muestra Bodega",
+        items: OpcionesBodega_Usuarios,
+        placeholder: '',
+        onValueChanged: function (data) {
+            Datos_Usuarios_IntMuestraBodegaPv = data.value;
+        },
+        onClosed: function (e) {
+            var index = $("#txtUsuarios_ConsultaProd_IntMuestraBodegaPv").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    });
+
+    $("#txtUsuarios_ConsultaProd_IntTiempoVistaConsultaPv").dxNumberBox({
+        label: "Tiempo Vista (Seg)",
+        min: 10,
+        max: 120,
+        onValueChanged: function (data) {
+            Datos_Usuarios_IntTiempoVistaConsultaPv = data.value;
+        },
+    });
+
     /// ************** ///
 
 });
@@ -1111,6 +1248,40 @@ var datos_IntTipoLecturaTicket = [
     { ID: 1, Descripcion: "Solo Ticket" },
 ];
 
+const listaPreciosB_Usuarios = [
+    {
+        ID: 1,
+        Descripcion: 'Precio 1',
+    }, {
+        ID: 2,
+        Descripcion: 'Precio 2',
+    }, {
+        ID: 3,
+        Descripcion: 'Precio 3',
+    }, {
+        ID: 4,
+        Descripcion: 'Precio 4',
+    }, {
+        ID: 5,
+        Descripcion: 'Precio 5',
+    }, {
+        ID: 6,
+        Descripcion: 'Precio 6',
+    }, {
+        ID: 7,
+        Descripcion: 'Precio 7',
+    }, {
+        ID: 8,
+        Descripcion: 'Precio 8',
+    }
+];
+
+const OpcionesBodega_Usuarios = [
+    { Codigo: 0, Descripcion: "No muestra bodega" },
+    { Codigo: 1, Descripcion: "Muestra bodega" },
+    { Codigo: 2, Descripcion: "Muestra bodega con existencia" }
+]
+
 // Mostrar/ocultar grid/formulario de gestión Usuarios.
 function UsuariosIrAConsulta() {
     $("#PnlGridUsuarios").show();
@@ -1120,4 +1291,19 @@ function UsuariosIrAConsulta() {
 function UsuariosIrAGestion() {
     $("#PnlGridUsuarios").hide();
     $("#PnlGestionUsuarios").show();
+}
+
+function CambiarTab_Usuarios(Tab, $rootScope) {
+    $("#tabs_usuario_General").removeClass("active");
+    $("#tabs_usuario_content_General").removeClass("active");
+
+    $("#tabs_usuario_ConsultaProd").removeClass("active");
+    $("#tabs_usuario_content_ConsultaProd").removeClass("active");
+
+    $("#tabs_usuario_Temporales").removeClass("active");
+    $("#tabs_usuario_content_Temporales").removeClass("active");
+
+    $("#tabs_usuario_" + Tab).addClass("active");
+    $("#tabs_usuario_content_" + Tab).addClass("active");
+    $("#tabs_usuario_" + Tab).click();
 }

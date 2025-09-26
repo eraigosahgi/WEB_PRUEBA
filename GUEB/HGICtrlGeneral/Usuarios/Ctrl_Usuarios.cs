@@ -829,6 +829,12 @@ namespace HGICtrlGeneral.Usuarios
                 objeto_retorno.IntEstadoUsuario = objeto.IntEstadoUsuario;
                 objeto_retorno.OtrosUsuarios = objeto.OtrosUsuarios;
                 objeto_retorno.IntTipoLecturaTicket = objeto.IntTipoLecturaTicket;
+                objeto_retorno.IntMuestraImagenPv = objeto.IntMuestraImagenPv;
+                objeto_retorno.IntMuestraListaPrPv = objeto.IntMuestraListaPrPv;
+                objeto_retorno.IntListaPrecioPv = objeto.IntListaPrecioPv;
+                objeto_retorno.IntMuestraExistenciaTotalPv = objeto.IntMuestraExistenciaTotalPv;
+                objeto_retorno.IntMuestraBodegaPv = objeto.IntMuestraBodegaPv;
+                objeto_retorno.IntTiempoVistaConsultaPv = objeto.IntTiempoVistaConsultaPv;
 
                 //Si la clave cifrada es distinta a la clave actual, entonces tomamos la clave actual y la ciframos.
                 if (objeto_retorno.StrClave != objeto.StrClave)
@@ -1156,6 +1162,12 @@ namespace HGICtrlGeneral.Usuarios
                 objeto.StrEstacionAd = "0";
                 objeto.IdToken = Guid.NewGuid();
                 objeto.IntTipoLecturaTicket = objeto.IntTipoLecturaTicket;
+                objeto.IntMuestraImagenPv = objeto.IntMuestraImagenPv;
+                objeto.IntMuestraListaPrPv = objeto.IntMuestraListaPrPv;
+                objeto.IntListaPrecioPv = objeto.IntListaPrecioPv;
+                objeto.IntMuestraExistenciaTotalPv = objeto.IntMuestraExistenciaTotalPv;
+                objeto.IntMuestraBodegaPv = objeto.IntMuestraBodegaPv;
+                objeto.IntTiempoVistaConsultaPv = objeto.IntTiempoVistaConsultaPv;
 
                 TblUsuarios usuario = new TblUsuarios();
                 usuario = Consultar(autenticacion.App_Usuario);

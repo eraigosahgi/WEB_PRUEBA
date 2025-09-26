@@ -20,6 +20,7 @@
                 <div class="menu dropdown-content wmin-xl- show">
                     <ul class="nav nav-tabs ">
                         <li class="nav-item"><a href="!#tabs_usuario_content_General" id="tabs_usuario_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                        <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_usuario_content_ConsultaProd" id="tabs_usuario_ConsultaProd" class="nav-link border-right-0" data-toggle="tab"><i class="icon-folder-search mr-2"></i> Consulta Producto</a></li>
                         <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_usuario_content_Temporales" id="tabs_usuario_Temporales" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list-numbered mr-2"></i> Temporales</a></li>
 
                     </ul>
@@ -58,7 +59,7 @@
                                         <div ng-show="Edicion>1" id="txtUsuario_MuestraUsuarios"></div>
                                     </div>
 
-                                    <div style="margin-top: 15px;">
+                                    <div style="margin-top: 20px;">
                                         <div class='dx-field' ng-show="Edicion>1">
                                             <div class="editor_personalizado" id="txtUsuarios_IntTipoLecturaTicket"></div>
                                         </div>
@@ -71,8 +72,40 @@
                         <!--Temporales-->
                         <div class="tab-pane p-0" id="tabs_usuario_content_Temporales">
                             <div class="row">
-                                <div class="col-md-2">
+                                <div class="col-md-5 col-lg-2">
                                     <div id="gridUsuariosTemporales"></div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!--Consulta Productos-->
+                        <div class="tab-pane p-0" id="tabs_usuario_content_ConsultaProd"  ng-show="Edicion>1">
+                            <div class="row">
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="dx-field">
+                                        <div id="txtUsuarios_ConsultaProd_IntMuestraImagenPv"></div>
+                                    </div>
+
+                                    <div class='dx-field'>
+                                        <div id="txtUsuarios_ConsultaProd_IntMuestraExistenciaTotalPv"></div>
+                                    </div>
+
+                                    <div class='dx-field'>
+                                        <div id="txtUsuarios_ConsultaProd_IntMuestraListaPrPv"></div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="editor_personalizado" id="txtUsuarios_ConsultaProd_IntListaPrecioPv" style="margin-top: 12px;"></div>
+                                    </div>
+
+                                    <div class='dx-field'>
+                                        <div class="editor_personalizado" id="txtUsuarios_ConsultaProd_IntMuestraBodegaPv"></div>
+                                    </div>
+
+                                    <div class='dx-field'>
+                                        <div class="editor_personalizado" id="txtUsuarios_ConsultaProd_IntTiempoVistaConsultaPv"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

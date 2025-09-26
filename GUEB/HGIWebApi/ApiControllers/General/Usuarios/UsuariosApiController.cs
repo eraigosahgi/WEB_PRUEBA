@@ -1,4 +1,5 @@
 ﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral.Administrativo;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
@@ -10,6 +11,7 @@ using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Net;
@@ -152,6 +154,12 @@ namespace HGIWebApi.ApiControllers
                     StrTerceroSmart = d.StrTerceroSmart,
                     StrVendedor = d.StrVendedor,
                     TipoLecturaTicket = d.IntTipoLecturaTicket,
+                    IntMuestraImagenPv = d.IntMuestraImagenPv,
+                    IntMuestraListaPrPv = d.IntMuestraListaPrPv,
+                    IntListaPrecioPv = d.IntListaPrecioPv,
+                    IntMuestraExistenciaTotalPv = d.IntMuestraExistenciaTotalPv,
+                    IntMuestraBodegaPv = d.IntMuestraBodegaPv,
+                    IntTiempoVistaConsultaPv = d.IntTiempoVistaConsultaPv
                 });
 
 
@@ -314,6 +322,43 @@ namespace HGIWebApi.ApiControllers
         }
 
         #region Consultar
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Usuarios/ObtenerUsuarioCP")]
+        public HttpResponseMessage ObtenerUsuarioCP(bool validar_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                string StrSql = string.Empty;
+
+                StrSql += "SELECT " + Environment.NewLine;
+                StrSql += "    IntMuestraImagenPv, " + Environment.NewLine;
+                StrSql += "    IntMuestraListaPrPv, " + Environment.NewLine;
+                StrSql += "    IntListaPrecioPv, " + Environment.NewLine;
+                StrSql += "    IntMuestraExistenciaTotalPv, " + Environment.NewLine;
+                StrSql += "    IntMuestraBodegaPv, " + Environment.NewLine;
+                StrSql += "    IntTiempoVistaConsultaPv " + Environment.NewLine;
+                StrSql += "FROM TblUsuarios " + Environment.NewLine;
+                StrSql += "WHERE StrIdUsuario = '" + auth.App_Usuario + "'" + Environment.NewLine;
+
+                var CMD1 = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, auth.App_Codigo, auth.App_Usuario);
+                DataTable dt_usuario = CMD1.SelectSqlDataSet(StrSql, "TB1").Tables["TB1"];             
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, dt_usuario);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         // GET: api/UsuariosApi
         [JwtAuthentication]
         [HttpGet]
@@ -352,6 +397,12 @@ namespace HGIWebApi.ApiControllers
                             Usuario.IntTipoLecturaTicket,
                             Usuario.IntEstadoUsuario,
                             Usuario.OtrosUsuarios,
+                            Usuario.IntMuestraImagenPv,
+                            Usuario.IntMuestraListaPrPv,
+                            Usuario.IntListaPrecioPv,
+                            Usuario.IntMuestraExistenciaTotalPv,
+                            Usuario.IntMuestraBodegaPv,
+                            Usuario.IntTiempoVistaConsultaPv
                         })
                     };
                 }
@@ -552,6 +603,12 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.IntTipoLecturaTicket = TblUsuarios.IntTipoLecturaTicket;
                 tabla_real.IntEstadoUsuario = (short)TblUsuarios.IntEstadoUsuario;
                 tabla_real.OtrosUsuarios = (short)TblUsuarios.OtrosUsuarios;
+                tabla_real.IntMuestraImagenPv = TblUsuarios.IntMuestraImagenPv;
+                tabla_real.IntMuestraListaPrPv = TblUsuarios.IntMuestraListaPrPv;
+                tabla_real.IntListaPrecioPv = TblUsuarios.IntListaPrecioPv;
+                tabla_real.IntMuestraExistenciaTotalPv = TblUsuarios.IntMuestraExistenciaTotalPv;
+                tabla_real.IntMuestraBodegaPv = TblUsuarios.IntMuestraBodegaPv;
+                tabla_real.IntTiempoVistaConsultaPv = TblUsuarios.IntTiempoVistaConsultaPv;
 
                 var color = validarColor(TblUsuarios.Color);
                 var rr = System.Drawing.Color.FromArgb(color.R, color.G, color.B);
@@ -625,6 +682,12 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.IntTipoLecturaTicket = TblUsuarios.IntTipoLecturaTicket;
                 tabla_real.IntEstadoUsuario = (short)TblUsuarios.IntEstadoUsuario;
                 tabla_real.OtrosUsuarios = (short)TblUsuarios.OtrosUsuarios;
+                tabla_real.IntMuestraImagenPv = TblUsuarios.IntMuestraImagenPv;
+                tabla_real.IntMuestraListaPrPv = TblUsuarios.IntMuestraListaPrPv;
+                tabla_real.IntListaPrecioPv = TblUsuarios.IntListaPrecioPv;
+                tabla_real.IntMuestraExistenciaTotalPv = TblUsuarios.IntMuestraExistenciaTotalPv;
+                tabla_real.IntMuestraBodegaPv = TblUsuarios.IntMuestraBodegaPv;
+                tabla_real.IntTiempoVistaConsultaPv = TblUsuarios.IntTiempoVistaConsultaPv;
 
                 var color = validarColor(TblUsuarios.Color);
                 var rr = System.Drawing.Color.FromArgb(color.R, color.G, color.B);
@@ -884,6 +947,12 @@ namespace HGIWebApi.ApiControllers
                 res.IntTipoLecturaTicket,
                 res.IntEstadoUsuario,
                 res.OtrosUsuarios,
+                res.IntMuestraImagenPv,
+                res.IntMuestraListaPrPv,
+                res.IntListaPrecioPv,
+                res.IntMuestraExistenciaTotalPv,
+                res.IntMuestraBodegaPv,
+                res.IntTiempoVistaConsultaPv,
             });
 
             return resultado;
@@ -909,6 +978,12 @@ namespace HGIWebApi.ApiControllers
                 res.IntTipoLecturaTicket,
                 res.IntEstadoUsuario,
                 res.OtrosUsuarios,
+                res.IntMuestraImagenPv,
+                res.IntMuestraListaPrPv,
+                res.IntListaPrecioPv,
+                res.IntMuestraExistenciaTotalPv,
+                res.IntMuestraBodegaPv,
+                res.IntTiempoVistaConsultaPv,
             };
 
             return resultado;
@@ -931,6 +1006,13 @@ namespace HGIWebApi.ApiControllers
             public int IntEstadoUsuario { get; set; }
             public int OtrosUsuarios { get; set; }
             public short IntTipoLecturaTicket { get; set; }
+            public short IntMuestraImagenPv { get; set; }
+            public short IntMuestraListaPrPv { get; set; }
+            public short IntListaPrecioPv { get; set; }
+            public short IntMuestraExistenciaTotalPv { get; set; }
+            public short IntMuestraBodegaPv { get; set; }
+            public short IntTiempoVistaConsultaPv { get; set; }
+
         }
 
         private retorno_objeto validarColor(string color)
@@ -1017,7 +1099,7 @@ namespace HGIWebApi.ApiControllers
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
-                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(auth);    
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(auth);
                 UsuarioDetallado info_usuario_detallado = ctrl_Usuarios.ObtenerUsuariosDetallado(auth.App_Usuario, auth.App_Parametros.UsuarioCodigoEmpresa.ToString());
 
                 if (info_usuario_detallado == null)
