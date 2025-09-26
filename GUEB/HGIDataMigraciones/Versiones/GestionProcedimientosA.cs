@@ -403,18 +403,15 @@ namespace HGIDataMigraciones
 			Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
 
 			// Crear
-			Sql = "CREATE PROCEDURE [dbo].[Sp_SaldosProductos]	 " + Environment.NewLine;
-			Sql += "-- Declaracion de variables para el cursor" + Environment.NewLine;
-
-			Sql += @"@StrProducto varchar(50) = NULL,
+			Sql = @"CREATE PROCEDURE [dbo].[Sp_SaldosProductos]
+                -- Declaracion de variables para el cursor
+                StrProducto varchar(50) = NULL,
 	            @IntAno int = NULL,
 	            @IntPeriodo int = NULL,
 	            @IntEmpresa int = NULL	
                 AS
-                BEGIN
-	
+                BEGIN	
 	                SET NOCOUNT ON;
-
                     SELECT
 			                TblSaldosInv.IntEmpresa as Empresa
 			                ,TblSaldosInv.StrProducto AS Producto
@@ -429,10 +426,10 @@ namespace HGIDataMigraciones
 			                LEFT OUTER JOIN TblMaximoMinimo ON TblSaldosInv.IntBodega = TblMaximoMinimo.IntBodega 
 			                AND TblSaldosInv.StrProducto = TblMaximoMinimo.StrProducto
 			                WHERE TblSaldosInv.StrProducto = @StrProducto
-					                And IntAno = @IntAno
-					                And IntPeriodo = @IntPeriodo
-	
-                END " + Environment.NewLine;
+					        AND IntAno = @IntAno
+					        AND IntPeriodo = @IntPeriodo	
+                END
+                OPTION (RECOMPILE)" + Environment.NewLine;
 
 			Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
 		}
