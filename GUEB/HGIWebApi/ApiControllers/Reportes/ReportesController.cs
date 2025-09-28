@@ -30,6 +30,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Formatting;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Xml.Linq;
@@ -37,6 +38,27 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Reportes
 {
+    // Move the StringExtensions class to the top level of the file, outside of the ReportesController class.  
+    public static class StringExtensions
+    {
+        /// <summary>  
+        /// Indents each line of the given string by the specified number of spaces.  
+        /// </summary>  
+        /// <param name="input">The input string to be indented.</param>  
+        /// <param name="spaces">The number of spaces to indent each line.</param>  
+        /// <returns>The indented string.</returns>  
+        public static string Indent(this string input, int spaces)
+        {
+            if (string.IsNullOrEmpty(input))
+            {
+                return input;
+            }
+
+            var indentation = new string(' ', spaces);
+            return string.Join("\n", input.Split('\n').Select(line => indentation + line));
+        }
+    }
+
     public class ReportesController : ApiController
     {
 
@@ -880,18 +902,38 @@ namespace HGIWebApi.ApiControllers.Reportes
         {
             public string Field { get; set; }
             public string SortOrder { get; set; } // "asc" o "desc"
+            public int? GroupIndex { get; set; }  // null si no agrupa
         }
+
+
+        public static string ExtractAliasSimple(string sqlExpression)
+        {
+            // Buscar la posición de 'AS' (ignorando mayúsculas/minúsculas)
+            int asIndex = sqlExpression.ToLower().IndexOf("as");
+            if (asIndex == -1) return null;
+
+            // Extraer el texto después de 'AS' y limpiar espacios
+            string afterAs = sqlExpression.Substring(asIndex + 2).Trim();
+
+            // Tomar la primera palabra después de 'AS' como alias (hasta coma o fin de línea)
+            int endIndex = afterAs.IndexOfAny(new char[] { ',', '\n', '\r' });
+            if (endIndex == -1) endIndex = afterAs.Length;
+
+            return afterAs.Substring(0, endIndex).Trim();
+        }
+
 
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Reportes/ConsultarPag")]
-        public async Task<HttpResponseMessage> ConsultarPag(string parametros, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta, string reporte, bool visor_gerencial = false, string orden = "(SELECT NULL)", int desde = 1, int cantidad = 20)
+        public async Task<HttpResponseMessage> ConsultarPag(string parametros, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta, string reporte, bool visor_gerencial = false, string groupby = "", int desde = 1, int cantidad = 20)
         {
 
             string nit_cliente = string.Empty;
             try
             {
-                //ActualizarPermisoAplicacion();
+
+                //groupby = "[{'field':'TransaccionIDD','groupIndex':0},{'field':'TerceroIDD','groupIndex':1}]";
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -935,11 +977,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                     DBSchema schema = ds.Connection.GetDBSchema();
 
-
-                    //foreach (var table in schema.Tables)
-                    //{
-                    //    table.Name = table.Name + " WITH (NOLOCK)";
-                    //}
 
                     string sql = query.GetSql(schema);
 
@@ -1010,88 +1047,140 @@ namespace HGIWebApi.ApiControllers.Reportes
                     {
 
                     }
-                    ///
 
                     string lista_campos_calculados = string.Empty;
+                    string sql_paginacion = string.Empty;
+                    string orden_sql = string.Empty;
+                    string orden_result = string.Empty;
+                    ///******************************
+                    // (Opcional) inyectar columnas calculadas simples en el SELECT base
 
                     foreach (var item in lista_campos)
                     {
-                        lista_campos_calculados += string.Format("{0},", item.StrColumna);
+                        if (!string.IsNullOrEmpty(item.StrColumna))
+                            lista_campos_calculados += $"{item.StrColumna},";
                     }
-
                     if (!string.IsNullOrEmpty(lista_campos_calculados))
                     {
-                        sql = sql.Replace("select", "select " + lista_campos_calculados);
+                        sql = sql.Replace("select", "select " + lista_campos_calculados);//.TrimEnd(','));
                     }
 
-                    string result = string.Empty;
-
-                    sql = "SET DATEFORMAT ymd " + sql;
-
-                    string sql_paginacion = ConvertToBase64(sql);
-
+                    // Log del SQL pre-orden/agrupación
                     try
                     {
-                        string mensaje_log = string.Format("PARAMETROS: {0} - TIPO_FECHA: {1} - FECHA_DESDE: {2} - FECH_HASTA: {3} - REPORTE: {4} - VISOR_GERENCIAL: {5} - SCRIPT: {6} \r\n  \r\n", parametros, tipo_fecha, fecha_desde, fecha_hasta, reporte, visor_gerencial, sql);
+                        string mensaje_log = $"PARAMETROS: {parametros} - TIPO_FECHA: {tipo_fecha} - FECHA_DESDE: {fecha_desde} - FECH_HASTA: {fecha_hasta} - REPORTE: {reporte} - VISOR_GERENCIAL: {visor_gerencial} - SCRIPT: {sql}\r\n\r\n";
                         Utilitario.Almacenar(mensaje_log, nit_cliente, "SCRIPT_REPORTES");
                     }
-                    catch (Exception) { }
+                    catch { }
 
-
-                    string orden_sql = " ORDER BY  (SELECT NULL)";
-
-                    if (!sql.Contains("order by"))
+                    // --- 6) AGRUPACIÓN según 'orden' (groupIndex) + AGREGADOS de IntTipoCalculo
+                    var ordenColumnas = new List<OrdenColumna>();
+                    try
                     {
-                        try
+                        if (!string.IsNullOrWhiteSpace(groupby) && !groupby.Equals("(SELECT NULL)", StringComparison.OrdinalIgnoreCase))
+                            ordenColumnas = JsonConvert.DeserializeObject<List<OrdenColumna>>(groupby) ?? new List<OrdenColumna>();
+                    }
+                    catch { /* continuar sin orden si falla */ }
+
+                    var groupCols = ordenColumnas
+                        .Where(o => o.GroupIndex.HasValue)
+                        .OrderBy(o => o.GroupIndex.Value)
+                        .Select(o => o.Field)
+                        .Distinct()
+                        .ToList();
+
+                    bool hayGrouping = groupCols.Any();
+                    var sb = new StringBuilder();
+
+                    // Start with SET DATEFORMAT
+                    sb.AppendLine("SET DATEFORMAT ymd;");
+
+                    // Add WITH clause if grouping is needed
+                    if (hayGrouping)
+                    {
+
+                        var orderByTail = Regex.Match(sql, @"\border\s+by\b[\s\S]*$", RegexOptions.IgnoreCase);
+                        sql = orderByTail.Success ? sql.Substring(0, orderByTail.Index).TrimEnd() : sql;
+
+                        sb.AppendLine("WITH base AS (");
+                        sb.AppendLine(sql.Indent(4)); // Indent the base SQL by 4 spaces
+                        sb.AppendLine(")");
+                        sb.AppendLine("SELECT");
+
+                        // Add grouped columns
+                        var selectGroupCols = string.Join(",\n    ", groupCols.Select(c => $"[{c}]"));
+                        sb.AppendLine($"    {selectGroupCols}");
+
+                        // Add aggregated columns
+                        var aggSelects = new List<string>();
+                        foreach (var c in lista_campos ?? new List<TblReportesCampos>())
                         {
-                            // Si hay orden, deserializar el JSON
-                            List<OrdenColumna> ordenColumnas = new List<OrdenColumna>();
-                            if (!string.IsNullOrEmpty(orden))
+                            if (c.IntTipoCalculo <= 0) continue;
+
+                            string baseExpr = (c.StrColumna ?? string.Empty).Trim();
+                            string aliasBase = ExtractAliasSimple(baseExpr);          // p.ej. "RetFte"
+                            string func = (ObtenerTipoOperacion(c.IntTipoCalculo) ?? "COUNT").ToUpperInvariant();
+
+                            // Si quieres EXACTAMENTE "SUM(RetFte) AS RetFte"
+                            if (func == "COUNT" && (aliasBase == "*" || aliasBase == "1"))
                             {
-                                ordenColumnas = JsonConvert.DeserializeObject<List<OrdenColumna>>(orden);
+                                aggSelects.Add($"COUNT(*) AS {aliasBase}");
                             }
-
-                            orden_sql = string.Empty;
-
-                            foreach (var item in ordenColumnas)
+                            else
                             {
-                                if (!string.IsNullOrEmpty(orden_sql))
-                                {
-                                    orden_sql += ",";
-                                }
-                                else
-                                {
-                                    orden_sql = " ORDER BY ";
-                                }
-                                orden_sql += string.Format("{0} {1} ", item.Field, (string.IsNullOrEmpty(item.SortOrder)) ? " " : item.SortOrder);
+                                aggSelects.Add($"{func}({aliasBase}) AS {aliasBase}");
                             }
                         }
-                        catch (Exception)
-                        {
 
-                        }
+                        if (aggSelects.Count == 0)
+                            aggSelects.Add("COUNT(*) [COUNT_]");
 
+                        sb.AppendLine($", {string.Join(",\n    ", aggSelects)}");
+                        sb.AppendLine("FROM base");
+                        sb.AppendLine($"GROUP BY {string.Join(", ", groupCols.Select(c => $"[{c}]"))}");
                     }
                     else
                     {
-                        orden_sql = "";
+                        sb.AppendLine(sql); // Use the original SQL if no grouping
                     }
 
-                    //Si por alguna razon el sql no tiene orden y la variable orden_sql esta vacio, se debe inicializar
-                    if (!sql.Contains("order by") && orden_sql.Equals(""))
+                    // --- 7) ORDER BY robusto
+                    var orderByRegex = new Regex(@"\border\s+by\b", RegexOptions.IgnoreCase);
+                    bool hasOrderBy = orderByRegex.IsMatch(sb.ToString());
+
+
+                    //Si viene con group by, entonces debe quitar el order by del sql base y agregarlo al group by
+                    if (hayGrouping)
                     {
-                        orden_sql = " ORDER BY  (SELECT NULL)";
+
+                        var parts = new List<string>();
+                        foreach (var g in groupCols)
+                        {
+                            var sort = ordenColumnas.FirstOrDefault(o => o.Field == g)?.SortOrder;
+                            parts.Add($"[{g}] {(string.IsNullOrWhiteSpace(sort) ? "" : sort)}".Trim());
+                        }
+                        foreach (var o in ordenColumnas.Where(o => !o.GroupIndex.HasValue))
+                        {
+                            bool looksAlias = o.Field?.StartsWith("[") == true || o.Field?.Contains("(") == true || o.Field?.Contains(" ") == true;
+                            parts.Add($"{(looksAlias ? o.Field : $"[{o.Field}]")} {(string.IsNullOrWhiteSpace(o.SortOrder) ? "" : o.SortOrder)}".Trim());
+                        }
+                        orden_sql = parts.Count > 0 ? $"\nORDER BY {string.Join(", ", parts)}" : "\nORDER BY (SELECT NULL)";
                     }
 
-                    //Esta variable es para retornar el orden para que no cambie si el usuario hace ajustes en la vista mientras se esta paginando la información
-                    string orden_result = orden_sql;
 
-                    sql += (string.Format(@"  {2} 
-                                OFFSET ({0} - 1) ROWS 
-                                FETCH NEXT {1} ROWS ONLY", desde, cantidad, orden_sql));
-                    //sql += string.Format(@" FOR JSON PATH, WITHOUT_ARRAY_WRAPPER");
+                    // --- 8) SQL final + paginación
 
-                    var resultTable = await GetJsonResultAsync(sql, auth);
+                    sql_paginacion = ConvertToBase64($"{sb.ToString().TrimEnd()}{orden_sql}");
+
+                    string sql_final = $"{sb.ToString().TrimEnd()}{orden_sql}\nOFFSET ({desde} - 1) ROWS FETCH NEXT {cantidad} ROWS ONLY";
+
+
+
+
+
+                    ///********************************
+
+                    var resultTable = await GetJsonResultAsync(sql_final, auth);
 
                     if (visor_gerencial)
                     {
@@ -2260,6 +2349,9 @@ namespace HGIWebApi.ApiControllers.Reportes
             public bool alignByColumn { get; set; }
         }
 
+        // Add this extension method to handle the "Indent" functionality for strings
+
+
 
 
         #endregion
@@ -2367,6 +2459,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     d.StrUsuario,
                     d.StrPlantillaCampos,
                     d.StrPlantillaFiltros,
+                    d.StrPlantillaAgrupaciones,
                     d.IdSeguridad,
                     d.IntTipo,
                     d.IntModoCo
@@ -2477,6 +2570,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     d.StrUsuario,
                     d.StrPlantillaCamposVisor,
                     d.StrPlantillaFiltros,
+                    d.StrPlantillaAgrupaciones,
                     d.IdSeguridad,
                     d.IntTipo,
                     d.IntModoCo
@@ -2590,6 +2684,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     {
                         plantilla.StrPlantillaFiltros = plantilla_usuario.StrPlantillaFiltros;
                         plantilla.StrPlantillaCampos = plantilla_usuario.StrPlantillaCampos;
+                        plantilla.StrPlantillaAgrupaciones = plantilla_usuario.StrPlantillaAgrupaciones;
                         plantilla = Ctrl.Edit(plantilla);
                     }
                     else
@@ -2601,6 +2696,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                         plantilla.StrUsuario = auth.App_Usuario;
                         plantilla.StrIdReporte = plantilla_usuario.StrIdReporte;
                         plantilla.StrPlantilla = plantilla_usuario.StrPlantilla;
+                        plantilla.StrPlantillaAgrupaciones = plantilla_usuario.StrPlantillaAgrupaciones;
                         plantilla.IntTipo = plantilla_usuario.IntTipo;
                         plantilla.StrPlantillaFiltros = plantilla_usuario.StrPlantillaFiltros;
                         plantilla.StrPlantillaCampos = plantilla_usuario.StrPlantillaCampos;
@@ -2650,6 +2746,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     d.StrUsuario,
                     d.StrPlantillaCampos,
                     d.StrPlantillaFiltros,
+                    d.StrPlantillaAgrupaciones,
                     d.IdSeguridad,
                     d.IntTipo,
                     d.Aplicacion
@@ -2689,7 +2786,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 plantilla.StrPlantillaFiltros = plantilla_usuario.StrPlantillaFiltros;
                 plantilla.StrPlantillaCampos = plantilla_usuario.StrPlantillaCampos;
-
+                plantilla.StrPlantillaAgrupaciones = plantilla_usuario.StrPlantillaAgrupaciones;
 
                 plantilla = Ctrl.Edit(plantilla);
                 var resultado = new
@@ -2699,6 +2796,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     plantilla.StrUsuario,
                     plantilla.StrPlantillaCampos,
                     plantilla.StrPlantillaFiltros,
+                    plantilla.StrPlantillaAgrupaciones,
                     plantilla.IdSeguridad
                 };
 
@@ -2749,6 +2847,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                 copia_plantilla.StrPlantilla = plantilla.StrPlantilla;
                 copia_plantilla.StrPlantillaCampos = plantilla.StrPlantillaCampos;
                 copia_plantilla.StrPlantillaFiltros = plantilla.StrPlantillaFiltros;
+                copia_plantilla.StrPlantillaAgrupaciones = plantilla.StrPlantillaAgrupaciones;                
                 copia_plantilla.StrUsuario = usuario;
                 copia_plantilla.IntTipo = 1;
                 copia_plantilla.IntVisible = true;
@@ -2778,6 +2877,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     d.StrUsuario,
                     d.StrPlantillaCampos,
                     d.StrPlantillaFiltros,
+                    d.StrPlantillaAgrupaciones,
                     d.IdSeguridad
                 });
 
@@ -3876,5 +3976,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
     }
 }
+
 
 

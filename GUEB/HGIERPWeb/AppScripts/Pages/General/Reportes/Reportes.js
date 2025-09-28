@@ -28,8 +28,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         //key: "StrIdSeguridad",
         data: variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos']
     });
-
-
+    variablesDinamicas['txt_hgi_' + reporteKey + '_AgrupacionReporte'] = "(SELECT NULL)";
 
 
 
@@ -197,6 +196,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             $("#" + reporteKey + "_columnaMedio").css("display", "block");
             $("#" + reporteKey + "_columnaMedio2").css("display", "block");
             $("#" + reporteKey + "_rowAccordion").css("display", "block");
+            $("#" + reporteKey + "_rowAccordionAgrupacion").css("display", "block");
 
             //$('#' + reporteKey + '_Lista_Plantillas').dxLookup({
             //    dropDownOptions: {
@@ -435,6 +435,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     $("#" + reporteKey + "_columnaMedio").css("display", "none");
 
     $("#" + reporteKey + "_rowAccordion").css("display", "none");
+    $("#" + reporteKey + "_rowAccordionAgrupacion").css("display", "none");
 
     var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
 
@@ -507,6 +508,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 mode: "select",
                 title: "Selector de columnas"
             },
+            onOptionChanged: function (e) {
+                if (e.fullName.indexOf("columns[") === 0 && e.fullName.indexOf(".visible") > -1) {
+                    variablesDinamicas[reporteKey + '_ActualizarCamposAgrupacion']();
+                }
+
+            },
             calculateSortValue: function (row) {
                 return row.HeadingSortValue;
             },
@@ -572,6 +579,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 allowSearch: true,
                 mode: "select",
                 title: "Selector de columnas"
+            },
+            onOptionChanged: function (e) {
+                if (e.fullName.indexOf("columns[") === 0 && e.fullName.indexOf(".visible") > -1) {
+                    variablesDinamicas[reporteKey + '_ActualizarCamposAgrupacion']();
+                }
+
             },
             "export": {
                 enabled: true,
@@ -829,6 +842,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     filtros = JSON.stringify($("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value'));
                 } catch (e) { }
 
+                var Agrupaciones = "";
+                try {
+                    Agrupaciones = JSON.stringify($("#" + reporteKey + "_FilterBuilderAgrupacion").dxFilterBuilder('instance').option('value'));
+                } catch (e) { }
+
                 var nombre_plantilla = $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox('instance').option('value');
 
 
@@ -838,7 +856,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     StrPlantilla: nombre_plantilla,
                     Aplicacion: reporteKey,
                     StrPlantillaFiltros: filtros,
+                    StrPlantillaAgrupaciones: Agrupaciones,
                     StrPlantillaCampos: '',
+                    StrPlantillaAgrupaciones: variablesDinamicas['txt_hgi_' + reporteKey + '_AgrupacionReporte'],
                     IntTipo: 0,// variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'],
                     //IdSeguridad: variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad']
                     IntModoCo: variablesDinamicas['txt_hgi_' + reporteKey + '_Modo_Cont']
@@ -938,12 +958,22 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     filstros = JSON.stringify($("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value'));
                 } catch (e) { }
 
+
+                var Agrupaciones = "";
+
+                try {
+                    Agrupaciones = JSON.stringify($("#" + reporteKey + "_FilterBuilderAgrupacion").dxFilterBuilder('instance').option('value'));
+                } catch (e) { }
+
+
+
                 var plantilla_usuario =
                 {
                     StrIdReporte: variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'],
                     StrPlantilla: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'],
                     StrPlantillaFiltros: filstros,
                     StrPlantillaCampos: '',
+                    StrPlantillaAgrupaciones: Agrupaciones,
                     IntTipo: variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'],
                     IdSeguridad: variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'],
                     IntModoCo: variablesDinamicas['txt_hgi_' + reporteKey + '_Modo_Cont']
@@ -1061,6 +1091,15 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         itemTemplate: $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder({})
     });
 
+    $('#' + reporteKey + '_BtnAccordionAgrupacion').dxAccordion({
+        items: ["Panel de Agrupación"],
+        animationDuration: 300,
+        collapsible: true,
+        multiple: false,
+        //selectedIndex: -1,
+        itemTemplate: $("#" + reporteKey + "_FilterBuilderAgrupacion").dxFilterBuilder({})
+    });
+
 
     // ===== helpers =====
     function isDateField(f) {
@@ -1133,8 +1172,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
             },
             success: function (datos) {
+
                 try {
                     $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', null);
+                } catch (e) { }
+
+                try {
+                    $("#" + reporteKey + "_FilterBuilderAgrupacion").dxFilterBuilder('instance').option('value', null);
                 } catch (e) { }
 
 
@@ -1164,6 +1208,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         $('#' + reporteKey + '_BtnAccordion').dxAccordion({
                             selectedIndex: -1,
                         });
+
                         const v = e.component.option("value");
                         if (v) e.component.option("value", normalizeFilterDates(v, fields));
                     },
@@ -1179,6 +1224,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 });
 
                 if (datos_item != null) {
+                    //Filtros
                     try {
                         var datos = JSON.parse(datos_item.StrPlantillaFiltros);
                     } catch (e) {
@@ -1186,6 +1232,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     }
 
                     $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', datos);
+
+                    //Agrupaciones
+                    try {
+                        var agrupaciones = JSON.parse(datos_item.StrPlantillaAgrupaciones);
+                        $("#" + reporteKey + "_FilterBuilderAgrupacion").dxFilterBuilder('instance').option('value', agrupaciones);
+                    } catch (e) {
+
+                    }
+
+                    
+
+
+
                 }
 
             }, error: function (error) {
@@ -1208,8 +1267,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         columns: datos.Lista_Columna,
                         summary: datos.summary
                     });
-                    //console.log("Malo: ", datos.Lista_Columna);
+
                 } catch (e) { }
+
+
+                variablesDinamicas[reporteKey + '_ActualizarCamposAgrupacion']();
+
+
             }, error: function (error) {
                 LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
             }
@@ -1218,6 +1282,224 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         //variablesDinamicas[reporteKey + '_CargarPlantillasReporte']();
 
     }
+
+
+
+    variablesDinamicas[reporteKey + '_ActualizarCamposAgrupacion'] = function () {
+        //***********************************************************
+        // Panel de Agrupación
+        variablesDinamicas['txt_hgi_' + reporteKey + '_AgrupacionReporte'] = "(SELECT NULL)";
+
+        const initialFilter = ["Campos", "anyof", []];
+
+        // Obtener la key del sessionStorage (ajústala al reporte que corresponda)
+        const gridKey = reporteKey + "-dx-widget-gallery-data-grid-storing";
+
+        // Recuperar columnas guardadas por DevExtreme
+        const gridConfig = JSON.parse(sessionStorage.getItem(gridKey));
+        const columnas = gridConfig.columns;
+        if (columnas != undefined) {
+            // 🔹 Filtrar columnas que estén visibles y que NO sean de tipo number
+            const columnasFiltradas = columnas.filter(c =>
+                c.visible !== false && c.dataType !== "number"
+            );
+
+
+            // 🔹 Construir fields: si tiene summaryType => usar dataType "number"
+            const fields = columnasFiltradas.map(c => {
+
+                return {
+                    dataField: c.dataField,
+                    caption: c.caption || c.name,
+                };
+            });
+
+            // Campo virtual de agrupación
+            fields.push({
+                dataField: "Campos",
+                caption: "Agrupar Por",
+                dataType: "string",
+                filterOperations: ["anyof"]
+            });
+
+            // Captions para TagBox
+            const campos = fields.map(f => f.caption);
+
+
+            $("#" + reporteKey + "_FilterBuilderAgrupacion").dxFilterBuilder({
+                fields: fields,
+                groupOperationDescriptions: {
+                    and: ""
+                },
+                maxGroupLevel: 0,
+                groupOperations: ['and'],
+                value: initialFilter,
+                allowHierarchicalFields: false,
+                allowEmptyFilter: false,
+
+                onInitialized: function (e) {
+                    $('#' + reporteKey + '_BtnAccordionAgrupacion').dxAccordion({
+                        selectedIndex: -1,
+                    });
+
+                    const v = e.component.option("value");
+                    if (v) e.component.option("value", normalizeFilterDates(v, fields));
+                },
+
+                customOperations: [{
+                    name: "anyof",
+                    caption: "Campos",
+                    hasValue: true,
+                    calculateFilterExpression(value, field) {
+                        if (!Array.isArray(value) || !value.length) return null;
+                        const expr = [];
+                        value.forEach((caption, i) => {
+                            const campo = columnas.find(c => c.caption === caption);
+                            if (campo) {
+                                if (i) expr.push("or");
+                                expr.push([campo.dataField, "=", true]);
+                            }
+                        });
+
+
+                        return expr;
+                    },
+                    editorTemplate(conditionInfo) {
+                        const wrapper = $("<div>");
+
+
+                        // Obtener la key del sessionStorage (ajústala al reporte que corresponda)
+                        const gridKey = reporteKey + "-dx-widget-gallery-data-grid-storing";
+
+                        // Recuperar columnas guardadas por DevExtreme
+                        const gridConfig = JSON.parse(sessionStorage.getItem(gridKey));
+                        const columnas = gridConfig.columns;
+                        if (columnas != undefined) {
+                            // 🔹 Filtrar columnas que estén visibles y que NO sean de tipo number
+                            const columnasFiltradas = columnas.filter(c =>
+                                c.visible !== false && c.dataType !== "number"
+                            );
+
+
+                            // 🔹 Construir fields: si tiene summaryType => usar dataType "number"
+                            var fields = columnasFiltradas.map(c => {
+
+                                return {
+                                    dataField: c.dataField,
+                                    caption: c.caption || c.name,
+                                };
+                            });
+
+                            // Campo virtual de agrupación
+                            fields.push({
+                                dataField: "Campos",
+                                caption: "Agrupar Por",
+                                filterOperations: ["anyof"]
+                            });
+
+                            // Captions para TagBox
+
+
+                        }
+
+                        const campos = fields.map(f => f.caption);
+
+
+                        var columnasFiltradas2 = campos.filter(c => c !== "Agrupar Por");
+
+                        // TagBox dinámico
+                        const $tagbox = $("<div>").appendTo(wrapper).dxTagBox({
+                            items: columnasFiltradas2,
+                            value: conditionInfo.value || [],
+                            placeholder: "📋 Seleccione uno o varios… ▼",
+                            searchEnabled: true,
+                            showSelectionControls: true,
+                            multiline: true,
+                            onValueChanged(e) {
+
+                                list.option("items", e.value || []);
+                                conditionInfo.setValue(e.value?.length ? e.value : null);
+                                if (e.value?.length) {
+                                    $list.show();
+                                } else {
+                                    $list.hide();
+                                }
+                            }
+                        });
+
+                        // Lista ordenable
+                        const $list = $("<div>").addClass("sortable-list").appendTo(wrapper);
+                        const list = $list.dxList({
+                            items: conditionInfo.value || [],
+                            selectionMode: "none"
+                        }).dxList("instance");
+
+                        $list.dxSortable({
+                            filter: ".dx-list-item",
+                            dragDirection: "vertical",
+                            onReorder(e) {
+                                const items = list.option("items");
+                                const item = items.splice(e.fromIndex, 1)[0];
+                                items.splice(e.toIndex, 0, item);
+                                list.option("items", items);
+                                $tagbox.dxTagBox("instance").option("value", items);
+                                conditionInfo.setValue(items);
+                            }
+                        });
+
+                        if (!(conditionInfo.value && conditionInfo.value.length)) {
+                            $list.hide();
+                        }
+
+                        return wrapper;
+                    }
+                }],
+
+                onValueChanged(e) {
+                    variablesDinamicas['txt_hgi_' + reporteKey + '_AgrupacionReporte'] = "(SELECT NULL)";
+
+                    // Siempre forzar a tener solo UNA condición
+                    if (Array.isArray(e.value)) {
+                        let condition = e.value;
+                        if (Array.isArray(condition[0])) {
+                            condition = condition[0];
+                        }
+                        e.component.option("value", condition);
+                    }
+
+                    const value = e.component.option("value") || [];
+
+                    // Verificar que tenga al menos 3 elementos y que el tercero sea un array
+                    const captions = (Array.isArray(value) && value.length > 2 && Array.isArray(value[2]))
+                        ? value[2]
+                        : [];
+
+                    const ordenArray = captions.map((caption, idx) => {
+                        const campo = columnas.find(c => c.caption === caption);
+                        return {
+                            field: campo ? campo.dataField : caption,
+                            groupIndex: idx
+                        };
+                    });
+
+                    variablesDinamicas['txt_hgi_' + reporteKey + '_AgrupacionReporte'] = JSON.stringify(ordenArray).replace(/"/g, "'");
+                }
+
+            });
+        }
+        //***********************************************************
+    }
+
+
+
+
+
+
+
+
+
+
+
 
     function procesarLookup(lookup) {
         if (lookup?.isDynamicLookup) {
@@ -1290,7 +1572,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     variablesDinamicas[reporteKey + '_ActivarAutoguardado'] = function () {
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
             SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'], false).then(function (filtros_columnas) {
-                //console.log("SrvPlantillasReportes.ConsultarCamposPlantilla: ", filtros_columnas);
+
                 //$('#wait').hide();
                 sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
 
@@ -1367,6 +1649,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         allowSearch: true,
                         mode: "select",
                         title: "Selector de columnas"
+                    },
+                    onOptionChanged: function (e) {
+                        if (e.fullName.indexOf("columns[") === 0 && e.fullName.indexOf(".visible") > -1) {
+                            variablesDinamicas[reporteKey + '_ActualizarCamposAgrupacion']();
+                        }
+
                     },
                     "export": {
                         enabled: true,
@@ -1560,12 +1848,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
             CantRegCargados = 1;
 
-            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
+           
 
             variablesDinamicas[reporteKey + '_LimpiarConsulta']();
-            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
+            //variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
 
             variablesDinamicas[reporteKey + '_GenerarReporte'](ordenJson, 20);
+
+            /*sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');*/
         }
     });
 
@@ -1633,6 +1923,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             generar_analytics('reporte', 'generar " + reporteKey + "');
             $('#wait').show();
 
+            // Obtén las columnas visibles del grid que no sean de tipo number
+            var gridInstance = $("#" + reporteKey + "_GridReportes").dxDataGrid("instance");
+            var columnasVisibles = gridInstance.getVisibleColumns()
+                .filter(col => col.dataType !== "number");
+
+            // Construye el array de agrupación
+            var agrupacionArray = columnasVisibles.map((col, idx) => ({
+                field: col.dataField,
+                groupIndex: idx
+            }));
+
+            // Convierte a JSON y codifica para la URL
+            var ordenJson = encodeURIComponent(JSON.stringify(agrupacionArray));
 
             // Construir la URL con los parámetros
             var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarPag?' +
@@ -1642,7 +1945,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 '&fecha_hasta=' + variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] +
                 '&reporte=' + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] +
                 '&visor_gerencial=false' +
-                '&orden=' + ordenJson + // 👈 Ahora enviamos el JSON de orden
+                '&groupby=' + ordenJson + // ordenJson 👈 Ahora enviamos el JSON de orden
                 '&desde=' + CantRegCargados +
                 '&cantidad=' + cantidad;
 
@@ -2046,6 +2349,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 allowSearch: true,
                 mode: "select",
                 title: "Selector de columnas"
+            },
+            onOptionChanged: function (e) {
+                if (e.fullName.indexOf("columns[") === 0 && e.fullName.indexOf(".visible") > -1) {
+                    variablesDinamicas[reporteKey + '_ActualizarCamposAgrupacion']();
+                }
+
             },
             "export": {
                 enabled: true,
@@ -2687,8 +2996,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         console.warn("Numeración de páginas: fallback no disponible.", e);
                     }
 
-                    let nombre_archivo = "Reporte";
-                    try { nombre_archivo = $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || "Reporte"; } catch { }
+                    let nombre_archivo = "REPORTE";
+                    try { nombre_archivo = "REPORTE " + $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || "REPORTE"; } catch { }
                     doc.save(nombre_archivo + ".pdf");
                 });
             });
