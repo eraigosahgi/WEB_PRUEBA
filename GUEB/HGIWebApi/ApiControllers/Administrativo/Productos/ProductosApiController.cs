@@ -405,7 +405,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     StrSql += "    SELECT q.IntBodega, SUM(q.IntCantidadFinal) AS CantidadFinal " + Environment.NewLine;
                     StrSql += "    FROM QrySaldosInvCant q " + Environment.NewLine;
                     StrSql += "    INNER JOIN TblBodegas b " + Environment.NewLine;
-                    StrSql += "        ON TRY_CONVERT(int, b.IntIdBodega) = q.IntBodega " + Environment.NewLine;
+                    StrSql += "       ON b.IntIdBodega = CONVERT(varchar(50), q.IntBodega)" + Environment.NewLine;
                     StrSql += "       AND ISNULL(b.IntVisibleEnConsulta, 0) = 1 " + Environment.NewLine;
                     StrSql += "       AND ISNULL(b.IntEstado, 0) = 0 " + Environment.NewLine;
                     StrSql += "    WHERE q.IntEmpresa = " + auth.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
@@ -428,7 +428,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     StrSql += "    SUM(q.IntCantidadFinal) AS CantidadFinal " + Environment.NewLine;
                     StrSql += "FROM QrySaldosInvCant q " + Environment.NewLine;
                     StrSql += "INNER JOIN TblBodegas b " + Environment.NewLine;
-                    StrSql += "    ON TRY_CONVERT(int, b.IntIdBodega) = q.IntBodega " + Environment.NewLine;
+                    StrSql += "   ON b.IntIdBodega = CONVERT(varchar(50), q.IntBodega)" + Environment.NewLine;
                     StrSql += "   AND ISNULL(b.IntVisibleEnConsulta, 0) = 1 " + Environment.NewLine;
                     StrSql += "   AND ISNULL(b.IntEstado, 0) = 0 " + Environment.NewLine;
                     StrSql += "WHERE q.IntEmpresa = " + auth.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
