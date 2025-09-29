@@ -2572,7 +2572,7 @@ namespace HGIDataMigraciones
                 //script += GestionPermisoBD(26, "26402142", "Comanda", "CmdComanda", "Comanda", 3, "Permite imprimir la comanda", "2640214", 1, 0);
                 //script += GestionPermisoBD(26, "26402143", "Abrir cajon", "CmdAbrirCajon", "AbrirCajon", 3, "Abre cajon moneder", "2640214", 1, 0);
                 //script += GestionPermisoBD(26, "2640215", "Pagos", "MPagos", "Ppal", 3, "Pago de Documentos", "264021", 1, 1);
-                //script += GestionPermisoBD(26, "2640216", "Consula de Productos", "MconsultaProducto", "Ppal", 1, "Consulta de productos", "264021", 1, 0);
+                script += GestionPermisoBD(26, "2640216", "Consulta Productos", "MconsultaProducto", "Ppal", 3, "Consulta de productos", "264021", 1, 0, "icon-folder-search", "ConsultaProductos");
                 script += GestionPermisoBD(26, "264022", "Herramientas", "GHerramientas", "Ppal", 1, "Herramientas", "26402", 0, 1, "icon-primitive-dot");
                 script += GestionPermisoBD(26, "2640221", "Inventario - Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "264022", 1, 1, "fas fa-file-invoice", "TomaFisica");
 
@@ -2647,6 +2647,8 @@ namespace HGIDataMigraciones
                 //script += GestionPermisoBD(26, "2640615", "Asignar Precios", "UAsingnarPreciosVenta", "Ppal", 2, "Asignar Precios de Venta", "264061", 1, 0);
                 script += GestionPermisoBD(26, "2640616", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "264061", 1, 0, "icon-flickr2", "ParametrizacionPuntos");
                 script += GestionPermisoBD(26, "2640617", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "264061", 1, 0, "icon-price-tags2", "GestionOfertas");
+                script += GestionPermisoBD(26, "2640618", "Impresión Etiquetas", "ImpresionEtiquetas", "Ppal", 3, "Impresión de Etiquetas", "264061", 1, 0, "icon-barcode2", "ImpresionEtiquetas");
+                script += GestionPermisoBD(26, "2640619", "Reliquida Precio", "ReliquidaPrecio", "Ppal", 3, "Reliquida Precio", "264061", 1, 0, "icon-barcode2", "ReliquidaPrecio");
 
                 //Otras Aplicaciones
                 //script += GestionPermisoBD(26, "26499", "Otras Aplicaciones", "UOtrasAP", "Ppal", 3, "", "26", 0, 1);
