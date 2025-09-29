@@ -149,9 +149,9 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 
             //Se hace validación para que los nit 811021438 y 8790 no puedan acceder desde erp.hgi.com.co
             let nit_reservado = URLactual.href.includes("https://erp.hgi.com.co");
-            if (nit_reservado && (empresa_identificacion == '811021438' || empresa_identificacion == '8790')) {
+            if (nit_reservado && (empresa_identificacion == '811021438' || empresa_identificacion == '8790' || empresa_identificacion == '901278485')) {
                 swal.fire({
-                    title: 'Notificación', text: "Este nit solo puede ingresar desde la dirección https://mierp.hgi.com.co", type: 'error', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+                    title: 'Notificación', text: "Este nit solo puede ingresar desde la dirección https://app.hgi.com.co:9326/Views/Pages/Login/Autenticacion.html", type: 'error', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
                 });
 
             } else {
