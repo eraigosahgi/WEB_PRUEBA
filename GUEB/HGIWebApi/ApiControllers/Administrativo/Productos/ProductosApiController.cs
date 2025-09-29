@@ -373,6 +373,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
                 
                 string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, 1, auth.App_Usuario);
+                HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+                string cod_prod = _producto.GetProductoItem(codigo_producto, "");
 
                 string StrSql = string.Empty;
                 decimal cantidad_total = 0m;
@@ -387,7 +390,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 StrSql += "    StrLinea, " + Environment.NewLine;
                 StrSql += "    " + colPrecio + " AS PrecioLista " + Environment.NewLine;
                 StrSql += "FROM TblProductos " + Environment.NewLine;
-                StrSql += "WHERE StrIdProducto = '" + codigo_producto + "'" + Environment.NewLine;
+                StrSql += "WHERE StrIdProducto = '" + cod_prod + "'" + Environment.NewLine;
 
                 var CMD2 = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, auth.App_Codigo, auth.App_Usuario);
                 DataTable dt_producto = CMD2.SelectSqlDataSet(StrSql, "TB2").Tables["TB2"];
@@ -408,7 +411,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     StrSql += "    WHERE q.IntEmpresa = " + auth.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
                     StrSql += "      AND q.IntAno      = " + auth.App_Parametros.UsuarioAnyo + Environment.NewLine;
                     StrSql += "      AND q.IntPeriodo  = " + auth.App_Parametros.UsuarioPeriodo + Environment.NewLine;
-                    StrSql += "      AND q.StrProducto = '" + codigo_producto + "'" + Environment.NewLine;
+                    StrSql += "      AND q.StrProducto = '" + cod_prod + "'" + Environment.NewLine;
                     StrSql += "    GROUP BY q.IntBodega " + Environment.NewLine;
                     StrSql += ") x " + Environment.NewLine;
 
@@ -431,7 +434,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     StrSql += "WHERE q.IntEmpresa = " + auth.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
                     StrSql += "  AND q.IntAno      = " + auth.App_Parametros.UsuarioAnyo + Environment.NewLine;
                     StrSql += "  AND q.IntPeriodo  = " + auth.App_Parametros.UsuarioPeriodo + Environment.NewLine;
-                    StrSql += "  AND q.StrProducto = '" + codigo_producto + "'" + Environment.NewLine;
+                    StrSql += "  AND q.StrProducto = '" + cod_prod + "'" + Environment.NewLine;
                     StrSql += "GROUP BY q.IntBodega, b.StrBodega " + Environment.NewLine;
                     StrSql += "ORDER BY q.IntBodega " + Environment.NewLine;
 
@@ -443,7 +446,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 {
 
                     Ctrl_Imagenes _ctrl = new Ctrl_Imagenes(auth);
-                    TblImagenes imagen = _ctrl.ConsultarPorTablaCodigoOrden("TblProductos", codigo_producto, 0);
+                    TblImagenes imagen = _ctrl.ConsultarPorTablaCodigoOrden("TblProductos", cod_prod, 0);
                     if (imagen != null)
                     {
                         imagen_prod = (imagen.Imagen != null) ? Convert.ToBase64String(imagen.Imagen) : "";
