@@ -1101,4 +1101,7 @@
   <data name="PosDocumentoPVDetalle" xml:space="preserve">
     <value>26402130</value>
   </data>
+  <data name="PosImpresionEtiquetas" xml:space="preserve">
+    <value>2640618</value>
+  </data>
 </root>

@@ -232,6 +232,7 @@
     <Compile Include="Usuarios\Ctrl_UsuariosTemporales.cs" />
     <Compile Include="Utilitarios\Ctrl_Aplicativos.cs" />
     <Compile Include="Utilitarios\Ctrl_Generales.cs" />
+    <Compile Include="Utilitarios\Ctrl_ImpresionEtiquetas.cs" />
     <Compile Include="Utilitarios\Ctrl_Ofertas.cs" />
     <Compile Include="Utilitarios\Ctrl_ParametrizacionPuntos.cs" />
     <Compile Include="Utilitarios\Ctrl_PrmPuntosProducto.cs" />
@@ -239,15 +240,15 @@
     <Compile Include="Utilitarios\Ctrl_Registro.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HgiCrmPuntos\HgiCrmPuntos.csproj">
+    <ProjectReference Include="..\..\ERP_WebBase\HgiCrmPuntos\HgiCrmPuntos.csproj">
       <Project>{8782945b-2f8c-45a0-8786-84ac3a983991}</Project>
       <Name>HgiCrmPuntos</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIErp\HGIErp.vbproj">
+    <ProjectReference Include="..\..\ERP_WebBase\HGIErp\HGIErp.vbproj">
       <Project>{6579fb15-9137-4c53-babc-c29cfaf0d1ea}</Project>
       <Name>HGIErp</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetFramework\FworkHgi.vbproj">
+    <ProjectReference Include="..\..\ERP_WebBase\HGInetFramework\FworkHgi.vbproj">
       <Project>{2899bbda-2540-4a9c-bef7-fe1a340c4a23}</Project>
       <Name>FworkHgi</Name>
     </ProjectReference>

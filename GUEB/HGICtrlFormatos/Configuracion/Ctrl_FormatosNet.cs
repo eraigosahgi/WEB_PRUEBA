@@ -10,6 +10,7 @@ using HGIData.Objetos;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -419,7 +420,7 @@ namespace HGICtrlFormatos
         /// <param name="IdSeguridad"></param>
         /// <param name="TipoDocumento"></param>
         /// <returns></returns>
-        public XtraReport ObtenerFormato(Guid IdSeguridad, int TipoDocumento, string codigo_transaccion, int numero_documento)
+        public XtraReport ObtenerFormato(Guid IdSeguridad, int TipoDocumento, string codigo_transaccion, int numero_documento, DataTable lista_productos = null)
         {
             XtraReport report = new XtraReport();
             try
@@ -510,7 +511,7 @@ namespace HGICtrlFormatos
                         break;
                     case TipoFormato.Productos:
                         Ctrl_Administrativo ctrl_administrativ = new Ctrl_Administrativo(autenticacion);
-                        report = ctrl_administrativ.FormatoProductos(Convert.ToInt32(codigo_transaccion));
+                        report = ctrl_administrativ.FormatoProductos(Convert.ToInt32(codigo_transaccion), lista_productos);
 
                         return report;
                     /*case TipoFormato.Caso:

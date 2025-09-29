@@ -1,1 +1,372 @@
-﻿
+﻿<div class="demo-container" ng-app="app" ng-controller="ImpresionEtiquetasController" id="ImpresionEtiquetasController">
+ 
+ 	<form id="frmImpresionEtiquetas">
+ 
+ 		<div class="card" id="PanelImpresionEtiquetas"> 			
+ 
+ 			<div class="card-body">
+ 
+ 				<style>
+ 						.ie-title { margin: 8px 12px 4px 12px; font-weight: 600; }
+ 						.ie-dropzone { border: 2px dashed #d8dde6; background: #f8fafc; border-radius: 12px; padding: 22px; position: relative; cursor: pointer; min-height: 120px; }
+ 						.ie-dropzone-text { color: #3d4a5d; text-align: center; font-weight: 600; }
+ 						.ie-dropzone-sub { color: #7a869a; font-weight: 400; font-size: 12px; margin-top: 6px; }
+ 						.ie-uploader { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: auto; z-index: 2; }
+ 						#ImpresionEtiquetasController .ie-dropzone .dx-fileuploader { height: 100%; display: flex; align-items: center; justify-content: center; }
+ 						#ImpresionEtiquetasController .ie-dropzone .dx-fileuploader-input-wrapper { border: none; background: transparent; width: 100%; height: 100%; }
+ 						#ImpresionEtiquetasController .ie-dropzone .dx-fileuploader-button { display: none !important; }
+ 						#ImpresionEtiquetasController .ie-dropzone .dx-fileuploader-input-label { opacity: 0 !important; }
+ 						.ie-actions > div + div { margin-left: 8px; }
+ 						.ie-grid .dx-datagrid-headers { background: #f4f7fb; }
+ 						.ie-lookup-space { margin-top: 30px; }
+ 						.ie-file-name { margin-top: 6px; text-align: center; color: #5b6b7f; font-size: 12px; font-weight: 500; word-break: break-all; }
+ 						
+ 						/* Estado visual al arrastrar */
+ 						.ie-dropzone.drag-over { border-color: #7cc4a1; background: #f2fff9; }
+ 						
+ 						/* Margen lateral dentro del contenido del TabPanel para evitar que quede pegado */
+ 						#TabPanelImpresionEtiquetas .dx-item-content,
+ 						#TabPanelImpresionEtiquetas .dx-multiview-item,
+ 						#TabPanelImpresionEtiquetas .dx-multiview-item-content { padding-left: 12px; padding-right: 12px; }
+ 						@media (min-width: 992px) {
+ 							#TabPanelImpresionEtiquetas .dx-item-content,
+ 							#TabPanelImpresionEtiquetas .dx-multiview-item,
+ 							#TabPanelImpresionEtiquetas .dx-multiview-item-content { padding-left: 24px; padding-right: 24px; }
+ 						}
+ 
+ 						/* Divider y toolbar para Documentos */
+ 						.ie-doc-divider { border-top: 1px solid #e5e9f2; margin: 4px 0 12px 0; }
+ 						.ie-actions-right { display: flex; justify-content: flex-end; align-items: center; }
+ 						.ie-actions-right > div + div { margin-left: 8px; }
+ 							/* Estilo extra para inputs y grilla en Documentos */
+ 							#ImpresionEtiquetasController .dx-texteditor,
+ 							#ImpresionEtiquetasController .dx-dropdowneditor {
+ 								border-radius: 8px;
+ 							}
+ 							.ie-grid .dx-datagrid {
+ 								border-radius: 10px;
+ 								overflow: hidden;
+ 							}
+ 
+ 						/* Estilo extra para que coincida con la imagen (bordes redondeados, inputs y grilla) */
+ 						#ImpresionEtiquetasController .dx-texteditor,
+ 						#ImpresionEtiquetasController .dx-dropdowneditor {
+ 							border-radius: 8px;
+ 						}
+ 						.ie-grid .dx-datagrid {
+ 							border-radius: 10px;
+ 							overflow: hidden;
+ 						}
+ 
+ 						/* Encabezados en mayúscula para asemejar el diseño */
+ 						.ie-grid .dx-datagrid-headers .dx-header-row > td { text-transform: uppercase; font-weight: 600; }
+ 						/* Espaciado horizontal en radio horizontal */
+ 						#ImpresionEtiquetasController .dx-radiogroup-horizontal .dx-radiobutton { margin-right: 16px; }
+ 						/* Reducir margen izquierdo de las etiquetas de radio */
+ 						#ImpresionEtiquetasController .dx-radiobutton-text { margin-left: 0px; }
+ 
+ 						/* Línea azul en la parte superior de la tab seleccionada */
+ 						#TabPanelImpresionEtiquetas .dx-tab.dx-state-selected {
+ 							border-top: 3px solid #007bff;
+ 						}
+  						/* Estilo vistoso para el nombre de archivo dentro del recuadro */
+  						.ie-file-name-badge {
+  							display: inline-block;
+  							max-width: 100%;
+  							padding: 8px 12px;
+  							background: #eaf3ff;
+  							color: #114a8b !important;
+  							border: 1px solid #cfe2ff;
+  							border-radius: 999px;
+  							font-weight: 700;
+  							font-size: 13px;
+  							box-shadow: 0 1px 2px rgba(16,24,40,0.06);
+  							white-space: nowrap;
+  							overflow: hidden;
+  							text-overflow: ellipsis;
+  							margin-top: 10px;
+  						}
+  
+  						/* Mostrar solo dentro del recuadro cuando hay archivo */
+  						.ie-dropzone.loaded .ie-file-name-badge { display: inline-block; }
+  						.ie-dropzone:not(.loaded) .ie-file-name-badge { display: none; }
+ 					/* Centrado del nombre de archivo dentro del recuadro */
+							.ie-dropzone { display: flex; align-items: center; justify-content: center; position: relative; }
+							.ie-dropzone-text { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+							.ie-dropzone.loaded #CsvFileNameCenter { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; justify-content: center; margin-top: 0; z-index: 1; }
+						/* Resalte sutil cuando hay archivo cargado */
+							.ie-dropzone { transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+							.ie-dropzone.loaded { border-color: #7aa7ff; background: #f2f7ff; box-shadow: 0 4px 12px rgba(17, 74, 139, 0.12); }
+							.ie-dropzone.loaded .ie-dropzone-text { color: #114a8b; }
+							.ie-dropzone.loaded .ie-file-name-badge { background: #e8f1ff; border-color: #cfe2ff; color: #114a8b !important; }
+							/* Manual: refuerzo de estilos para botón Cargar, grilla e imprimir */
+							#ImpresionEtiquetasController #BtnCargarLineaGrupo .dx-button.dx-button-mode-outlined.dx-button-type-normal {
+								border-color: #2563eb;
+								color: #1d4ed8;
+								font-weight: 600;
+								border-radius: 18px;
+								transition: all .2s ease;
+							}
+							#ImpresionEtiquetasController #BtnCargarLineaGrupo .dx-button.dx-state-hover.dx-button-mode-outlined.dx-button-type-normal {
+								background: rgba(37,99,235,0.06);
+								box-shadow: 0 2px 6px rgba(29,78,216,0.18);
+							}
+							#ImpresionEtiquetasController #BtnImprimirManual .dx-button {
+								border-radius: 10px;
+								box-shadow: 0 2px 6px rgba(16,24,40,0.14);
+							}
+							#ImpresionEtiquetasController #GridVistaPreviaManual .dx-datagrid-rowsview .dx-row:hover {
+								background: #f8fafc;
+							}
+
+						/* Manual: organización y estilo suave de filtros/controles */
+						.ie-manual-toolbar { margin-top: 4px; margin-bottom: 4px; }
+						.ie-panel,
+					.ie-filter-card {
+							border: 1px solid #e5e9f2;
+							background: #fafbfd;
+							border-radius: 10px;
+							padding: 12px 14px;
+							box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+							margin-top: 4px;
+							margin-bottom: 6px;
+						}
+						.ie-panel-header,
+					.ie-filter-card-header {
+							display: flex;
+							align-items: center;
+							justify-content: space-between;
+							margin-bottom: 8px;
+						}
+						.ie-panel .ie-lookup-space,
+					.ie-filter-card .ie-lookup-space { margin-top: 8px; }
+						/* Realzar suavemente el botón de cargar por Línea/Grupo */
+						#ImpresionEtiquetasController #BtnCargarLineaGrupo .dx-button { border-radius: 18px; }
+						#ImpresionEtiquetasController #BtnCargarLineaGrupo .dx-button.dx-button-mode-contained.dx-button-type-default {
+							background: linear-gradient(90deg, #2563eb, #1d4ed8);
+							color: #fff;
+							border: 0;
+							box-shadow: 0 2px 6px rgba(29,78,216,0.25);
+						}
+						#ImpresionEtiquetasController #BtnCargarLineaGrupo .dx-button .dx-button-text {
+							font-weight: 600;
+							letter-spacing: .2px;
+						}
+						.ie-help { color: #6b7280; font-size: 12px; display: block; margin-top: 6px; }
+						/* Ocultar botones "Eliminar seleccionados" en todas las pestañas (solo visual) */
+						#ImpresionEtiquetasController #BtnEliminarPlano,
+						#ImpresionEtiquetasController #BtnEliminarDocumento,
+						#ImpresionEtiquetasController #BtnEliminarManual {
+							display: none !important;
+						}
+
+						/* Espaciado entre radio "Tipo lectura" y campos de producto */
+						#ImpresionEtiquetasController #TipoLecturaRadio {
+							display: block;
+							margin-bottom: 12px;
+						}
+						#ImpresionEtiquetasController #TipoLecturaRadio + .dx-field.ie-lookup-space {
+							margin-top: 30px;
+						}
+
+						/* Hacer paneles de la pestaña manual de igual altura */
+						.ie-panels-row {
+							display: flex;
+						}
+						.ie-panels-row > .col-md-6 {
+							display: flex;
+							flex-direction: column;
+						}
+						.ie-panels-row > .col-md-6 > .ie-panel {
+							flex: 1;
+						}
+
+						/* Reducir espaciado vertical entre paneles y campos de Formato de Etiqueta y Cantidad */
+						.ie-manual-toolbar {
+							margin-bottom: 0;
+						}
+						.ie-panel {
+							margin-top: 0;
+						}
+					</style>
+ 
+ 				<div id="TabPanelImpresionEtiquetas"></div>
+ 
+ 				<script type="text/html" id="tplTabGenerar">
+ 					<div class="row">
+ 						<div class="col-md-12 text-left">
+ 							<label class="ie-title h4">Plano (CSV)</label>
+ 							<div class="ie-doc-divider"></div>
+ 						</div>
+ 
+ 						<!-- Columna izquierda: Carga de archivo (50%) -->
+ 						<div class="col-md-6">
+ 							<label class="font-weight-semibold">Archivo CSV</label>
+ 							<div class="ie-dropzone">
+ 								<div class="ie-dropzone-text">
+ 									Arrastra el archivo aquí
+ 									<div class="ie-dropzone-sub">o usa el botón para seleccionarlo (.csv)</div>
+ 									<div id="CsvFileNameCenter" class="ie-file-name-badge"></div>
+ 								</div>
+ 								<input id="InputImportarRuta" type="file" accept=".csv,text/csv,application/vnd.ms-excel" name="InputImportarRuta" style="display: none;" />
+ 								<div id="BtnRuta2" class="ie-uploader"></div>
+ 							</div>
+ 							<!-- Botón visible para seleccionar archivo (contenido real se crea desde JS) -->
+ 							<div class="d-flex align-items-center" style="margin-top: 8px;">
+ 								<div id="BtnElegirCsvPlano"></div>
+ 							</div>
+ 						</div>
+ 
+ 						<!-- Columna derecha: Tipo de código + Formato etiqueta (50%) -->
+ 						<div class="col-md-6">
+ 							<div class="form-group">
+ 								<label class="font-weight-semibold d-block">Tipo código</label>
+ 								<div class="ie-doc-divider"></div>
+ 								<div id="TipoBusquedaRadio"></div>
+ 							</div>
+ 
+ 							<div class="form-group ie-lookup-space" style="margin-top: 12px;">
+ 								<div class="dx-field">
+ 									<div class="editor_personalizado" id="TxtFormatoEtiqueta_Plano"></div>
+ 								</div>
+ 							</div>
+ 
+ 							<!-- Acciones de proceso (alineadas a la derecha en esta mitad) -->
+ 							<div class="d-flex justify-content-end align-items-center ie-actions" style="margin-top: 8px;">
+ 								<div id="BtnCancelar"></div>
+ 								<div class="ml-2" id="BtnCargar"></div>
+ 							</div>
+ 						</div>
+ 
+ 						<!-- Mantener la grilla y botón de imprimir como están -->
+ 						<div class="col-md-12" style="margin-top: 12px;">
+ 							<div id="GridVistaPreviaPlano" class="ie-grid"></div>
+ 						</div>
+ 						<div class="col-md-12 ie-actions-right" style="margin-top: 12px; margin-bottom: 4px;">
+ 							<div id="BtnEliminarPlano"></div>
+ 							<div id="BtnImprimirPlano"></div>
+ 						</div>
+ 					</div>
+ 				</script>
+ 
+ 				<script type="text/html" id="tplTabVistaPrevia">
+ 				               <div class="row">
+ 				                   <div class="col-md-12">
+ 				                       <label class="ie-title h4">Documentos</label>
+ 				                       <div class="ie-doc-divider"></div>
+ 				                   </div>
+
+ 				                   <div class="col-md-4 ie-lookup-space">
+ 				                       <div class="dx-field">
+ 				                           <div class="editor_personalizado" id="TxtTransaccion_Documentos_Etiq"></div>
+ 				                       </div>
+ 				                   </div>
+
+ 				                   <div class="col-md-4 ie-lookup-space">
+ 				                       <div class="dx-field">
+ 				                           <div class="editor_personalizado" id="TxtDocumento_Documentos"></div>
+ 				                       </div>
+ 				                   </div>
+
+ 				                   <div class="col-md-4 ie-lookup-space">
+ 				                       <div class="dx-field">
+ 				                           <div class="editor_personalizado" id="TxtFormatoEtiqueta_Documentos"></div>
+ 				                       </div>
+ 				                   </div>
+
+ 				                   <div class="col-md-12 ie-actions-right" style="margin-bottom: 8px;">
+ 				                       <div id="BtnConsultarDocumento"></div>
+ 				                   </div>
+
+ 				                   <div class="col-md-12">
+ 				                       <div id="GridVistaPreviaDocumento" class="ie-grid"></div>
+ 				                   </div>
+
+ 				                   <div class="col-md-12 ie-actions-right" style="margin-top: 12px; margin-bottom: 12px;">
+ 				                       
+ 				                       <div id="BtnImprimirDocumento_Etiq"></div>
+ 				                   </div>
+ 				               </div>
+ 				</script>
+ 
+ 				<script type="text/html" id="tplTabHistorial">
+ 					<div class="row">
+ 						<div class="col-md-12">
+ 							<label class="ie-title h4">Manual</label>
+ 						<div class="ie-doc-divider"></div>
+ 						</div>
+
+ 						<!-- Barra superior: Formato de etiqueta y Cantidad -->
+ 						<div class="col-md-12">
+ 							<div class="ie-manual-toolbar row">
+ 								<div class="col-md-6">
+ 									<div class="form-group ie-lookup-space">
+ 										<div class="dx-field">
+ 											<div class="editor_personalizado" id="TxtFormatoEtiqueta_Manual"></div>
+ 										</div>
+ 									</div>
+ 								</div>
+ 								<div class="col-md-6">
+ 									<div class="form-group ie-lookup-space">
+ 										<div class="dx-field">
+ 											<div class="editor_personalizado" id="TxtCantidad_Manual"></div>
+ 										</div>
+ 									</div>
+ 								</div>
+ 							</div>
+ 						</div>
+ 
+ 						<!-- Paneles laterales: Línea/Grupo y Producto -->
+ 						<div class="col-md-12">
+ 							<div class="row ie-panels-row">
+ 								<!-- Panel izquierda: búsqueda por Línea/Grupo -->
+ 								<div class="col-md-6">
+ 									<div class="ie-panel">
+ 										<label class="font-weight-semibold d-block">Búsqueda por Línea/Grupo</label>
+ 										<div class="ie-doc-divider"></div>
+ 										<div class="dx-field ie-lookup-space">
+ 											<div class="editor_personalizado" id="TxtLinea_Manual"></div>
+ 										</div>
+ 										<div class="dx-field ie-lookup-space">
+ 											<div class="editor_personalizado" id="TxtGrupo_Manual"></div>
+ 										</div>
+ 										<div class="d-flex justify-content-end" style="margin-top: 8px;">
+ 											<div id="BtnCargarLineaGrupo"></div>
+ 										</div>
+ 									</div>
+ 								</div>
+ 
+ 								<!-- Panel derecha: producto + tipo de lectura -->
+ 								<div class="col-md-6">
+ 									<div class="ie-panel">
+ 										<label class="font-weight-semibold d-block">Producto</label>
+ 										<div class="ie-doc-divider"></div>
+ 
+ 										<label class="font-weight-semibold d-block">Tipo lectura</label>
+ 										<div id="TipoLecturaRadio"></div>
+ 
+ 										<div class="dx-field ie-lookup-space" style="margin-top: 20px;">
+ 											<div class="editor_personalizado" id="TxtProducto_Manual"></div>
+ 										</div>
+ 										<div class="dx-field ie-lookup-space" style="display: none;">
+ 											<div class="editor_personalizado" id="TxtProductoLookup_Manual"></div>
+ 										</div>
+ 									</div>
+ 								</div>
+ 							</div>
+ 						</div>
+ 
+ 						<div class="col-md-12" style="margin-top: 12px;">
+ 							<div id="GridVistaPreviaManual" class="ie-grid"></div>
+ 						</div>
+ 
+ 						<div class="col-md-12 ie-actions-right" style="margin-top: 12px; margin-bottom: 12px;">
+ 							<div id="BtnEliminarManual"></div>
+ 							<div id="BtnImprimirManual"></div>
+ 						</div>
+ 					</div>
+ 				</script>
+ 			</div>
+ 		</div>
+ 	</form>
+</div>

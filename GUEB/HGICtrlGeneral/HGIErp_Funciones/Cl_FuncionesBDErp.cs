@@ -5901,6 +5901,73 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+		public DataTable GetProductoData(string codigo_producto, bool soloProducto, int tipoConsulta = 0, string linea = "*", string grupo = "*")
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			ObjAutenticacion auth = new ObjAutenticacion();
+			auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+			auth.bd_servidor = autenticacion.BD_Servidor;
+			auth.bd_nombre = autenticacion.BD_Nombre;
+			auth.bd_usuario = autenticacion.BD_Usuario;
+			auth.bd_clave = autenticacion.BD_Clave;
+			auth.app_codigo = autenticacion.App_Codigo;
+			auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+			auth.app_usuario = autenticacion.App_Usuario;
+			auth.modo_control_serial = 0;
+
+			Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+			Strsql = "SELECT StrIdProducto" + Environment.NewLine;
+			Strsql += ",StrDescripcion" + Environment.NewLine;
+			Strsql += ",Strauxiliar" + Environment.NewLine;
+			Strsql += ",StrCodAlterno" + Environment.NewLine;
+			Strsql += ",StrLinea" + Environment.NewLine;
+			Strsql += ",Strgrupo" + Environment.NewLine;
+			Strsql += ",StrClase" + Environment.NewLine;
+			Strsql += "FROM TblProductos" + Environment.NewLine;
+
+			if (codigo_producto == "Todos")
+			{
+				return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+			}
+
+			if (soloProducto == true)
+			{
+				if (tipoConsulta == 0)
+				{
+					Strsql += "WHERE StrIdProducto = '" + codigo_producto + "'" + Environment.NewLine;
+				}
+				else
+				{
+					Strsql += "WHERE Strauxiliar = '" + codigo_producto + "'" + Environment.NewLine;
+				}
+
+				if (tipoConsulta == 3)
+				{
+					Strsql += "OR StrIdProducto = '" + codigo_producto + "'" + Environment.NewLine;
+					Strsql += "OR StrCodAlterno = '" + codigo_producto + "'" + Environment.NewLine;
+				}
+			}
+			else
+			{
+				Strsql += "WHERE 1 = 1" + Environment.NewLine;
+
+				if (linea != string.Empty)
+				{
+					Strsql += "AND StrLinea In (" + linea.Replace("\"","'") + ")" + Environment.NewLine;
+				}
+
+				if (grupo != string.Empty)
+				{
+					Strsql += "AND StrGrupo In (" + grupo.Replace("\"", "'") + ")" + Environment.NewLine;
+				}
+			}
+
+
+			return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+		}
         #endregion
 
 

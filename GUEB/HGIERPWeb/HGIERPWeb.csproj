@@ -544,7 +544,7 @@
     <Content Include="AppScripts\Services\General\Usuarios\SrvOpcionesPorUsuario.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvUsuarios.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvActivarDocumentos.js" />
-    <Content Include="AppScripts\Services\General\Utilitarios\SrvImpresionEtiqueta.js" />
+    <Content Include="AppScripts\Services\General\Utilitarios\SrvImpresionEtiquetas.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvOfertas.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvParametrizacionPuntos.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvPromocion.js" />

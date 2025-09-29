@@ -108,7 +108,7 @@ namespace HGICtrlFormatos
 
                         //inserta los DT en el DataSet
                         ds.Tables.Add(copy_documentos);
-                        ds.Tables.Add(copy_detalles);
+                       ds.Tables.Add(copy_detalles);
 
                         if (datos_formato.BitImprimeCartera)
                         {
@@ -156,7 +156,7 @@ namespace HGICtrlFormatos
         }
 
 
-        public XtraReport FormatoProductos(int cod_formato)
+        public XtraReport FormatoProductos(int cod_formato, DataTable lista_productos)
         {
             XtraReport report = new XtraReport();
             try
@@ -184,10 +184,11 @@ namespace HGICtrlFormatos
                 var ds = new DataSet();
 
                 //Obtiene los datos en BD						
-                DataTable data_documentos = GetSqlProductos(cod_formato);
-                //Copia los datatable para insertar en el dataset
-                var copy_documentos = data_documentos.Copy();
+                DataTable data_productos = lista_productos;// GetSqlProductos(cod_formato);
+                                                           //Copia los datatable para insertar en el dataset
+                var copy_documentos = data_productos.Copy();
                 //inserta los DT en el DataSet
+                copy_documentos = ExpandirPorCantidad(copy_documentos, "Cantidad", "CantidadK", false);
                 ds.Tables.Add(copy_documentos);
                 report.DataSource = ds;
 
@@ -475,6 +476,56 @@ namespace HGICtrlFormatos
             return dt;
         }
         #endregion
+
+        private DataTable ExpandirPorCantidad(DataTable origen,
+                                      string nombreColCantidad = "Cantidad",
+                                      string nombreColCantidadK = "CantidadK",
+                                      bool incluirResto = false)
+        {
+            DataTable destino = origen.Clone(); // copia la estructura
+
+            foreach (DataRow r in origen.Rows)
+            {
+                decimal qty = r[nombreColCantidad] != DBNull.Value
+                                ? Convert.ToDecimal(r[nombreColCantidad])
+                                : 0m;
+
+                int enteros = (int)Math.Truncate(qty);
+                decimal resto = qty - enteros;
+
+                // Genera N filas con Cantidad = 1
+                for (int i = 0; i < enteros; i++)
+                {
+                    DataRow nr = destino.NewRow();
+                    foreach (DataColumn c in origen.Columns)
+                        nr[c.ColumnName] = r[c.ColumnName];
+
+                    nr[nombreColCantidad] = 1m;
+                    if (destino.Columns.Contains(nombreColCantidadK))
+                        nr[nombreColCantidadK] = 1m;
+
+                    destino.Rows.Add(nr);
+                }
+
+                // Si hay parte decimal y se quiere conservar, agrega fila con el resto
+                if (incluirResto && resto > 0)
+                {
+                    DataRow nrResto = destino.NewRow();
+                    foreach (DataColumn c in origen.Columns)
+                        nrResto[c.ColumnName] = r[c.ColumnName];
+
+                    nrResto[nombreColCantidad] = resto;
+                    if (destino.Columns.Contains(nombreColCantidadK))
+                        nrResto[nombreColCantidadK] = resto;
+
+                    destino.Rows.Add(nrResto);
+                }
+            }
+
+            destino.AcceptChanges();
+            return destino;
+        }
+
 
     }
 }

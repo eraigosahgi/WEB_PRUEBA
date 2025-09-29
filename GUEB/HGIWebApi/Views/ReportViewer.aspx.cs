@@ -4,6 +4,7 @@ using HGIData.Modelo;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -33,32 +34,48 @@ namespace HGIWebApi.Views
 				{
 					ModeloAutenticacion auth = JsonConvert.DeserializeObject<ModeloAutenticacion>(Request.Form["auth"]);
 					HiddenFieldAuth.Value = Request.Form["auth"];
-
-					Guid id_seguridad = new Guid(Request.Form["id_seguridad"]);
-					HiddenFieldIdSeguridad.Value = Request.Form["id_seguridad"];
-
-					int tipo_documento = Convert.ToInt32((Request.Form["tipo_documento"]));
-					HiddenFieldIdSeguridad.Value = Request.Form["tipo_documento"];
-
-
+					string idSeguridad = Request.Form["id_seguridad"];
+					int tipo_documento;
 					string codigo_transaccion = string.Empty;
 					int numero_documento = 0;
-					try
-					{
-						codigo_transaccion = Convert.ToString((Request.Form["codigo_transaccion"]));
-						HiddenFieldCodTransaccion.Value = Request.Form["codigo_transaccion"];
+					Guid id_seguridad = new Guid();
+					DataTable dt = null;
 
-						numero_documento = Convert.ToInt32((Request.Form["numero_documento"]));
-						HiddenFieldNumeroDoc.Value = Request.Form["numero_documento"];
-					}
-					catch (Exception)
+					if (idSeguridad != null)
 					{
-						codigo_transaccion = string.Empty;
-						numero_documento = 0;
+						id_seguridad = new Guid(Request.Form["id_seguridad"]);
+						HiddenFieldIdSeguridad.Value = Request.Form["id_seguridad"];
+
+						tipo_documento = Convert.ToInt32((Request.Form["tipo_documento"]));
+						HiddenFieldIdSeguridad.Value = Request.Form["tipo_documento"];
+
+						try
+						{
+							codigo_transaccion = Convert.ToString((Request.Form["codigo_transaccion"]));
+							HiddenFieldCodTransaccion.Value = Request.Form["codigo_transaccion"];
+
+							numero_documento = Convert.ToInt32((Request.Form["numero_documento"]));
+							HiddenFieldNumeroDoc.Value = Request.Form["numero_documento"];
+						}
+						catch (Exception)
+						{
+							codigo_transaccion = string.Empty;
+							numero_documento = 0;
+						}
 					}
+					else
+					{
+						var lista_productos = Request.Form["detalle_json"];
+						dt = JsonConvert.DeserializeObject<DataTable>(lista_productos);
+						tipo_documento = 7;
+						codigo_transaccion = Request.Form["formato"];
+					}
+
+
+
 
 					Ctrl_FormatosNet clase_formatos = new Ctrl_FormatosNet(auth);
-					XtraReport datos_formato = clase_formatos.ObtenerFormato(id_seguridad, tipo_documento, codigo_transaccion, numero_documento);
+					XtraReport datos_formato = clase_formatos.ObtenerFormato(id_seguridad, tipo_documento, codigo_transaccion, numero_documento, dt);
 
 					ASPxWebDocumentViewerWeb.OpenReport(datos_formato);
 				}
