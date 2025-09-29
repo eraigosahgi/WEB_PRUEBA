@@ -2063,7 +2063,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                                             return script.Replace(
                                                 string.Format("= @{0})", parametro),
-                                                string.Format(" between '{0:yyyy-MM-dd HH:mm:ss}' and '{1:yyyy-MM-dd HH:mm:ss}')", fechaDesde, fechaHasta)
+                                                string.Format(" not between '{0:yyyy-MM-dd HH:mm:ss}' and '{1:yyyy-MM-dd HH:mm:ss}')", fechaDesde, fechaHasta)
                                             );
                                         }
 
