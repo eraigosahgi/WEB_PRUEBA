@@ -20,6 +20,7 @@ namespace HGIDataMigraciones
         {
             string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(bd_servidor, bd_nombre, 1, bd_usuario, bd_clave, 1, app_usuario);
             string codigo_version = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "IntVersionBd", string.Empty, conexion_sql);
+            bool ejecuta_vistas = false, ejecuta_procedimientos = false;
 
             if (string.IsNullOrWhiteSpace(codigo_version))
                 throw new ApplicationException("No se pudo obtener la versión de la base de datos, por favor valide los datos de conexión.");
@@ -220,7 +221,7 @@ namespace HGIDataMigraciones
                 if (!string.IsNullOrEmpty(sql))
                 {
                     EjcutarMigracion(empresa_identificacion, sql, "20234100", conexion_sql, Version);
-                    GestionVistas.QryDocumentosDetalle(auth);
+                    ejecuta_vistas = true;
                 }
             }
 
@@ -243,7 +244,7 @@ namespace HGIDataMigraciones
                 if (!string.IsNullOrEmpty(sql))
                 {
                     EjcutarMigracion(empresa_identificacion, sql, "20234103", conexion_sql, Version);
-                    GestionVistas.QryAcumulados(auth);
+                    ejecuta_vistas = true;
                 }
             }
 
@@ -344,7 +345,7 @@ namespace HGIDataMigraciones
             {
                 string sql = Version20241100.GetScript_20241102(auth);
                 EjcutarMigracion(empresa_identificacion, sql, "20241102", conexion_sql, Version);
-                GestionVistas.QryDetalleDocumentosCosto(auth);
+                ejecuta_vistas = true;
             }
 
             //Version 2024.1 Rev3 (20241103)
@@ -385,7 +386,7 @@ namespace HGIDataMigraciones
             {
                 string sql = Version20242100.GetScript_20242100(auth);
                 EjcutarMigracion(empresa_identificacion, sql, "20242100", conexion_sql, Version);
-                GestionProcedimientosA.Sp_Inventario(auth);
+                ejecuta_procedimientos = true;
 
 
                 sql = @"/********** CASO 749956 - Nuevos Campos **********/
@@ -508,7 +509,7 @@ namespace HGIDataMigraciones
                 string sql = Version20243100.GetScript_20243103(auth);
                 EjcutarMigracion(empresa_identificacion, sql, "20243103", conexion_sql, Version);
 
-                GestionProcedimientosA.Sp_Inventario(auth);
+                ejecuta_procedimientos = true;
 
                 //Insertar todas las opciones por perfil (activa las del perfil administrador)
                 ProcesosGenerales.PermisosXPerfilMasivo(auth);
@@ -575,7 +576,7 @@ namespace HGIDataMigraciones
             {
                 string sql = Version20244100.GetScript_20244102(auth);
                 EjcutarMigracion(empresa_identificacion, sql, "20244102", conexion_sql, Version);
-                GestionVistas.QryCarteraWeb(auth);
+                ejecuta_vistas = true;
             }
 
             //Version 2024.4 Rev3 (20244103)
@@ -583,7 +584,7 @@ namespace HGIDataMigraciones
             {
                 string sql = Version20244100.GetScript_20244103(auth);
                 EjcutarMigracion(empresa_identificacion, sql, "20244103", conexion_sql, Version);
-                GestionVistas.QryCarteraWeb(auth);
+                ejecuta_vistas = true;
             }
 
             //Version 2024.4 Rev4 (20244104)
@@ -834,7 +835,7 @@ namespace HGIDataMigraciones
                 //Insertar todas las opciones por usuario
                 ProcesosGenerales.PermisosXUsuarioMasivo(auth);
 
-                GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
+                ejecuta_procedimientos = true;
             }
 
             //Version 2025.3 Rev1 (20253101)
@@ -842,8 +843,6 @@ namespace HGIDataMigraciones
             {
                 string sql = Version20253100.GetScript_20253101(auth);
                 EjcutarMigracion(empresa_identificacion, sql, "20253101", conexion_sql, Version);
-
-                GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
             }
 
             //Version 2025.3 Rev2 (20253102)
@@ -851,8 +850,7 @@ namespace HGIDataMigraciones
             {
                 EjcutarMigracion(empresa_identificacion, string.Empty, "20253102", conexion_sql, Version, false);
 
-                GestionProcedimientosA.sp_AgregarSecundariosDeEnsambleADetalle(auth);
-                GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
+                ejecuta_procedimientos = true;
             }
 
             //Version 2025.3 Rev3 (20253103)
@@ -861,18 +859,14 @@ namespace HGIDataMigraciones
                 string sql = Version20253100.GetScript_20253103(auth);
                 EjcutarMigracion(empresa_identificacion, sql, "20253103", conexion_sql, Version, false);
 
-                GestionVistas.QryCarteraWeb(auth);
-                GestionProcedimientosA.Sp_Cartera(auth);
-                GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
-                GestionProcedimientosA.Sp_ObtenerDetalleCertRetencion(auth);
-                GestionProcedimientosA.sp_AgregarSecundariosDeEnsambleADetalle(auth);
-
                 //Insertar todas las opciones por perfil (activa las del perfil administrador)
                 ProcesosGenerales.PermisosXPerfilMasivo(auth);
 
                 //Insertar todas las opciones por usuario
                 ProcesosGenerales.PermisosXUsuarioMasivo(auth);
 
+                ejecuta_vistas = true;
+                ejecuta_procedimientos = true;
             }
 
             //Version 2025.3 Rev4 (20253104)
@@ -881,18 +875,14 @@ namespace HGIDataMigraciones
                 string sql = Version20253100.GetScript_20253104(auth);
                 EjcutarMigracion(empresa_identificacion, sql, "20253104", conexion_sql, Version, false);
 
-                GestionVistas.QryCarteraWeb(auth);
-                GestionVistas.QrySaldoPedidos(auth);
-                GestionProcedimientosA.Sp_Cartera(auth);
-                GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
-                GestionProcedimientosA.Sp_ObtenerDetalleCertRetencion(auth);
-                GestionProcedimientosA.sp_AgregarSecundariosDeEnsambleADetalle(auth);
-
                 //Insertar todas las opciones por perfil (activa las del perfil administrador)
                 ProcesosGenerales.PermisosXPerfilMasivo(auth);
 
                 //Insertar todas las opciones por usuario
                 ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+
+                ejecuta_vistas = true;
+                ejecuta_procedimientos = true;
             }
 
             //Version 2025.3 Rev5 (20253105)
@@ -901,21 +891,54 @@ namespace HGIDataMigraciones
                 string sql = Version20253100.GetScript_20253105(auth);
                 EjcutarMigracion(empresa_identificacion, sql, "20253105", conexion_sql, Version, false);
 
-                GestionVistas.QrySaldosInvCosto(auth);
-                GestionVistas.QryCarteraWeb(auth);
-                GestionVistas.QrySaldoPedidos(auth);
-                GestionProcedimientosA.Sp_Cartera(auth);
-                GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
-                GestionProcedimientosA.Sp_ObtenerDetalleCertRetencion(auth);
-                GestionProcedimientosA.sp_AgregarSecundariosDeEnsambleADetalle(auth);
-
                 //Insertar todas las opciones por perfil (activa las del perfil administrador)
                 ProcesosGenerales.PermisosXPerfilMasivo(auth);
 
                 //Insertar todas las opciones por usuario
                 ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+
+                ejecuta_vistas = true;
+                ejecuta_procedimientos = true;
             }
 
+            if (ejecuta_vistas)
+                EjecutarQry(auth);
+
+            if (ejecuta_procedimientos)
+                EjecutarSp(auth);
+        }
+
+        private static void EjecutarQry(ObjAutenticacion auth)
+        {
+            try
+            {
+                GestionVistas.QryAcumulados(auth);
+                GestionVistas.QryCarteraWeb(auth);
+                GestionVistas.QrySaldoPedidos(auth);
+                GestionVistas.QrySaldosInvCosto(auth);
+                GestionVistas.QryDocumentosDetalle(auth);
+                GestionVistas.QryDetalleDocumentosCosto(auth);
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        private static void EjecutarSp(ObjAutenticacion auth)
+        {
+            try
+            {
+                GestionProcedimientosA.Sp_Cartera(auth);
+                GestionProcedimientosA.Sp_Inventario(auth);
+                GestionProcedimientosA.sp_TemporalADocumentoReal(auth);
+                GestionProcedimientosA.Sp_ObtenerDetalleCertRetencion(auth);
+                GestionProcedimientosA.sp_AgregarSecundariosDeEnsambleADetalle(auth);
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
         }
 
         /// <summary>
