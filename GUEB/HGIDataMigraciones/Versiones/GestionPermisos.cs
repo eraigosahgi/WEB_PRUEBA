@@ -2648,7 +2648,7 @@ namespace HGIDataMigraciones
                 script += GestionPermisoBD(26, "2640616", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "264061", 1, 0, "icon-flickr2", "ParametrizacionPuntos");
                 script += GestionPermisoBD(26, "2640617", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "264061", 1, 0, "icon-price-tags2", "GestionOfertas");
                 script += GestionPermisoBD(26, "2640618", "Impresión Etiquetas", "ImpresionEtiquetas", "Ppal", 3, "Impresión de Etiquetas", "264061", 1, 0, "icon-barcode2", "ImpresionEtiquetas");
-                script += GestionPermisoBD(26, "2640619", "Reliquida Precio", "ReliquidaPrecio", "Ppal", 3, "Reliquida Precio", "264061", 1, 0, "icon-barcode2", "ReliquidaPrecio");
+                script += GestionPermisoBD(26, "2640619", "Reliquida Precio", "ReliquidaPrecio", "Ppal", 3, "Reliquida Precio", "264061", 1, 0, "icon-price-tags", "ReliquidaPrecio");
 
                 //Otras Aplicaciones
                 //script += GestionPermisoBD(26, "26499", "Otras Aplicaciones", "UOtrasAP", "Ppal", 3, "", "26", 0, 1);
