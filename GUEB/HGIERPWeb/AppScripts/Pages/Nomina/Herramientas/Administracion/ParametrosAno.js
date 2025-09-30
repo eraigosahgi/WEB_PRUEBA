@@ -43,17 +43,24 @@ app.controller('ConsultaParametrosAnoController', function ConsultaParametrosAno
 
             Eliminar = response.Eliminar;
             Agregar = response.Ingresar;
-            Editar = response.Editar
+            Editar = response.Editar;
+
+            CargarParametrosAno(response.Datos)
+
             AlmacenParametrosAno = new DevExpress.data.ArrayStore({
                 key: "IntIdAno",
-                data: response.Datos
+                data: response.Datos,
+                onPush: function (changes) {
+                    $("#gridParametrosAno").dxDataGrid("instance").refresh();
+                },
             });
 
             //Cargar Grid
             $("#gridParametrosAno").dxDataGrid({
                 dataSource: {
                     store: AlmacenParametrosAno,
-                    reshapeOnPush: true
+                    reshapeOnPush: true,
+                    pushAggregationTimeout: 100,
                 },
                 "export": {
                     enabled: true,
@@ -797,7 +804,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
             SrvParametrosAno.Guardar(ObjParametrosAno).then(function (data) {
 
-
                 var NuevoParametroAno = [
 								{
 
@@ -884,7 +890,6 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 								    IdSeguridad: CodigoParametroAnoGlobal
 
 								}
-
 
 
                 //Si solo cambio datos del ParametroAno, entonces solo hacemos update

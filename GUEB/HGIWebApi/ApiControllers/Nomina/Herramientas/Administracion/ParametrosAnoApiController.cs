@@ -272,6 +272,16 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
 
                 Ctrl_ParametrosAno _Anos = new Ctrl_ParametrosAno(auth);
 
+                if (TblAnos.IntHoraIni == null)
+                {
+                    TblAnos.IntHoraIni = "00:00";
+                }
+
+                if (TblAnos.IntHoraFin == null)
+                {
+                    TblAnos.IntHoraFin = "00:00";
+                }
+
                 //Guardamos registro
                 TblAnos TblAno = _Anos.Insertar(TblAnos);
 
