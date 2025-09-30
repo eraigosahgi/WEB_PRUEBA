@@ -20300,6 +20300,7 @@ Public Class Cl_FuncionesBD
 			Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 			Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
 			Dim IntCostoxLote As Byte = Cl_VariablesGlobales.IntCostoxLote
+			Dim IntCostoxBodega As Byte = Cl_FuncionesBD.GetEmpresaCampoByte("IntCostoBodega", obj_variables_globales)
 
 			If Not IsNothing(obj_variables_globales) Then
 				EmpresaActual = obj_variables_globales.EmpresaActual
@@ -20329,7 +20330,7 @@ Public Class Cl_FuncionesBD
 			Strsql += "And Cant.IntAno = Costo.IntAno" & vbCrLf
 			Strsql += "And Cant.IntPeriodo = Costo.IntPeriodo" & vbCrLf
 			Strsql += "And Cant.StrProducto = Costo.StrProducto" & vbCrLf
-			If IntCostoxLote Then
+			If IntCostoxBodega Then
 				Strsql += "And Cant.IntBodega = Costo.IntBodega" & vbCrLf
 			End If
 
