@@ -7,6 +7,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     var variablesDinamicas = {};
 
     // Instanciar variables globales
+    variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte_Ruta'] = $routeParams.reporte_ruta;
     variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo'] = false;
     variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual'] = 1;
 
@@ -1241,7 +1242,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                     }
 
-                    
+
 
 
 
@@ -1848,7 +1849,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
             CantRegCargados = 1;
 
-           
+
 
             variablesDinamicas[reporteKey + '_LimpiarConsulta']();
             //variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
@@ -2874,8 +2875,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 doc.text(`${StrTipoId}: ${StrNit}`, xTitle, mmToPt(22));
 
                 // Título
-                let header = "";
-                try { header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || ""; } catch { }
+                let header = "REPORTE DE " + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte_Ruta'] + " - ";
+                try { header += $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value").toLocaleUpperCase('es-CO') || ""; } catch { }
                 doc.text(header, xTitle, mmToPt(29));
 
                 // Rango/Periodo/Fecha
@@ -2996,8 +2997,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         console.warn("Numeración de páginas: fallback no disponible.", e);
                     }
 
-                    let nombre_archivo = "REPORTE";
-                    try { nombre_archivo = "REPORTE " + $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || "REPORTE"; } catch { }
+                    let nombre_archivo = "REPORTE DE " + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte_Ruta'] + " - ";
+                    try { nombre_archivo = "REPORTE DE " + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte_Ruta'] + " - " + $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").option("value") || "REPORTE"; } catch { }
                     doc.save(nombre_archivo + ".pdf");
                 });
             });
