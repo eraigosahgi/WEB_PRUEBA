@@ -17,6 +17,15 @@ namespace HGICtrlGeneral.Utilitarios
 		public string Linea { get; set; }
 		public string Grupo { get; set; }
 		public decimal Cantidad { get; set; }
+		public string EAN { get; set; }
+		public decimal Precio1 { get; set; }
+		public decimal Precio2 { get; set; }
+		public decimal Precio3 { get; set; }
+		public decimal Precio4 { get; set; }
+		public decimal Precio5 { get; set; }
+		public decimal Precio6 { get; set; }
+		public decimal Precio7 { get; set; }
+		public decimal Precio8 { get; set; }
 	}
 	public class Ctrl_ImpresionEtiquetas
 	{
@@ -57,6 +66,15 @@ namespace HGICtrlGeneral.Utilitarios
 					Nombre = row["StrDescripcion"]?.ToString(),
 					Linea = row["StrLinea"]?.ToString(),
 					Grupo = row["StrGrupo"]?.ToString(),
+					EAN = row["Strauxiliar"]?.ToString(),
+					Precio1 = Convert.ToDecimal(row["IntPrecio1"]),
+					Precio2 = Convert.ToDecimal(row["IntPrecio2"]),
+					Precio3 = Convert.ToDecimal(row["IntPrecio3"]),
+					Precio4 = Convert.ToDecimal(row["IntPrecio4"]),
+					Precio5 = Convert.ToDecimal(row["IntPrecio5"]),
+					Precio6 = Convert.ToDecimal(row["IntPrecio6"]),
+					Precio7 = Convert.ToDecimal(row["IntPrecio7"]),
+					Precio8 = Convert.ToDecimal(row["IntPrecio8"]),
 					Cantidad = cantidad
 				};
 				lista.Add(producto);

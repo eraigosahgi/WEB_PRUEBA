@@ -5926,6 +5926,14 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			Strsql += ",StrLinea" + Environment.NewLine;
 			Strsql += ",Strgrupo" + Environment.NewLine;
 			Strsql += ",StrClase" + Environment.NewLine;
+			Strsql += ",IntPrecio1" + Environment.NewLine;
+			Strsql += ",IntPrecio2" + Environment.NewLine;
+			Strsql += ",IntPrecio3" + Environment.NewLine;
+			Strsql += ",IntPrecio4" + Environment.NewLine;
+			Strsql += ",IntPrecio5" + Environment.NewLine;
+			Strsql += ",IntPrecio6" + Environment.NewLine;
+			Strsql += ",IntPrecio7" + Environment.NewLine;
+			Strsql += ",IntPrecio8" + Environment.NewLine;
 			Strsql += "FROM TblProductos" + Environment.NewLine;
 
 			if (codigo_producto == "Todos")

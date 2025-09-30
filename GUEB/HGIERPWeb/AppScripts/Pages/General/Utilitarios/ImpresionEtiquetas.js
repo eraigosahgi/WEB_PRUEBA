@@ -1,5 +1,3 @@
-
-
 app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasController(
     $scope, $rootScope, $location,
     SrvComboTabla, SrvListaGenerica, SrvImpresionEtiquetas
@@ -13,6 +11,12 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
 
     // Instancias de grillas por ID de contenedor (una por pestaña)
     var Global_gridInstances = {};
+
+    // Permisos para impresión de etiquetas
+    var Global_Permisos_ImpresionEtiquetas = null;
+
+    // Lista global de datos (productos o detalles) de las consultas
+    var Global_listaDatos = [];
 
 
     // ===== VARIABLES PESTAÑA PLANO CSV =====
@@ -113,6 +117,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
         try {
             // Limpiar variables globales
             Global_formato_impresion = null;
+            Global_listaDatos = [];
             Documento_txt_transaccion = null;
             Documento_txt_documento = null;
             Plano_ArchivoCSVContenido = null;
@@ -198,6 +203,13 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
     $("#ImpresionEtiquetasController #TabPanelImpresionEtiquetas").dxTabPanel("instance").on("selectionChanged", function (e) {
         clearAllFieldsAndGrids();
         initTabByIndex(e.component.option("selectedIndex"));
+        // Set focus on transaccion field when Documento tab is selected
+        if (e.component.option("selectedIndex") === 1) {
+            setTimeout(function() {
+                var txtInst = $("#ImpresionEtiquetasController #TxtTransaccion_Documentos_Etiq").dxLookup("instance");
+                if (txtInst) txtInst.focus();
+            }, 100);
+        }
         // Set focus on product field when Manual tab is selected
         if (e.component.option("selectedIndex") === 2) {
             setTimeout(function() {
@@ -218,9 +230,10 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
         var result = [];
         for (var i = 0; i < lines.length; i++) {
             var parts = lines[i].split(delim);
-            if (parts.length >= 2) {
-                result.push({ Codigo: String(parts[0] || '').trim(), Cantidad: String(parts[1] || '').trim() });
+            if (parts.length !== 2) {
+                throw new Error("Error en la línea " + (i + 1) + ": La fila debe tener exactamente 2 columnas. Tiene " + parts.length + ".");
             }
+            result.push({ Codigo: String(parts[0] || '').trim(), Cantidad: String(parts[1] || '').trim() });
         }
         return result;
     }
@@ -454,12 +467,29 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                     return;
                 }
 
-                // Parseo simple del CSV
-                var parsed = parseCSV(Plano_ArchivoCSVContenido);
-                if (!parsed.length) {
-                    DevExpress.ui.notify("El archivo CSV no contiene registros.", "warning", 3000);
+                // Parseo y validación del CSV
+                var parsed;
+                try {
+                    parsed = parseCSV(Plano_ArchivoCSVContenido);
+                } catch (e) {
+                    DevExpress.ui.notify(e.message, "error", 4000);
                     setGridData("#GridVistaPreviaPlano", []);
                     return;
+                }
+                if (!parsed.length) {
+                    DevExpress.ui.notify("El archivo CSV no contiene registros de datos.", "warning", 3000);
+                    setGridData("#GridVistaPreviaPlano", []);
+                    return;
+                }
+
+                // Validación: cantidad > 0 en cada registro
+                for (var i = 0; i < parsed.length; i++) {
+                    var qty = Number(parsed[i].Cantidad);
+                    if (isNaN(qty) || qty <= 0) {
+                        DevExpress.ui.notify("Error en la línea " + (i + 1) + ": La cantidad debe ser un número mayor que 0. Valor encontrado: '" + parsed[i].Cantidad + "'.", "error", 4000);
+                        setGridData("#GridVistaPreviaPlano", []);
+                        return;
+                    }
                 }
 
                 var payload = [];
@@ -485,6 +515,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                         // Por defecto, las filas cargadas desde el plano quedan seleccionadas para imprimir
                         rowsSrv = rowsSrv.map(function (r) { return $.extend({}, r, { Seleccion: true }); });
                         setGridData("#GridVistaPreviaPlano", rowsSrv);
+                        Global_listaDatos = rowsSrv;
                     })
                     .catch(function (err) {
                         try { ErrorGeneral(err); } catch (_) { }
@@ -545,12 +576,23 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
 
                 showConfirmImpresion(totalEtiquetas, seleccionados.length, formatoNombre, function () {
                     var listaRegistrosSeleccionados = seleccionados.map(function (item) {
+                        // Buscar en Global_listaDatos el elemento correspondiente para obtener EAN y precios
+                        var datosCompletos = Global_listaDatos.find(function (d) { return d.Codigo === item.Codigo; }) || {};
                         return {
                             CodigoProducto: item.Codigo,
                             ProductoDes: item.Nombre,
                             Cantidad: item.Cantidad,
                             Linea: item.Linea,
-                            Grupo: item.Grupo
+                            Grupo: item.Grupo,
+                            EAN: datosCompletos.EAN || "",
+                            Precio1: datosCompletos.Precio1 || 0,
+                            Precio2: datosCompletos.Precio2 || 0,
+                            Precio3: datosCompletos.Precio3 || 0,
+                            Precio4: datosCompletos.Precio4 || 0,
+                            Precio5: datosCompletos.Precio5 || 0,
+                            Precio6: datosCompletos.Precio6 || 0,
+                            Precio7: datosCompletos.Precio7 || 0,
+                            Precio8: datosCompletos.Precio8 || 0
                         };
                     });
                     doReportPrint(listaRegistrosSeleccionados, Global_formato_impresion);
@@ -689,7 +731,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                 SrvImpresionEtiquetas.ObtenerDatosDetalle(transVal, docVal)
                     .then(function (resp) {
                         var rows = normalizarRespuesta(resp);
-    
+
                         if (!rows.length) {
                             DevExpress.ui.notify("No se encontraron registros para el documento.", "warning", 3000);
                             setGridData("#GridVistaPreviaDocumento", []);
@@ -697,6 +739,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                         }
                         Documento_listaProducto = rows.slice();
                         setGridData("#GridVistaPreviaDocumento", rows);
+                        Global_listaDatos = rows;
                         DevExpress.ui.notify("Datos cargados (" + rows.length + " ítems).", "success", 2000);
                     })
                     .catch(function (err) {
@@ -706,6 +749,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                     .finally(function () {
                         if (btn) btn.option("disabled", false);
                     });
+                console.log(Global_listaDatos);
             }
         });
 
@@ -756,12 +800,23 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
 
                 showConfirmImpresion(totalEtiquetas, seleccionados.length, formatoNombre, function () {
                     var listaRegistrosSeleccionados = seleccionados.map(function (item) {
+                        // Buscar en Global_listaDatos el elemento correspondiente para obtener EAN y precios
+                        var datosCompletos = Global_listaDatos.find(function (d) { return d.Codigo === item.Codigo; }) || {};
                         return {
                             CodigoProducto: item.Codigo,
                             ProductoDes: item.Nombre,
                             Cantidad: item.Cantidad,
                             Linea: item.Linea,
-                            Grupo: item.Grupo
+                            Grupo: item.Grupo,
+                            EAN: datosCompletos.EAN || "",
+                            Precio1: datosCompletos.Precio1 || 0,
+                            Precio2: datosCompletos.Precio2 || 0,
+                            Precio3: datosCompletos.Precio3 || 0,
+                            Precio4: datosCompletos.Precio4 || 0,
+                            Precio5: datosCompletos.Precio5 || 0,
+                            Precio6: datosCompletos.Precio6 || 0,
+                            Precio7: datosCompletos.Precio7 || 0,
+                            Precio8: datosCompletos.Precio8 || 0
                         };
                     });
                     doReportPrint(listaRegistrosSeleccionados, Global_formato_impresion);
@@ -956,7 +1011,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
 
                             if (id === "#GridVistaPreviaDocumento") {
                                 var btnDoc = $("#ImpresionEtiquetasController #BtnImprimirDocumento_Etiq").dxButton("instance");
-                                if (btnDoc) btnDoc.option("disabled", !(selectedCount > 0));
+                                if (btnDoc) btnDoc.option("disabled", !(selectedCount > 0 && tienePermisoImprimir()));
                                 var btnDelDoc = $("#ImpresionEtiquetasController #BtnEliminarDocumento").dxButton("instance");
                                 if (btnDelDoc) btnDelDoc.option("disabled", !(selectedCount > 0));
 
@@ -975,6 +1030,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                                             .then(function (resp) {
                                                 var rows = normalizarRespuesta(resp);
                                                 setGridData("#GridVistaPreviaDocumento", rows);
+                                                Global_listaDatos = rows;
                                             })
                                             .catch(function (err) {
                                                 try { ErrorGeneral(err); } catch (_) { }
@@ -983,7 +1039,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                                 }
                             } else if (id === "#GridVistaPreviaManual") {
                                 var btnMan = $("#ImpresionEtiquetasController #BtnImprimirManual").dxButton("instance");
-                                if (btnMan) btnMan.option("disabled", !(selectedCount > 0));
+                                if (btnMan) btnMan.option("disabled", !(selectedCount > 0 && tienePermisoImprimir()));
                                 var btnDelMan = $("#ImpresionEtiquetasController #BtnEliminarManual").dxButton("instance");
                                 if (btnDelMan) btnDelMan.option("disabled", !(selectedCount > 0));
                             } else if (id === "#GridVistaPreviaPlano") {
@@ -1013,12 +1069,12 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
 
                             if (id === "#GridVistaPreviaDocumento") {
                                 var btnDoc = $("#ImpresionEtiquetasController #BtnImprimirDocumento_Etiq").dxButton("instance");
-                                if (btnDoc) btnDoc.option("disabled", !(selectedCount > 0));
+                                if (btnDoc) btnDoc.option("disabled", !(selectedCount > 0 && tienePermisoImprimir()));
                                 var btnDelDoc = $("#ImpresionEtiquetasController #BtnEliminarDocumento").dxButton("instance");
                                 if (btnDelDoc) btnDelDoc.option("disabled", !(selectedCount > 0));
                             } else if (id === "#GridVistaPreviaManual") {
                                 var btnMan = $("#ImpresionEtiquetasController #BtnImprimirManual").dxButton("instance");
-                                if (btnMan) btnMan.option("disabled", !(selectedCount > 0));
+                                if (btnMan) btnMan.option("disabled", !(selectedCount > 0 && tienePermisoImprimir()));
                                 var btnDelMan = $("#ImpresionEtiquetasController #BtnEliminarManual").dxButton("instance");
                                 if (btnDelMan) btnDelMan.option("disabled", !(selectedCount > 0));
                             } else if (id === "#GridVistaPreviaPlano") {
@@ -1066,17 +1122,17 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
 
             if (id === "#GridVistaPreviaPlano") {
                 var btnImp = $("#ImpresionEtiquetasController #BtnImprimirPlano").dxButton("instance");
-                if (btnImp) btnImp.option("disabled", !(data && data.length > 0));
+                if (btnImp) btnImp.option("disabled", !(data && data.length > 0 && tienePermisoImprimir()));
                 var btnDelPlano = $("#ImpresionEtiquetasController #BtnEliminarPlano").dxButton("instance");
                 if (btnDelPlano) btnDelPlano.option("disabled", !(selectedCountAll > 0));
             } else if (id === "#GridVistaPreviaDocumento") {
                 var btnImpDoc = $("#ImpresionEtiquetasController #BtnImprimirDocumento_Etiq").dxButton("instance");
-                if (btnImpDoc) btnImpDoc.option("disabled", !(selectedCountAll > 0));
+                if (btnImpDoc) btnImpDoc.option("disabled", !(selectedCountAll > 0 && tienePermisoImprimir()));
                 var btnDelDoc = $("#ImpresionEtiquetasController #BtnEliminarDocumento").dxButton("instance");
                 if (btnDelDoc) btnDelDoc.option("disabled", !(selectedCountAll > 0));
             } else if (id === "#GridVistaPreviaManual") {
                 var btnImpMan = $("#ImpresionEtiquetasController #BtnImprimirManual").dxButton("instance");
-                if (btnImpMan) btnImpMan.option("disabled", !(selectedCountAll > 0));
+                if (btnImpMan) btnImpMan.option("disabled", !(selectedCountAll > 0 && tienePermisoImprimir()));
                 var btnDelMan = $("#ImpresionEtiquetasController #BtnEliminarManual").dxButton("instance");
                 if (btnDelMan) btnDelMan.option("disabled", !(selectedCountAll > 0));
             }
@@ -1121,6 +1177,9 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
     function normalizarRespuesta(resp) {
         // La API suele venir como { Permisos: {...}, Datos: [...] } o directamente un arreglo
         var lista = Array.isArray(resp) ? resp : (resp && resp.Datos) || [];
+        if (resp && resp.Permisos) {
+            Global_Permisos_ImpresionEtiquetas = resp.Permisos;
+        }
         var rows = [];
         for (var i = 0; i < lista.length; i++) {
             var p = lista[i] || {};
@@ -1132,10 +1191,24 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                 Nombre: p.Nombre || p.StrDescripcion || "",
                 Linea: p.Linea || p.StrLinea || "",
                 Grupo: p.Grupo || p.StrGrupo || "",
+                EAN: p.EAN || p.Strauxiliar || "",
+                Precio1: Number(p.Precio1) || 0,
+                Precio2: Number(p.Precio2) || 0,
+                Precio3: Number(p.Precio3) || 0,
+                Precio4: Number(p.Precio4) || 0,
+                Precio5: Number(p.Precio5) || 0,
+                Precio6: Number(p.Precio6) || 0,
+                Precio7: Number(p.Precio7) || 0,
+                Precio8: Number(p.Precio8) || 0,
                 Cantidad: Number(p.Cantidad) > 0 ? Number(p.Cantidad) : 1
             });
         }
         return rows;
+    }
+
+    // Función para verificar permiso de impresión
+    function tienePermisoImprimir() {
+        return !Global_Permisos_ImpresionEtiquetas || Global_Permisos_ImpresionEtiquetas.Ingresar === true;
     }
 
     // 12) Cargar filas en grilla de la pestaña activa
@@ -1387,12 +1460,23 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
         var formatoNombre = getFormatoDisplayText();
         showConfirmImpresion(totalEtiquetas, seleccionados.length, formatoNombre, function () {
             var listaRegistrosSeleccionados = seleccionados.map(function (item) {
+                // Buscar en Global_listaDatos el elemento correspondiente para obtener EAN y precios
+                var datosCompletos = Global_listaDatos.find(function (d) { return d.Codigo === item.Codigo; }) || {};
                 return {
                     CodigoProducto: item.Codigo,
                     ProductoDes: item.Nombre,
                     Cantidad: item.Cantidad,
                     Linea: item.Linea,
-                    Grupo: item.Grupo
+                    Grupo: item.Grupo,
+                    EAN: datosCompletos.EAN || "",
+                    Precio1: datosCompletos.Precio1 || 0,
+                    Precio2: datosCompletos.Precio2 || 0,
+                    Precio3: datosCompletos.Precio3 || 0,
+                    Precio4: datosCompletos.Precio4 || 0,
+                    Precio5: datosCompletos.Precio5 || 0,
+                    Precio6: datosCompletos.Precio6 || 0,
+                    Precio7: datosCompletos.Precio7 || 0,
+                    Precio8: datosCompletos.Precio8 || 0
                 };
             });
             doReportPrint(listaRegistrosSeleccionados, formato);
@@ -1715,13 +1799,24 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
         // Producto (entrada rápida: Enter llama a ConsultarxProducto con cantidad actual)
         $("#ImpresionEtiquetasController #TxtProducto_Manual").dxTextBox({
             label: "Producto",
-            placeholder: "Codigo o EAN",
+            placeholder: "Código/EAN/Alterno",
             showClearButton: true,
             onEnterKey: function (e) {
                 var producto = e.component.option("value").trim();
                 if (producto) {
                     var qtyInst = $("#ImpresionEtiquetasController #TxtCantidad_Manual").dxNumberBox("instance");
                     var qty = qtyInst ? Number(qtyInst.option("value")) || 1 : 1;
+                    var currentData = getCurrentData();
+                    var existingIndex = currentData.findIndex(function (r) { return r.Codigo === producto; });
+                    if (existingIndex >= 0) {
+                        // Increment quantity of existing product
+                        currentData[existingIndex].Cantidad = Number(currentData[existingIndex].Cantidad) + qty;
+                        setGridData("#GridVistaPreviaManual", currentData);
+                        Global_listaDatos = currentData;
+                        DevExpress.ui.notify("Cantidad incrementada para el producto existente.", "success", 2000);
+                        e.component.option("value", "");
+                        return;
+                    }
                     var payload = [{
                         CodigoProducto: producto,
                         Cantidad: qty,
@@ -1733,10 +1828,10 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                             if (rows.length === 0) {
                                 DevExpress.ui.notify("No se encontró ningún registro para el código " + producto, "error", 3000);
                             } else {
-                                // Get current data and append new rows
-                                var currentData = getCurrentData();
+                                // Append new rows to current data
                                 var combinedData = currentData.concat(rows);
                                 setGridData("#GridVistaPreviaManual", combinedData);
+                                Global_listaDatos = combinedData;
                                 // Add to Manual_Datos_StrProducto if not already present
                                 if (Manual_Datos_StrProducto.indexOf(producto) === -1) {
                                     Manual_Datos_StrProducto.push(producto);
@@ -1856,10 +1951,20 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                             } else {
                                 e.component.option("value", selectedKeys);
                             }
-                            // Llamar a ConsultarxProducto con los productos seleccionados
+                            // Get current data to check for duplicates
+                            var currentData = getCurrentData();
+                            var currentCodes = currentData.map(function (r) { return r.Codigo; });
+                            // Filter selectedKeys to only new products not already in grid
+                            var newSelected = selectedKeys.filter(function (code) { return !currentCodes.includes(code); });
+                            if (newSelected.length === 0) {
+                                DevExpress.ui.notify("Los productos seleccionados ya están en la grilla.", "info", 2000);
+                                e.component.close();
+                                return;
+                            }
+                            // Llamar a ConsultarxProducto con los productos seleccionados (solo nuevos)
                             var qtyInst = $("#ImpresionEtiquetasController #TxtCantidad_Manual").dxNumberBox("instance");
                             var qty = qtyInst ? Number(qtyInst.option("value")) || 1 : 1;
-                            var payload = selectedKeys.map(function (id) {
+                            var payload = newSelected.map(function (id) {
                                 return {
                                     CodigoProducto: id,
                                     Cantidad: qty,
@@ -1869,13 +1974,13 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                             SrvImpresionEtiquetas.ConsultarxProducto(payload)
                                 .then(function (resp) {
                                     var rows = normalizarRespuesta(resp);
-                                    // Get current data and append new rows
-                                    var currentData = getCurrentData();
+                                    // Append new rows to current data
                                     var combinedData = currentData.concat(rows);
                                     setGridData("#GridVistaPreviaManual", combinedData);
-                                    // Store selected products in Manual_Datos_StrProducto
+                                    Global_listaDatos = combinedData;
+                                    // Store selected products in Manual_Datos_StrProducto (all selected, including existing)
                                     Manual_Datos_StrProducto = selectedKeys.length === totalCount ? "*" : selectedKeys.slice();
-                                    DevExpress.ui.notify("Productos cargados (" + rows.length + " ítems).", "success", 2000);
+                                    DevExpress.ui.notify("Productos agregados (" + rows.length + " ítems).", "success", 2000);
                                     e.component.close();
                                 })
                                 .catch(function (err) {
@@ -1906,6 +2011,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                             .then(function (resp) {
                                 var rows = normalizarRespuesta(resp);
                                 setGridData("#GridVistaPreviaManual", rows);
+                                Global_listaDatos = rows;
                                 Manual_Datos_StrProducto = "*";
                                 DevExpress.ui.notify("Todos los productos cargados (" + rows.length + " ítems).", "success", 2000);
                                 e.component.close();
@@ -1964,6 +2070,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
                         .then(function (resp) {
                             var rows = normalizarRespuesta(resp);
                             setGridData("#GridVistaPreviaManual", rows);
+                            Global_listaDatos = rows;
                             DevExpress.ui.notify("Datos cargados (" + rows.length + " ítems).", "success", 2000);
                             // Update Manual_Datos_StrProducto with loaded product codes
                             Manual_Datos_StrProducto = rows.map(function (r) { return r.Codigo; });

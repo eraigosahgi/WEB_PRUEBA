@@ -7,7 +7,7 @@
  			<div class="card-body">
  
  				<style>
- 						.ie-title { margin: 8px 12px 4px 12px; font-weight: 600; }
+ 						.ie-title { margin: 8px 12px 4px 12px; font-weight: 600; font-size: 1.1rem; }
  						.ie-dropzone { border: 2px dashed #d8dde6; background: #f8fafc; border-radius: 12px; padding: 22px; position: relative; cursor: pointer; min-height: 120px; }
  						.ie-dropzone-text { color: #3d4a5d; text-align: center; font-weight: 600; }
  						.ie-dropzone-sub { color: #7a869a; font-weight: 400; font-size: 12px; margin-top: 6px; }
@@ -18,7 +18,7 @@
  						#ImpresionEtiquetasController .ie-dropzone .dx-fileuploader-input-label { opacity: 0 !important; }
  						.ie-actions > div + div { margin-left: 8px; }
  						.ie-grid .dx-datagrid-headers { background: #f4f7fb; }
- 						.ie-lookup-space { margin-top: 30px; }
+ 						.ie-lookup-space { margin-top: 15px; }
  						.ie-file-name { margin-top: 6px; text-align: center; color: #5b6b7f; font-size: 12px; font-weight: 500; word-break: break-all; }
  						
  						/* Estado visual al arrastrar */
@@ -68,6 +68,11 @@
  						/* Línea azul en la parte superior de la tab seleccionada */
  						#TabPanelImpresionEtiquetas .dx-tab.dx-state-selected {
  							border-top: 3px solid #007bff;
+ 						}
+ 						/* Estilo para el texto de las tabs */
+ 						#TabPanelImpresionEtiquetas .dx-tab .dx-tab-text {
+ 							font-weight: 700;
+ 							font-size: 0.8rem;
  						}
   						/* Estilo vistoso para el nombre de archivo dentro del recuadro */
   						.ie-file-name-badge {
@@ -290,81 +295,82 @@
  				</script>
  
  				<script type="text/html" id="tplTabHistorial">
- 					<div class="row">
- 						<div class="col-md-12">
- 							<label class="ie-title h4">Manual</label>
- 						<div class="ie-doc-divider"></div>
- 						</div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="ie-title h4">Manual</label>
+                            <div class="ie-doc-divider"></div>
+                        </div>
 
- 						<!-- Barra superior: Formato de etiqueta y Cantidad -->
- 						<div class="col-md-12">
- 							<div class="ie-manual-toolbar row">
- 								<div class="col-md-6">
- 									<div class="form-group ie-lookup-space">
- 										<div class="dx-field">
- 											<div class="editor_personalizado" id="TxtFormatoEtiqueta_Manual"></div>
- 										</div>
- 									</div>
- 								</div>
- 								<div class="col-md-6">
- 									<div class="form-group ie-lookup-space">
- 										<div class="dx-field">
- 											<div class="editor_personalizado" id="TxtCantidad_Manual"></div>
- 										</div>
- 									</div>
- 								</div>
- 							</div>
- 						</div>
- 
- 						<!-- Paneles laterales: Línea/Grupo y Producto -->
- 						<div class="col-md-12">
- 							<div class="row ie-panels-row">
- 								<!-- Panel izquierda: búsqueda por Línea/Grupo -->
- 								<div class="col-md-6">
- 									<div class="ie-panel">
- 										<label class="font-weight-semibold d-block">Búsqueda por Línea/Grupo</label>
- 										<div class="ie-doc-divider"></div>
- 										<div class="dx-field ie-lookup-space">
- 											<div class="editor_personalizado" id="TxtLinea_Manual"></div>
- 										</div>
- 										<div class="dx-field ie-lookup-space">
- 											<div class="editor_personalizado" id="TxtGrupo_Manual"></div>
- 										</div>
- 										<div class="d-flex justify-content-end" style="margin-top: 8px;">
- 											<div id="BtnCargarLineaGrupo"></div>
- 										</div>
- 									</div>
- 								</div>
- 
- 								<!-- Panel derecha: producto + tipo de lectura -->
- 								<div class="col-md-6">
- 									<div class="ie-panel">
- 										<label class="font-weight-semibold d-block">Producto</label>
- 										<div class="ie-doc-divider"></div>
- 
- 										<label class="font-weight-semibold d-block">Tipo lectura</label>
- 										<div id="TipoLecturaRadio"></div>
- 
- 										<div class="dx-field ie-lookup-space" style="margin-top: 20px;">
- 											<div class="editor_personalizado" id="TxtProducto_Manual"></div>
- 										</div>
- 										<div class="dx-field ie-lookup-space" style="display: none;">
- 											<div class="editor_personalizado" id="TxtProductoLookup_Manual"></div>
- 										</div>
- 									</div>
- 								</div>
- 							</div>
- 						</div>
- 
- 						<div class="col-md-12" style="margin-top: 12px;">
- 							<div id="GridVistaPreviaManual" class="ie-grid"></div>
- 						</div>
- 
- 						<div class="col-md-12 ie-actions-right" style="margin-top: 12px; margin-bottom: 12px;">
- 							<div id="BtnEliminarManual"></div>
- 							<div id="BtnImprimirManual"></div>
- 						</div>
- 					</div>
+                        <!-- Barra superior: Formato de etiqueta y Cantidad -->
+                        <div class="col-md-12">
+                            <div class="ie-manual-toolbar row">
+                                <div class="col-md-6">
+                                    <div class="form-group ie-lookup-space">
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="TxtFormatoEtiqueta_Manual"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group ie-lookup-space">
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="TxtCantidad_Manual"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel derecha: producto + tipo de lectura -->
+                        <div class="col-md-6">
+                            <div class="ie-panel">
+                                <label class="font-weight-semibold d-block">Producto</label>
+                                <div class="ie-doc-divider"></div>
+
+                                <label class="font-weight-semibold d-block">Tipo lectura</label>
+                                <div id="TipoLecturaRadio"></div>
+
+                                <div class="dx-field ie-lookup-space" style="margin-top: 22px !important;">
+                                    <div class="editor_personalizado" id="TxtProducto_Manual"></div>
+                                </div>
+                                <div class="dx-field ie-lookup-space" style="display: none;">
+                                    <div class="editor_personalizado" id="TxtProductoLookup_Manual"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paneles laterales: Línea/Grupo y Producto -->
+                        <div class="col-md-12">
+                            <div class="row ie-panels-row">
+                                <!-- Panel izquierda: búsqueda por Línea/Grupo -->
+                                <div class="col-md-6">
+                                    <div class="ie-panel">
+                                        <label class="font-weight-semibold d-block">Búsqueda por Línea/Grupo</label>
+                                        <div class="ie-doc-divider"></div>
+                                        <div class="dx-field ie-lookup-space">
+                                            <div class="editor_personalizado" id="TxtLinea_Manual"></div>
+                                        </div>
+                                        <div class="dx-field ie-lookup-space">
+                                            <div class="editor_personalizado" id="TxtGrupo_Manual"></div>
+                                        </div>
+                                        <div class="d-flex justify-content-end" style="margin-top: 8px;">
+                                            <div id="BtnCargarLineaGrupo"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-md-12" style="margin-top: 12px;">
+                            <div id="GridVistaPreviaManual" class="ie-grid"></div>
+                        </div>
+
+                        <div class="col-md-12 ie-actions-right" style="margin-top: 12px; margin-bottom: 12px;">
+                            <div id="BtnEliminarManual"></div>
+                            <div id="BtnImprimirManual"></div>
+                        </div>
+                    </div>
  				</script>
  			</div>
  		</div>
