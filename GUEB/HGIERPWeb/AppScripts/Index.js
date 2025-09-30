@@ -1102,9 +1102,11 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
                 PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/MovimientosCajaConsulta.html", tituloPagina: "Movimientos de Caja", rutaPagina: "Movimientos de Caja" };
                 break;
             case "PuntoDeVenta":
+                $routeParams.ConsultaProd = false;
                 PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/PuntoDeVenta.html", tituloPagina: "Punto de Venta", rutaPagina: "Punto de Venta" };
                 break;
             case "ConsultaProductos":
+                $routeParams.ConsultaProd = true;
                 PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/ConsultaProductos.html", tituloPagina: "Consulta de Productos", rutaPagina: "Consulta de Productos" };
                 break;
             case "DocParametro1":

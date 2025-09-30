@@ -9,7 +9,7 @@
         --hgi-blue-600: #1f57bf;
         --hgi-blue-50: #e9f0ff;
         --hgi-blue-100: #dbe6ff;
-        --bg: #f6f8fc;
+        --bg: #ffffff;
         --panel: #ffffff;
         --border: #e2e8f0;
         --shadow: 0 6px 16px rgba(2,6,23,.06);
@@ -96,7 +96,7 @@
     <div class="col-md-12">
         <div style="border: none !important" class="card" ng-app="app" ng-controller="PosConsultaProductosController">
             <div class="card-body" id="body_consulta_producto">
-                <div style="display: flex; flex-wrap: nowrap; justify-content: space-between">
+                <div id="consultaprod_encabezado" style="display: flex; flex-wrap: nowrap; justify-content: space-between">
                     <div class="titulo_personalizado">Consulta de producto</div>
                     <div id="BtnSalirAdmin_ConsultaProductos" style=" height: 32px; padding: 5px 4px 5px 5px; border-radius: 10px;"></div>
                 </div>
@@ -110,7 +110,7 @@
                 <!-- Contenido -->
                 <div class="row" style="margin-top: 14px; margin-left: 0px;">
                     <div class="col-md-6 mb-2">
-                        <div class="row columnas_contenido">
+                        <div class="row columnas_contenido" style="height: 100%">
                             <div class="col-lg-6 mb-2">
                                 <div id="lblNombre_ConsultaProductos" class="nombre_personalizado"> ---</div>
                                 <div id="lblCodigo_ConsultaProductos">Código: ---</div>

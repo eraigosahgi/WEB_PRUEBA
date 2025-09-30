@@ -1609,7 +1609,7 @@ namespace HGIWebApi.ApiControllers
 
                     ObservacionTercero = transaccion.IntObservacionTercero,
                     //Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
-                    codigo_transaccion_aux = (transaccion.IntRevCartera == 1) && (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4 || transaccion.IntTipoDocumentoElectronico == 8 || transaccion.IntTipoDocumentoElectronico == 9 || transaccion.IntTipoDocumentoElectronico == 11) ? true : false,
+                    codigo_transaccion_aux = (transaccion.IntRevCartera == 1) && (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4 || transaccion.IntTipoDocumentoElectronico == 0 || transaccion.IntTipoDocumentoElectronico == 8 || transaccion.IntTipoDocumentoElectronico == 9 || transaccion.IntTipoDocumentoElectronico == 11 || transaccion.IntTipoDocumentoElectronico == 12) ? true : false,
 
                     //Habilita Transaccion referencia
                     transaccion_referencia = (transaccion.IntRevCartera == 1) ? true : false,
