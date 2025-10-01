@@ -1094,6 +1094,10 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 				store: AlmacenSaldos,
 				reshapeOnPush: true
 			},
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
@@ -1109,11 +1113,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 					}
 				})
 			},
-
-
 			columns: [
-
-
             {
             	dataField: "StridSeguridad",
             	caption: "StridSeguridad",

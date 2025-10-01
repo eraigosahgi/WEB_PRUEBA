@@ -358,7 +358,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
                     type: 'stringLength',
                     max: 6,
                     min: 1,
-                    message: "Código no puede ser mayor a 50 caracteres."
+                    message: "Código no puede ser mayor a 6 caracteres."
                 }, {
                     type: "pattern",
                     pattern: "^[a-zA-Z0-9]+$",

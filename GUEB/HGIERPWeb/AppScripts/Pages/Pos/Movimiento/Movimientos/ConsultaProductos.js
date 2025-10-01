@@ -115,10 +115,10 @@
         var Datos_Supervisor_Pass_cp = '',
             Datos_Supervisor_Pass_cp = '';
 
-        var GrupoValidarLoginSupervisor = "GrupoValidarLoginSupervisor";
+        var GrupoValidarLoginSupervisor_cp = "GrupoValidarLoginSupervisor_cp";
 
-        $("#GrupoValidarLoginSupervisor").dxValidationSummary({
-            validationGroup: GrupoValidarLoginSupervisor
+        $("#GrupoValidarLoginSupervisor_cp").dxValidationSummary({
+            validationGroup: GrupoValidarLoginSupervisor_cp
         });
 
         $rootScope.LimpiarConsultaProducto();
@@ -308,11 +308,11 @@
                 text: "Ingresar",
                 type: "success",
                 tabIndex: 264021603,
-                validationGroup: GrupoValidarLoginSupervisor,
+                validationGroup: GrupoValidarLoginSupervisor_cp,
                 onClick: function (e) {
                     // Usuario supervisor
                     $("#ConsultaProductos_Supervisor_User").dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarLoginSupervisor,
+                        validationGroup: GrupoValidarLoginSupervisor_cp,
                         validationRules: [{
                             type: "required",
                             message: "Usuario supervisor requerido."
@@ -320,7 +320,7 @@
                     });
                     // Pass supervisor
                     $('#ConsultaProductos_Supervisor_Pass').dxTextBox({}).dxValidator({
-                        validationGroup: GrupoValidarLoginSupervisor,
+                        validationGroup: GrupoValidarLoginSupervisor_cp,
                         validationRules: [{
                             type: "required",
                             message: "Contraseña requerida."
@@ -369,7 +369,7 @@
                 Datos_Supervisor_User_cp = data.value;
                 // Validar campo
                 $("#ConsultaProductos_Supervisor_User").dxValidator({
-                    validationGroup: GrupoValidarLoginSupervisor,
+                    validationGroup: GrupoValidarLoginSupervisor_cp,
                     validationRules: [{
                         type: "required",
                         message: "Usuario supervisor requerido."
@@ -377,7 +377,7 @@
                 });
             }
         }).dxValidator({
-            validationGroup: GrupoValidarLoginSupervisor,
+            validationGroup: GrupoValidarLoginSupervisor_cp,
             validationRules: [{
                 type: "required",
                 message: "Usuario supervisor requerido."
@@ -392,7 +392,7 @@
                 Datos_Supervisor_Pass_cp = data.value;
                 // Validar campo
                 $("#ConsultaProductos_Supervisor_Pass").dxValidator({
-                    validationGroup: GrupoValidarLoginSupervisor,
+                    validationGroup: GrupoValidarLoginSupervisor_cp,
                     validationRules: [{
                         type: "required",
                         message: "Contraseña requerida."
@@ -400,7 +400,7 @@
                 });
             }
         }).dxValidator({
-            validationGroup: GrupoValidarLoginSupervisor,
+            validationGroup: GrupoValidarLoginSupervisor_cp,
             validationRules: [{
                 type: "required",
                 message: "Contraseña requerida."
@@ -423,7 +423,7 @@
             text: "Ingresar",
             type: "success",
             tabIndex: 264021603,
-            validationGroup: GrupoValidarLoginSupervisor,
+            validationGroup: GrupoValidarLoginSupervisor_cp,
         })
 
         var LimpiarCamposSupervisor_cp = function () {
