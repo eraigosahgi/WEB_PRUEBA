@@ -102,7 +102,20 @@ namespace HGICtrlAdministrativo.Movimientos
                     break;
             }
 
-            if (genera_pdf)
+            List<int> tipos_con_cufe = new List<int> { 
+                TipoDocumentoElectronico.Factura.GetHashCode(),
+                TipoDocumentoElectronico.NotaDebito.GetHashCode(),
+                TipoDocumentoElectronico.NotaCredito.GetHashCode(),
+                TipoDocumentoElectronico.ContingenciaFactura.GetHashCode(),
+                TipoDocumentoElectronico.FacturaExportacion.GetHashCode(),
+                TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode(),
+                TipoDocumentoElectronico.POSelectronico.GetHashCode(),
+                TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode(),
+                TipoDocumentoElectronico.NotaDebitoNoReferenciada.GetHashCode()
+            };
+
+            //solo se hace si es factura, notas, exportacion o contingencia
+            if (genera_pdf && tipos_con_cufe.Contains(transaccion.IntTipoDocumentoElectronico))
                 CalculoCufe(id_documentos, transaccion, obligado.StrIdTercero, false, empresa,obligado);
 
             foreach (Guid item in id_documentos)
@@ -803,7 +816,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
             documento_obj.DocumentoDetalles = lista_detalle;
 
-            if (genera_pdf)
+            if (genera_pdf && transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
                 GenerarPDFDocumento(ref documento_obj, documento, tipo_doc, transaccion, formato_FE);
 
             return documento_obj;
@@ -1478,7 +1491,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     documento_obj.DocumentoFormato = formato;
                 }
 
-                else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+                else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode() && transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebitoNoReferenciada.GetHashCode())
                 {
                     var formato = new HGInetFeAPI.ServicioNotaDebito.Formato();
                     formato.Codigo = -1;
