@@ -69,6 +69,22 @@ namespace HGICtrlGeneral.Reportes
             return datos;
         }
 
+        /// <summary>
+        /// Obtiene los campos con tipo de operacion y que no sean campos calculados ya que los calculados se van en la otra consulta
+        /// </summary>
+        /// <param name="reporte"></param>
+        /// <returns></returns>
+        public List<TblReportesCampos> ConsultarCamposConOperacion(string reporte)
+        {
+            var datos = (from item in context.TblReportesCampos
+                         where item.StrIdReporte == reporte
+                         && !item.StrColumna.StartsWith("(")
+                         && item.IntTipoCalculo > 0
+                         select item).ToList();
+
+            return datos;
+        }
+
 
         #endregion Consular
 

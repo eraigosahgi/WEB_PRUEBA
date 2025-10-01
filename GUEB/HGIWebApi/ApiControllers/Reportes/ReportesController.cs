@@ -38,6 +38,116 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Reportes
 {
+
+    public static class SqlHelpers
+    {
+        public static string RemoveTopLevelOrderBy(string sql)
+        {
+            if (string.IsNullOrWhiteSpace(sql)) return sql;
+
+            int depth = 0;
+            bool inSq = false;         // 'string'
+            bool inDq = false;         // "ident" (quoted_identifier ON)
+            bool inBr = false;         // [ident]
+            bool inLineCmt = false;    // -- ...
+            bool inBlockCmt = false;   // /* ... */
+            int lastTopLevelOrderBy = -1;
+
+            for (int i = 0; i < sql.Length; i++)
+            {
+                char c = sql[i];
+                char next = i + 1 < sql.Length ? sql[i + 1] : '\0';
+
+                // Comentarios
+                if (!inSq && !inDq && !inBr && !inBlockCmt && !inLineCmt && c == '/' && next == '*')
+                { inBlockCmt = true; i++; continue; }
+                if (inBlockCmt)
+                { if (c == '*' && next == '/') { inBlockCmt = false; i++; } continue; }
+
+                if (!inSq && !inDq && !inBr && !inBlockCmt && !inLineCmt && c == '-' && next == '-')
+                { inLineCmt = true; i++; continue; }
+                if (inLineCmt)
+                { if (c == '\n' || c == '\r') inLineCmt = false; continue; }
+
+                // Literales / identificadores entre corchetes
+                if (!inDq && !inBr && c == '\'')
+                {
+                    if (inSq)
+                    { // manejar escape ''
+                        if (next == '\'') { i++; continue; }
+                        inSq = false;
+                    }
+                    else inSq = true;
+                    continue;
+                }
+                if (!inSq && !inBr && c == '"')
+                { inDq = !inDq; continue; }
+                if (!inSq && !inDq && c == '[')
+                { inBr = true; continue; }
+                if (inBr && c == ']')
+                { inBr = false; continue; }
+                if (inSq || inDq || inBr) continue;
+
+                // Paréntesis (solo si no estamos en string/comentario)
+                if (c == '(') { depth++; continue; }
+                if (c == ')') { depth = Math.Max(0, depth - 1); continue; }
+
+                // Detectar "ORDER BY" en nivel 0
+                if (depth == 0)
+                {
+                    int j;
+                    if ((c == 'o' || c == 'O') &&
+                        IsWordAt(sql, i, "ORDER") &&
+                        SkipWs(sql, i + 5, out j) &&
+                        IsWordAt(sql, j, "BY") &&
+                        IsWordBoundary(sql, i - 1) &&
+                        IsWordBoundary(sql, j + 2))
+                    {
+                        // guardamos el ÚLTIMO order by top-level
+                        lastTopLevelOrderBy = i;
+                    }
+                }
+            }
+
+            if (lastTopLevelOrderBy >= 0)
+            {
+                // Cortamos desde ese ORDER BY hasta el final (suele ser lo último del SELECT)
+                return sql.Substring(0, lastTopLevelOrderBy).TrimEnd();
+            }
+
+            return sql;
+        }
+
+        // helpers
+
+        private static bool IsWordAt(string s, int pos, string word)
+        {
+            if (pos < 0 || pos + word.Length > s.Length) return false;
+            for (int k = 0; k < word.Length; k++)
+            {
+                char a = s[pos + k], b = word[k];
+                if (a == b) continue;
+                if (a >= 'A' && a <= 'Z') a = (char)(a + 32);
+                if (b >= 'A' && b <= 'Z') b = (char)(b + 32);
+                if (a != b) return false;
+            }
+            return true;
+        }
+
+        private static bool SkipWs(string s, int pos, out int nextNonWs)
+        {
+            while (pos < s.Length && char.IsWhiteSpace(s[pos])) pos++;
+            nextNonWs = pos;
+            return pos < s.Length;
+        }
+
+        private static bool IsWordBoundary(string s, int pos)
+        {
+            if (pos < 0 || pos >= s.Length) return true;
+            return !char.IsLetterOrDigit(s[pos]) && s[pos] != '_';
+        }
+    }
+
     // Move the StringExtensions class to the top level of the file, outside of the ReportesController class.  
     public static class StringExtensions
     {
@@ -908,12 +1018,17 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         public static string ExtractAliasSimple(string sqlExpression)
         {
+
+            if (!sqlExpression.ToUpper().Contains(" AS "))
+            {
+                return sqlExpression;
+            }
             // Buscar la posición de 'AS' (ignorando mayúsculas/minúsculas)
-            int asIndex = sqlExpression.ToLower().IndexOf("as");
-            if (asIndex == -1) return null;
+            int asIndex = sqlExpression.ToLower().IndexOf(") as");
+            if (asIndex == -1) return sqlExpression;
 
             // Extraer el texto después de 'AS' y limpiar espacios
-            string afterAs = sqlExpression.Substring(asIndex + 2).Trim();
+            string afterAs = sqlExpression.Substring(asIndex + 4).Trim();
 
             // Tomar la primera palabra después de 'AS' como alias (hasta coma o fin de línea)
             int endIndex = afterAs.IndexOfAny(new char[] { ',', '\n', '\r' });
@@ -1048,6 +1163,29 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                     }
 
+
+                    //Obtenemos los campos con operacion, como SUM, MAX, COUNT 
+                    List<TblReportesCampos> lista_campos_op = new List<TblReportesCampos>();
+                    ///
+                    try
+                    {
+                        var cliente_rest2 = new Cl_ClienteRest<List<TblReportesCampos>>(string.Format("{0}/api/Reportes/ConsultarCamposConOperacion?reporte={1}", reporte_url, reporte), 1, "");
+                        try
+                        {
+                            lista_campos_op = cliente_rest2.GET();
+                        }
+                        catch (Exception ex)
+                        {
+                            var cod = cliente_rest2.CodHttp;
+                            throw new ApplicationException(ex.Message, ex.InnerException);
+                        }
+                    }
+                    catch (Exception)
+                    {
+
+                    }
+
+
                     string lista_campos_calculados = string.Empty;
                     string sql_paginacion = string.Empty;
                     string orden_sql = string.Empty;
@@ -1082,6 +1220,28 @@ namespace HGIWebApi.ApiControllers.Reportes
                     }
                     catch { /* continuar sin orden si falla */ }
 
+
+                    // Asegúrate de tener ambas listas cargadas:
+                    if (ordenColumnas != null && lista_campos_op != null && ordenColumnas.Count > 0)
+                    {
+                        // Conjunto de columnas a remover (de lista_campos_op)
+                        var columnasAEliminar = new HashSet<string>(
+                            lista_campos_op
+                                .Where(c => !string.IsNullOrWhiteSpace(c.StrColumna))
+                                .Select(c => c.StrColumna.Trim()),
+                            StringComparer.OrdinalIgnoreCase
+                        );
+
+                        // Quitar TODAS las que coincidan por nombre
+                        ordenColumnas.RemoveAll(o =>
+                            o != null &&
+                            !string.IsNullOrWhiteSpace(o.Field) &&
+                            columnasAEliminar.Contains(o.Field.Trim())
+                        );
+                    }
+
+
+
                     var groupCols = ordenColumnas
                         .Where(o => o.GroupIndex.HasValue)
                         .OrderBy(o => o.GroupIndex.Value)
@@ -1099,8 +1259,11 @@ namespace HGIWebApi.ApiControllers.Reportes
                     if (hayGrouping)
                     {
 
-                        var orderByTail = Regex.Match(sql, @"\border\s+by\b[\s\S]*$", RegexOptions.IgnoreCase);
-                        sql = orderByTail.Success ? sql.Substring(0, orderByTail.Index).TrimEnd() : sql;
+                        //var orderByTail = Regex.Match(sql, @"\border\s+by\b[\s\S]*$", RegexOptions.IgnoreCase);
+                        //sql = orderByTail.Success ? sql.Substring(0, orderByTail.Index).TrimEnd() : sql;
+
+                        sql = SqlHelpers.RemoveTopLevelOrderBy(sql);
+
 
                         sb.AppendLine("WITH base AS (");
                         sb.AppendLine(sql.Indent(4)); // Indent the base SQL by 4 spaces
@@ -1111,6 +1274,8 @@ namespace HGIWebApi.ApiControllers.Reportes
                         var selectGroupCols = string.Join(",\n    ", groupCols.Select(c => $"[{c}]"));
                         sb.AppendLine($"    {selectGroupCols}");
 
+
+                        lista_campos.AddRange(lista_campos_op);
                         // Add aggregated columns
                         var aggSelects = new List<string>();
                         foreach (var c in lista_campos ?? new List<TblReportesCampos>())
@@ -1118,7 +1283,10 @@ namespace HGIWebApi.ApiControllers.Reportes
                             if (c.IntTipoCalculo <= 0) continue;
 
                             string baseExpr = (c.StrColumna ?? string.Empty).Trim();
-                            string aliasBase = ExtractAliasSimple(baseExpr);          // p.ej. "RetFte"
+                            string aliasBase = ExtractAliasSimple(baseExpr);
+
+
+                            // p.ej. "RetFte"
                             string func = (ObtenerTipoOperacion(c.IntTipoCalculo) ?? "COUNT").ToUpperInvariant();
 
                             // Si quieres EXACTAMENTE "SUM(RetFte) AS RetFte"
@@ -1170,24 +1338,33 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                     // --- 8) SQL final + paginación
 
-                    sql_paginacion = ConvertToBase64($"{sb.ToString().TrimEnd()}{orden_sql}");
+                    string sql_final = $"{sb.ToString().TrimEnd()}{orden_sql}"; ;
 
-                    string sql_final = $"{sb.ToString().TrimEnd()}{orden_sql}\nOFFSET ({desde} - 1) ROWS FETCH NEXT {cantidad} ROWS ONLY";
+                    if (!visor_gerencial)
+                    {
+                        sql_paginacion = ConvertToBase64($"{sb.ToString().TrimEnd()}{orden_sql}");
 
+                        sql_final = $"{sb.ToString().TrimEnd()}{orden_sql}\nOFFSET ({desde} - 1) ROWS FETCH NEXT {cantidad} ROWS ONLY";
+                    }
 
 
 
 
                     ///********************************
 
-                    var resultTable = await GetJsonResultAsync(sql_final, auth);
-
+                    //Respuesta exitosa
                     if (visor_gerencial)
                     {
-                        return Request.CreateResponse(HttpStatusCode.OK, resultTable);
+                        DataTable resultTablev = ConsultarDatos(sql_final, auth);
+                        return Request.CreateResponse(HttpStatusCode.OK, resultTablev);
                     }
-                    //Respuesta exitosa
-                    return Request.CreateResponse(HttpStatusCode.OK, new { data = resultTable, sql = sql_paginacion, orderby = orden_result });
+                    else
+                    {
+                        var resultTable = await GetJsonResultAsync(sql_final, auth);
+                        return Request.CreateResponse(HttpStatusCode.OK, new { data = resultTable, sql = sql_paginacion, orderby = orden_result });
+                    }
+
+
                 }
 
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron los datos para la consulta");
@@ -1737,6 +1914,34 @@ namespace HGIWebApi.ApiControllers.Reportes
                 List<TblReportesCampos> lista_campos = new List<TblReportesCampos>();
 
                 lista_campos = ctrl.ConsultarCamposCalculados(reporte);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_campos);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarCamposConOperacion")]
+        public HttpResponseMessage ConsultarCamposConOperacion(string reporte)
+        {
+
+            try
+            {
+                //ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                Ctrl_Reportes Ctrl = new Ctrl_Reportes(auth);
+
+                Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+                List<TblReportesCampos> lista_campos = new List<TblReportesCampos>();
+
+                lista_campos = ctrl.ConsultarCamposConOperacion(reporte);
 
                 return Request.CreateResponse(HttpStatusCode.OK, lista_campos);
 
@@ -2847,7 +3052,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                 copia_plantilla.StrPlantilla = plantilla.StrPlantilla;
                 copia_plantilla.StrPlantillaCampos = plantilla.StrPlantillaCampos;
                 copia_plantilla.StrPlantillaFiltros = plantilla.StrPlantillaFiltros;
-                copia_plantilla.StrPlantillaAgrupaciones = plantilla.StrPlantillaAgrupaciones;                
+                copia_plantilla.StrPlantillaAgrupaciones = plantilla.StrPlantillaAgrupaciones;
                 copia_plantilla.StrUsuario = usuario;
                 copia_plantilla.IntTipo = 1;
                 copia_plantilla.IntVisible = true;
