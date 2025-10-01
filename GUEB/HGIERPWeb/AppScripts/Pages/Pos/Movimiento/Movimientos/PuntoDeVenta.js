@@ -5369,6 +5369,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Editar Detalle 
     function EditarDetalle(datos) {
+        $("#txtPuntoDeVenta_Detalle_Boton_1").dxButton({ disabled: false });
+
         if (configuracion_transaccion_puntoventa.det_valida_descmax) {
             imagen_de_carga = false;
             SrvProductos.ValidaDescuentoMaximo(1, datos.IntPorDescuento, txt_hgi_PuntoDeVenta_Tercero, datos.StrProducto, datos.StrLote, txt_hgi_PuntoDeVenta_Transaccion).then(function (resp_max) {
@@ -5406,7 +5408,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $("#txtPuntoDeVenta_Detalle_Ccosto_1").dxTextBox({ value: datos.StrCCosto });
                 $("#txtPuntoDeVenta_Detalle_SubCcosto_1").dxTextBox({ value: datos.StrSubCCosto });
 
-                $("#txtPuntoDeVenta_Detalle_Boton_1").show();
+                $("#txtPuntoDeVenta_Detalle_Boton_1").show();               
                 $("#txtPuntoDeVenta_Detalle_BotonCancelar_1").show();
 
                 detalle.IntTransaccion = datos.IntTransaccion;
