@@ -42,11 +42,22 @@ var fecha_fin_filtro = new Date().toDateString();
 
 app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvDenominaciones, SrvFormasPago, SrvDocumentos) {
 
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+    }
+
     var periodo = JSON.parse(sessionStorage.getItem("DatosUsuario"));
     var FechaFPeriodo = periodo[0].FechaFPeriodo;
     var FechaIPeriodo = periodo[0].FechaIPeriodo;
 
-    const EstadoCaja_items_tabs = [
+    const EstadoCaja_items_all = [
         { key: "ventas", text: "Ventas", icon: "cart" },
         { key: "devs", text: "Devoluciones", icon: "repeat" },
         { key: "rec", text: "Recaudos", icon: "money" },
@@ -1157,6 +1168,14 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             };
         }
 
+        function getEstadoCajaItemsByEdicion(edicion) {
+            const e = Number(edicion || 0);
+            return e > 1 ? EstadoCaja_items_all : EstadoCaja_items_all.filter(i => i.key === "ventas");
+        }
+
+        // 1) Inicializa con la edición actual
+        let EstadoCaja_items_tabs = getEstadoCajaItemsByEdicion($rootScope.Edicion);
+
         const EstadoCaja_MultiV = $(".EstadoCaja_MultiV").dxMultiView({
             deferRendering: false,
             animationEnabled: false,
@@ -1406,33 +1425,37 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             gridventa.option("dataSource", estadoCaja.ListaVentas);
             gridventa.refresh();
 
-            var griddevol = $('#Griddevs_GrupoMovCajaBtn').dxDataGrid("instance")
-            griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
-            griddevol.refresh();
+            if ($rootScope.Edicion > 1) {
+                var griddevol = $('#Griddevs_GrupoMovCajaBtn').dxDataGrid("instance")
+                griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
+                griddevol.refresh();
 
-            var gridrec = $('#Gridrec_GrupoMovCajaBtn').dxDataGrid("instance")
-            gridrec.option("dataSource", estadoCaja.ListaRecaudos);
-            gridrec.refresh();
+                var gridrec = $('#Gridrec_GrupoMovCajaBtn').dxDataGrid("instance")
+                gridrec.option("dataSource", estadoCaja.ListaRecaudos);
+                gridrec.refresh();
 
-            var gridegre = $('#Gridegre_GrupoMovCajaBtn').dxDataGrid("instance")
-            gridegre.option("dataSource", estadoCaja.ListaEgresos);
-            gridegre.refresh();
+                var gridegre = $('#Gridegre_GrupoMovCajaBtn').dxDataGrid("instance")
+                gridegre.option("dataSource", estadoCaja.ListaEgresos);
+                gridegre.refresh();
+            }
         } else {
             var gridventa = $('#Gridventas_GrupoMovCaja').dxDataGrid("instance")
             gridventa.option("dataSource", estadoCaja.ListaVentas);
             gridventa.refresh();
 
-            var griddevol = $('#Griddevs_GrupoMovCaja').dxDataGrid("instance")
-            griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
-            griddevol.refresh();
+            if ($rootScope.Edicion > 1) {
+                var griddevol = $('#Griddevs_GrupoMovCaja').dxDataGrid("instance")
+                griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
+                griddevol.refresh();
 
-            var gridrec = $('#Gridrec_GrupoMovCaja').dxDataGrid("instance")
-            gridrec.option("dataSource", estadoCaja.ListaRecaudos);
-            gridrec.refresh();
+                var gridrec = $('#Gridrec_GrupoMovCaja').dxDataGrid("instance")
+                gridrec.option("dataSource", estadoCaja.ListaRecaudos);
+                gridrec.refresh();
 
-            var gridegre = $('#Gridegre_GrupoMovCaja').dxDataGrid("instance")
-            gridegre.option("dataSource", estadoCaja.ListaEgresos);
-            gridegre.refresh();
+                var gridegre = $('#Gridegre_GrupoMovCaja').dxDataGrid("instance")
+                gridegre.option("dataSource", estadoCaja.ListaEgresos);
+                gridegre.refresh();
+            }
         }
     }
 
@@ -1446,33 +1469,37 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 gridventa.option("dataSource", estadoCaja.ListaVentas);
                 gridventa.refresh();
 
-                var griddevol = $('#Griddevs_GrupoMovCajaBtn').dxDataGrid("instance")
-                griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
-                griddevol.refresh();
+                if ($rootScope.Edicion > 1) {
+                    var griddevol = $('#Griddevs_GrupoMovCajaBtn').dxDataGrid("instance")
+                    griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
+                    griddevol.refresh();
 
-                var gridrec = $('#Gridrec_GrupoMovCajaBtn').dxDataGrid("instance")
-                gridrec.option("dataSource", estadoCaja.ListaRecaudos);
-                gridrec.refresh();
+                    var gridrec = $('#Gridrec_GrupoMovCajaBtn').dxDataGrid("instance")
+                    gridrec.option("dataSource", estadoCaja.ListaRecaudos);
+                    gridrec.refresh();
 
-                var gridegre = $('#Gridegre_GrupoMovCajaBtn').dxDataGrid("instance")
-                gridegre.option("dataSource", estadoCaja.ListaEgresos);
-                gridegre.refresh();
+                    var gridegre = $('#Gridegre_GrupoMovCajaBtn').dxDataGrid("instance")
+                    gridegre.option("dataSource", estadoCaja.ListaEgresos);
+                    gridegre.refresh();
+                }
             } else {
                 var gridventa = $('#Gridventas_GrupoMovCaja').dxDataGrid("instance")
                 gridventa.option("dataSource", estadoCaja.ListaVentas);
                 gridventa.refresh();
 
-                var griddevol = $('#Griddevs_GrupoMovCaja').dxDataGrid("instance")
-                griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
-                griddevol.refresh();
+                if ($rootScope.Edicion > 1) {
+                    var griddevol = $('#Griddevs_GrupoMovCaja').dxDataGrid("instance")
+                    griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
+                    griddevol.refresh();
 
-                var gridrec = $('#Gridrec_GrupoMovCaja').dxDataGrid("instance")
-                gridrec.option("dataSource", estadoCaja.ListaRecaudos);
-                gridrec.refresh();
+                    var gridrec = $('#Gridrec_GrupoMovCaja').dxDataGrid("instance")
+                    gridrec.option("dataSource", estadoCaja.ListaRecaudos);
+                    gridrec.refresh();
 
-                var gridegre = $('#Gridegre_GrupoMovCaja').dxDataGrid("instance")
-                gridegre.option("dataSource", estadoCaja.ListaEgresos);
-                gridegre.refresh();
+                    var gridegre = $('#Gridegre_GrupoMovCaja').dxDataGrid("instance")
+                    gridegre.option("dataSource", estadoCaja.ListaEgresos);
+                    gridegre.refresh();
+                }
             }
         });
     }

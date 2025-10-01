@@ -438,7 +438,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
                 TblLotes datos = ctrl_producto_lote.Consultar(codigo_producto, codigo_lote, codigo_talla, codigo_color);
@@ -490,7 +490,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
                 decimal resultado = ctrl_producto_lote.PrecioLoteProducto(codigo_producto, codigo_lote, codigo_talla, codigo_color);
@@ -515,7 +515,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
                 string resultado = "asociado";
 
                 if (codigo_lote != "0")
@@ -545,7 +545,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
                 string resultado = ctrl_producto_lote.ConsultarExistenciaTalla(codigo_producto, codigo_lote, codigo_talla);
@@ -571,7 +571,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
                 string resultado = ctrl_producto_lote.ConsultarExistenciaColor(codigo_producto, codigo_lote, codigo_talla, codigo_color);

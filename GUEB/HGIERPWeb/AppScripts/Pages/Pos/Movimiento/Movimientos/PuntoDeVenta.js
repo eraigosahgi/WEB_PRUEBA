@@ -1641,8 +1641,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 icon: 'arrowdown',
                 width: 32,
                 hint: "Descargar detalle documento referencia",
-                elementAttr: {
-                    style: "background-color: #ededed;border-color: #ededed;margin-right: 3px;",
+                elementAttr: {                  
+                    style: ($rootScope.Edicion > 1) ? "background-color: #ededed;border-color: #ededed;margin-right: 3px;" : "display: none!important;",
                 },
                 onClick() {
                     if (txt_hgi_PuntoDeVenta_Transaccion) {
@@ -4368,21 +4368,26 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             $("<div style='scale: 1.2;'>")
                                 .append($('<a style="visibility:' + Editar + '; text-decoration: none;" title="Editar Producto" class="dx-link dx-link-edit dx-icon-edit"></a>;').dxButton({
                                     onClick: function () {
-                                        imagen_de_carga = false;
-                                        sessionStorage.removeItem("Token_add");
-                                        SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
-                                            imagen_de_carga = true;
-                                            var modal_permisosUsuario = resp;
-                                            // Validar si se obtuvieron permisos del usuario
-                                            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
-                                                // Validar si el usuario tiene permisos de consulta Estado Caja
-                                                if (modal_permisosUsuario[0].Editar == true) {
-                                                    EditarDetalle(options.data);
-                                                } else {
-                                                    AbrirModalSupervisor(options.data, true)
+                                        if ($rootScope.Edicion > 1) {
+                                            imagen_de_carga = false;
+                                            sessionStorage.removeItem("Token_add");
+                                            SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
+                                                imagen_de_carga = true;
+                                                var modal_permisosUsuario = resp;
+                                                // Validar si se obtuvieron permisos del usuario
+                                                if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                                                    // Validar si el usuario tiene permisos de consulta Estado Caja
+                                                    if (modal_permisosUsuario[0].Editar == true) {
+                                                        EditarDetalle(options.data);
+
+                                                    } else {
+                                                        AbrirModalSupervisor(options.data, true)
+                                                    }
                                                 }
-                                            }
-                                        });
+                                            });
+                                        } else {
+                                            EditarDetalle(options.data);    
+                                        }
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                                 ).appendTo(container);
@@ -4400,21 +4405,25 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             $("<div style='scale: 1.2;'>")
                                 .append($('<a  style="visibility:' + Eliminar + '; text-decoration: none;" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
                                     onClick: function () {
-                                        imagen_de_carga = false;
-                                        sessionStorage.removeItem("Token_add");
-                                        SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
-                                            imagen_de_carga = true;
-                                            var modal_permisosUsuario = resp;
-                                            // Validar si se obtuvieron permisos del usuario
-                                            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
-                                                // Validar si el usuario tiene permisos de consulta Estado Caja
-                                                if (modal_permisosUsuario[0].Eliminar == true) {
-                                                    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, options.data.IdSeguridad);
-                                                } else {
-                                                    AbrirModalSupervisor(options.data, false)
+                                        if ($rootScope.Edicion > 1) {
+                                            imagen_de_carga = false;
+                                            sessionStorage.removeItem("Token_add");
+                                            SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
+                                                imagen_de_carga = true;
+                                                var modal_permisosUsuario = resp;
+                                                // Validar si se obtuvieron permisos del usuario
+                                                if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                                                    // Validar si el usuario tiene permisos de consulta Estado Caja
+                                                    if (modal_permisosUsuario[0].Eliminar == true) {
+                                                        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, options.data.IdSeguridad);
+                                                    } else {
+                                                        AbrirModalSupervisor(options.data, false)
+                                                    }
                                                 }
-                                            }
-                                        });
+                                            });
+                                        } else {
+                                            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, options.data.IdSeguridad);
+                                        }
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                                 ).appendTo(container);
@@ -12326,6 +12335,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 }
             }
         ],
+        onShown: function () {
+            if ($rootScope.Edicion > 1) {
+                $('.cuadro_estado_caja.no_happgi').css('display', 'block')
+            } else {
+                $('.cuadro_estado_caja.no_happgi').css('display', 'none')
+            }
+        }
     }).dxPopup('instance');
     //** FINALIZA MODAL ESTADO CAJA **//
 
@@ -13486,6 +13502,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             };
         }
 
+        function getEstadoCajaItemsByEdicionPV(edicion) {
+            const e = Number(edicion || 0);
+            return e > 1 ? EstadoCaja_items_all : EstadoCaja_items_all.filter(i => i.key === "ventas");
+        }
+
+        // 1) Inicializa con la edición actual
+        let EstadoCaja_items_tabs = getEstadoCajaItemsByEdicionPV($rootScope.Edicion);
+
         const EstadoCaja_MultiV = $("#EstadoCaja_MultiV").dxMultiView({
             deferRendering: false,
             animationEnabled: false,
@@ -13627,17 +13651,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         gridventa.option("dataSource", estadoCaja.ListaVentas);
         gridventa.refresh();
 
-        var griddevol = $('.Griddevs_GrupoPuntoVenta').dxDataGrid("instance")
-        griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
-        griddevol.refresh();
+        if ($rootScope.Edicion > 1) {
+            var griddevol = $('.Griddevs_GrupoPuntoVenta').dxDataGrid("instance")
+            griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
+            griddevol.refresh();
 
-        var gridrec = $('.Gridrec_GrupoPuntoVenta').dxDataGrid("instance")
-        gridrec.option("dataSource", estadoCaja.ListaRecaudos);
-        gridrec.refresh();
+            var gridrec = $('.Gridrec_GrupoPuntoVenta').dxDataGrid("instance")
+            gridrec.option("dataSource", estadoCaja.ListaRecaudos);
+            gridrec.refresh();
 
-        var gridegre = $('.Gridegre_GrupoPuntoVenta').dxDataGrid("instance")
-        gridegre.option("dataSource", estadoCaja.ListaEgresos);
-        gridegre.refresh();
+            var gridegre = $('.Gridegre_GrupoPuntoVenta').dxDataGrid("instance")
+            gridegre.option("dataSource", estadoCaja.ListaEgresos);
+            gridegre.refresh();
+        }
     }
 
     $("#PuntoDeVentaController").on("keydown", function (e) {
@@ -13677,17 +13703,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             gridventa.option("dataSource", estadoCaja.ListaVentas);
             gridventa.refresh();
 
-            var griddevol = $('.Griddevs_GrupoPuntoVenta').dxDataGrid("instance")
-            griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
-            griddevol.refresh();
+            if ($rootScope.Edicion > 1) {
+                var griddevol = $('.Griddevs_GrupoPuntoVenta').dxDataGrid("instance")
+                griddevol.option("dataSource", estadoCaja.ListaDevoluciones);
+                griddevol.refresh();
 
-            var gridrec = $('.Gridrec_GrupoPuntoVenta').dxDataGrid("instance")
-            gridrec.option("dataSource", estadoCaja.ListaRecaudos);
-            gridrec.refresh();
+                var gridrec = $('.Gridrec_GrupoPuntoVenta').dxDataGrid("instance")
+                gridrec.option("dataSource", estadoCaja.ListaRecaudos);
+                gridrec.refresh();
 
-            var gridegre = $('.Gridegre_GrupoPuntoVenta').dxDataGrid("instance")
-            gridegre.option("dataSource", estadoCaja.ListaEgresos);
-            gridegre.refresh();
+                var gridegre = $('.Gridegre_GrupoPuntoVenta').dxDataGrid("instance")
+                gridegre.option("dataSource", estadoCaja.ListaEgresos);
+                gridegre.refresh();
+            }
         });
     }
 
@@ -16948,7 +16976,7 @@ var datos_totales_manuales = [
     { Codigo: 2, Descripcion: 'NB', },
 ];
 
-const EstadoCaja_items_tabs = [
+const EstadoCaja_items_all = [
     { key: "ventas", text: "Ventas", icon: "cart" },
     { key: "devs", text: "Devoluciones", icon: "repeat" },
     { key: "rec", text: "Recaudos", icon: "money" },

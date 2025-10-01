@@ -388,6 +388,10 @@
         background-color: var(--tab-selected-bg) !important;
         color: #000000 !important;
     }
+
+    .cuadro_estado_caja.no_happgi {
+        display: none;
+    }
 </style>
 <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/Modaal/0.4.4/css/modaal.min.css" />
 
@@ -693,7 +697,6 @@
             </div>
         </div>
     </div>
-
 
     <div id="modal_supervisor" class="modal fade" style="display: none;">
         <div class="modal-dialog" style="width: 350px !important">
@@ -1080,8 +1083,6 @@
         </div>
     </div>
 
-
-
     <div id="PuntoDeVenta_modal_detalle_Informacion_Existencias" class="modal fade" style="display: none; margin-top: 100px; margin-left: 10px; width: 50px">
         <div class="modal-dialog" style="margin-right: 0px; width: 300px; margin-top: 78px; ">
             <div class="modal-content">
@@ -1124,9 +1125,6 @@
                 </div>
             </div>
         </div>
-
-
-
     </div>
 
     <div id="popup_movimientos_puntoVenta">
@@ -1326,16 +1324,16 @@
                                                 <div class="total_tarjeta">0</div>
                                             </div>
                                         </button>
-                                        <button class="cuadro_estado_caja" data-medio="5" style="background-color: #C1C8E4;">
+                                        <button class="cuadro_estado_caja no_happgi" data-medio="5" style="background-color: #C1C8E4;">
                                             <div style="text-align: center">
                                                 <div>Venta Crédito</div>
                                                 <div class="total_ventacredito">0</div>
                                             </div>
                                         </button>
-                                        <button class="cuadro_estado_caja" data-medio="8" style="background-color: #FFB6B9;">
+                                        <button class="cuadro_estado_caja no_happgi" data-medio="11" style="background-color: #B2F7EF;">
                                             <div style="text-align: center">
-                                                <div>Otros</div>
-                                                <div class="total_otros">0</div>
+                                                <div>Devoluciones</div>
+                                                <div class="total_devoluciones">0</div>
                                             </div>
                                         </button>
                                     </div>
@@ -1352,22 +1350,22 @@
                                                 <div class="total_consignacion">0</div>
                                             </div>
                                         </button>
-                                        <button class="cuadro_estado_caja" data-medio="10" style="background-color: #E0E0E0;">
+                                        <button class="cuadro_estado_caja no_happgi" data-medio="10" style="background-color: #E0E0E0;">
                                             <div style="text-align: center">
                                                 <div>Domicilios</div>
                                                 <div class="total_domicilios">0</div>
-                                            </div>
-                                        </button>
-                                        <button class="cuadro_estado_caja" data-medio="11" style="background-color: #B2F7EF;">
-                                            <div style="text-align: center">
-                                                <div>Devoluciones</div>
-                                                <div class="total_devoluciones">0</div>
                                             </div>
                                         </button>
                                         <button class="cuadro_estado_caja" data-medio="6" style="background-color: #7986CB;">
                                             <div style="text-align: center">
                                                 <div>Bono</div>
                                                 <div class="total_bono">0</div>
+                                            </div>
+                                        </button>
+                                        <button class="cuadro_estado_caja" data-medio="8" style="background-color: #FFB6B9;">
+                                            <div style="text-align: center">
+                                                <div>Otros</div>
+                                                <div class="total_otros">0</div>
                                             </div>
                                         </button>
                                     </div>
@@ -1435,4 +1433,4 @@
 
     <div id="popup_pagos_completo"></div>
     <div id="popup_consulta_prod"></div>
-
+</div>
