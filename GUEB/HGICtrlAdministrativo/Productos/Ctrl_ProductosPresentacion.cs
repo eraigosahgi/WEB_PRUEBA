@@ -238,14 +238,14 @@ namespace HGICtrlAdministrativo
         }
 
         /// <summary>
-        /// Obtiene datos por cÃ³digo
+        /// Obtiene datos por codigo
         /// </summary>
-        /// <param name="codigo">cÃ³digo</param>
+        /// <param name="codigo">codigo</param>
         /// <returns>datos</returns>
         public TblPresentacion Consultar(Guid codigo)
         {
             if (codigo == null)
-                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+                throw new ApplicationException("No se encontro el codigo.");
 
             var datos = (from item in context.TblPresentacion
                          where item.IdSeguridad == codigo

@@ -1954,10 +1954,15 @@ app.controller('GestionProductosController', function GestionProductosController
 
         $("#Tab_Maestro_Productos_Proveedores_link").hide();
         $("#Tab_Maestro_Productos_Proveedores_link").removeClass("active");
+
+        $("#Tab_Maestro_Productos_ListaCantidad_link").hide();
+        $("#Tab_Maestro_Productos_ListaCantidad_link").removeClass("active");
     }
 
     //Editar
     $rootScope.editarProducto = function (data, solo_ver) {
+
+        $('#contenedor_img_prod').show();
 
         CodigoProductoGlobal = data.StrIdProducto;
         //Se agrega este proceso para validar si el usuario le dio ver o editar
@@ -2104,6 +2109,7 @@ app.controller('GestionProductosController', function GestionProductosController
                 ]
             });
         }
+
         function ConsultarPresentacion(idProducto, solo_ver) {
 
             $("#gridProductosPresentacion").dxDataGrid({
@@ -2848,6 +2854,214 @@ app.controller('GestionProductosController', function GestionProductosController
             //$("#gridProductosProveedores").dxDataGrid("instance").refresh();
         }
 
+        function ConsultarListasCantidad(idProducto, solo_ver) {
+            $("#gridProductos_ListasCantidad").dxDataGrid({
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'IdSeguridad',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/RangosPrecio/ConsultarNew',
+                    insertUrl: sessionStorage.getItem("RutaServicios") + 'api/RangosPrecio/InsertarNew?param_filtro=' + idProducto,
+                    updateUrl: sessionStorage.getItem("RutaServicios") + 'api/RangosPrecio/ActualizarNew',
+                    deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/RangosPrecio/EliminarNew',
+                    onBeforeSend: function (method, ajaxOptions) {
+
+                        ajaxOptions.data.filter = "['StrProducto','" + idProducto + "']"
+
+                        ajaxOptions.data.sort = "[{ 'selector': 'IntCantidad', 'desc': false }]";
+
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                sorting: {
+                    mode: 'multiple',
+                },
+                keyboardNavigation: {
+                    enterKeyAction: 'startEdit',
+                    enterKeyDirection: 'row',
+                    editOnKeyPress: true,
+                },
+                editing: {
+                    mode: "row",
+                    startEditAction: 'dblClick',
+                    allowUpdating: !solo_ver,
+                    allowAdding: !solo_ver,
+                    allowDeleting: !solo_ver,
+                    useIcons: true,
+                    newRowPosition: 'last',
+                    "texts": {
+                        addRow: "Agregar una fila",
+                        cancelAllChanges: "Descartar cambios",
+                        cancelRowChanges: "Cancelar",
+                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                        deleteRow: "Eliminar",
+                        editRow: "Editar",
+                        saveAllChanges: "Salvar cambios",
+                        saveRowChanges: "Salvar",
+                        undeleteRow: "Recuperar",
+                        validationCancelChanges: "Cancelar cambios"
+                    },
+                },
+                allowColumnResizing: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                key: ["IdSeguridad"],
+                filterRow: {
+                    visible: true,
+                    //applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                onEditorPreparing: function (e) {
+                    if (e.parentType !== "dataRow") return;
+
+                    if (e.dataField === "IntValorUnitario") {
+                        // leer valor actual de la lista en la fila
+                        let lista = e.row?.data?.IntListaPrecios;
+                        if (lista === undefined) {
+                            lista = e.component.cellValue(e.row.rowIndex, "IntListaPrecios");
+                        }
+                        const habilitar = (lista === 0 || lista === "0"); // solo editable cuando lista = 0
+                        e.editorOptions.readOnly = !habilitar;
+                        e.editorOptions.inputAttr = { style: !habilitar ? "background:#f5f5f5;cursor:not-allowed;" : "" };
+                    }
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                $("#gridProductos_ListasCantidad").dxDataGrid("instance").refresh();
+                            }
+                        }
+                    })
+                },
+                onSaving: function (e) {
+                    try {
+                        const grid = e.component;
+                        const items = (grid.getDataSource().items() || []).slice();
+                        const change = (e.changes && e.changes[0]) || null;
+
+                        if (!change || !change.data) return;
+
+                        const keyExpr = grid.option("keyExpr");
+                        const currentKey = change.key;
+                        const newCantidad = change.data.IntCantidad;
+
+                        if (newCantidad === undefined || newCantidad === null || newCantidad === "") return;
+
+                        const newVal = Number(newCantidad);
+
+                        const duplicated = items.some(it =>
+                            (keyExpr ? it[keyExpr] !== currentKey : true) &&
+                            Number(it.IntCantidad) === newVal
+                        );
+
+                        if (duplicated) {
+                            e.cancel = true;
+                            DevExpress.ui.notify(`La cantidad ${newVal} ya existe en otra fila.`, "error", 3000);
+
+                            const focusCantidad = () => {
+                                const colIndex = grid.getVisibleColumns().findIndex(c => c.dataField === "IntCantidad");
+
+                                let rowIndex = -1;
+                                if (currentKey !== undefined && currentKey !== null) {
+                                    rowIndex = grid.getRowIndexByKey(currentKey);
+                                }
+                                if (rowIndex < 0) {
+                                    const rows = grid.getVisibleRows();
+                                    rowIndex =
+                                        rows.findIndex(r => r.isEditing || r.inserted) >= 0
+                                            ? rows.findIndex(r => r.isEditing || r.inserted)
+                                            : (grid.option("focusedRowIndex") ?? -1);
+                                }
+
+                                if (rowIndex >= 0 && colIndex >= 0) {
+                                    grid.editCell(rowIndex, colIndex);
+                                    const $cell = grid.getCellElement(rowIndex, colIndex);
+                                    const input = $cell && $cell.find(".dx-texteditor-input").get(0);
+                                    if (input) { input.focus(); input.select?.(); return true; }
+                                }
+                                return false;
+                            };
+
+                            let attempts = 0;
+                            const tick = () => {
+                                if (focusCantidad() || ++attempts > 10) return;
+                                requestAnimationFrame(tick);
+                            };
+                            setTimeout(tick, 0);
+
+                        }
+                    } catch (e) {
+
+                    }
+                },
+                columns: [
+                    {
+                        caption: 'StrProducto',
+                        dataField: 'StrProducto',
+                        visible: false
+                    },
+                    {
+                        caption: "Lista Precio",
+                        dataField: 'IntListaPrecios',
+                        setCellValue(rowData, value, currentRowData) {
+                            rowData.IntListaPrecios = value;
+                            if (currentRowData.IntListaPrecios != null || currentRowData.IntListaPrecios != '' || currentRowData.IntListaPrecios != 0) {
+                                rowData.IntValorUnitario = 0;
+                            }
+                        },
+                        lookup: {
+                            dataSource: listaPreciosProd,
+                            valueExpr: 'ID',
+                            displayExpr: 'Descripcion',
+                            searchExpr: ['ID', 'Descripcion']
+                        },
+                    },
+                    {
+                        caption: 'Valor Unitario',
+                        dataField: 'IntValorUnitario',
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_precio_decimales,
+                        },
+                        editorOptions: {
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_precio_decimales,
+                            }
+                        }
+                    },
+                    {
+                        caption: 'Cantidad (Hasta)',
+                        dataField: 'IntCantidad',
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_cantidad_decimales,
+                        },
+                        editorOptions: {
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_cantidad_decimales,
+                            }
+                        },
+                        validationRules: [
+                            { type: 'required', message: 'Este campo es requerido' },                           
+                        ]
+                    },
+                ]
+            });
+        }
+
         CodigoProductoGlobal = data.StrIdProducto;
         $("#txtIdProducto").dxTextBox({ value: data.StrIdProducto, disabled: solo_ver });
         $("#txtProducto_Descripcion").dxTextBox({ value: data.StrDescripcion, disabled: solo_ver });
@@ -3011,6 +3225,7 @@ app.controller('GestionProductosController', function GestionProductosController
         ConsultarEquivalentes(data.StrIdProducto, solo_ver);
         ConsultarPresentacion(data.StrIdProducto, solo_ver);
         ConsultarProductosProveedor(data.StrIdProducto, solo_ver);
+        ConsultarListasCantidad(data.StrIdProducto, solo_ver);
 
         $('#Panel_MaestroProductos_Saldos').show();
 
@@ -3033,8 +3248,11 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#Tab_Maestro_Productos_Movimientos_link").show();
         $("#Tab_Maestro_Productos_Movimientos_link").removeClass("active");
 
-        $("#Tab_Maestro_Productos_Proveedores_link").removeClass("active");
         $("#Tab_Maestro_Productos_Proveedores_link").show();
+        $("#Tab_Maestro_Productos_Proveedores_link").removeClass("active");
+
+        $("#Tab_Maestro_Productos_ListaCantidad_link").show();
+        $("#Tab_Maestro_Productos_ListaCantidad_link").removeClass("active");
 
     }
 
@@ -3072,9 +3290,9 @@ app.controller('GestionProductosController', function GestionProductosController
     //Limpia la pantalla para crear nuevo registro
     limpiarProducto = function () {
 
+        $('#contenedor_img_prod').hide();
         $('#ImagenPresentacion_Producto').removeAttr("src");
-        $("#ImagenPresentacion_Producto").attr("src", img_placeholder);
-        $("#BtnEliminar_ImagenPresentacion").dxButton({ visible: false });
+        $("#ImagenPresentacion_Producto").attr("src", img_placeholder);        
 
         $("#txtIdProducto").dxTextBox({ disabled: false });
         $("#txtIdProducto").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
@@ -4513,6 +4731,35 @@ const listaAIU = [{
 }, {
     ID: 4,
     Descripcion: 'Bolsa',
+}];
+
+const listaPreciosProd = [{
+    ID: 0,
+    Descripcion: 'Ninguno',
+}, {
+    ID: 1,
+    Descripcion: 'Precio 1',
+}, {
+    ID: 2,
+    Descripcion: 'Precio 2',
+}, {
+    ID: 3,
+    Descripcion: 'Precio 3',
+}, {
+    ID: 4,
+    Descripcion: 'Precio 4',
+}, {
+    ID: 5,
+    Descripcion: 'Precio 5',
+}, {
+    ID: 6,
+    Descripcion: 'Precio 6',
+}, {
+    ID: 7,
+    Descripcion: 'Precio 7',
+}, {
+    ID: 8,
+    Descripcion: 'Precio 8',
 }];
 
 //Gestionar consulta y edición

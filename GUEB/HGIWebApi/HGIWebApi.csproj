@@ -381,6 +381,7 @@
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosEquivalentesApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosMovilApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosTerceroApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\RangosPrecioApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\ParametrosCiaApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\ParametrosMovilApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\ParametrosSmartApiController.cs" />
@@ -705,31 +706,31 @@
     <Folder Include="Views\ImprimirEtiquetasApi\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\ERP_WebBase\HgiCrmPuntos\HgiCrmPuntos.csproj">
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HgiCrmPuntos\HgiCrmPuntos.csproj">
       <Project>{8782945b-2f8c-45a0-8786-84ac3a983991}</Project>
       <Name>HgiCrmPuntos</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\ERP_WebBase\HGIErp\HGIErp.vbproj">
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIErp\HGIErp.vbproj">
       <Project>{6579fb15-9137-4c53-babc-c29cfaf0d1ea}</Project>
       <Name>HGIErp</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\ERP_WebBase\HGIFe\HGIFe.vbproj">
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIFe\HGIFe.vbproj">
       <Project>{32249323-acdf-48b3-a976-896e52aa279b}</Project>
       <Name>HGIFe</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\ERP_WebBase\HGInetControladores\HGInetControladores.vbproj">
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetControladores\HGInetControladores.vbproj">
       <Project>{5906ffca-b724-4b27-9120-9c675701368e}</Project>
       <Name>HGInetControladores</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\ERP_WebBase\HGInetFormularios\HGInetFormularios.vbproj">
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetFormularios\HGInetFormularios.vbproj">
       <Project>{c3ae260b-aed1-4eba-8224-e721e4fb8843}</Project>
       <Name>HGInetFormularios</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\ERP_WebBase\HGInetFramework\FworkHgi.vbproj">
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetFramework\FworkHgi.vbproj">
       <Project>{2899bbda-2540-4a9c-bef7-fe1a340c4a23}</Project>
       <Name>FworkHgi</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\ERP_WebBase\HGInetNomina\HgiNomina.vbproj">
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetNomina\HgiNomina.vbproj">
       <Project>{fca55b6d-4764-4acd-8d30-02312eeae542}</Project>
       <Name>HgiNomina</Name>
     </ProjectReference>
@@ -830,7 +831,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61234/</IISUrl>
+          <IISUrl>http://localhost:60660/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

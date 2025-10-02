@@ -22,6 +22,7 @@
                         <li class="nav-item" ng-show="Edicion>1"><a id="Tab_Maestro_Productos_Parametros_link" href="!#Tab_Maestro_Productos_Parametros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-equalizer mr-2"></i> Parámetros</a></li>
                         <li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Movimientos_link" href="!#Tab_Maestro_Productos_Movimientos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimientos</a></li>
                         <li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Proveedores_link" href="!#Tab_Maestro_Productos_Proveedores" class="nav-link border-right-0" data-toggle="tab"><i class="fas fa-people-carry mr-2"></i> Proveedores</a></li>
+                        <li class="nav-item" ng-show="Edicion>1"><a id="Tab_Maestro_Productos_ListaCantidad_link" href="!#Tab_Maestro_Productos_ListaCantidad" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list-numbered mr-2"></i> Listas por Cantidad</a></li>
                     </ul>
 
                     <div class="tab-content">
@@ -58,12 +59,6 @@
                                                 <div class="editor_personalizado" id="txtMaestroProductos_Orden" style="padding: 0px 10px 0px 10px !important"></div>
                                             </div>
                                         </div>
-                                        <!--<div class="dx-field">
-                                            <div class="dx-field-label">Producto principal</div>
-                                            <div class="dx-field-value">
-                                                <div data-hgi-combo="txtMaestroProductos_ProductoPrincipal"></div>
-                                            </div>
-                                        </div>-->
                                     </div>
                                 </div>
                                 <!--Panel 2-->
@@ -125,14 +120,14 @@
                                             </div>
 
                                             <!--<div class="dx-field">
-                                                <div id="txtMaestroProductos_Marcado"></div>
-                                            </div>
-                                            <div class="dx-field">
-                                                <div id="txtMaestroProductos_AcumulaPuntos"></div>
-                                            </div>
-                                            <div class="dx-field">
-                                                <div id="txtMaestroProductos_ReteIca"></div>
-                                            </div>-->
+                            <div id="txtMaestroProductos_Marcado"></div>
+                        </div>
+                        <div class="dx-field">
+                            <div id="txtMaestroProductos_AcumulaPuntos"></div>
+                        </div>
+                        <div class="dx-field">
+                            <div id="txtMaestroProductos_ReteIca"></div>
+                        </div>-->
 
                                             <div class="dx-field">
                                                 <div id="txtMaestroProductos_Vigente"></div>
@@ -151,14 +146,14 @@
                                         </div>
                                         <div class="col-md-8">
                                             <!--<div class="dx-field">
-                                                <div id="txtMaestroProductos_IvaMonofasico"></div>
-                                            </div>
-                                            <div class="dx-field">
-                                                <div id="txtMaestroProductos_ActualizaPrecio"></div>
-                                            </div>
-                                            <div class="dx-field">
-                                                <div id="txtMaestroProductos_ListaChequeo"></div>
-                                            </div>-->
+                            <div id="txtMaestroProductos_IvaMonofasico"></div>
+                        </div>
+                        <div class="dx-field">
+                            <div id="txtMaestroProductos_ActualizaPrecio"></div>
+                        </div>
+                        <div class="dx-field">
+                            <div id="txtMaestroProductos_ListaChequeo"></div>
+                        </div>-->
                                             <div class="dx-field" ng-show="Edicion>1">
                                                 <div class="editor_personalizado" id="txtMaestroProductos_Descuento"></div>
                                             </div>
@@ -183,7 +178,7 @@
                                         <div id="gridProductosEquivalentes"></div>
                                     </div>
 
-                                    <div class="col-6 col-md-4 col-lg-3" ng-show="Edicion>1">
+                                    <div id="contenedor_img_prod" class="col-6 col-md-4 col-lg-3" ng-show="Edicion>1">
 
                                         <img id="ImagenPresentacion_Producto" style="width:213px;height:160px;object-fit:contain;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc;">
 
@@ -255,7 +250,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <!--/Parámetros-->
                         <!--Movimientos-->
                         <div ng-show="Edicion>=1" class="tab-pane p-0" id="Tab_Maestro_Productos_Movimientos">
@@ -284,7 +278,15 @@
                             </div>
                         </div>
                         <!--/Proveedores-->
-
+                        <!--Listas Por Cantidad-->
+                        <div ng-show="Edicion>1" class="tab-pane p-0" id="Tab_Maestro_Productos_ListaCantidad">
+                            <div class="demo-container">
+                                <div class="card-body" style="margin-top:-20px;">
+                                    <div id="gridProductos_ListasCantidad"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--/Listas Por Cantidad-->
                     </div>
                 </div>
                 <div class="dx-field">

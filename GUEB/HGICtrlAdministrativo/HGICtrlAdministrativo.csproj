@@ -73,9 +73,8 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="HgiNetAdministrativo, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\Rama V2023.1\HGInetAdministrativo\bin\Debug\HgiNetAdministrativo.exe</HintPath>
+    <Reference Include="HgiNetAdministrativo">
+      <HintPath>..\Documentacion\Librerias\HgiNetAdministrativo.exe</HintPath>
     </Reference>
     <Reference Include="HgiNetContable, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -160,6 +159,7 @@
     <Compile Include="Productos\Ctrl_ProductosPresentacion.cs" />
     <Compile Include="Productos\Ctrl_ProductosTercero.cs" />
     <Compile Include="Productos\Ctrl_ProductosTipos.cs" />
+    <Compile Include="Productos\Ctrl_RangosPrecio.cs" />
     <Compile Include="Productos\Ctrl_Saldo.cs" />
     <Compile Include="Productos\Ctrl_TiposAnalisis.cs" />
     <Compile Include="Productos\Generales\Ctrl_Caracteristicas.cs" />
