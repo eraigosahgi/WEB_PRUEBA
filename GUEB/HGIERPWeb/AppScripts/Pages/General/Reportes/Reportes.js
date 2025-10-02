@@ -1602,7 +1602,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
 
             variablesDinamicas[reporteKey + '_LimpiarConsulta']();
-            //variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
+            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
 
             variablesDinamicas[reporteKey + '_GenerarReporte'](ordenJson, 20);
 
