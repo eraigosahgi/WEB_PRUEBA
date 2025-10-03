@@ -6110,7 +6110,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             });
 
             //Bits / Seg
-            console.log(datos.IntPBalanzaBS)
             Datos_IntPBalanzaBs = datos.IntPBalanzaBS
             CargarListaLookup("", "TxtParametrosGenerales_Pos_IntPBalanzaBs", "", "Codigo", "Descripcion", 10532174);
             $("#TxtParametrosGenerales_Pos_IntPBalanzaBs").dxLookup({
@@ -8809,8 +8808,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
         $("#Grid_ParametrosGenerales_Pos_Pendientes").dxDataGrid({
             disabled: inhabilitar_grid,
-            height: 210,
-            width: 200,
+            height: 217,
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Pendientes/ConsultarNew',
@@ -8824,6 +8822,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     };
                 }
             }),
+            paging: {
+                pageSize: 10000
+            },
             sorting: {
                 mode: 'multiple',
             },
@@ -8894,7 +8895,18 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                             $("#Grid_ParametrosGenerales_Pos_Pendientes").dxDataGrid("instance").refresh();
                         }
                     }
-                })
+                },
+                    {
+                        location: "before",
+                        widget: "dxButton",
+                        options: {
+                            icon: "clock", elementAttr: { title: "Generar Temporales" },
+                            text: "Generar Temporales",
+                            onClick: function () {
+                                popup_generar_temporales.show();
+                            }
+                        }
+                    })
             },
             columns: [
                 {
@@ -8926,6 +8938,65 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
             ]
         });
+
+
+        const popup_generar_temporales = $('#ParametrosGenerales_modal_Temporales').dxPopup({
+            width: 300,
+            height: 150,
+            container: '.content-wrapper',
+            showTitle: true,
+            title: 'Generar Temporales',
+            visible: false,
+            dragEnabled: false,
+            hideOnOutsideClick: false,
+            showCloseButton: true,
+            onShown(e) {
+                $("#PG_GenerarTemporales_Cantidad").dxNumberBox({
+                    min: 0,
+                    max: 50,
+                    tabIndex: 47145801,
+                    label: "Cantidad",
+                    value: '',
+                    format: {
+                        type: "fixedPoint",
+                        precision: 0
+                    },
+                });
+
+                $("#Btn_GenerarTemporales_Aceptar").dxButton({
+                    tabIndex: 47145802,
+                    icon: "check",
+                    text: "Aceptar",
+                    type: "success",
+                    onClick: function (e) {
+                        popup_generar_temporales.hide();
+                        var cantidad_genTemp = $("#PG_GenerarTemporales_Cantidad").dxNumberBox('instance').option('value');
+                        if (cantidad_genTemp != 0 && cantidad_genTemp != '' && cantidad_genTemp != null) {
+                            SrvParametrosGenerales.InsertarTempMasivo(cantidad_genTemp).then(function (resp) {
+                                $("#Grid_ParametrosGenerales_Pos_Pendientes").dxDataGrid("instance").refresh();
+                            }).catch(function (error) {
+                                DevExpress.ui.notify(error, 'warning', 3000);
+                            });
+                        } else {
+                            $("#PG_GenerarTemporales_Cantidad").dxNumberBox({ value: '' });
+                        }
+                    },
+                });
+
+                $("#Btn_GenerarTemporales_Cerrar").dxButton({
+                    tabIndex: 47145803,
+                    icon: "close",
+                    text: "Cerrar",
+                    type: "danger",
+                    onClick: function (e) {
+                        popup_generar_temporales.hide();
+                        $("#PG_GenerarTemporales_Cantidad").dxNumberBox({ value: '' });
+                    },
+                });
+
+                $("#PG_GenerarTemporales_Cantidad").dxNumberBox('instance').focus();
+            }
+        }).dxPopup('instance');
     }
 
     /*PESTAÑA CORREOS*/

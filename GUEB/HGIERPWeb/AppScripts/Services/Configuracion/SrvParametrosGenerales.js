@@ -34,6 +34,16 @@ app.service('SrvParametrosGenerales', function ($http, $location, $q) {
 	    });
 	}
 
+	//Insertar temporales masivos
+	this.InsertarTempMasivo = function (cantidad) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Pendientes/InsertarMasivo?cantidad=' + cantidad, method: 'Post' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 
 
 });

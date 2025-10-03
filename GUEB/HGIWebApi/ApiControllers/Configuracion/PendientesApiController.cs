@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -81,6 +82,86 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage InsertarMasivo(int cantidad)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
+                string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, 1, auth.App_Usuario);
+                string StrSql = string.Empty;
+
+                StrSql += "/*Se Inahiblitan todos los trigger de la tabla*/";
+                StrSql += "ALTER TABLE TblPendientes DISABLE TRIGGER ALL;";
+
+                StrSql += "SET NOCOUNT ON;" + Environment.NewLine;
+                StrSql += "SET XACT_ABORT ON;" + Environment.NewLine;
+
+                StrSql += "BEGIN TRY" + Environment.NewLine;
+                StrSql += "    BEGIN TRAN;" + Environment.NewLine;
+                StrSql += $"    DECLARE @Cantidad INT = {cantidad};" + Environment.NewLine;
+                StrSql += $"    DECLARE @Empresa  INT = {auth.App_Parametros.UsuarioCodigoEmpresa};" + Environment.NewLine;
+                StrSql += "    IF (@Cantidad IS NULL OR @Cantidad <= 0) BEGIN COMMIT; RETURN; END;" + Environment.NewLine;
+
+                StrSql += "    -- Tomar el más negativo (último real) y bloquear rango durante la inserción" + Environment.NewLine;
+                StrSql += "    DECLARE @minNeg INT =" + Environment.NewLine;
+                StrSql += "    (" + Environment.NewLine;
+                StrSql += "        SELECT MIN(IntDocumento)" + Environment.NewLine;
+                StrSql += "        FROM dbo.TblPendientes WITH (UPDLOCK, HOLDLOCK)" + Environment.NewLine;
+                StrSql += "        WHERE IntEmpresa = @Empresa AND IntDocumento < 0" + Environment.NewLine;
+                StrSql += "    );" + Environment.NewLine;
+                StrSql += "    IF @minNeg IS NULL SET @minNeg = 0; -- si no hay negativos, arrancamos en -1" + Environment.NewLine;
+
+                StrSql += "    ;WITH Tally AS" + Environment.NewLine;
+                StrSql += "    (" + Environment.NewLine;
+                StrSql += "        SELECT TOP (@Cantidad) ROW_NUMBER() OVER (ORDER BY (SELECT 1)) AS n" + Environment.NewLine;
+                StrSql += "        FROM sys.all_objects" + Environment.NewLine;
+                StrSql += "    ), Valores AS" + Environment.NewLine;
+                StrSql += "    (" + Environment.NewLine;
+                StrSql += "        SELECT" + Environment.NewLine;
+                StrSql += "            @Empresa                                           AS IntEmpresa," + Environment.NewLine;
+                StrSql += "            CASE WHEN @minNeg < 0 THEN @minNeg - n ELSE -n END AS IntDocumento," + Environment.NewLine;
+                StrSql += "            NEWID()                                             AS IdSeguridad," + Environment.NewLine;
+                StrSql += "            0                                                   AS IntAsignado" + Environment.NewLine;
+                StrSql += "        FROM Tally" + Environment.NewLine;
+                StrSql += "    )" + Environment.NewLine;
+
+                StrSql += "    INSERT dbo.TblPendientes (IntEmpresa, IntDocumento, IdSeguridad, IntAsignado)" + Environment.NewLine;
+                StrSql += "    SELECT v.IntEmpresa, v.IntDocumento, v.IdSeguridad, v.IntAsignado" + Environment.NewLine;
+                StrSql += "    FROM Valores v" + Environment.NewLine;
+                StrSql += "    WHERE NOT EXISTS (" + Environment.NewLine;
+                StrSql += "        SELECT 1 FROM dbo.TblPendientes p" + Environment.NewLine;
+                StrSql += "        WHERE p.IntEmpresa = v.IntEmpresa AND p.IntDocumento = v.IntDocumento" + Environment.NewLine;
+                StrSql += "    );" + Environment.NewLine;
+
+                StrSql += "    COMMIT;" + Environment.NewLine;
+                StrSql += "END TRY" + Environment.NewLine;
+                StrSql += "BEGIN CATCH" + Environment.NewLine;
+                StrSql += "    IF @@TRANCOUNT > 0 ROLLBACK;" + Environment.NewLine;
+                StrSql += "    DECLARE @ErrMsg NVARCHAR(4000) = ERROR_MESSAGE();" + Environment.NewLine;
+                StrSql += "    RAISERROR(@ErrMsg, 16, 1);" + Environment.NewLine;
+                StrSql += "END CATCH;" + Environment.NewLine;
+
+                StrSql += "/*Se Deshabilitan todos los trigger de la tabla*/";
+                StrSql += "ALTER TABLE TblPendientes ENABLE TRIGGER ALL;";
+
+                Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+
+                return Request.CreateResponse(HttpStatusCode.OK, "OK");
             }
             catch (Exception e)
             {
