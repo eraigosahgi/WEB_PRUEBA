@@ -37,9 +37,8 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			var conceptosPagoPermitidos = ConceptosPagoPermisos.Select(e => e.Opcion).ToList();
 
 			var datos = (from item in context.TblConceptosPago
-							 where conceptosPagoPermitidos.Contains(item.StrIdConceptoPago)
-							 select item).ToList();
-
+						 where (conceptosPagoPermitidos.Any() ? conceptosPagoPermitidos.Contains(item.StrIdConceptoPago) : true)
+						 select item).ToList();
 
 			return datos;
         }
