@@ -20,6 +20,8 @@ namespace HGIDataMigraciones
         {
             string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(bd_servidor, bd_nombre, 1, bd_usuario, bd_clave, 1, app_usuario);
             string codigo_version = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "IntVersionBd", string.Empty, conexion_sql);
+
+            //Se asignan en true cuando dentro de una versión se requiera ejecutar algún qry o sp; se debe validar la lista de cada método (EjecutarQry - EjecutarSp) para saber si ya existe o no.
             bool ejecuta_vistas = false, ejecuta_procedimientos = false;
 
             if (string.IsNullOrWhiteSpace(codigo_version))

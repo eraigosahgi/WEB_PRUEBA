@@ -1961,6 +1961,10 @@ namespace HGIDataMigraciones
                     script += GestionPermisoBD(23, "235003112", "Maestro de Reportes", "Reportes", "Ppal", 1, "", "23500311", 0, 0, "icon-primitive-dot", "ReportesConsulta");
                 }
 
+                /*script += GestionPermisoBD(23, "23500", "IA", "IA", "Ppal", -1, "", "23", 0, 0, "icon-primitive-dot");
+                script += GestionPermisoBD(23, "235000", "Ventas", "Ventas", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot");
+                script += GestionPermisoBD(23, "2350001", "Inteligencia Artificial", "Inteligencia Artificial", "Ppal", -1, "", "235000", 0, 0, "icon-primitive-dot", "IA");*/
+
                 return script;
             }
             catch (Exception exception)
@@ -2648,7 +2652,8 @@ namespace HGIDataMigraciones
                 script += GestionPermisoBD(26, "2640616", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "264061", 1, 0, "icon-flickr2", "ParametrizacionPuntos");
                 script += GestionPermisoBD(26, "2640617", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "264061", 1, 0, "icon-price-tags2", "GestionOfertas");
                 script += GestionPermisoBD(26, "2640618", "Impresión Etiquetas", "ImpresionEtiquetas", "Ppal", 3, "Impresión de Etiquetas", "264061", 1, 0, "icon-barcode2", "ImpresionEtiquetas");
-                script += GestionPermisoBD(26, "2640619", "Reliquida Precio", "ReliquidaPrecio", "Ppal", 3, "Reliquida Precio", "264061", 1, 0, "icon-price-tags", "ReliquidaPrecio");
+                script += GestionPermisoBD(26, "2640619", "Reliquida Precio", "ReliquidaPrecio", "Ppal", 3, "Reliquida Precio", "264061", 1, 0, "icon-price-tag", "ReliquidaPrecio");
+                script += GestionPermisoBD(26, "2640620", "Gestión Temporales", "GestionTemporales", "Ppal", 3, "Gestión Temporales", "264061", 1, 0, "icon-database-time2", "GestionTemporales");
 
                 //Otras Aplicaciones
                 //script += GestionPermisoBD(26, "26499", "Otras Aplicaciones", "UOtrasAP", "Ppal", 3, "", "26", 0, 1);
