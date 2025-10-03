@@ -57,6 +57,118 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
         DevExpress.ui.notify(response, 'error', 9000);
     });
 
+    var Lista_TiposTercerosOpcExt_Perfil = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXPerfil/ObtenerLista?tipo=2',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_TiposTercerosOpcExt_Perfil = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_BodegasOpcExt_Perfil = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXPerfil/ObtenerLista?tipo=3',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_BodegasOpcExt_Perfil = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_LineasOpcExt_Perfil = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXPerfil/ObtenerLista?tipo=5',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_LineasOpcExt_Perfil = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_ConceptosPagoOpcExt_Perfil = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXPerfil/ObtenerLista?tipo=6',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_ConceptosPagoOpcExt_Perfil = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_SucursalesOpcExt_Perfil = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXPerfil/ObtenerLista?tipo=12',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_SucursalesOpcExt_Perfil = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_CentroCostosOpcExt_Perfil = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXPerfil/ObtenerLista?tipo=13',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_CentroCostosOpcExt_Perfil = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_SubcentrosCostosOpcExt_Perfil = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXPerfil/ObtenerLista?tipo=14',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_SubcentrosCostosOpcExt_Perfil = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
     //Carga inicial General******************************************************************************************
     
     ///Perfil
@@ -100,18 +212,33 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
     //ConsultarPermisos();
     //Consultar Permisos
     function ConsultarPermisos(Perfil) {
-        if (Perfil != null || Perfil != undefined) {
+        if (Perfil) {
             SrvPermisosPerfil.Obtener(Perfil).then(function (Datos) {
                 AlmacenPermisosPerfil = new DevExpress.data.ArrayStore({
                     key: "Codigo",
                     data: Datos
                 });
                 GenerarTreeList();
-                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil);
+                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil, "grid_opc_extras_perfil", 1, Lista_TrxOpcExt_Perfil);
+                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil, "grid_opc_extras_perfil_tipos_terceros", 2, Lista_TiposTercerosOpcExt_Perfil);
+                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil, "grid_opc_extras_perfil_bodegas", 3, Lista_BodegasOpcExt_Perfil);
+                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil, "grid_opc_extras_perfil_lineas", 5, Lista_LineasOpcExt_Perfil);
+                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil, "grid_opc_extras_perfil_conceptos_pago", 6, Lista_ConceptosPagoOpcExt_Perfil);
+                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil, "grid_opc_extras_perfil_sucursales", 12, Lista_SucursalesOpcExt_Perfil);
+                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil, "grid_opc_extras_perfil_centro_costos", 13, Lista_CentroCostosOpcExt_Perfil);
+                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil, "grid_opc_extras_perfil_subcentros_costos", 14, Lista_SubcentrosCostosOpcExt_Perfil);
             });
+        } else {
+            GenerarTreeList();
+            GenerarOpcExtrasXPerfil("", "grid_opc_extras_perfil", 1, Lista_TrxOpcExt_Perfil);
+            GenerarOpcExtrasXPerfil("", "grid_opc_extras_perfil_tipos_terceros", 2, Lista_TiposTercerosOpcExt_Perfil);
+            GenerarOpcExtrasXPerfil("", "grid_opc_extras_perfil_bodegas", 3, Lista_BodegasOpcExt_Perfil);
+            GenerarOpcExtrasXPerfil("", "grid_opc_extras_perfil_lineas", 5, Lista_LineasOpcExt_Perfil);
+            GenerarOpcExtrasXPerfil("", "grid_opc_extras_perfil_conceptos_pago", 6, Lista_ConceptosPagoOpcExt_Perfil);
+            GenerarOpcExtrasXPerfil("", "grid_opc_extras_perfil_sucursales", 12, Lista_SucursalesOpcExt_Perfil);
+            GenerarOpcExtrasXPerfil("", "grid_opc_extras_perfil_centro_costos", 13, Lista_CentroCostosOpcExt_Perfil);
+            GenerarOpcExtrasXPerfil("", "grid_opc_extras_perfil_subcentros_costos", 14, Lista_SubcentrosCostosOpcExt_Perfil);
         }
-        GenerarTreeList();
-        GenerarOpcExtrasXPerfil("");
     }
 
 
@@ -304,24 +431,24 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
     }
 
     //Grid transacciones opciones extra
-    function GenerarOpcExtrasXPerfil(perfil) {
+    function GenerarOpcExtrasXPerfil(perfil, gridId, tipo, lista) {
 
         if (perfil == undefined || perfil == '') {
-            $("#grid_opc_extras_perfil").dxDataGrid({ disabled: true });
+            $("#" + gridId).dxDataGrid({ disabled: true });
         } else {
-            $("#grid_opc_extras_perfil").dxDataGrid({ disabled: false });
+            $("#" + gridId).dxDataGrid({ disabled: false });
         }
 
-        $("#grid_opc_extras_perfil").dxDataGrid({
+        $("#" + gridId).dxDataGrid({
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXPerfil/ConsultarNew',
-                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXPerfil/Insertar?perfil=' + perfil,
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXPerfil/Insertar?perfil=' + perfil + '&tipo=' + tipo,
                 updateUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXPerfil/ActualizarNew',
                 deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXPerfil/Eliminar',
                 onBeforeSend: function (method, ajaxOptions) {
 
-                    ajaxOptions.data.filter = "['Perfil','" + perfil + "']"
+                    ajaxOptions.data.filter = "[['Perfil','" + perfil + "'],['IntTipo','" + tipo + "']]"
 
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -373,7 +500,7 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
 
             // Insertar
             onRowInserting: function (e) {
-                $("#grid_opc_extras_perfil").dxDataGrid({ focusedRowKey: "" });
+                $("#" + gridId).dxDataGrid({ focusedRowKey: "" });
                 ////console.log(e)
                 DevExpress.ui.notify("Registro guardado", 'success', 3000);
             },
@@ -401,130 +528,145 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
                         icon: "refresh", elementAttr: { title: "Actualizar" },
                         onClick: function () {
                             filtro_sec = "";
-                            $("#grid_opc_extras_perfil").dxDataGrid("instance").refresh();
+                            $("#" + gridId).dxDataGrid("instance").refresh();
                         }
                     }
                 })
             },
-            columns: [
-                {
-                    caption: 'IntEmpresa',
-                    dataField: 'IntEmpresa',
-                    visible: false
-                },
-                {
-                    caption: 'IntTipo',
-                    dataField: 'IntTipo',
-                    visible: false
-                },
-                {
-                    caption: 'Perfil',
-                    dataField: 'Perfil',
-                    visible: false
-                },
-                {
-                    caption: 'Transacción',
-                    dataField: 'StrValor',
-                    width: "20%",
-                    lookup: {
-                        dataSource: Lista_TrxOpcExt_Perfil,
-                        valueExpr: 'Opcion',
-                        searchExpr: ['Opcion', 'Descripcion'],
-                        displayExpr: function (item) {
-                            return item.Opcion + ' - ' + item.Descripcion;
-                        },
+            columns: (() => {
+                let columns = [
+                    {
+                        caption: 'IntEmpresa',
+                        dataField: 'IntEmpresa',
+                        visible: false
                     },
-                    validationRules: [{
-                        type: 'required',
-                        message: 'Este campo es requerido',
-                    }]
-                },
-                {
-                    caption: 'IntValor',
-                    dataField: 'IntValor',
-                    visible: false
-                },
-                {
-                    caption: 'Consultar',
-                    dataField: 'Activado',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Editar',
-                    dataField: 'Editar',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Ingresar',
-                    dataField: 'Ingresar',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Eliminar',
-                    dataField: 'Eliminar',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Anular',
-                    dataField: 'Anular',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Imprimir',
-                    dataField: 'Imprimir',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Gestión',
-                    dataField: 'Gestion',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Seguimiento',
-                    dataField: 'Seguimiento',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Estado',
-                    dataField: 'IntEstadoDoc',
-                    lookup: {
-                        dataSource: {
+                    {
+                        caption: 'IntTipo',
+                        dataField: 'IntTipo',
+                        visible: false
+                    },
+                    {
+                        caption: 'Perfil',
+                        dataField: 'Perfil',
+                        visible: false
+                    },
+                    {
+                        caption: tipo == 1 ? 'Transacción' : (tipo == 2 ? 'Tipo de tercero' : (tipo == 3 ? 'Bodega' : (tipo == 5 ? 'Línea' : (tipo == 6 ? 'Concepto de pago' : (tipo == 12 ? 'Sucursal' : (tipo == 13 ? 'Centro de costos' : 'Subcentro de costos')))))),
+                        dataField: 'StrValor',
+                        width: tipo == 1 ? "20%" : "80%",
+                        lookup: {
+                            dataSource: lista,
+                            valueExpr: 'Opcion',
+                            searchExpr: ['Opcion', 'Descripcion'],
+                            displayExpr: function (item) {
+                                return item.Opcion + ' - ' + item.Descripcion;
+                            },
+                        },
+                        validationRules: [{
+                            type: 'required',
+                            message: 'Este campo es requerido',
+                        }]
+                    },
+                    {
+                        caption: 'IntValor',
+                        dataField: 'IntValor',
+                        visible: false
+                    }
+                ];
 
-                            store: {
-                                type: 'array',
-                                data: [
-                                    { Codigo: 0, Descripcion: 'General', },
-                                    { Codigo: 2, Descripcion: 'Anulado', },
-                                    { Codigo: 3, Descripcion: 'Traslado', },
-                                    { Codigo: 4, Descripcion: 'Recibir', },
-                                    { Codigo: 5, Descripcion: 'Terminar', },
-                                ],
-                                key: 'Codigo',
-                            },
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
+                if (tipo == 1) {
+                    columns.push(
+                        {
+                            caption: 'Consultar',
+                            dataField: 'Activado',
+                            dataType: 'boolean',
+                            value: 0
                         },
-                        valueExpr: 'Codigo',
-                        displayExpr: 'Descripcion',
-                        searchExpr: ['Codigo', 'Descripcion']
-                    },
-                    validationRules: [{
-                        type: 'required',
-                        message: 'Este campo es requerido',
-                    }]
-                },
-            ]
+                        {
+                            caption: 'Editar',
+                            dataField: 'Editar',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Ingresar',
+                            dataField: 'Ingresar',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Eliminar',
+                            dataField: 'Eliminar',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Anular',
+                            dataField: 'Anular',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Imprimir',
+                            dataField: 'Imprimir',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Gestión',
+                            dataField: 'Gestion',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Seguimiento',
+                            dataField: 'Seguimiento',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Estado',
+                            dataField: 'IntEstadoDoc',
+                            lookup: {
+                                dataSource: {
+
+                                    store: {
+                                        type: 'array',
+                                        data: [
+                                            { Codigo: 0, Descripcion: 'General', },
+                                            { Codigo: 2, Descripcion: 'Anulado', },
+                                            { Codigo: 3, Descripcion: 'Traslado', },
+                                            { Codigo: 4, Descripcion: 'Recibir', },
+                                            { Codigo: 5, Descripcion: 'Terminar', },
+                                        ],
+                                        key: 'Codigo',
+                                    },
+                                    onBeforeSend(method, ajaxOptions) {
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                        };
+                                    },
+                                },
+                                valueExpr: 'Codigo',
+                                displayExpr: 'Descripcion',
+                                searchExpr: ['Codigo', 'Descripcion']
+                            },
+                            validationRules: [{
+                                type: 'required',
+                                message: 'Este campo es requerido',
+                            }]
+                        }
+                    );
+                } else {
+                    columns.push({
+                        type: 'buttons',
+                        width: '20%',
+                        buttons: ['edit', 'delete']
+                    });
+                }
+
+                return columns;
+            })()
         });
     }
 

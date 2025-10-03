@@ -20,6 +20,7 @@ namespace HGICtrlGeneral.Usuarios
     public class Ctrl_OpcionesExtrasPorUsuario : BaseObject<TblOpcExtrasXUsuario>
     {
 
+
         #region Constructores 
 
         public Ctrl_OpcionesExtrasPorUsuario(ModeloAutenticacion autenticacion) : base(autenticacion) { }
@@ -488,7 +489,7 @@ namespace HGICtrlGeneral.Usuarios
         public TblOpcExtrasXUsuario Consultar(Guid codigo)
         {
             if (codigo == null)
-                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+                throw new ApplicationException("No se encontró el código.");
 
             var datos = (from item in context.TblOpcExtrasXUsuario
                          where item.IdSeguridad == codigo
@@ -496,18 +497,19 @@ namespace HGICtrlGeneral.Usuarios
 
             return datos;
         }
-        #endregion
 
-        #region Servicios web
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene los permisos por usuario
-        /// </summary>
-        /// <param name="codigo_usuario">codigo_usuario</param>
-        /// <param name="codigo_empresa">codigo_empresa</param>
-        /// <param name="tipo">codigo_empresa</param>
-        /// <returns>Permiso</returns>
-        public List<TblOpcExtrasXUsuario> ObtenerPermisosPorUsuario(string codigo_usuario, int codigo_empresa, TipoOpcionExtra tipo)
+		#endregion
+
+		#region Servicios web
+		/// <summary>
+		/// ******* MÉTODO SERVICIOS WEB *******
+		/// Obtiene los permisos por usuario
+		/// </summary>
+		/// <param name="codigo_usuario">codigo_usuario</param>
+		/// <param name="codigo_empresa">codigo_empresa</param>
+		/// <param name="tipo">codigo_empresa</param>
+		/// <returns>Permiso</returns>
+		public List<TblOpcExtrasXUsuario> ObtenerPermisosPorUsuario(string codigo_usuario, int codigo_empresa, TipoOpcionExtra tipo)
         {
             try
             {

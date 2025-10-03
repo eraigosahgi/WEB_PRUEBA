@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Perfiles;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
@@ -39,14 +40,14 @@ namespace HGICtrlGeneral.Localizacion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-                objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
-                objeto_retorno = this.Add(objeto);
+				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
 			return objeto_retorno;
 		}
@@ -94,8 +95,8 @@ namespace HGICtrlGeneral.Localizacion
 			}
 			catch (Exception e)
 			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
 			return objeto_retorno;
 		}
@@ -119,10 +120,10 @@ namespace HGICtrlGeneral.Localizacion
 			}
 			catch (Exception e)
 			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
-            return objeto_retorno;
+			return objeto_retorno;
 		}
 
 
@@ -132,8 +133,16 @@ namespace HGICtrlGeneral.Localizacion
 		/// <returns>objetos</returns>
 		public List<TblSubCCosto> Consultar()
 		{
+			// Consultar permisos extras
+			Ctrl_OpcionesExtrasPorPerfil _objeto = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+			var SubCcostosPermisos = _objeto.consultarPermisos("14", autenticacion.App_Usuario);
+
+			var subCcostoPermitidos = SubCcostosPermisos.Select(e => e.Opcion).ToList();
+
+
 			var datos = (from item in context.TblSubCCosto
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 where (subCcostoPermitidos.Any() ? subCcostoPermitidos.Contains(item.StrIdSubCCosto) : true)
+						 && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 select item).ToList();
 
 			return datos;
@@ -156,89 +165,104 @@ namespace HGICtrlGeneral.Localizacion
 
 			return datos;
 		}
-        
-        /// <summary>
-        /// Obtener lista Subcentros de costo
-        /// </summary>
-        /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
-                var internalFilter = new JArray(loadOptions.Filter);
-                JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
-                JArray combinedFilter = new JArray();
-                if (loadOptions.Filter != null)
-                {
-                    combinedFilter.Add(internalFilter);
-                    combinedFilter.Add("and");
-                }
-                combinedFilter.Add(customFilter);
-                loadOptions.Filter = combinedFilter;
 
-                LoadResult resultado = new LoadResult();
-                context.Configuration.LazyLoadingEnabled = false;
-                try
-                {
-                    resultado = DataSourceLoader.Load(context.TblSubCCosto, loadOptions);
+		/// <summary>
+		/// Obtener lista Subcentros de costo
+		/// </summary>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool extras = true)
+		{
+			try
+			{
+				// Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+				var internalFilter = new JArray(loadOptions.Filter);
+				JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+				JArray combinedFilter = new JArray();
+				if (loadOptions.Filter != null)
+				{
+					combinedFilter.Add(internalFilter);
+					combinedFilter.Add("and");
+				}
+				combinedFilter.Add(customFilter);
+				loadOptions.Filter = combinedFilter;
 
-                    return resultado;
-                }
-                catch (Exception ex)
-                {
-                    throw new ApplicationException(ex.Message);
-                }
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+					if (extras)
+					{
+						// Consultar permisos extras
+						Ctrl_OpcionesExtrasPorPerfil _objeto = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+						var SubCcostosPermisos = _objeto.consultarPermisos("14", autenticacion.App_Usuario);
 
-        #region Servicios Web
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de los sub centros de costos o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Lista de TblSubCCosto</returns>
-        public List<TblSubCCosto> ConsultarCodigo(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
+						var subCcostoPermitidos = SubCcostosPermisos.Select(e => e.Opcion).ToList();
 
-            var datos = (from item in context.TblSubCCosto
-                         where (item.StrIdSubCCosto.Equals(codigo) || codigo.Equals("*")
-                         && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-                         select item).ToList();
+						resultado = DataSourceLoader.Load(context.TblSubCCosto.Where(x => subCcostoPermitidos.Any() ? subCcostoPermitidos.Contains(x.StrIdSubCCosto) : true), loadOptions);
 
-            return datos;
-        }
+					}
+					else
+					{
+						resultado = DataSourceLoader.Load(context.TblSubCCosto, loadOptions);
+					}
 
-        #region Validaciones
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// valida la existencia del subcentro de costo
-        /// </summary>
-        /// <param name="subcentro_costo"></param>
-        /// <returns></returns>
-        public bool ValidarExistenciaSubcentrosCostos(string subcentro_costo)
-        {
-            if (string.IsNullOrEmpty(subcentro_costo))
-                throw new ApplicationException("No se encontró el Subcentros de Costos.");
 
-            var subcentrocosto_validado = Consultar(subcentro_costo);
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 
-            if (subcentrocosto_validado != null)
-                return true;
-            else
-                throw new ApplicationException("El Subcentros de Costos no existe o no está activo.");
-        }
-        
-        #endregion
+		#region Servicios Web
+		/// <summary>
+		/// ******* MÉTODO SERVICIOS WEB *******
+		/// Obtiene la lista de los sub centros de costos o uno especifico por código
+		/// </summary>
+		/// <param name="codigo">codigo</param>
+		/// <returns>Lista de TblSubCCosto</returns>
+		public List<TblSubCCosto> ConsultarCodigo(string codigo)
+		{
+			if (string.IsNullOrEmpty(codigo))
+				throw new ApplicationException("No se encontró el código.");
 
-        #endregion
+			var datos = (from item in context.TblSubCCosto
+						 where (item.StrIdSubCCosto.Equals(codigo) || codigo.Equals("*")
+						 && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+						 select item).ToList();
 
-    }
+			return datos;
+		}
+
+		#region Validaciones
+		/// <summary>
+		/// ******* MÉTODO SERVICIOS WEB *******
+		/// valida la existencia del subcentro de costo
+		/// </summary>
+		/// <param name="subcentro_costo"></param>
+		/// <returns></returns>
+		public bool ValidarExistenciaSubcentrosCostos(string subcentro_costo)
+		{
+			if (string.IsNullOrEmpty(subcentro_costo))
+				throw new ApplicationException("No se encontró el Subcentros de Costos.");
+
+			var subcentrocosto_validado = Consultar(subcentro_costo);
+
+			if (subcentrocosto_validado != null)
+				return true;
+			else
+				throw new ApplicationException("El Subcentros de Costos no existe o no está activo.");
+		}
+
+		#endregion
+
+		#endregion
+
+	}
 }

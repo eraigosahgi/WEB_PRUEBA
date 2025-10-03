@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Perfiles;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
@@ -39,14 +40,14 @@ namespace HGICtrlGeneral.Localizacion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-                objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
-                objeto_retorno = this.Add(objeto);
+				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
 			return objeto_retorno;
 		}
@@ -78,7 +79,7 @@ namespace HGICtrlGeneral.Localizacion
 					new SqlParameter("@IntEstado", objeto.IntEstado),
 					new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
 				};
-				
+
 				string cambio_codigo = (codigo != objeto.StrIdCCosto) ? "StrIdCCosto = @StrIdCCosto," : string.Empty;
 
 				string sql_script = string.Format("UPDATE TblCCosto set {0} ", cambio_codigo)
@@ -94,8 +95,8 @@ namespace HGICtrlGeneral.Localizacion
 			}
 			catch (Exception e)
 			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
 			return objeto_retorno;
 		}
@@ -119,10 +120,10 @@ namespace HGICtrlGeneral.Localizacion
 			}
 			catch (Exception e)
 			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
-            return objeto_retorno;
+			return objeto_retorno;
 		}
 
 
@@ -132,8 +133,16 @@ namespace HGICtrlGeneral.Localizacion
 		/// <returns>objetos</returns>
 		public List<TblCCosto> Consultar()
 		{
+
+
+			Ctrl_OpcionesExtrasPorPerfil _objeto = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+			var CCostosPermisos = _objeto.consultarPermisos("13", autenticacion.App_Usuario);
+
+			var ccostosPermitidos = CCostosPermisos.Select(e => e.Opcion).ToList();
+
 			var datos = (from item in context.TblCCosto
-						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 where (ccostosPermitidos.Any() ? ccostosPermitidos.Contains(item.StrIdCCosto) : true)
+						 && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 select item).ToList();
 
 			return datos;
@@ -149,6 +158,7 @@ namespace HGICtrlGeneral.Localizacion
 			if (string.IsNullOrEmpty(codigo))
 				throw new ApplicationException("No se encontró el código.");
 
+
 			var datos = (from item in context.TblCCosto
 						 where item.StrIdCCosto.Equals(codigo)
 						 && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
@@ -157,82 +167,102 @@ namespace HGICtrlGeneral.Localizacion
 			return datos;
 		}
 
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de centros de costo o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Lista de TblCCosto</returns>
-        public List <TblCCosto> ConsultarCodigo(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
+		/// <summary>
+		/// ******* MÉTODO SERVICIOS WEB *******
+		/// Obtiene la lista de centros de costo o uno especifico por código
+		/// </summary>
+		/// <param name="codigo">codigo</param>
+		/// <returns>Lista de TblCCosto</returns>
+		public List<TblCCosto> ConsultarCodigo(string codigo)
+		{
+			if (string.IsNullOrEmpty(codigo))
+				throw new ApplicationException("No se encontró el código.");
 
-            var datos = (from item in context.TblCCosto
-                         where (item.StrIdCCosto.Equals(codigo) || codigo.Equals("*")
-                         && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-                         select item).ToList();
+			// Consultar permisos extras
+			Ctrl_OpcionesExtrasPorPerfil _objeto = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+			var CCostosPermisos = _objeto.consultarPermisos("13", autenticacion.App_Usuario);
 
-            return datos;
-        }
+			var ccostosPermitidos = CCostosPermisos.Select(e => e.Opcion).ToList();
 
-        /// <summary>
-        /// Obtener lista Centros de costo
-        /// </summary>
-        /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
-                var internalFilter = new JArray(loadOptions.Filter);
-                JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
-                JArray combinedFilter = new JArray();
-                if (loadOptions.Filter != null)
-                {
-                    combinedFilter.Add(internalFilter);
-                    combinedFilter.Add("and");
-                }
-                combinedFilter.Add(customFilter);
-                loadOptions.Filter = combinedFilter;
+			var datos = (from item in context.TblCCosto
+						 where (ccostosPermitidos.Contains(item.StrIdCCosto))
+						 && (item.StrIdCCosto.Equals(codigo) || codigo.Equals("*"))
+						 && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 select item).ToList();
 
-                LoadResult resultado = new LoadResult();
-                context.Configuration.LazyLoadingEnabled = false;
-                try
-                {
-                    resultado = DataSourceLoader.Load(context.TblCCosto, loadOptions);
+			return datos;
+		}
 
-                    return resultado;
-                }
-                catch (Exception ex)
-                {
-                    throw new ApplicationException(ex.Message);
-                }
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
+		/// <summary>
+		/// Obtener lista Centros de costo
+		/// </summary>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool extras = true)
+		{
+			try
+			{
+				// Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+				var internalFilter = new JArray(loadOptions.Filter);
+				JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+				JArray combinedFilter = new JArray();
+				if (loadOptions.Filter != null)
+				{
+					combinedFilter.Add(internalFilter);
+					combinedFilter.Add("and");
+				}
+				combinedFilter.Add(customFilter);
+				loadOptions.Filter = combinedFilter;
 
-        /// <summary>
-        /// *******MÉTODO SERVICIOS WEB *******
-        /// valida la existencia del centro de costo
-        /// </summary>
-        /// <param name="centro_costo"></param>
-        /// <returns></returns>
-        public bool ValidarExistenciaCentroCosto(string centro_costo)
-        {
-            if (string.IsNullOrEmpty(centro_costo))
-                throw new ApplicationException("No se encontró el código del Centro Costo.");
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+					if (extras)
+					{
+						// Consultar permisos extras
+						Ctrl_OpcionesExtrasPorPerfil _objeto = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+						var CCostosPermisos = _objeto.consultarPermisos("13", autenticacion.App_Usuario);
 
-            var centrocosto_validado = Consultar(centro_costo);
+						var ccostosPermitidos = CCostosPermisos.Select(e => e.Opcion).ToList();
 
-            if (centrocosto_validado != null)
-                return true;
-            else
-                throw new ApplicationException("El Centro Costo no existe o no está activo.");
-        }
+						resultado = DataSourceLoader.Load(context.TblCCosto.Where(x => (ccostosPermitidos.Any() ? ccostosPermitidos.Contains(x.StrIdCCosto) : true)), loadOptions);
+					}
+					else
+					{
+						resultado = DataSourceLoader.Load(context.TblCCosto, loadOptions);
+					}
 
-    }
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// *******MÉTODO SERVICIOS WEB *******
+		/// valida la existencia del centro de costo
+		/// </summary>
+		/// <param name="centro_costo"></param>
+		/// <returns></returns>
+		public bool ValidarExistenciaCentroCosto(string centro_costo)
+		{
+			if (string.IsNullOrEmpty(centro_costo))
+				throw new ApplicationException("No se encontró el código del Centro Costo.");
+
+			var centrocosto_validado = Consultar(centro_costo);
+
+			if (centrocosto_validado != null)
+				return true;
+			else
+				throw new ApplicationException("El Centro Costo no existe o no está activo.");
+		}
+
+	}
 }

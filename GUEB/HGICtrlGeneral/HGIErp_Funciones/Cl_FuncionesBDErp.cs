@@ -6599,6 +6599,29 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+        public DataTable PerfilesxUsuarios(string usuario)
+        {
+            string Strsql;
+
+			ObjAutenticacion auth = new ObjAutenticacion();
+			auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+			auth.bd_servidor = autenticacion.BD_Servidor;
+			auth.bd_nombre = autenticacion.BD_Nombre;
+			auth.bd_usuario = autenticacion.BD_Usuario;
+			auth.bd_clave = autenticacion.BD_Clave;
+			auth.app_codigo = autenticacion.App_Codigo;
+			auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+			auth.app_usuario = autenticacion.App_Usuario;
+			auth.modo_control_serial = 0;
+
+			Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+			Strsql = "SELECT Perfil " + Environment.NewLine;
+			Strsql += "FROM TblUsuariosXPerfil" + Environment.NewLine;
+			Strsql += "WHERE Usuario = '" + usuario + "'" + Environment.NewLine;
+
+			return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+		}
+
         #endregion
 
         #region insertarFormasDePago

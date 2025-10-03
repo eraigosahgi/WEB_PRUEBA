@@ -6,6 +6,7 @@ using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -93,11 +94,17 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
 
                 var values = form.Get("values");
 
-                var newRegistro = new TblOpcExtrasXPerfil();
+				var filtro = JsonConvert.DeserializeObject<JArray>(form.Get("filter"));
+				// filtro = [ ["Perfil","01"], ["IntTipo","3"] ]
+
+				var intTipo = filtro
+					.FirstOrDefault(f => f[0].ToString() == "IntTipo")?[1].ToString();
+
+				var newRegistro = new TblOpcExtrasXPerfil();
 
                 newRegistro.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
                 newRegistro.Perfil = perfil;
-                newRegistro.IntTipo = 1;
+                newRegistro.IntTipo = Convert.ToInt16(intTipo);
 
                 JsonConvert.PopulateObject(values, newRegistro);
 
@@ -292,18 +299,36 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
             }
         }
 
+		[JwtAuthentication]
+		[HttpGet]
+		public HttpResponseMessage ObtenerLista( string tipo, bool valida_permiso = true)
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
 
-        #endregion
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				Ctrl_OpcionesExtrasPorPerfil _objeto = new Ctrl_OpcionesExtrasPorPerfil(auth);
+				var resultado = _objeto.Consultarportipo(auth.App_Usuario, tipo);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        //Convertir
-        #region Convertir
+		#endregion
 
-        /// <summary>
-        /// Crea el objeto de retorno para la API
-        /// </summary>
-        /// <param name="result">Lista de TblOpcExtrasXPerfil</param>
-        /// <returns>Objeto de retorno de API</returns>
-        private static object Convertir(List<TblOpcExtrasXPerfil> result)
+		//Convertir
+		#region Convertir
+
+		/// <summary>
+		/// Crea el objeto de retorno para la API
+		/// </summary>
+		/// <param name="result">Lista de TblOpcExtrasXPerfil</param>
+		/// <returns>Objeto de retorno de API</returns>
+		private static object Convertir(List<TblOpcExtrasXPerfil> result)
         {
 
             object resultado = result.Select(res => new

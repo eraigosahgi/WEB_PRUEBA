@@ -55,6 +55,118 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
         DevExpress.ui.notify(response, 'error', 9000);
     });
 
+    var Lista_TiposTercerosOpcExt = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerLista?tipo=2',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_TiposTercerosOpcExt = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_BodegasOpcExt = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerLista?tipo=3',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_BodegasOpcExt = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_LineasOpcExt = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerLista?tipo=5',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_LineasOpcExt = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_ConceptosPagoOpcExt = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerLista?tipo=6',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_ConceptosPagoOpcExt = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_SucursalesOpcExt = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerLista?tipo=12',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_SucursalesOpcExt = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_CentroCostosOpcExt = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerLista?tipo=13',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_CentroCostosOpcExt = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
+    var Lista_SubcentrosCostosOpcExt = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerLista?tipo=14',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_SubcentrosCostosOpcExt = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
     //Carga inicial General******************************************************************************************
 
     ///Usuario
@@ -97,18 +209,33 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
     //ConsultarPermisos();
     //Consultar Permisos
     function ConsultarPermisos(usuario) {
-        if (usuario != null || usuario != undefined) {
+        if (usuario) {
             SrvOpcionesPorUsuario.Obtener(usuario).then(function (Datos) {
                 AlmacenPermisos = new DevExpress.data.ArrayStore({
                     key: "Codigo",
                     data: Datos
                 });
                 GenerarTreeList();
-                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario);
+                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario, "grid_opc_extras_usuario", 1, Lista_TrxOpcExt);
+                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario, "grid_opc_extras_usuario_tipos_terceros", 2, Lista_TiposTercerosOpcExt);
+                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario, "grid_opc_extras_usuario_bodegas", 3, Lista_BodegasOpcExt);
+                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario, "grid_opc_extras_usuario_lineas", 5, Lista_LineasOpcExt);
+                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario, "grid_opc_extras_usuario_conceptos_pago", 6, Lista_ConceptosPagoOpcExt);
+                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario, "grid_opc_extras_usuario_sucursales", 12, Lista_SucursalesOpcExt);
+                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario, "grid_opc_extras_usuario_centro_costos", 13, Lista_CentroCostosOpcExt);
+                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario, "grid_opc_extras_usuario_subcentros_costos", 14, Lista_SubcentrosCostosOpcExt);
             });
+        } else {
+            GenerarTreeList();
+            GenerarOpcExtrasXUsuario("", "grid_opc_extras_usuario", 1, Lista_TrxOpcExt);
+            GenerarOpcExtrasXUsuario("", "grid_opc_extras_usuario_tipos_terceros", 2, Lista_TiposTercerosOpcExt);
+            GenerarOpcExtrasXUsuario("", "grid_opc_extras_usuario_bodegas", 3, Lista_BodegasOpcExt);
+            GenerarOpcExtrasXUsuario("", "grid_opc_extras_usuario_lineas", 5, Lista_LineasOpcExt);
+            GenerarOpcExtrasXUsuario("", "grid_opc_extras_usuario_conceptos_pago", 6, Lista_ConceptosPagoOpcExt);
+            GenerarOpcExtrasXUsuario("", "grid_opc_extras_usuario_sucursales", 12, Lista_SucursalesOpcExt);
+            GenerarOpcExtrasXUsuario("", "grid_opc_extras_usuario_centro_costos", 13, Lista_CentroCostosOpcExt);
+            GenerarOpcExtrasXUsuario("", "grid_opc_extras_usuario_subcentros_costos", 14, Lista_SubcentrosCostosOpcExt);
         }
-        GenerarTreeList();
-        GenerarOpcExtrasXUsuario("");
     }
 
 
@@ -175,6 +302,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 					    }
 					}).removeClass("dx-button dx-button-normal dx-widget")
 					.append($(""))
+
 				  .appendTo(container);
 
 		    }
@@ -302,24 +430,24 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
     }
 
     //Grid transacciones opciones extra
-    function GenerarOpcExtrasXUsuario(usuario) {
+    function GenerarOpcExtrasXUsuario(usuario, gridId, tipo, lista) {
 
         if (usuario == undefined || usuario == '') {
-            $("#grid_opc_extras_usuario").dxDataGrid({ disabled: true });
+            $("#" + gridId).dxDataGrid({ disabled: true });
         } else {
-            $("#grid_opc_extras_usuario").dxDataGrid({ disabled: false });
+            $("#" + gridId).dxDataGrid({ disabled: false });
         }
 
-        $("#grid_opc_extras_usuario").dxDataGrid({
+        $("#" + gridId).dxDataGrid({
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ConsultarNew',
-                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXUsuario/Insertar?usuario=' + usuario,
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXUsuario/Insertar?usuario=' + usuario + '&tipo=' + tipo,
                 updateUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXUsuario/ActualizarNew',
                 deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXUsuario/Eliminar',
                 onBeforeSend: function (method, ajaxOptions) {
 
-                    ajaxOptions.data.filter = "['Usuario','" + usuario + "']"
+                    ajaxOptions.data.filter = "[['Usuario','" + usuario + "'],['IntTipo','" + tipo + "']]"
 
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -371,7 +499,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 
             // Insertar
             onRowInserting: function (e) {
-                $("#grid_opc_extras_usuario").dxDataGrid({ focusedRowKey: "" });
+                $("#" + gridId).dxDataGrid({ focusedRowKey: "" });
                 ////console.log(e)
                 DevExpress.ui.notify("Registro guardado", 'success', 3000);
             },
@@ -399,130 +527,144 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
                         icon: "refresh", elementAttr: { title: "Actualizar" },
                         onClick: function () {
                             filtro_sec = "";
-                            $("#grid_opc_extras_usuario").dxDataGrid("instance").refresh();
+                            $("#" + gridId).dxDataGrid("instance").refresh();
                         }
                     }
                 })
             },
-            columns: [
-                {
-                    caption: 'IntEmpresa',
-                    dataField: 'IntEmpresa',
-                    visible: false
-                },
-                {
-                    caption: 'IntTipo',
-                    dataField: 'IntTipo',
-                    visible: false
-                },
-                {
-                    caption: 'Usuario',
-                    dataField: 'Usuario',
-                    visible: false
-                },
-                {
-                    caption: 'Transacción',
-                    dataField: 'StrValor',
-                    width: "20%",
-                    lookup: {
-                        dataSource: Lista_TrxOpcExt,
-                        valueExpr: 'Opcion',
-                        searchExpr: ['Opcion', 'Descripcion'],
-                        displayExpr: function (item) {
-                            return item.Opcion + ' - ' + item.Descripcion;
-                        },
+            columns: (() => {
+                let columns = [
+                    {
+                        caption: 'IntEmpresa',
+                        dataField: 'IntEmpresa',
+                        visible: false
                     },
-                    validationRules: [{
-                        type: 'required',
-                        message: 'Este campo es requerido',
-                    }]
-                },
-                {
-                    caption: 'IntValor',
-                    dataField: 'IntValor',
-                    visible: false
-                },
-                {
-                    caption: 'Consultar',
-                    dataField: 'Activado',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Editar',
-                    dataField: 'Editar',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Ingresar',
-                    dataField: 'Ingresar',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Eliminar',
-                    dataField: 'Eliminar',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Anular',
-                    dataField: 'Anular',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Imprimir',
-                    dataField: 'Imprimir',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Gestión',
-                    dataField: 'Gestion',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Seguimiento',
-                    dataField: 'Seguimiento',
-                    dataType: 'boolean',
-                    value: 0
-                },
-                {
-                    caption: 'Estado',
-                    dataField: 'IntEstadoDoc',
-                    lookup: {
-                        dataSource: {
+                    {
+                        caption: 'IntTipo',
+                        dataField: 'IntTipo',
+                        visible: false
+                    },
+                    {
+                        caption: 'Usuario',
+                        dataField: 'Usuario',
+                        visible: false
+                    },
+                    {
+                        caption: tipo == 1 ? 'Transacción' : (tipo == 2 ? 'Tipo de tercero' : (tipo == 3 ? 'Bodega' : (tipo == 5 ? 'Línea' : (tipo == 6 ? 'Concepto de pago' : (tipo == 12 ? 'Sucursal' : (tipo == 13 ? 'Centro de costos' : 'Subcentro de costos')))))),
+                        dataField: 'StrValor',
+                        width: tipo == 1 ? "20%" : "80%",
+                        lookup: {
+                            dataSource: lista,
+                            valueExpr: 'Opcion',
+                            searchExpr: ['Opcion', 'Descripcion'],
+                            displayExpr: function (item) {
+                                return item.Opcion + ' - ' + item.Descripcion;
+                            },
+                        },
+                        validationRules: [{
+                            type: 'required',
+                            message: 'Este campo es requerido',
+                        }]
+                    },
+                    {
+                        caption: 'IntValor',
+                        dataField: 'IntValor',
+                        visible: false
+                    }
+                ];
 
-                            store: {
-                                type: 'array',
-                                data: [
-                                    { Codigo: 0, Descripcion: 'General', },
-                                    { Codigo: 2, Descripcion: 'Anulado', },
-                                    { Codigo: 3, Descripcion: 'Traslado', },
-                                    { Codigo: 4, Descripcion: 'Recibir', },
-                                    { Codigo: 5, Descripcion: 'Terminar', },
-                                ],
-                                key: 'Codigo',
-                            },
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
+                if (tipo == 1) {
+                    columns.push(
+                        {
+                            caption: 'Consultar',
+                            dataField: 'Activado',
+                            dataType: 'boolean',
+                            value: 0
                         },
-                        valueExpr: 'Codigo',
-                        displayExpr: 'Descripcion',
-                        searchExpr: ['Codigo', 'Descripcion']
-                    },
-                    validationRules: [{
-                        type: 'required',
-                        message: 'Este campo es requerido',
-                    }]
-                },
-            ]
+                        {
+                            caption: 'Editar',
+                            dataField: 'Editar',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Ingresar',
+                            dataField: 'Ingresar',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Eliminar',
+                            dataField: 'Eliminar',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Anular',
+                            dataField: 'Anular',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Imprimir',
+                            dataField: 'Imprimir',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Gestión',
+                            dataField: 'Gestion',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Seguimiento',
+                            dataField: 'Seguimiento',
+                            dataType: 'boolean',
+                            value: 0
+                        },
+                        {
+                            caption: 'Estado',
+                            dataField: 'IntEstadoDoc',
+                            lookup: {
+                                dataSource: {
+                                    store: {
+                                        type: 'array',
+                                        data: [
+                                            { Codigo: 0, Descripcion: 'General', },
+                                            { Codigo: 2, Descripcion: 'Anulado', },
+                                            { Codigo: 3, Descripcion: 'Traslado', },
+                                            { Codigo: 4, Descripcion: 'Recibir', },
+                                            { Codigo: 5, Descripcion: 'Terminar', },
+                                        ],
+                                        key: 'Codigo',
+                                    },
+                                    onBeforeSend(method, ajaxOptions) {
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                        };
+                                    },
+                                },
+                                valueExpr: 'Codigo',
+                                displayExpr: 'Descripcion',
+                                searchExpr: ['Codigo', 'Descripcion']
+                            },
+                            validationRules: [{
+                                type: 'required',
+                                message: 'Este campo es requerido',
+                            }]
+                        }
+                    );
+                } else {
+                    columns.push({
+                        type: 'buttons',
+                        width: '20%',
+                        buttons: ['edit', 'delete']
+                    });
+                }
+
+                return columns;
+            })()
         });
     }
 
@@ -647,7 +789,6 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 
             dataSource.load().done(function (result) {
                 result.forEach(function callback(item) {
-
 
 
                     AlmacenPermisos.load().done(function (result) {
@@ -786,10 +927,3 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
     });
 
 });
-
-
-
-
-
-
-

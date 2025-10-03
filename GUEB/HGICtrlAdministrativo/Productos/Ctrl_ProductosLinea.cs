@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Perfiles;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
@@ -43,10 +44,10 @@ namespace HGICtrlAdministrativo.Productos
 			}
 			catch (Exception e)
 			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
-            return objeto_retorno;
+			return objeto_retorno;
 		}
 
 		#endregion Insertar
@@ -75,18 +76,18 @@ namespace HGICtrlAdministrativo.Productos
 
 				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.IntUVT = objeto.IntUVT;
-                objeto_retorno.IntDescuento = objeto.IntDescuento;
-                objeto_retorno.IntDescuentoMax = objeto.IntDescuentoMax;
+				objeto_retorno.IntDescuento = objeto.IntDescuento;
+				objeto_retorno.IntDescuentoMax = objeto.IntDescuentoMax;
 
-                objeto_retorno = this.Edit(objeto_retorno);
+				objeto_retorno = this.Edit(objeto_retorno);
 
 			}
 			catch (Exception e)
 			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
-            return objeto_retorno;
+			return objeto_retorno;
 		}
 
 		#endregion Actualizar
@@ -111,10 +112,10 @@ namespace HGICtrlAdministrativo.Productos
 			}
 			catch (Exception e)
 			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
-            return objeto_retorno;
+			return objeto_retorno;
 		}
 
 		#endregion Eliminar
@@ -155,7 +156,7 @@ namespace HGICtrlAdministrativo.Productos
 		/// </summary>
 		/// <param name="loadOptions"></param>
 		/// <returns></returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool todos = false)
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool todos = false, bool extras = true)
 		{
 			try
 			{
@@ -163,35 +164,49 @@ namespace HGICtrlAdministrativo.Productos
 				context.Configuration.LazyLoadingEnabled = false;
 				try
 				{
-					resultado = DataSourceLoader.Load(context.TblLineas, loadOptions);
+					if (extras)
+					{
+						// Consultar permisos extras
+						Ctrl_OpcionesExtrasPorPerfil _objeto = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+						var LineasPermisos = _objeto.consultarPermisos("5", autenticacion.App_Usuario);
 
-                    if (todos)
-                    {
-                        var todosItem = new
-                        {
-                            StrIdLinea = "*",
-                            StrDescripcion = "Todos",
-                            IdSeguridad = Guid.NewGuid(),
-                            Imagen = (string)null,
-                            IntDescuento = 0,
-                            IntDescuentoMax = 0,
-                            IntPorcentaje = 0,
-                            IntUVT = 0,
-                            IntVendedorDetalle = 0,
-                            IntVerGrupo = 0,
-                            TblListaChequeo = new List<object>(),  
-                            TblProductos = new List<object>()
-                        };
+						var lineasPermitidos = LineasPermisos.Select(e => e.Opcion).ToList();
 
-                        var lineasList = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
-                        lineasList.Insert(0, todosItem);
+						resultado = DataSourceLoader.Load(context.TblLineas.Where(x => (lineasPermitidos.Any() ? lineasPermitidos.Contains(x.StrIdLinea) : true)), loadOptions);
+					}
+					else
+					{
+						resultado = DataSourceLoader.Load(context.TblLineas, loadOptions);
+					}
 
-                        resultado.data = lineasList;
-                        resultado.totalCount = lineasList.Count;
 
-                    }
+					if (todos)
+					{
+						var todosItem = new
+						{
+							StrIdLinea = "*",
+							StrDescripcion = "Todos",
+							IdSeguridad = Guid.NewGuid(),
+							Imagen = (string)null,
+							IntDescuento = 0,
+							IntDescuentoMax = 0,
+							IntPorcentaje = 0,
+							IntUVT = 0,
+							IntVendedorDetalle = 0,
+							IntVerGrupo = 0,
+							TblListaChequeo = new List<object>(),
+							TblProductos = new List<object>()
+						};
 
-                    return resultado;
+						var lineasList = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
+						lineasList.Insert(0, todosItem);
+
+						resultado.data = lineasList;
+						resultado.totalCount = lineasList.Count;
+
+					}
+
+					return resultado;
 				}
 				catch (Exception ex)
 				{
@@ -203,33 +218,33 @@ namespace HGICtrlAdministrativo.Productos
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
-        #endregion Consular
+		#endregion Consular
 
-        #region Servicios web
+		#region Servicios web
 
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la información del Maestro de Lineas
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Maestro de Lineas</returns>
-        public List<TblLineas> ObtenerTodo(string codigo)
-        {
-            try
-            {
-                var datos = (from item in context.TblLineas
-                             where (item.StrIdLinea.Equals(codigo) || codigo.Equals("*"))
-                             select item).ToList();
+		/// <summary>
+		/// ******* MÉTODO SERVICIOS WEB *******
+		/// Obtiene la información del Maestro de Lineas
+		/// </summary>
+		/// <param name="codigo">codigo</param>
+		/// <returns>Maestro de Lineas</returns>
+		public List<TblLineas> ObtenerTodo(string codigo)
+		{
+			try
+			{
+				var datos = (from item in context.TblLineas
+							 where (item.StrIdLinea.Equals(codigo) || codigo.Equals("*"))
+							 select item).ToList();
 
-                return datos;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
+				return datos;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 
-        #endregion
+		#endregion
 
-    }
+	}
 }

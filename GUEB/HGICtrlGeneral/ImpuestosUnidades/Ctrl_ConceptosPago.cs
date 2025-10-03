@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Perfiles;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
@@ -30,10 +31,17 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         /// <returns>objetos</returns>
         public List<TblConceptosPago> Consultar()
         {
-            var datos = (from item in context.TblConceptosPago
-                         select item).ToList();
+			Ctrl_OpcionesExtrasPorPerfil _objeto = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+			var ConceptosPagoPermisos = _objeto.consultarPermisos("6", autenticacion.App_Usuario);
 
-            return datos;
+			var conceptosPagoPermitidos = ConceptosPagoPermisos.Select(e => e.Opcion).ToList();
+
+			var datos = (from item in context.TblConceptosPago
+							 where conceptosPagoPermitidos.Contains(item.StrIdConceptoPago)
+							 select item).ToList();
+
+
+			return datos;
         }
 
         /// <summary>
@@ -41,7 +49,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		/// </summary>
 		/// <param name="loadOptions"></param>
 		/// <returns></returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool extras = true)
         {
             try
             {
@@ -49,7 +57,20 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 context.Configuration.LazyLoadingEnabled = false;
                 try
                 {
-                    resultado = DataSourceLoader.Load(context.TblConceptosPago, loadOptions);
+					if (extras)
+					{
+						// Consultar permisos extras
+						Ctrl_OpcionesExtrasPorPerfil _objeto = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+						var ConceptosPagoPermisos = _objeto.consultarPermisos("6", autenticacion.App_Usuario);
+
+						var conceptosPagoPermitidos = ConceptosPagoPermisos.Select(e => e.Opcion).ToList();
+
+						resultado = DataSourceLoader.Load(context.TblConceptosPago.Where(x => conceptosPagoPermitidos.Any() ? conceptosPagoPermitidos.Contains(x.StrIdConceptoPago) : true), loadOptions);
+					}
+					else
+					{
+						resultado = DataSourceLoader.Load(context.TblConceptosPago, loadOptions);
+					}
                     return resultado;
                 }
                 catch (Exception ex)
