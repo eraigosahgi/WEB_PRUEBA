@@ -1668,6 +1668,8 @@ namespace HGIWebApi.ApiControllers
                     det_producto_cubierto = dias_siniva,
                     //El costo del producto se muestra en Valor unitario solo si tiene la opcion de valor kardex sugerido o fijo y si el producto tiene costo
                     det_costo_precio_unitario = (transaccion.IntPrecioUnitario == 2 || transaccion.IntPrecioUnitario == 4) ? true : false,
+                    //Desplegable Precio unitario que indica que precio unitario se llevara al documento: Sin precio, Precio Sugerido, Precio Fijo, Kardex sugerido
+                    det_precio_unitario = transaccion.IntPrecioUnitario,
 
                     det_mostrar_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntSucursalDet == 1) ? true : false,
                     det_mostrar_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCCostoDet == 1) ? true : false,
