@@ -364,8 +364,24 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 					else
 					{
-						objeto.IntValorCosto = detalle.IntValorCosto;
-					}
+						if (transaccion.IntCapturaCosto == 0)
+						{
+                            Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(autenticacion);
+
+                            try
+                            {
+                                objeto.IntValorCosto = _controlador.ObtenerCostoProducto(detalle.StrProducto, detalle.StrLote, detalle.IntBodega) * detalle.IntCantidad;
+                            }
+                            catch (Exception)
+                            {
+
+                            }
+						}
+						else
+						{
+                            objeto.IntValorCosto = detalle.IntValorCosto;
+                        }
+                    }
 
 					decimal saldo = 0;
 					Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
