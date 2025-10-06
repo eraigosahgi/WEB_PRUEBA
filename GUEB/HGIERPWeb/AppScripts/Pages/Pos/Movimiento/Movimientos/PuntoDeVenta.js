@@ -2933,10 +2933,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 									if (cantidad_pv >= det_cantidad_minima_pv) {
 										if ((!configuracion_transaccion_puntoventa.det_mostrar_factor || configuracion_transaccion_puntoventa.asigna_factor == 2) && (!configuracion_transaccion_puntoventa.det_capturar_valor_unitario) && (!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo) && (!configuracion_transaccion_puntoventa.det_capturar_valordesc) && !configuracion_transaccion_puntoventa.det_capturar_pordesc) {
 											if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+												$("#txtPuntoDeVenta_Detalle_Boton_1").dxButton({ disabled: true })
 												setTimeout(function () {
+													$("#txtPuntoDeVenta_Detalle_Boton_1").dxButton({ disabled: false })
 													detalle = options.data;
 													detalle.IntCantidad = data.component._parsedValue;
 													GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
+
 													$("#txtPuntoDeVenta_Detalle_Boton_1").hide();
 												}, 300);
 											} else {
@@ -2947,7 +2950,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 														detalle.IntCantidad = data.component._parsedValue;
 														ActualizarDocumentoDetalle_PuntoVenta(detalle, (options.row.rowIndex + 1));
 													}
-												}, 10);
+												}, 300);
 											}
 										}
 									}
@@ -5056,7 +5059,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		$("#txtPuntoDeVenta_Detalle_Descripcion_1").text("");
 		$("#txtPuntoDeVenta_Detalle_Producto_Gratis_1").dxCheckBox({ value: 0 });
 		$("#txtPuntoDeVenta_Detalle_Producto_Cubierto_1").dxCheckBox({ value: 0 });
-		$("#txtPuntoDeVenta_Detalle_Cantidad_1").dxNumberBox({ value: 1 }).dxValidator({ validationRules: [] });
 		$("#txtPuntoDeVenta_Detalle_ValorUnitario_1").dxNumberBox({ value: 0 });
 		$("#txtPuntoDeVenta_Detalle_ValorUnitario_Sin_1").dxNumberBox({ value: 0 });
 		$("#txtPuntoDeVenta_Detalle_total_1").text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
@@ -5109,6 +5111,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		detalle.IntValorCosto = 0;
 
 		valor_descuento_max = 0;
+
+		//Se posiciona aca para cuando se dispare el onchange de cantidad ya el producto se encuentre limpio y no haga consultas innecesarias
+		$("#txtPuntoDeVenta_Detalle_Cantidad_1").dxNumberBox({ value: 1 }).dxValidator({ validationRules: [] });
+
 
 		//Ocultar Botón
 		setTimeout(function () {
@@ -9416,18 +9422,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 	$rootScope.validaCantidad_PuntoVenta = function (Producto, Lote, Talla, Color, Cantidad, index, focus) {
 
-		imagen_de_carga = false;
+		if (Producto != "") {
+    		imagen_de_carga = false;
+            SrvProductos.ObtenerValorUnitario(txt_hgi_PuntoDeVenta_Bodega, txt_hgi_PuntoDeVenta_Tercero, "0", Producto, "0", "0", "0", Cantidad, txt_hgi_PuntodeVenta_fecha, txt_hgi_PuntoDeVenta_Transaccion).then(function (resp) {
+                $("#txtPuntoDeVenta_Detalle_ValorUnitario_1").dxNumberBox({ value: resp });
+                detalle.IntValorUnitario = resp;
+                documento_detalle_activo.StrProducto = Producto;
 
-		SrvProductos.ObtenerValorUnitario(txt_hgi_PuntoDeVenta_Bodega, txt_hgi_PuntoDeVenta_Tercero, "0", Producto, "0", "0", "0", Cantidad, txt_hgi_PuntodeVenta_fecha, txt_hgi_PuntoDeVenta_Transaccion).then(function (resp) {
-			$("#txtPuntoDeVenta_Detalle_ValorUnitario_1").dxNumberBox({ value: resp });
-			detalle.IntValorUnitario = resp;
-			documento_detalle_activo.StrProducto = Producto;
+                bandera_vr_unitario_pv = true;
 
-			bandera_vr_unitario_pv = true;
+                $("#txtPuntoDeVenta_Detalle_Boton_1").dxButton({ disabled: false })
 
-			$("#txtPuntoDeVenta_Detalle_Boton_1").dxButton({ disabled: false })
-
-		});
+            });
+        }
 
 		if (configuracion_transaccion_puntoventa.det_valida_cantidad) {
 			if (Producto != "") {
