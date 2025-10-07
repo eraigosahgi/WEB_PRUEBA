@@ -518,6 +518,7 @@
     <Compile Include="ApiControllers\General\Usuarios\OpcionesExtrasPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosTemporalesApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\ActivarDocumentosApiController.cs" />
+    <Compile Include="ApiControllers\General\Utilitarios\GestionTemporalesApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\ImpresionEtiquetasApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\OfertasApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\ParametrizacionPuntosApiController.cs" />

@@ -2149,6 +2149,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2640620.
+        /// </summary>
+        internal static string PosGestionTemporales {
+            get {
+                return ResourceManager.GetString("PosGestionTemporales", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2640112.
         /// </summary>
         internal static string PosGrupos {

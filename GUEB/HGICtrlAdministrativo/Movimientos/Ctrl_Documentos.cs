@@ -33,6 +33,10 @@ using TblDocumentosModelo = HGIData.Modelo.TblDocumentos;
 using TblDocumentosConexion = ConexionDatosHGInet.TblDocumentos;
 using System.IO;
 using HGICtrlGeneral.Correos;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Mvc;
+using System.Data.Entity.SqlServer;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -339,12 +343,12 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto.StrTranCostos = "0";
                 objeto.StrDocCostos = "0";
 
-				objeto.DatFecha1 = (objeto.DatFecha1 != null) ? objeto.DatFecha1 : DateTime.Today;
-				objeto.DatFecha2 = (objeto.DatFecha2 != null) ? objeto.DatFecha2 : DateTime.Today;
-				objeto.DatFecha3 = (objeto.DatFecha3 != null) ? objeto.DatFecha3 : DateTime.Today;
-				objeto.DatFecha4 = (objeto.DatFecha4 != null) ? objeto.DatFecha4 : DateTime.Today;
+                objeto.DatFecha1 = (objeto.DatFecha1 != null) ? objeto.DatFecha1 : DateTime.Today;
+                objeto.DatFecha2 = (objeto.DatFecha2 != null) ? objeto.DatFecha2 : DateTime.Today;
+                objeto.DatFecha3 = (objeto.DatFecha3 != null) ? objeto.DatFecha3 : DateTime.Today;
+                objeto.DatFecha4 = (objeto.DatFecha4 != null) ? objeto.DatFecha4 : DateTime.Today;
 
-				objeto.DatVencimientoPuntos = (objeto.DatVencimientoPuntos != DateTime.MinValue) ? objeto.DatVencimientoPuntos : DateTime.Today;
+                objeto.DatVencimientoPuntos = (objeto.DatVencimientoPuntos != DateTime.MinValue) ? objeto.DatVencimientoPuntos : DateTime.Today;
 
                 Ctrl_Transacciones ctrl_T = new Ctrl_Transacciones(autenticacion);
 
@@ -447,7 +451,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             doc_consecutivo.IntDocumento = 1;
                         }
                     }
-                    
+
 
                     doc_consecutivo.IdSeguridad = doc_idSeguridad;
 
@@ -478,11 +482,11 @@ namespace HGICtrlAdministrativo.Movimientos
 
                             //Se agrega para cuando un documento no genere tr auxiliar o no menaje pagos a domicilio envie en 0 la tr auxiliar
                             string transaccion_aux;
-                            if((trans.IntDocumentoAuxTerceroAux == 1 && trans.IntGenDocumentoCar == 1) || trans.IntGenDocumento == 1)
+                            if ((trans.IntDocumentoAuxTerceroAux == 1 && trans.IntGenDocumentoCar == 1) || trans.IntGenDocumento == 1)
                             {
                                 transaccion_aux = trans.IntTransaccionGenDocumento;
                             }
-                            else 
+                            else
                             {
                                 transaccion_aux = "0";
                             }
@@ -797,7 +801,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 if (e.InnerException != null && e.InnerException.Message != null)
                 {
-                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message); 
+                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
                 }
 
                 throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
@@ -1209,6 +1213,42 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool temp_activos = false)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    if (temp_activos)
+                    {
+                        var usuarios_temp = context.TblUsuariosTemporales
+                            .Where(p => p.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                            .Select(p => p.StrTemporal);
+
+                        resultado = DataSourceLoader.Load(context.TblDocumentos.Where(x => usuarios_temp.Contains(SqlFunctions.StringConvert((double)x.IntDocumento).Trim()) && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa), loadOptions);
+                        return resultado;
+                    }
+                    else
+                    {
+                        resultado = DataSourceLoader.Load(context.TblDocumentos, loadOptions);
+                        return resultado;
+                    }
+
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
         /// <summary>
         /// Consultar Todas las causaciones
         /// </summary>
@@ -1571,7 +1611,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
         #endregion
 
-		#region Validaciones Documento
+        #region Validaciones Documento
 
         /// <summary>
         /// Valida que el documento pueda tener modificaciones.
@@ -1729,7 +1769,7 @@ namespace HGICtrlAdministrativo.Movimientos
                                     throw new ApplicationException(string.Format("El documento {0} no corresponde al tercero", documento.IntDocRef));
                             }
 
-                        } 
+                        }
                     }
 
                 }
@@ -1761,36 +1801,36 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			 */
 
-		}
+        }
 
-		public string ValidaDocRef(string transaccion_ref, int documento_ref, string transaccion, int tipoDoc, bool reversaCartera, string tercero)
-		{
-			try
-			{
-				if (reversaCartera)
-				{
+        public string ValidaDocRef(string transaccion_ref, int documento_ref, string transaccion, int tipoDoc, bool reversaCartera, string tercero)
+        {
+            try
+            {
+                if (reversaCartera)
+                {
                     if (documento_ref < 0)
                     {
                         return "El Documento Referencia no puede ser un documento temporal o negativo";
                     }
 
-					TblDocumentos documento = this.ConsultarPorCodigo(transaccion_ref, documento_ref);
+                    TblDocumentos documento = this.ConsultarPorCodigo(transaccion_ref, documento_ref);
 
-					if (documento == null)
-					{
-						return "No existe";
-					}
+                    if (documento == null)
+                    {
+                        return "No existe";
+                    }
 
-					var terceroDocRef = documento.StrTercero;
+                    var terceroDocRef = documento.StrTercero;
 
-					if (tipoDoc == 2 || tipoDoc == 3 || tipoDoc == 8 || tipoDoc == 9 || tipoDoc == 11)
-					{
+                    if (tipoDoc == 2 || tipoDoc == 3 || tipoDoc == 8 || tipoDoc == 9 || tipoDoc == 11)
+                    {
 
-						if (transaccion_ref == "0" && documento_ref != 0)
-						{
-							return "La Transacción referencia para una Nota no puede ser 0";
-						}
-					}
+                        if (transaccion_ref == "0" && documento_ref != 0)
+                        {
+                            return "La Transacción referencia para una Nota no puede ser 0";
+                        }
+                    }
 
                     if (terceroDocRef != tercero)
                     {
@@ -1802,7 +1842,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     return "No reversa";
                 }
 
-				return "OK";
+                return "OK";
 
             }
             catch (Exception e)
@@ -1943,6 +1983,108 @@ namespace HGICtrlAdministrativo.Movimientos
             //return objeto_retorno;
         }
 
+
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public void EliminarTemporal(TblDocumentos objeto, out string mensaje)
+        {
+            mensaje = "";
+            //TblDocumentos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+
+                TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
+
+                //Interfaz Contable
+                try
+                {
+                    //Si tiene Interfaz contable, debe eliminar el documento contable.
+                    Ctrl_Empresas empresa = new Ctrl_Empresas(autenticacion);
+                    var datos = empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+                    //Si maneja interfaz en linea
+                    if (datos.IntInterfazLinea == 1)
+                    {
+                        Ctrl_ConDocumentos ctrlcondocumentos = new Ctrl_ConDocumentos(autenticacion);
+                        //Consultamos el documento contable
+                        TblConDocumentos condocumentos = ctrlcondocumentos.ConsultarPorCodigo(transaccion.StrComprobante, objeto.IntDocumento);
+                        //Si el documento existe
+                        if (condocumentos != null)
+                        {
+                            //Eliminamos el documento
+                            ctrlcondocumentos.Eliminar(condocumentos);
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento contable", e.Message, e.InnerException.Message);
+                }
+
+                //Valida si el documento genera documento Auxiliar
+                if (transaccion.IntGenDocumento == 1)
+                {
+                    //Proceso Inventario
+                    Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+                    try
+                    {
+                        TblDocumentos documento_aux = ConsultarPorCodigo(transaccion.IntTransaccionGenDocumento, objeto.IntDocumento);
+
+                        if (documento_aux != null)
+                        {
+                            this.Delete(documento_aux);
+
+                            //Proceso Inventario
+                            Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento auxiliar", e.Message, e.InnerException.Message);
+                    }
+
+                }
+
+                //Cuando se tiene manejo de documento Aux. para cartera de domicilios se elimina el documento auxiliar.
+                if (transaccion.IntDocumentoAuxTerceroAux == 1 && transaccion.IntGenDocumentoCar == 1 && transaccion.IntGenDocumento == 0)
+                {
+                    Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+                    try
+                    {
+                        TblDocumentos documento_aux = ConsultarPorCodigo(transaccion.IntTransaccionGenDocumento, objeto.IntDocumento);
+
+                        if (documento_aux != null)
+                        {
+                            this.Delete(documento_aux);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento auxiliar", e.Message, e.InnerException.Message);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+                Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", mensaje_adicional, e.Message);
+
+                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+            }
+        }
         #endregion
 
         #region CalculosValores
@@ -2825,7 +2967,7 @@ namespace HGICtrlAdministrativo.Movimientos
             //Cuando el documento ya tiene pago no se vuelve a generar el proceso de cartera
             var valorPagos = Convert.ToDecimal(BdErp_obj.GetSqlTotalDetallePagoDocumentoPos(objeto.IntTransaccion, Convert.ToInt32(objeto.IntDocumento), false, 0));
 
-            if(valorPagos == 0)
+            if (valorPagos == 0)
             {
                 //Proceso Cartera Notas
                 Task cartera_nota = proceso_admin.ProcesoReversaCartera(objeto, false);
@@ -5747,25 +5889,25 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
-		/// <summary>
-		/// ******* MÉTODO SERVICIOS WEB *******
-		/// Envía el PDF del documento
-		/// </summary>
-		/// <param name="codigo_transaccion">codigo_transaccion</param>
-		/// <param name="numero_documento">numero_documento</param>
-		/// <param name="correo_destino">correo_destino</param>
-		/// <returns></returns>
-		public string EnviarMailDocumento(string codigo_transaccion, int numero_documento, string correo_destino)
-		{
-			try
-			{
-				ObjVariablesGlobales obj_var_globales = new ObjVariablesGlobales();
-				obj_var_globales.RutaDocumentos = obj_var_globales.RutaDocumentos;
-				var datos_flag = obj_var_globales.RutaDocumentos;
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Envía el PDF del documento
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="correo_destino">correo_destino</param>
+        /// <returns></returns>
+        public string EnviarMailDocumento(string codigo_transaccion, int numero_documento, string correo_destino)
+        {
+            try
+            {
+                ObjVariablesGlobales obj_var_globales = new ObjVariablesGlobales();
+                obj_var_globales.RutaDocumentos = obj_var_globales.RutaDocumentos;
+                var datos_flag = obj_var_globales.RutaDocumentos;
 
-				// Obtiene transacción
-				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-				short tipoTransaccion = 1;
+                // Obtiene transacción
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                short tipoTransaccion = 1;
 
                 // Valida la transacción de tipo documento
                 TblTransacciones tbl_transaccion = _transaccion.Validar(autenticacion.App_Parametros.UsuarioCodigoEmpresa, codigo_transaccion, tipoTransaccion);
@@ -5775,39 +5917,39 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (tbl_documento == null)
                     throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el Documento", numero_documento));
 
-				// Configuración adicional
-				HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(
-					datos_flag,
-					autenticacion.Empresa_Identificacion,
-					autenticacion.Codigo_Cia,
-					autenticacion.App_Parametros.UsuarioCodigoEmpresa,
-					Cl_Dms.DmsTipo.Documento,
-					true);
+                // Configuración adicional
+                HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(
+                    datos_flag,
+                    autenticacion.Empresa_Identificacion,
+                    autenticacion.Codigo_Cia,
+                    autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                    Cl_Dms.DmsTipo.Documento,
+                    true);
 
                 var documento_conexion = MapByReflection<TblDocumentos, ConexionDatosHGInet.TblDocumentos>(tbl_documento);
                 var transaccion_conexion = MapByReflection<TblTransacciones, ConexionDatosHGInet.TblTransacciones>(tbl_transaccion);
 
-				// Invoca el método de envío
-				obj_var_globales.EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-				obj_var_globales.IdAplicativo = autenticacion.App_Codigo;
-				obj_var_globales.IdEdicion = autenticacion.App_Edicion_Codigo;
-				obj_var_globales.AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
-				obj_var_globales.PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
-				obj_var_globales.MesActual = DateTime.Now.Month;
-				obj_var_globales.NombreAplicacion = Cl_Version.ObtenerNombreAplicacion(Convert.ToInt32(autenticacion.App_Codigo));
-				obj_var_globales.BaseDatosSql = autenticacion.BD_Nombre;
-				obj_var_globales.servidor_sql = autenticacion.BD_Servidor;
-				obj_var_globales.base_datos = autenticacion.BD_Nombre;
-				obj_var_globales.usuario_bd = autenticacion.BD_Usuario;
-				obj_var_globales.clave_bd = autenticacion.BD_Clave;
-				obj_var_globales.RutaDocumentos = HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos;
+                // Invoca el método de envío
+                obj_var_globales.EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                obj_var_globales.IdAplicativo = autenticacion.App_Codigo;
+                obj_var_globales.IdEdicion = autenticacion.App_Edicion_Codigo;
+                obj_var_globales.AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                obj_var_globales.PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+                obj_var_globales.MesActual = DateTime.Now.Month;
+                obj_var_globales.NombreAplicacion = Cl_Version.ObtenerNombreAplicacion(Convert.ToInt32(autenticacion.App_Codigo));
+                obj_var_globales.BaseDatosSql = autenticacion.BD_Nombre;
+                obj_var_globales.servidor_sql = autenticacion.BD_Servidor;
+                obj_var_globales.base_datos = autenticacion.BD_Nombre;
+                obj_var_globales.usuario_bd = autenticacion.BD_Usuario;
+                obj_var_globales.clave_bd = autenticacion.BD_Clave;
+                obj_var_globales.RutaDocumentos = HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos;
 
 
-				Cl_FuncionesGenerales.EnviarMailDocumento(
-					documento_conexion,
-					transaccion_conexion,
-					correo_destino,
-					ref obj_var_globales);
+                Cl_FuncionesGenerales.EnviarMailDocumento(
+                    documento_conexion,
+                    transaccion_conexion,
+                    correo_destino,
+                    ref obj_var_globales);
 
                 return correo_destino;
             }
@@ -6122,8 +6264,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 var datos_flag = obj_var_globales.RutaDocumentos;
 
-				HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos, autenticacion.Empresa_Identificacion, autenticacion.Codigo_Cia, autenticacion.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Documento, true);
-				HGICtrlGeneral.Cl_VariablesGlobales.MostrarBarraEstado = false;
+                HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos = Cl_Dms.ObtenerCarpeta(HGICtrlGeneral.Cl_VariablesGlobales.RutaDocumentos, autenticacion.Empresa_Identificacion, autenticacion.Codigo_Cia, autenticacion.App_Parametros.UsuarioCodigoEmpresa, Cl_Dms.DmsTipo.Documento, true);
+                HGICtrlGeneral.Cl_VariablesGlobales.MostrarBarraEstado = false;
 
                 Cl_FuncionesGenerales.CodRespuesta = new List<string>();
 
@@ -6189,31 +6331,31 @@ namespace HGICtrlAdministrativo.Movimientos
                 // establecer conexión
                 //Cl_Conexion.Establecer(this.IdAplicativo, this.Conexion.EmpresaNit, this.CodigoEmpresa, anyo, periodo, this.Usuario, this.Conexion.EmpresaServidor, this.Conexion.EmpresaBaseDatos, this.Conexion.UsuarioBaseDatos, this.Conexion.ClaveBaseDatos, this.Conexion.ModoAutenticacion.ToString());
 
-				ObjVariablesGlobales obj_var_globales = new ObjVariablesGlobales();
+                ObjVariablesGlobales obj_var_globales = new ObjVariablesGlobales();
 
-				obj_var_globales.EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-				obj_var_globales.IdAplicativo = autenticacion.App_Codigo;
-				obj_var_globales.IdEdicion = autenticacion.App_Edicion_Codigo;
-				obj_var_globales.AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
-				obj_var_globales.PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
-				obj_var_globales.MesActual = DateTime.Now.Month;
-				obj_var_globales.NombreAplicacion = Cl_Version.ObtenerNombreAplicacion(Convert.ToInt32(autenticacion.App_Codigo));
-				obj_var_globales.BaseDatosSql = autenticacion.BD_Nombre;
-				obj_var_globales.servidor_sql = autenticacion.BD_Servidor;
-				obj_var_globales.base_datos = autenticacion.BD_Nombre;
-				obj_var_globales.usuario_bd = autenticacion.BD_Usuario;
-				obj_var_globales.clave_bd = autenticacion.BD_Clave;
+                obj_var_globales.EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                obj_var_globales.IdAplicativo = autenticacion.App_Codigo;
+                obj_var_globales.IdEdicion = autenticacion.App_Edicion_Codigo;
+                obj_var_globales.AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                obj_var_globales.PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+                obj_var_globales.MesActual = DateTime.Now.Month;
+                obj_var_globales.NombreAplicacion = Cl_Version.ObtenerNombreAplicacion(Convert.ToInt32(autenticacion.App_Codigo));
+                obj_var_globales.BaseDatosSql = autenticacion.BD_Nombre;
+                obj_var_globales.servidor_sql = autenticacion.BD_Servidor;
+                obj_var_globales.base_datos = autenticacion.BD_Nombre;
+                obj_var_globales.usuario_bd = autenticacion.BD_Usuario;
+                obj_var_globales.clave_bd = autenticacion.BD_Clave;
 
-				if (Cl_FuncionesBD.ValidaModificarDocumento(codigo_transaccion, numero_documento, ref obj_var_globales) == false)
-				{
-					throw new ApplicationException(string.Format("El documento {0}  de la transacción {1}, se encuentra sincronizado a la Dian", numero_documento, codigo_transaccion));
-				}
-			}
-			catch (Exception exception)
-			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
-			}
-		}
+                if (Cl_FuncionesBD.ValidaModificarDocumento(codigo_transaccion, numero_documento, ref obj_var_globales) == false)
+                {
+                    throw new ApplicationException(string.Format("El documento {0}  de la transacción {1}, se encuentra sincronizado a la Dian", numero_documento, codigo_transaccion));
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******

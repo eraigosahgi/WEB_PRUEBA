@@ -351,6 +351,7 @@
     <Content Include="AppScripts\Pages\General\Usuarios\Usuarios.js" />
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\ActivarDocumentos.js" />
+    <Content Include="AppScripts\Pages\General\Utilitarios\GestionTemporales.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\ImpresionEtiquetas.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\ParametrizacionPuntos.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\Promocion.js" />
@@ -543,6 +544,7 @@
     <Content Include="AppScripts\Services\General\Transacciones\SrvTransacciones.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvOpcionesPorUsuario.js" />
     <Content Include="AppScripts\Services\General\Usuarios\SrvUsuarios.js" />
+    <Content Include="AppScripts\Services\General\Utilitarios\SrvGestionTemporales.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvActivarDocumentos.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvImpresionEtiquetas.js" />
     <Content Include="AppScripts\Services\General\Utilitarios\SrvOfertas.js" />
@@ -3780,6 +3782,7 @@
     <Content Include="Views\Pages\General\Usuarios\UsuariosGestion.html" />
     <Content Include="Views\Pages\General\Usuarios\UsuariosPermisos.html" />
     <Content Include="Views\Pages\General\Utilitarios\ActivarDocumentos.html" />
+    <Content Include="Views\Pages\General\Utilitarios\GestionTemporales.html" />
     <Content Include="Views\Pages\General\Utilitarios\ImpresionEtiquetas.html" />
     <Content Include="Views\Pages\General\Utilitarios\ParametrizacionPuntos.html" />
     <Content Include="Views\Pages\General\Utilitarios\PromocionConsulta.html" />

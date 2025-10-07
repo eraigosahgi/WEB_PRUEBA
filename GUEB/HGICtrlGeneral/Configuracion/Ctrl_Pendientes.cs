@@ -142,6 +142,7 @@ namespace HGICtrlGeneral.Configuracion
         public List<TblPendientes> Consultar()
         {
             var datos = (from item in context.TblPendientes
+                         where item.IntEmpresa == autenticacion.App_Parametros.NumeroEmpresasApp
                          select item).ToList();
 
             return datos;

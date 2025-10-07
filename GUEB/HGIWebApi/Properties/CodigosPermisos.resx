@@ -1104,4 +1104,7 @@
   <data name="PosImpresionEtiquetas" xml:space="preserve">
     <value>2640618</value>
   </data>
+  <data name="PosGestionTemporales" xml:space="preserve">
+    <value>2640620</value>
+  </data>
 </root>
