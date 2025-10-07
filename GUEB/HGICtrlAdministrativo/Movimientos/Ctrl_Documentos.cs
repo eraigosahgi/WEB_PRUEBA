@@ -2601,7 +2601,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             {
                                 if (det != null)
                                 {
-                                    if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase)
+                                    if (documento.IntSubtotal > det.TblProductos.TblRetencionFte.IntBase || documento.IntTotalesManual == 2)
                                         retefte = detalles.Sum(v => v.IntReteFte);
 
                                 }
