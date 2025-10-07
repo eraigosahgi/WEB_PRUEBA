@@ -873,7 +873,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                     //Guarda la configuracion del pivot en base de datos, asociado a la plantilla
                     sendStorageRequest(txt_hgi_Reporte_IdSeguridad, txt_hgi_Plantilla_Filtros, txt_hgi_Reporte_IntTipo, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
                     //Recarga las plantillas
-                    //CargarPlantillasReporte();
+                    CargarPlantillasReporte(txt_hgi_Plantilla_Filtros);
 
                     //$('#Reportes_Lista_Plantillas').dxLookup({ value: txt_hgi_Plantilla_Filtros });
 
@@ -1067,7 +1067,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                 },
                 success: function (datos) {
-
+                    
                     try {
                         $('#filterBuilder').dxFilterBuilder('instance').option('value', null);
                     } catch (e) {
@@ -1544,6 +1544,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     function ActivarAutoguardado() {
         if ($("#Reportes_Lista_Plantillas").dxLookup("instance").option().value != undefined) {
             SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_IdSeguridad, $("#Reportes_Lista_Plantillas").dxLookup("instance").option().value, txt_hgi_Reporte_IntTipo, true).then(function (filtros_columnas) {
+                console.log("JF ", filtros_columnas);
                 $('#panel_char_visor').hide();
                 sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', filtros_columnas);
 
