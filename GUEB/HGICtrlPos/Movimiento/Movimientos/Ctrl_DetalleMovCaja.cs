@@ -41,8 +41,10 @@ namespace HGICtrlAdministrativo
                     throw new ApplicationException("No se encontraron datos.");
 
                 objeto.IdDetReg = ObtenerUltimo() + 1;
+                objeto.DatFecha = DateTime.ParseExact(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), "yyyy-MM-dd HH:mm:ss", null);
 
-                objeto_retorno = this.Add(objeto);
+
+				objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
             {
