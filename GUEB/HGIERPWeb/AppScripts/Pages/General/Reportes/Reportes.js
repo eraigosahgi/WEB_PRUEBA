@@ -30,7 +30,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         data: variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos']
     });
     variablesDinamicas['txt_hgi_' + reporteKey + '_AgrupacionReporte'] = "(SELECT NULL)";
-
+    variablesDinamicas[reporteKey + '_ConsultoReporte'] = false;
 
 
 
@@ -503,7 +503,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     generar_analytics('reporte', 'ingreso');
 
     variablesDinamicas[reporteKey + '_LimpiarConsulta'] = function () {
-
+        variablesDinamicas[reporteKey + '_ConsultoReporte'] = false;
         $("#" + reporteKey + "_GenerarPdf").dxButton({ visible: false });
 
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
@@ -549,7 +549,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         }
 
                     } catch (e) {
-                        
+
                     }
                 },
                 customSave: function (state) {
@@ -844,7 +844,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 try {
                     filtros = JSON.stringify($("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value'));
-                } catch (e) {  }
+                } catch (e) { }
 
                 var Agrupaciones = "";
 
@@ -958,7 +958,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 try {
                     filstros = JSON.stringify($("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value'));
-                } catch (e) {  }
+                } catch (e) { }
 
 
                 var Agrupaciones = "";
@@ -1165,7 +1165,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 try {
                     $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', null);
-                } catch (e) {  }
+                } catch (e) { }
 
 
                 datos.forEach(c => {
@@ -1242,7 +1242,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     });
 
                 } catch (e) {
-                    
+
                 }
 
 
@@ -1328,6 +1328,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     variablesDinamicas[reporteKey + '_ActivarAutoguardado'] = function () {
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
+            variablesDinamicas[reporteKey + '_ConsultoReporte'] = true;
             SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'], false).then(function (filtros_columnas) {
 
                 //$('#wait').hide();
@@ -1366,7 +1367,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                                 }
 
                             } catch (e) {
-                                
+
                             }
                         },
                         customSave: function (state) {
@@ -1600,9 +1601,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             CantRegCargados = 1;
 
 
-
-            variablesDinamicas[reporteKey + '_LimpiarConsulta']();
-            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
+            if (!variablesDinamicas[reporteKey + '_ConsultoReporte']) {
+                variablesDinamicas[reporteKey + '_LimpiarConsulta']();
+                variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
+            }
 
             variablesDinamicas[reporteKey + '_GenerarReporte'](ordenJson, 20);
 
