@@ -903,6 +903,25 @@ namespace HGIDataMigraciones
                 ejecuta_procedimientos = true;
             }
 
+
+            //Version 2025.3 Rev6 (20253106)
+            if (Version < 20253106)
+            {
+                string sql = Version20253100.GetScript_20253106(auth);
+                EjcutarMigracion(empresa_identificacion, sql, "20253106", conexion_sql, Version, false);
+
+                //Insertar todas las opciones por perfil (activa las del perfil administrador)
+                ProcesosGenerales.PermisosXPerfilMasivo(auth);
+
+                //Insertar todas las opciones por usuario
+                ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+
+                ejecuta_vistas = true;
+                ejecuta_procedimientos = true;
+            }
+
+
+
             if (ejecuta_vistas)
                 EjecutarQry(auth);
 
@@ -920,6 +939,7 @@ namespace HGIDataMigraciones
                 GestionVistas.QrySaldosInvCosto(auth);
                 GestionVistas.QryDocumentosDetalle(auth);
                 GestionVistas.QryDetalleDocumentosCosto(auth);
+                GestionVistas.QryMovimientosCaja(auth);
             }
             catch (Exception exception)
             {

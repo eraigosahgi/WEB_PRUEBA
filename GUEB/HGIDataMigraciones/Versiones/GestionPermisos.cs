@@ -2566,10 +2566,11 @@ namespace HGIDataMigraciones
                 script += GestionPermisoBD(26, "26402130", "Punto de Venta - Detalle", "MPtoVentaDetalle", "Ppal", 1, "Punto de Venta - Detalle", "2640213", 1, 0);
                 script += GestionPermisoBD(26, "26402131", "DIAN", "BtnDIAN", "Ppal", 3, "Envia Documento A la DIAN", "2640213", 1, 0);
                 script += GestionPermisoBD(26, "26402132", "Saldos Inventario", "SaldosInventario", "Ppal", 3, "Saldos Inventarios", "2640213", 1, 0);
-                script += GestionPermisoBD(26, "26402133", "Estado de Caja", "CmdEstadoCaja1", "Ppal", 3, "Estado de Caja", "2640213", 1, 0);
+                script += GestionPermisoBD(26, "26402133", "Detalle de Caja", "CmdDetallECaja", "Ppal", 3, "Detalle de Caja", "2640213", 1, 0);
                 script += GestionPermisoBD(26, "26402134", "Recaudos", "CmdRecaudos", "Ppal", 3, "Recaudos", "2640213", 1, 0);
                 script += GestionPermisoBD(26, "26402135", "Retiro", "CmdRetiro", "Ppal", 3, "Retiro", "2640213", 1, 0);
-                script += GestionPermisoBD(26, "26402136", "Cerrar Caja", "CmdCerrarCaja", "Ppal", 3, "Cerrar Caja", "2640213", 1, 0);
+                script += GestionPermisoBD(26, "26402136", "Cierre de Caja", "CmdCierreCaja", "Ppal", 3, "Cierre de Caja", "2640213", 1, 0);
+                script += GestionPermisoBD(26, "264021361", "Estado de Caja", "CierreEstadoCaja", "Ppal", 3, "Estado de Caja", "26402136", 1, 0);
 
                 //script += GestionPermisoBD(26, "2640214", "Punto de Venta Tactil", "MPtoVentaTactil", "Ppal", 3, "Punto de Venta Táctil", "264021", 1, 0);
                 //script += GestionPermisoBD(26, "26402141", "Pago", "CmdPago", "Pago", 3, "Permite mostra laventana depago del F3", "2640214", 1, 0);

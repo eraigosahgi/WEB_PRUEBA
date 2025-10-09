@@ -385,6 +385,26 @@ namespace HGIDataMigraciones
             return sql;
         }
 
+        /// <summary>
+        /// Script versión 2025.3 Rev6
+        /// Código Versión: 20253106
+        /// </summary>
+        /// <returns></returns>
+        public static string GetScript_20253106(ObjAutenticacion auth)
+        {
+            string sql = @"
+				/**************************************** VERSIÓN 2025.3 REV6 ****************************************/
+
+                /*Se Inahiblitan todos los trigger de la tabla*/
+                ALTER TABLE TblEmpresas DISABLE TRIGGER ALL;"
+
+               + GestionPermisos.PermisosHappgiPos(auth)
+
+               + @"/*Se Habilitan todos los trigger de la tabla*/
+                ALTER TABLE TblEmpresas ENABLE TRIGGER ALL;";
+
+            return sql;
+        }
 
     }
 }

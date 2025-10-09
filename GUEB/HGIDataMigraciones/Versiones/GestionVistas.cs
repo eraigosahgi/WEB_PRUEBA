@@ -2298,5 +2298,80 @@ namespace HGIDataMigraciones
             }
         }
 
+
+        public static void QryMovimientosCaja(ObjAutenticacion auth)
+        {
+            string Strsql = string.Empty;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+            try
+            {
+                Cl_Version.EstablecerConfiguracionRegional();
+
+                Strsql = @"Select 1 as Total
+                        ,Sum(TblDetalleMovCaja.IntValor) as Valor
+                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 0 THEN TblDetalleMovCaja.IntValor ELSE 0 END) AS Base
+                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 1 THEN TblDetalleMovCaja.IntValor ELSE 0 END) AS Retiros
+                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 2 THEN TblDetalleMovCaja.IntValor ELSE 0 END) AS Cierre
+                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 4 THEN 0 ELSE 0 END) AS Recaudos
+                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 3 THEN 0 ELSE 0 END) AS Ventas
+                        ,TblDetalleMovCaja.IdDetReg as IdDetReg
+                        ,TblDetalleMovCaja.IntIdRegCaja as IntIdRegCaja
+                        ,TblDetalleMovCaja.DatFecha as DatFecha
+                        ,TblMovimientosCaja.StrIdCaja as StrCaja
+                        ,TblMovimientosCaja.DatFechaA as DatFechaA
+                        ,'0' as StrProducto
+                        ,TblMovimientosCaja.IntEstado
+
+                        FROM QryDocumentosTurno as TblDetalleMovCaja
+                        Inner Join TblMovimientosCaja On TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja
+                         Where IntIdRegistroCaja > 0
+                        GROUP BY TblDetalleMovCaja.IdDetReg 
+                        ,TblDetalleMovCaja.IntIdRegCaja 
+                        ,TblDetalleMovCaja.DatFecha 
+                        ,TblMovimientosCaja.StrIdCaja 
+                        ,TblMovimientosCaja.DatFechaA 
+                        ,TblMovimientosCaja.IntEstado 
+                        Union all
+
+                        Select 1 as Total
+                        ,Sum(TblDetalleMovCaja.IntValor) as Valor
+                        ,0 AS Base
+                        ,0 AS Retiros
+                        ,0 AS Cierre
+                        ,0 AS Recaudos
+                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 3 THEN (TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento + TblDetalleDocumentos.IntValorIva) ELSE 0 END) AS Ventas
+
+                        ,TblDetalleMovCaja.IdDetReg as IdDetReg
+                        ,TblDetalleMovCaja.IntIdRegCaja as IntIdRegCaja
+                        ,TblDetalleMovCaja.DatFecha as DatFecha
+                        ,TblMovimientosCaja.StrIdCaja as StrCaja
+                        ,TblMovimientosCaja.DatFechaA as DatFechaA
+                        ,TblDetalleDocumentos.StrProducto as StrProducto
+                        ,TblMovimientosCaja.IntEstado 
+
+                        FROM QryDocumentosTurno as TblDetalleMovCaja
+                        Inner Join TblMovimientosCaja On TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja
+                        INNER JOIN TblDocumentos ON TblMovimientosCaja.IntIdRegistroCaja = TblDocumentos.IntTurno
+                        INNER JOIN TblDetalleDocumentos On TblDocumentos.IntEmpresa = TblDetalleDocumentos.IntEmpresa And TblDocumentos.IntTransaccion = TblDetalleDocumentos.IntTransaccion And TblDocumentos.IntDocumento = TblDetalleDocumentos.IntDocumento
+                        Where TblDetalleMovCaja.IntTipo = 3
+                        and IntIdRegistroCaja > 0
+                        GROUP BY TblDetalleMovCaja.IdDetReg
+                        ,TblDetalleMovCaja.IntIdRegCaja 
+                        ,TblDetalleMovCaja.DatFecha 
+                        ,TblMovimientosCaja.StrIdCaja 
+                        ,TblMovimientosCaja.DatFechaA 
+                        ,TblDetalleDocumentos.StrProducto
+                        ,TblMovimientosCaja.IntEstado ";
+
+                Cl_FuncionesBD.ActualizaConsulta("QryMovimientosCaja", Strsql, conexion_sql);
+            }
+            catch (Exception exception)
+            {
+                string datos_validacion = string.Format("Mensaje QryMovimientosCaja: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+                Almacenar(datos_validacion, auth.empresa_identificacion);
+            }
+        }
+
+
     }
 }
