@@ -1924,7 +1924,7 @@ namespace HGICtrlAdministrativo.Movimientos
                                 this.Delete(documento_aux);
 
                                 //Proceso Inventario
-                                Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
+                                Task envio = proceso_admin.ProcesosInventario("procesobtnhgi", documento_aux);
                             }
                         }
                         catch (Exception e)
@@ -2044,7 +2044,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             this.Delete(documento_aux);
 
                             //Proceso Inventario
-                            Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
+                            Task envio = proceso_admin.ProcesosInventario("procesobtnhgi", documento_aux);
                         }
                     }
                     catch (Exception e)
@@ -2959,7 +2959,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
             //Proceso Inventario
             Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
-            Task envio = proceso_admin.ProcesosInventario("1", objeto);
+            Task envio = proceso_admin.ProcesosInventario("procesobtnhgi", objeto);
 
             //Proceso que hace ERP
             TotalesDocumento(ref objeto);
@@ -3006,7 +3006,7 @@ namespace HGICtrlAdministrativo.Movimientos
             _ctrl.CreaDetalleDocumentosAjuste(objeto.IntTransaccion, objeto.IntDocumento, objeto.IntBodega, transaccion.IntTipoTransaccion);
             //proceso_admin.InsertarAjusteDetalle(objeto.IntTransaccion, objeto.IntDocumento, objeto.IntBodega, transaccion.IntTipoTransaccion);
 
-            Task envio = proceso_admin.ProcesosInventario("1", objeto);
+            Task envio = proceso_admin.ProcesosInventario("procesobtnhgi", objeto);
 
             //Proceso happgi
             TotalesDocumento(ref objeto);

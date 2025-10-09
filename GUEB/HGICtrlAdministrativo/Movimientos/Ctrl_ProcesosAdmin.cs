@@ -1,4 +1,5 @@
 ﻿using FworkHgi;
+using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.HGIErp_Funciones;
 using HGIData.ControllerSql;
@@ -23,40 +24,91 @@ namespace HGICtrlAdministrativo.Movimientos
 
 		#endregion
 
-
 		public async Task ProcesosInventario(string codigo_Producto, TblDocumentos documento, ObjVariablesGlobales obj_variables_globales = null)
 		{
 			var Tarea = TareaProcesosInventario(codigo_Producto, documento, obj_variables_globales);
 			await Task.WhenAny(Tarea);
 		}
 
+		/// <summary>
+		/// Codigo_Producto se valida con procesobtnhgi para verificar si viene del boton guardar encaebzado documentos.
+		/// </summary>
+		/// <param name="codigo_Producto"></param>
+		/// <param name="documento"></param>
+		/// <param name="obj_variables_globales"></param>
+		/// <returns></returns>
 		public async Task TareaProcesosInventario(string codigo_Producto, TblDocumentos documento, ObjVariablesGlobales obj_variables_globales = null)
 		{
 
 			await Task.Factory.StartNew(() =>
 			{
-				Ctrl_Transacciones _ctrl_trx = new Ctrl_Transacciones(autenticacion);
+                Ctrl_Empresas _emp = new Ctrl_Empresas(autenticacion);
+                int costeo = _emp.ConsultarKardexAut(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
-				short tipo_mvto = _ctrl_trx.ConsultarTipo(documento.IntTransaccion);
-
-				if (tipo_mvto == 1 || tipo_mvto == 4) //Si es una entrada o un traslado debe ejecutar el proceso de costeo, de lo contrario no ya que el costo solo cambia en la entrada.
+				if (costeo != 0)
 				{
-					HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+					Ctrl_Transacciones _ctrl_trx = new Ctrl_Transacciones(autenticacion);
 
-					if (obj_variables_globales == null)
+					short tipo_mvto = _ctrl_trx.ConsultarTipo(documento.IntTransaccion);
+
+					if (tipo_mvto == 1 || tipo_mvto == 4) //Si es una entrada o un traslado debe ejecutar el proceso de costeo, de lo contrario no ya que el costo solo cambia en la entrada.
 					{
-						obj_variables_globales = new ObjVariablesGlobales();
-						obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+						if (costeo == 1 && codigo_Producto != "procesobtnhgi")
+						{
+                            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+
+                            if (obj_variables_globales == null)
+                            {
+                                obj_variables_globales = new ObjVariablesGlobales();
+                                obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                            }
+
+                            byte origen = 0;
+
+                            FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+
+                            proceso_admin.GeneraInventarioPeriodo(documento.IntAno, documento.IntPeriodo, codigo_Producto, origen, 0, 0, documento.DatFecha, documento.IntTransaccion, documento.IntDocumento, false, 0, 0, ref obj_variables_globales);
+                        }
+						else if (costeo == 2 && codigo_Producto.Equals("procesobtnhgi"))
+						{
+                            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+
+                            if (obj_variables_globales == null)
+                            {
+                                obj_variables_globales = new ObjVariablesGlobales();
+                                obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                            }
+
+                            byte origen = 2;
+
+                            FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+
+                            proceso_admin.GeneraInventarioPeriodo(documento.IntAno, documento.IntPeriodo, codigo_Producto, origen, 0, 0, documento.DatFecha, documento.IntTransaccion, documento.IntDocumento, false, 0, 0, ref obj_variables_globales);
+                        }
+
 					}
+					else // Si es una salida ejecutamos el proceso unicamente si el costeo esta por documento y viene del boton guardar
+					{
 
-					byte origen = 0;
-					if (codigo_Producto.Equals("1"))
-						origen = 2;
+						if (codigo_Producto.Equals("procesobtnhgi") && costeo == 2)
+						{
+							byte origen = 0;
+							origen = 2;
 
-					FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+							HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 
-					proceso_admin.GeneraInventarioPeriodo(documento.IntAno, documento.IntPeriodo, codigo_Producto, origen, 0, 0, documento.DatFecha, documento.IntTransaccion, documento.IntDocumento, false, 0, 0, ref obj_variables_globales);
+							if (obj_variables_globales == null)
+							{
+								obj_variables_globales = new ObjVariablesGlobales();
+								obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+							}
 
+							FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+
+							proceso_admin.GeneraInventarioPeriodo(documento.IntAno, documento.IntPeriodo, codigo_Producto, origen, 0, 0, documento.DatFecha, documento.IntTransaccion, documento.IntDocumento, false, 0, 0, ref obj_variables_globales);
+						}
+					} 
 				}
 			});
 		}

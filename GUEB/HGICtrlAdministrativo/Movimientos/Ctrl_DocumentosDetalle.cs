@@ -349,73 +349,91 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (transaccion.IntTipoTransaccion == 20) //Si la transaccion es una salida llena los valores debe obtener los valores ya que no ejecuta proceso de inventario.
 				{
-					if (!obtiene_detalle)
+					Ctrl_Empresas _emp = new Ctrl_Empresas(autenticacion);
+					int forma_costeo = _emp.ConsultarKardexAut(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+					if (forma_costeo == 1)
 					{
-						Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(autenticacion);
-
-						try
+						if (!obtiene_detalle)
 						{
-							objeto.IntValorCosto = _controlador.ObtenerCostoProducto(detalle.StrProducto, detalle.StrLote, detalle.IntBodega) * detalle.IntCantidad;
+							Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(autenticacion);
+
+							try
+							{
+								objeto.IntValorCosto = _controlador.ObtenerCostoProducto(detalle.StrProducto, detalle.StrLote, detalle.IntBodega) * detalle.IntCantidad;
+							}
+							catch (Exception)
+							{
+
+							}
 						}
-						catch (Exception)
+						else
 						{
+							if (transaccion.IntCapturaCosto == 0)
+							{
+								Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(autenticacion);
 
+								try
+								{
+									objeto.IntValorCosto = _controlador.ObtenerCostoProducto(detalle.StrProducto, detalle.StrLote, detalle.IntBodega) * detalle.IntCantidad;
+								}
+								catch (Exception)
+								{
+
+								}
+							}
+							else
+							{
+								objeto.IntValorCosto = detalle.IntValorCosto;
+							}
+						}
+
+						decimal saldo = 0;
+						Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+
+						if (transaccion.IntLote == 1)
+							try
+							{
+								saldo = ctrl_erp.GetInventarioSaldo(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntBodega, detalle.StrUbicacion, 1, 1, 1, true);
+							}
+							catch (Exception)
+							{
+
+							}
+						else
+							try
+							{
+								saldo = ctrl_erp.GetInventarioSaldo(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntBodega, detalle.StrUbicacion, 0, 1, 1, true);
+							}
+							catch (Exception)
+							{
+
+							}
+
+						objeto.IntValorUnitarioW = objeto.IntValorCosto;
+						objeto.IntCostoAgregado = 0;
+						objeto.IntSaldoI = 0;
+						objeto.IntSaldoF = saldo - detalle.IntCantidad;
+						objeto.IntVUSaldoI = 0;
+						objeto.IntVUSaldoF = objeto.IntValorCosto / detalle.IntCantidad; 
+					}
+				}
+				else
+				{
+					if (transaccion.IntCapturaCosto == 0)
+					{
+                        Ctrl_Empresas _emp = new Ctrl_Empresas(autenticacion);
+                        int forma_costeo = _emp.ConsultarKardexAut(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+						if (forma_costeo == 1)
+						{ 
+                            objeto.IntValorCosto = detalle.IntCantidad * detalle.IntValorUnitario;						
 						}
 					}
 					else
 					{
-						if (transaccion.IntCapturaCosto == 0)
-						{
-                            Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(autenticacion);
-
-                            try
-                            {
-                                objeto.IntValorCosto = _controlador.ObtenerCostoProducto(detalle.StrProducto, detalle.StrLote, detalle.IntBodega) * detalle.IntCantidad;
-                            }
-                            catch (Exception)
-                            {
-
-                            }
-						}
-						else
-						{
-                            objeto.IntValorCosto = detalle.IntValorCosto;
-                        }
+                        objeto.IntValorCosto = detalle.IntValorCosto;
                     }
 
-					decimal saldo = 0;
-					Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
-
-					if (transaccion.IntLote == 1)
-						try
-						{
-							saldo = ctrl_erp.GetInventarioSaldo(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntBodega, detalle.StrUbicacion, 1, 1, 1, true);
-						}
-						catch (Exception)
-						{
-
-						}
-					else
-						try
-						{
-							saldo = ctrl_erp.GetInventarioSaldo(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntBodega, detalle.StrUbicacion, 0, 1, 1, true);
-						}
-						catch (Exception)
-						{
-
-						}
-
-					objeto.IntValorUnitarioW = objeto.IntValorCosto;
-					objeto.IntCostoAgregado = 0;
-					objeto.IntSaldoI = 0;
-					objeto.IntSaldoF = saldo - detalle.IntCantidad;
-					objeto.IntVUSaldoI = 0;
-					objeto.IntVUSaldoF = objeto.IntValorCosto / detalle.IntCantidad;
-				}
-				else
-				{
-					//objeto.IntValorCosto = 0;
-					objeto.IntValorUnitarioW = 0;
+                    objeto.IntValorUnitarioW = 0;
 					objeto.IntCostoAgregado = 0;
 					objeto.IntSaldoI = 0;
 					objeto.IntSaldoF = 0;

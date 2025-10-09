@@ -1770,6 +1770,7 @@ namespace HGIWebApi.ApiControllers
                     tipo_envio_dian_pos = transaccion.IntOpcionEnvioDianPos,
                     transaccion_maneja_puntos = transaccion.IntManejaPuntos,
                     det_ingreso_ticket = (transaccion.IntIngresoTicket == 1) ? true : false,
+                    costeo_registro = (datos_empresa.IntKardexAut == 1) ? true : false
                 };
 
                 //Respuesta exitosa

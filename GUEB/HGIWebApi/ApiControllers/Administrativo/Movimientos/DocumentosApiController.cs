@@ -753,7 +753,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                         if (documento_aux != null)
                         {
                             //Proceso Inventario
-                            Task envio = procesos_adm.ProcesosInventario("1", documento_aux, obj_variables_globales);
+                            Task envio = procesos_adm.ProcesosInventario("procesobtnhgi", documento_aux, obj_variables_globales);
                         }
                     }
                     catch (Exception e)

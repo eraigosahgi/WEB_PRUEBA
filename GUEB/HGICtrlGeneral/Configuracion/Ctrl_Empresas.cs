@@ -229,6 +229,22 @@ namespace HGICtrlGeneral
             }
         }
 
+        public int ConsultarKardexAut(int IntIdEmpresa)
+        {
+            try
+            {
+                var datos_empresas = (from item in context.TblEmpresas
+                                      where item.IntIdEmpresa == IntIdEmpresa
+                                      select item.IntKardexAut).FirstOrDefault();
+
+                return datos_empresas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try

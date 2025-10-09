@@ -9616,29 +9616,31 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		}
 
 
-		if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
-			if (configuracion_transaccion_puntoventa.det_capturar_costo || configuracion_transaccion_puntoventa.det_mostrar_costo || configuracion_transaccion_puntoventa.det_costo_precio_unitario) {
-				if (Producto != "") {
-					imagen_de_carga = false;
-					SrvProductos.ConsultarCosto(Producto, txt_hgi_PuntoDeVenta_Bodega).then(function (costo) {
-						try {
-							//var cantidad_productos = $('#txtPuntoDeVenta_Detalle_Cantidad_1').dxNumberBox("instance").option().value;
+        if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
+            if (configuracion_transaccion_puntoventa.det_capturar_costo || configuracion_transaccion_puntoventa.det_mostrar_costo || configuracion_transaccion_puntoventa.det_costo_precio_unitario) {
+                if (Producto != "") {
+                    if (configuracion_transaccion_puntoventa.costeo_registro) {
+                        imagen_de_carga = false;
+                        SrvProductos.ConsultarCosto(Producto, txt_hgi_PuntoDeVenta_Bodega).then(function (costo) {
+                            try {
+                                //var cantidad_productos = $('#txtPuntoDeVenta_Detalle_Cantidad_1').dxNumberBox("instance").option().value;
 
-							if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
-								if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
-									$('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: costo });
-									//$('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: (costo * cantidad_productos) });
-
-								}
-							}
-						} catch (e) {
-							console.log("sendRequest: ", e);
-						}
-					});
-				}
-			}
-		}
-	}
+                                if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
+                                    if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
+                                        $('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: costo });                                       
+                                    }
+                                }
+                            } catch (e) {
+                                console.log("sendRequest: ", e);
+                            }
+                        });
+                    } else {
+                        $('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: 0 });
+                    }
+                }
+            }
+        }
+    }
 
 	$rootScope.validaExistenciaLotes_PuntoVenta = function (Producto, index, lote, talla, color, focus) {
 		if (configuracion_transaccion_puntoventa.existencia || configuracion_transaccion_puntoventa.det_valida_cantidad) {
@@ -9655,28 +9657,31 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			}
 		}
 
-		if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
-			if (configuracion_transaccion_puntoventa.det_capturar_costo || configuracion_transaccion_puntoventa.det_mostrar_costo || configuracion_transaccion_puntoventa.det_costo_precio_unitario) {
-				if (Producto != "") {
-					imagen_de_carga = false;
-					SrvProductos.ConsultarCosto(Producto, txt_hgi_PuntoDeVenta_Bodega, lote).then(function (costo) {
-						try {
-							//var cantidad_productos = $('#txtPuntoDeVenta_Detalle_Cantidad_1').dxNumberBox("instance").option().value;
+        if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
+            if (configuracion_transaccion_puntoventa.det_capturar_costo || configuracion_transaccion_puntoventa.det_mostrar_costo || configuracion_transaccion_puntoventa.det_costo_precio_unitario) {
+                if (Producto != "") {
+                    if (configuracion_transaccion_puntoventa.costeo_registro) {
+                        imagen_de_carga = false;
+                        SrvProductos.ConsultarCosto(Producto, txt_hgi_PuntoDeVenta_Bodega, lote).then(function (costo) {
+                            try {
+                                //var cantidad_productos = $('#txtPuntoDeVenta_Detalle_Cantidad_1').dxNumberBox("instance").option().value;
 
-							if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
-								if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
-									$('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: costo });
-									//$('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: (costo * cantidad_productos) });
-								}
-							}
-						} catch (e) {
-							console.log("sendRequest: ", e);
-						}
-					});
-				}
-			}
-		}
-	}
+                                if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
+                                    if ($("#txtPuntoDeVenta_Detalle_Producto_cursor_1").val() != "") {
+                                            $('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: costo });
+                                    }
+                                }
+                            } catch (e) {
+                                console.log("sendRequest: ", e);
+                            }
+                        });
+                    } else {
+                        $('#txtPuntoDeVenta_Detalle_VrCosto_1').dxNumberBox({ value: 0 });
+                    }
+                }
+            }
+        }
+    }
 
 	var sendRequest = function (options, n) {
 		//var d = $.Deferred();
