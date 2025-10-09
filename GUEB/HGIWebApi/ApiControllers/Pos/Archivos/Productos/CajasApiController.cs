@@ -431,6 +431,24 @@ namespace HGIWebApi.ApiControllers
 				datosJson["Devoluciones"] = totalesGrupo["Devoluciones"];
 				datosJson["RetirosEfectivo"] = totalesGrupo["retirosEfectivo"];
 
+				//Información para el cierre de caja
+				datosJson["NotasDebito"] = totalesGrupo["notasDebitoTotal"];
+				datosJson["NotasCredito"] = totalesGrupo["notasCreditoTotal"];
+				datosJson["VentasCierre"] = totalesGrupo["VentasTotalCierre"];
+
+				datosJson["EfectivoCierre"] = totalesGrupo["EfectivoTotalCierre"];
+				datosJson["TranferenciaCierre"] = totalesGrupo["TransferenciaTotalCierre"];
+				datosJson["TarjetaCierre"] = totalesGrupo["TarjetaTotalCierre"];
+				datosJson["ValeCierre"] = totalesGrupo["ValeTotalCierre"];
+				datosJson["ChequeCierre"] = totalesGrupo["ChequeTotalCierre"];
+				datosJson["ConsignacionCierre"] = totalesGrupo["ConsignacionTotalCierre"];
+				datosJson["DomiciliosCierre"] = totalesGrupo["DomiciliosTotalCierre"];
+				datosJson["BonoCierre"] = totalesGrupo["BonoTotalCierre"];
+				datosJson["VentaCreditoCierre"] = totalesGrupo["VentaCreditoTotalCierre"];
+				datosJson["DevolucionesCierre"] = totalesGrupo["DevolucionesTotalCierre"];
+				datosJson["OtrosCierre"] = totalesGrupo["OtrosTotalCierre"];
+
+
 				datosJson["ListaVentas"] = JArray.FromObject(listas.Ventas);
 				datosJson["ListaRecaudos"] = JArray.FromObject(listas.Recaudos);
 				datosJson["ListaEgresos"] = JArray.FromObject(listas.Egresos);

@@ -443,6 +443,9 @@ namespace HGICtrlPos
             decimal retirosTotal = 0;
             decimal devolucionesTotal = 0;
             decimal retirosEfectivoTotal = 0;
+            decimal VentasTotalCierre = 0;
+            decimal notasDebitoTotal = 0;
+            decimal notascreditoTotal = 0;
 
             Cl_FuncionesBDErp _bdErp = new Cl_FuncionesBDErp(autenticacion);
 
@@ -451,7 +454,11 @@ namespace HGICtrlPos
             DataTable bases = _bdErp.GetBasesxGrupo(caja);
             DataTable recaudos = _bdErp.GetRecaudosxGrupo(caja, 1);
             DataTable egresos = _bdErp.GetRecaudosxGrupo(caja, -1);
-            DataTable devoluciones = _bdErp.GetDevolucionesxGrupo(caja, -1);
+            DataTable devoluciones = _bdErp.GetDevolucionesxGrupo(caja, 0);
+
+            DataTable notasCredito = _bdErp.GetDevolucionesxGrupo(caja, -1);
+            DataTable notasDebito = _bdErp.GetDevolucionesxGrupo(caja, 1);
+            DataTable ventasCierre = _bdErp.GetVentasxGrupo(caja, -1);
 
             //Se obtienen las formas de pago del enumerable
             Array grupos_FPago = Enum.GetValues(typeof(FormaPago));
@@ -462,6 +469,11 @@ namespace HGICtrlPos
             var recPorGrupo = ToGroupSumDict(recaudos);
             var egresoPorGrupo = ToGroupSumDict(egresos);
             var devolucionesPorGrupo = ToGroupSumDict(devoluciones);
+            var notasDebitoPorGrupo = ToGroupSumDict(notasDebito);
+            var notasCreditoPorGrupo = ToGroupSumDict(notasCredito);
+
+            var ventasTotalCierre = ToGroupSumDict(ventasCierre);
+            decimal totalGrupoCierre = 0;
 
             //Se crea un diccionario donde se guardaran los totales de cada grupo
             var totalesPorForma = new Dictionary<string, decimal>();
@@ -478,16 +490,21 @@ namespace HGICtrlPos
                 decimal valRec = GetOrZero(recPorGrupo, cod_FPago);
                 decimal valEgreso = GetOrZero(egresoPorGrupo, cod_FPago);
                 decimal valDevoluciones = GetOrZero(devolucionesPorGrupo, cod_FPago);
+                decimal valnotasDebito = GetOrZero(notasDebitoPorGrupo, cod_FPago);
+                decimal valnotasCredito = GetOrZero(notasCreditoPorGrupo, cod_FPago);
+                decimal valVentasCierre = GetOrZero(ventasTotalCierre, cod_FPago);
 
                 //las devoluciones se suman o se restan dependiendo si son positivas o negativas
                 decimal total = 0;
                 if (valDevoluciones < 0)
                 {
-                    total = (valventas + valRec + valBase) - (valEgreso - valDevoluciones);
+					totalGrupoCierre = (valventas) - (valDevoluciones);
+					total = (valventas + valRec + valBase) - (valEgreso - valDevoluciones);
                 }
                 else
                 {
-                    total = (valventas + valRec + valBase + valDevoluciones) - (valEgreso);
+					totalGrupoCierre = (valventas + valDevoluciones);
+					total = (valventas + valRec + valBase + valDevoluciones) - (valEgreso);
                 }
 
                 //Se obtiene el valor total de retiros para efectivo
@@ -502,9 +519,17 @@ namespace HGICtrlPos
                 recuadosTotal += valRec;
                 retirosTotal += valEgreso;
                 devolucionesTotal += valDevoluciones;
+                VentasTotalCierre += valVentasCierre;
+                notasDebitoTotal += valnotasDebito;
+                notascreditoTotal += valnotasCredito;
 
-                //Se agrega el total a un diccionario (NombreGrupo, ValorTotal)
-                totalesPorForma[nombre] = total;
+				//Se agrega el total a un diccionario (NombreGrupo, ValorTotal)
+				totalesPorForma[nombre] = total;
+
+                nombre = nombre + "TotalCierre";
+
+				totalesPorForma[nombre] = totalGrupoCierre;
+
             }
 
             //totalesPorForma["egresos"] = egresos.AsEnumerable()
@@ -518,6 +543,9 @@ namespace HGICtrlPos
             totalesPorForma["retirosTotal"] = retirosTotal;
             totalesPorForma["devolucionesTotal"] = devolucionesTotal;
             totalesPorForma["retirosEfectivo"] = retirosEfectivoTotal;
+            totalesPorForma["notasDebitoTotal"] = notasDebitoTotal;
+            totalesPorForma["notasCreditoTotal"] = notascreditoTotal;
+            totalesPorForma["VentasTotalCierre"] = VentasTotalCierre;
 
             return totalesPorForma;
         }
