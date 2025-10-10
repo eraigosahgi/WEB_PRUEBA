@@ -6757,9 +6757,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 				$(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox({ value: resp.Datos.RetirosEfectivo });
 				$(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
 
-				var otros_medios = 0;
 				var retiros = Number(resp.Datos.EgresosTotal) - Number(retiro_caja);
 				var efectivo_EnCaja = Number(resp.Datos.EfectivoCierre) + Number(resp.Datos.IntBase);
+
+				if (retiro_caja == 0) {
+					retiros = 0;
+				}
 
 				const total_FPago =
 					Number(efectivo_EnCaja) +

@@ -972,6 +972,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
 				var otros_medios = 0;
 				var retiros = Number(resp.Datos.EgresosTotal) - Number(retiro_caja);
+
+				if (retiro_caja == 0)				
+				{
+					retiros = 0;
+				}
+
 				var efectivo_EnCaja = Number(resp.Datos.EfectivoCierre) + Number(resp.Datos.IntBase);
 
 				const total_FPago =
