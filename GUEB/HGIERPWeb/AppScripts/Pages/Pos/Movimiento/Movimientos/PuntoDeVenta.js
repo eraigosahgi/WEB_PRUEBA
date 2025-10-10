@@ -13112,9 +13112,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 								popup_cerrarcaja.hide();
 								limpiarmodalcierre();
 
-								LoadSwalConfirm2('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', $rootScope.alertaNoDetalle);
+								LoadSwalConfirm4('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', $rootScope.alertaNoDetalle);
 								$rootScope.alertaNoDetalle = function () {
-									LoadSwalConfirm2('warning', 'Notificación', 'El documento no tiene datos.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
+									LoadSwalConfirm4('warning', 'Notificación', 'El documento no tiene datos.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
 								}
 							} else {
 								lista_rows.forEach(function (e) {
