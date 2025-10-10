@@ -1,557 +1,771 @@
 <style>
-    .detalle_caja span {
-        float: right;
-        font-size: 14px;
-        border: 0 !important;
-    }
+	.detalle_caja span {
+		float: right;
+		font-size: 14px;
+		border: 0 !important;
+	}
 
-    .detalle_caja {
-        line-height: 24px;
-        border-bottom: 1px #ddd solid;
-        margin: .4rem 0;
-    }
+	.detalle_caja {
+		line-height: 24px;
+		border-bottom: 1px #ddd solid;
+		margin: .4rem 0;
+	}
 
-    .text-danger {
-        color: #d95439 !important;
-    }
+	.text-danger {
+		color: #d95439 !important;
+	}
 
-    .text-green {
-        color: #14d043 !important;
-    }
+	.text-green {
+		color: #14d043 !important;
+	}
 
-    .detalle_caja.saldo_total {
-        border: 0;
-        font-size: 1.15rem;
-        font-weight: 500;
-    }
+	.detalle_caja.saldo_total {
+		border: 0;
+		font-size: 1.15rem;
+		font-weight: 500;
+	}
 
-    .dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-cell-modified::after, .dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-datagrid-invalid::after {
-        border-color: white !important;
-    }
+	.dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-cell-modified::after, .dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-datagrid-invalid::after {
+		border-color: white !important;
+	}
 
-    .dx-overlay-wrapper {
-        z-index: 20 !important;
-    }
+	.dx-overlay-wrapper {
+		z-index: 20 !important;
+	}
 
-    .dx-icon .dx-icon-add {
-        display: block;
-    }
+	.dx-icon .dx-icon-add {
+		display: block;
+	}
 
-    .btniconpagos .dx-icon.dx-icon-money {
-        font-size: 17px !important;
-        margin-right: 3px !important;
-        margin-top: 1px !important;
-    }
+	.btniconpagos .dx-icon.dx-icon-money {
+		font-size: 17px !important;
+		margin-right: 3px !important;
+		margin-top: 1px !important;
+	}
 
-    .EstadoMovimientosCaja_Base, .EstadoMovimientosCaja_EfectivoCaja {
-        width: 100%;
-        height: 49px;
-        padding: 5px;
-        margin-top: 1px;
-        margin-bottom: 5px;
-    }
+	.EstadoMovimientosCaja_Base, .EstadoMovimientosCaja_EfectivoCaja {
+		width: 100%;
+		height: 49px;
+		padding: 5px;
+		margin-top: 1px;
+		margin-bottom: 5px;
+	}
 
-    .dx-popup-title.dx-toolbar .dx-toolbar-before {
-        width: 95% !important;
-    }
+	.dx-popup-title.dx-toolbar .dx-toolbar-before {
+		width: 95% !important;
+	}
 
-    .cuadro_estado_caja {
-        height: 50px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-bottom: 5px;
-        width: 100%;
-        border: none;
-        border-radius: 5px;
-    }
+	.cuadro_estado_caja {
+		height: 50px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		margin-bottom: 5px;
+		width: 100%;
+		border: none;
+		border-radius: 5px;
+	}
 
-    .border_tab_color {
-        border-top: solid !important;
-        border-top-color: #4DB6AC !important;
-    }
+	.border_tab_color {
+		border-top: solid !important;
+		border-top-color: #4DB6AC !important;
+	}
 
-    .EstadoCaja_Tabs .dx-tab:focus,
-    .EstadoCaja_Tabs .dx-tab.dx-state-focused {
-        outline: none !important;
-        box-shadow: none !important;
-    }
+	.EstadoCaja_Tabs .dx-tab:focus,
+	.EstadoCaja_Tabs .dx-tab.dx-state-focused {
+		outline: none !important;
+		box-shadow: none !important;
+	}
 
-    .EstadoCaja_Tabs .dx-tab::before,
-    .EstadoCaja_Tabs .dx-tab.dx-state-focused::before,
-    .EstadoCaja_Tabs .dx-tab.dx-state-hover::before,
-    .EstadoCaja_Tabs .dx-tab.dx-tab-selected::before {
-        border: none !important;
-    }
+		.EstadoCaja_Tabs .dx-tab::before,
+		.EstadoCaja_Tabs .dx-tab.dx-state-focused::before,
+		.EstadoCaja_Tabs .dx-tab.dx-state-hover::before,
+		.EstadoCaja_Tabs .dx-tab.dx-tab-selected::before {
+			border: none !important;
+		}
 
-    .EstadoCaja_TabsBtn .dx-tab:focus,
-    .EstadoCaja_TabsBtn .dx-tab.dx-state-focused {
-        outline: none !important;
-        box-shadow: none !important;
-    }
+	.EstadoCaja_TabsBtn .dx-tab:focus,
+	.EstadoCaja_TabsBtn .dx-tab.dx-state-focused {
+		outline: none !important;
+		box-shadow: none !important;
+	}
 
-    .EstadoCaja_TabsBtn .dx-tab::before,
-    .EstadoCaja_TabsBtn .dx-tab.dx-state-focused::before,
-    .EstadoCaja_TabsBtn .dx-tab.dx-state-hover::before,
-    .EstadoCaja_TabsBtn .dx-tab.dx-tab-selected::before {
-        border: none !important;
-    }
+		.EstadoCaja_TabsBtn .dx-tab::before,
+		.EstadoCaja_TabsBtn .dx-tab.dx-state-focused::before,
+		.EstadoCaja_TabsBtn .dx-tab.dx-state-hover::before,
+		.EstadoCaja_TabsBtn .dx-tab.dx-tab-selected::before {
+			border: none !important;
+		}
 
-    .EstadoCaja_Tabs .dx-tabs-indicator,
-    .EstadoCaja_TabsBtn .dx-tabs-indicator {
-        background: transparent !important;
-        height: 0 !important;
-    }
+	.EstadoCaja_Tabs .dx-tabs-indicator,
+	.EstadoCaja_TabsBtn .dx-tabs-indicator {
+		background: transparent !important;
+		height: 0 !important;
+	}
 
-    .EstadoCaja_Tabs .dx-tab::after,
-    .EstadoCaja_TabsBtn .dx-tab::after {
-        border: none !important;
-        box-shadow: none !important;
-    }
+	.EstadoCaja_Tabs .dx-tab::after,
+	.EstadoCaja_TabsBtn .dx-tab::after {
+		border: none !important;
+		box-shadow: none !important;
+	}
 
-    :root {
-        --tab-selected-bg: #4DB6AC;
-    }
+	:root {
+		--tab-selected-bg: #4DB6AC;
+	}
 
-    .EstadoCaja_Tabs .dx-tab.dx-tab-selected,
-    .EstadoCaja_TabsBtn .dx-tab.dx-tab-selected {
-        background-color: var(--tab-selected-bg) !important;
-        color: #000000 !important;
-    }
+	.EstadoCaja_Tabs .dx-tab.dx-tab-selected,
+	.EstadoCaja_TabsBtn .dx-tab.dx-tab-selected {
+		background-color: var(--tab-selected-bg) !important;
+		color: #000000 !important;
+	}
 
-    .EstadoCaja_MultiV .dx-multiview-wrapper,
-    .EstadoCaja_MultiVBtn .dx-multiview-wrapper{
-        border: none !important;
-    }
+	.EstadoCaja_MultiV .dx-multiview-wrapper,
+	.EstadoCaja_MultiVBtn .dx-multiview-wrapper {
+		border: none !important;
+	}
+
+	/*Cierre Caja Info*/
+	#popup_cerrarcaja .dx-overlay-content {
+		height: 85vh !important;
+		max-height: 90vh !important;
+	}
+
+	#popup_cerrarcaja .dx-popup-content {
+		max-height: calc(85vh - 80px) !important;
+		overflow-y: auto !important;
+		overflow-x: hidden;
+	}
+
+	#cerrarcaja_side_scroll {
+		max-height: none;
+		overflow-y: visible;
+		overflow-x: hidden;
+	}
+
+	#popup_cerrarcaja .row--cerrarcaja {
+		align-items: flex-start;
+	}
+
+		#popup_cerrarcaja .row--cerrarcaja > .col-8 {
+			flex-grow: 1;
+		}
+
+		#popup_cerrarcaja .row--cerrarcaja > .col-4 {
+			flex-grow: 1;
+		}
+
+	.cerrarcaja-MovC {
+		border: 1px solid #e5e7eb;
+		overflow: hidden;
+		border-radius: 10px;
+		background: #ffffff;
+		box-shadow: -1px 4px 2px -4px rgb(0, 0, 0)
+	}
+
+		.cerrarcaja-MovC .cerrarcaja-MovC__encabezado {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			cursor: pointer;
+			user-select: none;
+			padding: 12px 16px;
+			background-color: #dad7cd2d;
+		}
+
+		.cerrarcaja-MovC .cerrarcaja-MovC__titulo {
+			font-weight: 600;
+			color: #111827;
+			font-size: 13px;
+		}
+
+		.cerrarcaja-MovC .cerrarcaja-MovC__etiqueta {
+			background: #eef2ff;
+			color: #337ab7;
+			border-radius: 999px;
+			padding: 2px 10px;
+			font-size: 12px;
+			font-weight: 600;
+		}
+
+		.cerrarcaja-MovC .cerrarcaja-MovC__fila {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 10px 14px;
+			border-top: 1px solid #f1f5f9;
+			font-size: 14px;
+		}
+
+	.cerrarcaja-MovC__resumen {
+		margin: 12px 14px 14px;
+		padding: 12px 14px;
+		border: 0.7px solid #337ab7;
+		background: #f8f7ff;
+		border-radius: 10px;
+	}
+
+		.cerrarcaja-MovC__resumen .cerrarcaja-MovC__resumen-titulo {
+			font-weight: 600;
+			margin-bottom: 2px;
+			color: #111827;
+			font-size: 20px;
+		}
+
+		.cerrarcaja-MovC__resumen .cerrarcaja-MovC__resumen-monto {
+			font-weight: 600;
+			font-size: 18px;
+			color: #111827;
+		}
+
+	.cerrarcaja-MovC .cerrarcaja-MovC__etiqueta {
+		background: #eef2ff;
+		color: #1d4ed8;
+		border-radius: 999px;
+		padding: 3px 10px;
+		font-size: 12px;
+		font-weight: 600;
+	}
 </style>
 
 <div id="popup_estadocaja">
-    <div class="popup-content">
-        <div class="row">
-            <div class="col-12">
-                <div class="estado_caja_container" style="padding: 5px 10px; display: none;">
-                    <div class="row">
-                        <div class="col-8">
-                            <div class="row">
-                                <div class="EstadoMovimientosCaja_Base"></div>
-                                <div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
-                            </div>
-                            <div class="row border_tab_color">
-                                <div class="EstadoCaja_TabsBtn tabs-container"></div>
-                                <div class="EstadoCaja_MultiVBtn multi-container" style="margin-top:8px;"></div>
-                            </div>
-                            <div class="row">
-                                <div class="EstadoMovimientosCaja_EfectivoCaja"></div>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <div class="row">
-                                <div class="col-6" style="gap: 10px">
-                                    <button class="cuadro_estado_caja" data-medio="1" style="background-color: #4DB6AC; ">
-                                        <div style="text-align: center">
-                                            <div>Efectivo</div>
-                                            <div class="total_efectivo">0</div>
-                                        </div>
-                                    </button>
-                                    <button class="cuadro_estado_caja" data-medio="2" style="background-color: #A0CED9;">
-                                        <div style="text-align: center">
-                                            <div>Cheque</div>
-                                            <div class="total_cheque">0</div>
-                                        </div>
-                                    </button>
-                                    <button class="cuadro_estado_caja" data-medio="3" style="background-color: #AED581;">
-                                        <div style="text-align: center">
-                                            <div>Transferencia</div>
-                                            <div class="total_transferencia">0</div>
-                                        </div>
-                                    </button>
-                                    <button class="cuadro_estado_caja" data-medio="4" style="background-color: #B5A7F2;">
-                                        <div style="text-align: center">
-                                            <div>Tarjeta</div>
-                                            <div class="total_tarjeta">0</div>
-                                        </div>
-                                    </button>
-                                    <button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="5" style="background-color: #C1C8E4;">
-                                        <div style="text-align: center">
-                                            <div>Venta Cr&eacute;dito</div>
-                                            <div class="total_ventacredito">0</div>
-                                        </div>
-                                    </button>
-                                    <button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="11" style="background-color: #B2F7EF;">
-                                        <div style="text-align: center">
-                                            <div>Devoluciones</div>
-                                            <div class="total_devoluciones">0</div>
-                                        </div>
-                                    </button>
-                                </div>
-                                <div class="col-6">
-                                    <button class="cuadro_estado_caja" data-medio="7" style="background-color: #89CFF0;">
-                                        <div style="text-align: center">
-                                            <div>Vale</div>
-                                            <div class="total_vale">0</div>
-                                        </div>
-                                    </button>
-                                    <button class="cuadro_estado_caja" data-medio="9" style="background-color: #FFF5BA;">
-                                        <div style="text-align: center">
-                                            <div>Consignaci&oacute;n</div>
-                                            <div class="total_consignacion">0</div>
-                                        </div>
-                                    </button>
-                                    <button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="10" style="background-color: #E0E0E0;">
-                                        <div style="text-align: center">
-                                            <div>Domicilios</div>
-                                            <div class="total_domicilios">0</div>
-                                        </div>
-                                    </button>
-                                    <button class="cuadro_estado_caja" data-medio="6" style="background-color: #7986CB;">
-                                        <div style="text-align: center">
-                                            <div>Bono</div>
-                                            <div class="total_bono">0</div>
-                                        </div>
-                                    </button>
-                                    <button class="cuadro_estado_caja" data-medio="8" style="background-color: #FFB6B9;">
-                                        <div style="text-align: center">
-                                            <div>Otros</div>
-                                            <div class="total_otros">0</div>
-                                        </div>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+	<div class="popup-content">
+		<div class="row">
+			<div class="col-12">
+				<div class="estado_caja_container" style="padding: 5px 10px; display: none;">
+					<div class="row">
+						<div class="col-8">
+							<div class="row">
+								<div class="EstadoMovimientosCaja_Base"></div>
+								<div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
+							</div>
+							<div class="row border_tab_color">
+								<div class="EstadoCaja_TabsBtn tabs-container"></div>
+								<div class="EstadoCaja_MultiVBtn multi-container" style="margin-top:8px;"></div>
+							</div>
+							<div class="row">
+								<div class="EstadoMovimientosCaja_EfectivoCaja"></div>
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="row">
+								<div class="col-6" style="gap: 10px">
+									<button class="cuadro_estado_caja" data-medio="1" style="background-color: #4DB6AC; ">
+										<div style="text-align: center">
+											<div>Efectivo</div>
+											<div class="total_efectivo">0</div>
+										</div>
+									</button>
+									<button class="cuadro_estado_caja" data-medio="2" style="background-color: #A0CED9;">
+										<div style="text-align: center">
+											<div>Cheque</div>
+											<div class="total_cheque">0</div>
+										</div>
+									</button>
+									<button class="cuadro_estado_caja" data-medio="3" style="background-color: #AED581;">
+										<div style="text-align: center">
+											<div>Transferencia</div>
+											<div class="total_transferencia">0</div>
+										</div>
+									</button>
+									<button class="cuadro_estado_caja" data-medio="4" style="background-color: #B5A7F2;">
+										<div style="text-align: center">
+											<div>Tarjeta</div>
+											<div class="total_tarjeta">0</div>
+										</div>
+									</button>
+									<button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="5" style="background-color: #C1C8E4;">
+										<div style="text-align: center">
+											<div>Venta Cr&eacute;dito</div>
+											<div class="total_ventacredito">0</div>
+										</div>
+									</button>
+									<button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="11" style="background-color: #B2F7EF;">
+										<div style="text-align: center">
+											<div>Devoluciones</div>
+											<div class="total_devoluciones">0</div>
+										</div>
+									</button>
+								</div>
+								<div class="col-6">
+									<button class="cuadro_estado_caja" data-medio="7" style="background-color: #89CFF0;">
+										<div style="text-align: center">
+											<div>Vale</div>
+											<div class="total_vale">0</div>
+										</div>
+									</button>
+									<button class="cuadro_estado_caja" data-medio="9" style="background-color: #FFF5BA;">
+										<div style="text-align: center">
+											<div>Consignaci&oacute;n</div>
+											<div class="total_consignacion">0</div>
+										</div>
+									</button>
+									<button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="10" style="background-color: #E0E0E0;">
+										<div style="text-align: center">
+											<div>Domicilios</div>
+											<div class="total_domicilios">0</div>
+										</div>
+									</button>
+									<button class="cuadro_estado_caja" data-medio="6" style="background-color: #7986CB;">
+										<div style="text-align: center">
+											<div>Bono</div>
+											<div class="total_bono">0</div>
+										</div>
+									</button>
+									<button class="cuadro_estado_caja" data-medio="8" style="background-color: #FFB6B9;">
+										<div style="text-align: center">
+											<div>Otros</div>
+											<div class="total_otros">0</div>
+										</div>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 
 <div id="popup_abrircaja">
-    <div class="popup-content">
-        <br />
-        <div class="row">
-            <div class="col-12">
-                <div class="row">
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_StrIdCaja editor_personalizado'></div>
-                            <div class="row">
-                                <div class="EstadoMovimientosCaja_Base" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_EfectivoCaja_puntoVenta" style="display: none;"></div>
-                            </div>
-                        </div>
-                    </div>
+	<div class="popup-content">
+		<br />
+		<div class="row">
+			<div class="col-12">
+				<div class="row">
+					<div class="col-6">
+						<div class='dx-field'>
+							<div class='AbrirCaja_StrIdCaja editor_personalizado'></div>
+							<div class="row">
+								<div class="EstadoMovimientosCaja_Base" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_EfectivoCaja_puntoVenta" style="display: none;"></div>
+							</div>
+						</div>
+					</div>
 
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_StrIdUsuario editor_personalizado'></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_DocRef editor_personalizado'></div>
-                        </div>
+					<div class="col-6">
+						<div class='dx-field'>
+							<div class='AbrirCaja_StrIdUsuario editor_personalizado'></div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-6">
+						<div class='dx-field'>
+							<div class='AbrirCaja_DocRef editor_personalizado'></div>
+						</div>
 
-                        <div style="text-align: center;">
-                            <div id="BtnConfirmarAbrirCajaMov"></div>
-                            <div id="BtnCancelarAbrirCajaMov"></div>
-                        </div>
-                    </div>
+						<div style="text-align: center;">
+							<div id="BtnConfirmarAbrirCajaMov"></div>
+							<div id="BtnCancelarAbrirCajaMov"></div>
+						</div>
+					</div>
 
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_Observaciones'></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row mt-2 mb-2">
-            <div class="col-12" id='gridDetalleApertura'></div>
-        </div>
-    </div>
+					<div class="col-6">
+						<div class='dx-field'>
+							<div class='AbrirCaja_Observaciones'></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row mt-2 mb-2">
+			<div class="col-12" id='gridDetalleApertura'></div>
+		</div>
+	</div>
 </div>
 
 <div id="popup_cerrarcaja">
-    <div class="popup-content">
-        <br />
-        <div class="row">
-            <div class="col-12">
-                <div class="row">
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_StrIdCaja editor_personalizado'></div>
-                            <div class="row">
-                                <div class="EstadoMovimientosCaja_Base" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_EfectivoCaja_puntoVenta" style="display: none;"></div>
-                            </div>
-                        </div>
-                    </div>
+	<div class="popup-content">
+		<br />
+		<div class="row row--cerrarcaja">
+			<div class="col-12">
+				<div class="row  row--cerrarcaja">
+					<!--Se cambia col-12 a col-8 desde el js al validar permisos-->
+					<div class="col-12  columna_izquierda">
+						<div class='dx-field'>
+							<div class='dx-field'>
+								<div class='AbrirCaja_DocRef editor_personalizado'></div>
+							</div>
+							<div class='dx-field'>
+								<div class='AbrirCaja_Observaciones'></div>
+							</div>
+							<div style="text-align: center; margin: 15px;">
+								<div id="BtnConfirmarCerrarCajaMov"></div>
+								<div id="BtnCancelarCerrarCajaMov"></div>
+							</div>
+							<div class="row">
+								<div class="EstadoMovimientosCaja_Base" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_EfectivoCaja_puntoVenta" style="display: none;"></div>
+							</div>
+							<div class="row mt-2 mb-2">
+								<div class="col-12" id="gridDetalleCierre"></div>
+							</div>
+						</div>
 
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_StrIdUsuario editor_personalizado'></div>
-                        </div>
-                    </div>
-                </div>
+					</div>
+					<!--Se cambia d-none a col-4 desde el js al validar permisos-->
+					<div class="d-none columna_derecha">
+						<div id="cerrarcaja_side_scroll">
+							<div id="cerrarcaja_acordion">
+								<div id="cerrarcaja-MovC__desplegable-movimientos" class="cerrarcaja-MovC">
+									<div class="cerrarcaja-MovC__encabezado" data-toggle="collapse" data-target="#cerrarcaja-MovC__desplegable-movimientos-cuerpo" aria-expanded="false" aria-controls="cerrarcaja-MovC__desplegable-movimientos-cuerpo" role="button">
+										<div>
+											<div class="cerrarcaja-MovC__titulo">Movimientos</div>
+										</div>
+										<div style="display: flex; align-items: center; gap: 8px;">
+											<div class="cerrarcaja-MovC__etiqueta">Ver detalle</div>
+										</div>
+									</div>
+									<div id="cerrarcaja-MovC__desplegable-movimientos-cuerpo" class="collapse cerrarcaja-MovC__cuerpo" data-parent="#cerrarcaja_acordion">
+										<div class="cerrarcaja-MovC__fila">
+											<div>Ventas</div>
+											<div class="cerrarcaja-MovC__Ventas" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Notas crédito</div>
+											<div class="cerrarcaja-MovC__NC" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Notas débito</div>
+											<div class="cerrarcaja-MovC__ND" style="font-weight: 600;">0</div>
+										</div>
+									</div>
+								</div>
 
-                <div class="row">
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_DocRef editor_personalizado'></div>
-                        </div>
-                        <div style="text-align: center;">
-                            <div id="BtnConfirmarCerrarCajaMov"></div>
-                            <div id="BtnCancelarCerrarCajaMov"></div>
-                        </div>
-                    </div>
+								<div id="cerrarcaja-MovC__desplegable-formas-pago" class="cerrarcaja-MovC" style="margin-top: 10px;">
+									<div class="cerrarcaja-MovC__encabezado" data-toggle="collapse" data-target="#cerrarcaja-MovC__desplegable-formas-pago-cuerpo" aria-expanded="false" aria-controls="cerrarcaja-MovC__desplegable-formas-pago-cuerpo" role="button">
+										<div>
+											<div class="cerrarcaja-MovC__titulo">Detalle formas de pago</div>
+										</div>
+										<div style="display: flex; align-items: center; gap: 8px;">
+											<div class="cerrarcaja-MovC__etiqueta">Ver detalle</div>
+										</div>
+									</div>
+									<div id="cerrarcaja-MovC__desplegable-formas-pago-cuerpo" class="collapse cerrarcaja-MovC__cuerpo" data-parent="#cerrarcaja_acordion">
+										<div class="cerrarcaja-MovC__fila">
+											<div>Efectivo</div>
+											<div class="cerrarcaja-MovC__Efectivo" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Transferencia</div>
+											<div class="cerrarcaja-MovC__Transferencia" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Tarjeta</div>
+											<div class="cerrarcaja-MovC__Tarjeta" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Vale</div>
+											<div class="cerrarcaja-MovC__Vale" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Cheque</div>
+											<div class="cerrarcaja-MovC__Cheque" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Consignacion</div>
+											<div class="cerrarcaja-MovC__Consignacion" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Domicilios</div>
+											<div class="cerrarcaja-MovC__Domicilios" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Bono</div>
+											<div class="cerrarcaja-MovC__Bono" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Venta Credito</div>
+											<div class="cerrarcaja-MovC__VentaCredito" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Devoluciones</div>
+											<div class="cerrarcaja-MovC__Devoluciones" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Otros</div>
+											<div class="cerrarcaja-MovC__Otros" style="font-weight: 600;">0</div>
+										</div>
 
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_Observaciones'></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row mt-2 mb-2">
-            <div class="col-12" id='gridDetalleCierre'></div>
-        </div>
-    </div>
+										<div class="cerrarcaja-MovC__resumen">
+											<div class="cerrarcaja-MovC__resumen-titulo">Total</div>
+											<div class="cerrarcaja-MovC__TotalFpago cerrarcaja-MovC__resumen-monto">0</div>
+										</div>
+									</div>
+								</div>
+
+								<div id="cerrarcaja-MovC__desplegable-pagos" class="cerrarcaja-MovC" style="margin-top: 10px;">
+									<div class="cerrarcaja-MovC__encabezado" data-toggle="collapse" data-target="#cerrarcaja-MovC__desplegable-pagos-cuerpo" aria-expanded="false" aria-controls="cerrarcaja-MovC__desplegable-pagos-cuerpo" role="button">
+										<div>
+											<div class="cerrarcaja-MovC__titulo">Movimientos de pagos</div>
+										</div>
+										<div style="display: flex; align-items: center; gap: 8px;">
+											<div class="cerrarcaja-MovC__etiqueta">Ver detalle</div>
+										</div>
+									</div>
+									<div id="cerrarcaja-MovC__desplegable-pagos-cuerpo" class="collapse cerrarcaja-MovC__cuerpo" data-parent="#cerrarcaja_acordion">
+										<div class="cerrarcaja-MovC__fila">
+											<div>Recaudos</div>
+											<div class="cerrarcaja-MovC__Recaudos" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Egresos</div>
+											<div class="cerrarcaja-MovC__Egresos" style="font-weight: 600;">0</div>
+										</div>
+										<div class="cerrarcaja-MovC__fila">
+											<div>Retiros</div>
+											<div class="cerrarcaja-MovC__Retiros" style="font-weight: 600;">0</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+						<div class="cerrarcaja-MovC__resumen cerrarcaja-MovC__resumen--total" style="margin: 17px 0 0 0;">
+							<div class="cerrarcaja-MovC__resumen-encabezado" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+								<div class="cerrarcaja-MovC__resumen-titulo">Total en caja</div>
+							</div>
+							<div class="cerrarcaja-MovC__TotalCaja cerrarcaja-MovC__resumen-monto">0</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 
 <div id="popup_retirocaja">
-    <div class="popup-content">
-        <br />
-        <div class="row">
-            <div class="col-12">
-                <div class="row">
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_StrIdCaja editor_personalizado'></div>
-                            <div class="row">
-                                <div class="EstadoMovimientosCaja_Base" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
-                                <div class="EstadoMovimientosCaja_EfectivoCaja_puntoVenta" style="display: none;"></div>
-                            </div>
-                        </div>
-                    </div>
+	<div class="popup-content">
+		<br />
+		<div class="row">
+			<div class="col-12">
+				<div class="row">
+					<div class="col-6">
+						<div class='dx-field'>
+							<div class='AbrirCaja_StrIdCaja editor_personalizado'></div>
+							<div class="row">
+								<div class="EstadoMovimientosCaja_Base" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
+								<div class="EstadoMovimientosCaja_EfectivoCaja_puntoVenta" style="display: none;"></div>
+							</div>
+						</div>
+					</div>
 
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_StrIdUsuario editor_personalizado'></div>
-                        </div>
-                    </div>
-                </div>
+					<div class="col-6">
+						<div class='dx-field'>
+							<div class='AbrirCaja_StrIdUsuario editor_personalizado'></div>
+						</div>
+					</div>
+				</div>
 
-                <div class="row">
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_DocRef editor_personalizado'></div>
-                        </div>
+				<div class="row">
+					<div class="col-6">
+						<div class='dx-field'>
+							<div class='AbrirCaja_DocRef editor_personalizado'></div>
+						</div>
 
-                        <div style="text-align: center;">
-                            <div id="BtnConfirmarRetiroCajaMov"></div>
-                            <div id="BtnCancelarRetiroCajaMov"></div>
-                        </div>
-                    </div>
+						<div style="text-align: center;">
+							<div id="BtnConfirmarRetiroCajaMov"></div>
+							<div id="BtnCancelarRetiroCajaMov"></div>
+						</div>
+					</div>
 
-                    <div class="col-6">
-                        <div class='dx-field'>
-                            <div class='AbrirCaja_Observaciones'></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row mt-2 mb-2">
-            <div class="col-12" id='gridDetalleRetiroParcial'></div>
-        </div>
-    </div>
+					<div class="col-6">
+						<div class='dx-field'>
+							<div class='AbrirCaja_Observaciones'></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row mt-2 mb-2">
+			<div class="col-12" id='gridDetalleRetiroParcial'></div>
+		</div>
+	</div>
 </div>
 
 <div class="row">
-    <div class="col-md-12">
-        <div class="card" ng-app="app" ng-controller="ConsultaMovimientosCajaController">
+	<div class="col-md-12">
+		<div class="card" ng-app="app" ng-controller="ConsultaMovimientosCajaController">
 
-            <div class="card-body" id="PnlGridMovimientosCaja">
-                <!-- Filtros -->
-                <div class="row">
-                    <div class="container_left col-md-12">
+			<div class="card-body" id="PnlGridMovimientosCaja">
+				<!-- Filtros -->
+				<div class="row">
+					<div class="container_left col-md-12">
 
-                        <div class="row" style="margin-top: 6px;">
-                            <div class="col-md-6">
-                                <div class='dx-field'>
-                                    <div class="editor_personalizado" id='txtMovimientosCaja_StrIdCaja'></div>
-                                </div>
-                            </div>
+						<div class="row" style="margin-top: 6px;">
+							<div class="col-md-6">
+								<div class='dx-field'>
+									<div class="editor_personalizado" id='txtMovimientosCaja_StrIdCaja'></div>
+								</div>
+							</div>
 
-                            <div class="col-md-6">
-                                <div class='dx-field'>
-                                    <div class="editor_personalizado" id='txtMovimientosCaja_Usuario'></div>
-                                </div>
-                            </div>
-                        </div>
+							<div class="col-md-6">
+								<div class='dx-field'>
+									<div class="editor_personalizado" id='txtMovimientosCaja_Usuario'></div>
+								</div>
+							</div>
+						</div>
 
-                        <div class="row" style="margin-top: 6px;">
-                            <div class="col-md-6">
-                                <div class='campo_encabezado dx-field' style="display: none;">
-                                    <div class="editor_personalizado" id='txtMovimientosCaja_DatFechaA'></div>
-                                </div>
-                            </div>
+						<div class="row" style="margin-top: 6px;">
+							<div class="col-md-6">
+								<div class='campo_encabezado dx-field' style="display: none;">
+									<div class="editor_personalizado" id='txtMovimientosCaja_DatFechaA'></div>
+								</div>
+							</div>
 
-                            <div class="col-md-6">
-                                <div class='campo_encabezado dx-field' style="display: none;">
-                                    <div class="editor_personalizado" id='txtMovimientosCaja_DatFechaC'></div>
-                                </div>
-                            </div>
-                        </div>
+							<div class="col-md-6">
+								<div class='campo_encabezado dx-field' style="display: none;">
+									<div class="editor_personalizado" id='txtMovimientosCaja_DatFechaC'></div>
+								</div>
+							</div>
+						</div>
 
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class='campo_encabezado dx-field' style="display: none;">
-                                    <div class="editor_personalizado" id='txtMovimientosCaja_StrIdUsuarioA'></div>
-                                </div>
-                            </div>
+						<div class="row">
+							<div class="col-md-6">
+								<div class='campo_encabezado dx-field' style="display: none;">
+									<div class="editor_personalizado" id='txtMovimientosCaja_StrIdUsuarioA'></div>
+								</div>
+							</div>
 
-                            <div class="col-md-6">
-                                <div class='campo_encabezado dx-field' style="display: none;">
-                                    <div class="editor_personalizado" id='txtMovimientosCaja_StrIdUsuarioC'></div>
-                                </div>
-                            </div>
-                        </div>
+							<div class="col-md-6">
+								<div class='campo_encabezado dx-field' style="display: none;">
+									<div class="editor_personalizado" id='txtMovimientosCaja_StrIdUsuarioC'></div>
+								</div>
+							</div>
+						</div>
 
-                        <div id="validacion_MovimientosCaja"></div>
+						<div id="validacion_MovimientosCaja"></div>
 
-                        <div class="row">
-                            <div class="col-md-12" style="text-align: center; bottom: 0px; margin-bottom: 10px; margin-top: 20px">
-                                <div id="BtnAbrirCajaMov" style="margin-bottom: 5px;"></div>
-                                <div id="BtnRetiroParcialMov" style="margin-bottom: 5px;"></div>
-                                <div id="BtnCerrarCajaMov" style="margin-bottom: 5px;"></div>
-                                <div id="BtnActualizarCajaMov" style="margin-bottom: 5px;"></div>
-                            </div>
-                        </div>
-                    </div>
+						<div class="row">
+							<div class="col-md-12" style="text-align: center; bottom: 0px; margin-bottom: 10px; margin-top: 20px">
+								<div id="BtnAbrirCajaMov" style="margin-bottom: 5px;"></div>
+								<div id="BtnRetiroParcialMov" style="margin-bottom: 5px;"></div>
+								<div id="BtnCerrarCajaMov" style="margin-bottom: 5px;"></div>
+								<div id="BtnActualizarCajaMov" style="margin-bottom: 5px;"></div>
+							</div>
+						</div>
+					</div>
 
-                    <div class="container_right col-md-6">
-                        <div class="estado_caja_container" style="padding: 5px 10px; display: none;">
-                            <h2 style="text-align: center; margin-bottom: 15px">Estado de la caja</h2>
-                            <div class="row">
-                                <div class="col-8">
-                                    <div class="row">
-                                        <div class="EstadoMovimientosCaja_Base"></div>
-                                        <div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
-                                        <div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
-                                        <div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
-                                        <div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
-                                    </div>
-                                    <div class="row border_tab_color">
-                                        <div class="EstadoCaja_Tabs tabs-container"></div>
-                                        <div class="EstadoCaja_MultiV multi-container" style="margin-top:8px;"></div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="EstadoMovimientosCaja_EfectivoCaja"></div>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="row">
-                                        <div class="col-6" style="gap: 10px">
-                                            <button class="cuadro_estado_caja" data-medio="1" style="background-color: #4DB6AC; ">
-                                                <div style="text-align: center">
-                                                    <div>Efectivo</div>
-                                                    <div class="total_efectivo">0</div>
-                                                </div>
-                                            </button>
-                                            <button class="cuadro_estado_caja" data-medio="2" style="background-color: #A0CED9;">
-                                                <div style="text-align: center">
-                                                    <div>Cheque</div>
-                                                    <div class="total_cheque">0</div>
-                                                </div>
-                                            </button>
-                                            <button class="cuadro_estado_caja" data-medio="3" style="background-color: #AED581;">
-                                                <div style="text-align: center">
-                                                    <div>Transferencia</div>
-                                                    <div class="total_transferencia">0</div>
-                                                </div>
-                                            </button>
-                                            <button class="cuadro_estado_caja" data-medio="4" style="background-color: #B5A7F2;">
-                                                <div style="text-align: center">
-                                                    <div>Tarjeta</div>
-                                                    <div class="total_tarjeta">0</div>
-                                                </div>
-                                            </button>
-                                            <button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="5" style="background-color: #C1C8E4;">
-                                                <div style="text-align: center">
-                                                    <div>Venta Cr&eacute;dito</div>
-                                                    <div class="total_ventacredito">0</div>
-                                                </div>
-                                            </button>
-                                            <button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="10" style="background-color: #E0E0E0;">
-                                                <div style="text-align: center">
-                                                    <div>Domicilios</div>
-                                                    <div class="total_domicilios">0</div>
-                                                </div>
-                                            </button>
-                                        </div>
-                                        <div class="col-6">
-                                            <button class="cuadro_estado_caja" data-medio="7" style="background-color: #89CFF0;">
-                                                <div style="text-align: center">
-                                                    <div>Vale</div>
-                                                    <div class="total_vale">0</div>
-                                                </div>
-                                            </button>
-                                            <button class="cuadro_estado_caja" data-medio="9" style="background-color: #FFF5BA;">
-                                                <div style="text-align: center">
-                                                    <div>Consignaci&oacute;n</div>
-                                                    <div class="total_consignacion">0</div>
-                                                </div>
-                                            </button>
-                                            <button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="11" style="background-color: #B2F7EF;">
-                                                <div style="text-align: center">
-                                                    <div>Devoluciones</div>
-                                                    <div class="total_devoluciones">0</div>
-                                                </div>
-                                            </button>
-                                            <button class="cuadro_estado_caja" data-medio="6" style="background-color: #7986CB;">
-                                                <div style="text-align: center">
-                                                    <div>Bono</div>
-                                                    <div class="total_bono">0</div>
-                                                </div>
-                                            </button>
-                                            <button class="cuadro_estado_caja" data-medio="8" style="background-color: #FFB6B9;">
-                                                <div style="text-align: center">
-                                                    <div>Otros</div>
-                                                    <div class="total_otros">0</div>
-                                                </div>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+					<div class="container_right col-md-6">
+						<div class="estado_caja_container" style="padding: 5px 10px; display: none;">
+							<h2 style="text-align: center; margin-bottom: 15px">Detalle de caja</h2>
+							<div class="row">
+								<div class="col-8">
+									<div class="row">
+										<div class="EstadoMovimientosCaja_Base"></div>
+										<div class="EstadoMovimientosCaja_Ventas" style="display: none;"></div>
+										<div class="EstadoMovimientosCaja_Recaudos" style="display: none;"></div>
+										<div class="EstadoMovimientosCaja_Retiros" style="display: none;"></div>
+										<div class="EstadoMovimientosCaja_Saldo" style="display: none;"></div>
+									</div>
+									<div class="row border_tab_color">
+										<div class="EstadoCaja_Tabs tabs-container"></div>
+										<div class="EstadoCaja_MultiV multi-container" style="margin-top:8px;"></div>
+									</div>
+									<div class="row">
+										<div class="EstadoMovimientosCaja_EfectivoCaja"></div>
+									</div>
+								</div>
+								<div class="col-4">
+									<div class="row">
+										<div class="col-6" style="gap: 10px">
+											<button class="cuadro_estado_caja" data-medio="1" style="background-color: #4DB6AC; ">
+												<div style="text-align: center">
+													<div>Efectivo</div>
+													<div class="total_efectivo">0</div>
+												</div>
+											</button>
+											<button class="cuadro_estado_caja" data-medio="2" style="background-color: #A0CED9;">
+												<div style="text-align: center">
+													<div>Cheque</div>
+													<div class="total_cheque">0</div>
+												</div>
+											</button>
+											<button class="cuadro_estado_caja" data-medio="3" style="background-color: #AED581;">
+												<div style="text-align: center">
+													<div>Transferencia</div>
+													<div class="total_transferencia">0</div>
+												</div>
+											</button>
+											<button class="cuadro_estado_caja" data-medio="4" style="background-color: #B5A7F2;">
+												<div style="text-align: center">
+													<div>Tarjeta</div>
+													<div class="total_tarjeta">0</div>
+												</div>
+											</button>
+											<button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="5" style="background-color: #C1C8E4;">
+												<div style="text-align: center">
+													<div>Venta Cr&eacute;dito</div>
+													<div class="total_ventacredito">0</div>
+												</div>
+											</button>
+											<button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="10" style="background-color: #E0E0E0;">
+												<div style="text-align: center">
+													<div>Domicilios</div>
+													<div class="total_domicilios">0</div>
+												</div>
+											</button>
+										</div>
+										<div class="col-6">
+											<button class="cuadro_estado_caja" data-medio="7" style="background-color: #89CFF0;">
+												<div style="text-align: center">
+													<div>Vale</div>
+													<div class="total_vale">0</div>
+												</div>
+											</button>
+											<button class="cuadro_estado_caja" data-medio="9" style="background-color: #FFF5BA;">
+												<div style="text-align: center">
+													<div>Consignaci&oacute;n</div>
+													<div class="total_consignacion">0</div>
+												</div>
+											</button>
+											<button ng-show="Edicion>1" class="cuadro_estado_caja" data-medio="11" style="background-color: #B2F7EF;">
+												<div style="text-align: center">
+													<div>Devoluciones</div>
+													<div class="total_devoluciones">0</div>
+												</div>
+											</button>
+											<button class="cuadro_estado_caja" data-medio="6" style="background-color: #7986CB;">
+												<div style="text-align: center">
+													<div>Bono</div>
+													<div class="total_bono">0</div>
+												</div>
+											</button>
+											<button class="cuadro_estado_caja" data-medio="8" style="background-color: #FFB6B9;">
+												<div style="text-align: center">
+													<div>Otros</div>
+													<div class="total_otros">0</div>
+												</div>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
-                <!-- Filtros -->
-                <br />
-                <div id="gridMovimientosCaja" style="margin-bottom: 30px !important;"></div>
-            </div>
+				<!-- Filtros -->
+				<br />
+				<div id="gridMovimientosCaja" style="margin-bottom: 30px !important;"></div>
+			</div>
 
-        </div>
-    </div>
+		</div>
+	</div>
 </div>

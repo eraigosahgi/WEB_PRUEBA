@@ -430,6 +430,7 @@ namespace HGIWebApi.ApiControllers
 				datosJson["Domicilios"] = totalesGrupo["Domicilios"];
 				datosJson["Devoluciones"] = totalesGrupo["Devoluciones"];
 				datosJson["RetirosEfectivo"] = totalesGrupo["retirosEfectivo"];
+				datosJson["EgresosTotal"] = totalesGrupo["EgresoTotal"];
 
 				//Información para el cierre de caja
 				datosJson["NotasDebito"] = totalesGrupo["notasDebitoTotal"];

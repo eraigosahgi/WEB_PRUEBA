@@ -6111,7 +6111,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 	// Botón Estado caja
 	$("#BtnPuntoDeVenta_EstadoCaja").dxButton({
 		icon: "fas fa-file-invoice-dollar",
-		text: "Detalle de caja",
+		text: "Detalle caja",
 		visible: false,
 		onClick: function (e) {
 			popup_estadocaja.show();
@@ -6758,9 +6758,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 				$(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox({ value: resp.Datos.Efectivo });
 
 				var otros_medios = 0;
-				var Egresos = Number(resp.Datos.IntRetiros) - Number(retiro_caja);
+				var retiros = Number(resp.Datos.EgresosTotal) - Number(retiro_caja);
+				var efectivo_EnCaja = Number(resp.Datos.EfectivoCierre) + Number(resp.Datos.IntBase);
+
 				const total_FPago =
-					Number(resp.Datos.EfectivoCierre) +
+					Number(efectivo_EnCaja) +
 					Number(resp.Datos.TranferenciaCierre) +
 					Number(resp.Datos.TarjetaCierre) +
 					Number(resp.Datos.ValeCierre) +
@@ -6768,14 +6770,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 					Number(resp.Datos.ConsignacionCierre) +
 					Number(resp.Datos.DomiciliosCierre) +
 					Number(resp.Datos.BonoCierre) +
-					Number(resp.Datos.VentaCreditoCierre) +
+					Number(resp.Datos.VentaCreditoCierre) -
 					Number(resp.Datos.DevolucionesCierre) +
 					Number(resp.Datos.OtrosCierre);
 
-				var total_EnCaja = Number(resp.Datos.IntBase) + Number(resp.Datos.Efectivo) + Number(resp.Datos.IntRecaudos) - Number(resp.Datos.IntRetiros);
 
-				if (Egresos < 0) {
-					Egresos = Egresos * -1;
+				if (retiros < 0) {
+					retiros = retiros * -1;
 				}
 
 				//Movimientos
@@ -6784,7 +6785,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 				$(".cerrarcaja-info__ND").text('$ ' + FormatoHgi.monto(resp.Datos.NotasDebito, ptro_gen_valor_decimales))
 
 				//Formas de pago(Grupos)
-				$(".cerrarcaja-info__Efectivo").text('$ ' + FormatoHgi.monto(resp.Datos.EfectivoCierre, ptro_gen_valor_decimales))
+				$(".cerrarcaja-info__Efectivo").text('$ ' + FormatoHgi.monto(efectivo_EnCaja, ptro_gen_valor_decimales))
 				$(".cerrarcaja-info__Transferencia").text('$ ' + FormatoHgi.monto(resp.Datos.TranferenciaCierre, ptro_gen_valor_decimales))
 				$(".cerrarcaja-info__Tarjeta").text('$ ' + FormatoHgi.monto(resp.Datos.TarjetaCierre, ptro_gen_valor_decimales))
 				$(".cerrarcaja-info__Vale").text('$ ' + FormatoHgi.monto(resp.Datos.ValeCierre, ptro_gen_valor_decimales))
@@ -6793,28 +6794,33 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 				$(".cerrarcaja-info__Domicilios").text('$ ' + FormatoHgi.monto(resp.Datos.DomiciliosCierre, ptro_gen_valor_decimales))
 				$(".cerrarcaja-info__Bono").text('$ ' + FormatoHgi.monto(resp.Datos.BonoCierre, ptro_gen_valor_decimales))
 				$(".cerrarcaja-info__VentaCredito").text('$ ' + FormatoHgi.monto(resp.Datos.VentaCreditoCierre, ptro_gen_valor_decimales))
-				$(".cerrarcaja-info__Devoluciones").text('$ ' + FormatoHgi.monto(resp.Datos.DevolucionesCierre, ptro_gen_valor_decimales))
+				$(".cerrarcaja-info__Devoluciones").text('$ -' + FormatoHgi.monto(resp.Datos.DevolucionesCierre, ptro_gen_valor_decimales))
 				$(".cerrarcaja-info__Otros").text('$ ' + FormatoHgi.monto(resp.Datos.OtrosCierre, ptro_gen_valor_decimales))
 				$(".cerrarcaja-info__TotalFpago").text('$ ' + FormatoHgi.monto(total_FPago, ptro_gen_valor_decimales))
 
+				ActualizarFormasPago(resp);
+
 				//Movimientos de pago
 				$(".cerrarcaja-info__Recaudos").text('$ ' + FormatoHgi.monto(resp.Datos.IntRecaudos, ptro_gen_valor_decimales))
-				$(".cerrarcaja-info__Egresos").text('$ ' + FormatoHgi.monto(Egresos, ptro_gen_valor_decimales))
-				$(".cerrarcaja-info__Retiros").text('$ ' + FormatoHgi.monto(retiro_caja, ptro_gen_valor_decimales))
+				$(".cerrarcaja-info__Egresos").text('$ ' + FormatoHgi.monto(resp.Datos.EgresosTotal, ptro_gen_valor_decimales))
+				$(".cerrarcaja-info__Retiros").text('$ ' + FormatoHgi.monto(retiros, ptro_gen_valor_decimales))
 				$(".cerrarcaja-info__TotalCaja").text('$ ' + FormatoHgi.monto(resp.Datos.EfectivoSaldo, ptro_gen_valor_decimales))
 
 				if (PerfilAdmin) {
-					popup_cerrarcaja.option('toolbarItems[0].visible', true);
+					$(".columna_izquierda").removeClass("col-12").addClass("col-8");
+					$(".columna_derecha").removeClass("d-none").addClass("col-4");
 				} else {
-					SrvOpcionesPorUsuario.ConsultarPorCodigo('26402133').then(function (resp) {
+					SrvOpcionesPorUsuario.ConsultarPorCodigo('264021361').then(function (resp) {
 
 						var modal_permisosUsuario = resp;
 
-						// Validar si se obtuvieron permisos del usuario
-						if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
-							// Validar si el usuario tiene permisos de consulta Estado Caja
+						//Validar si se obtuvieron permisos del usuario
+						if (modal_permisosUsuario.length > 0) {
+							// Validar si el usuario tiene permiso de consulta en estado de caja
 							if (modal_permisosUsuario[0].Activado == true) {
-								popup_cerrarcaja.option('toolbarItems[0].visible', true);
+								// Ajustar posición contenedores
+								$(".columna_izquierda").removeClass("col-12").addClass("col-8");
+								$(".columna_derecha").removeClass("d-none").addClass("col-4");
 							}
 						}
 					});
@@ -12724,7 +12730,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		height: 360,
 		container: '.content-wrapper',
 		showTitle: true,
-		title: 'Cierre de caja',
+		title: 'Cierre caja',
 		visible: false,
 		dragEnabled: false,
 		hideOnOutsideClick: false,
@@ -17808,6 +17814,38 @@ document.addEventListener("fullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("webkitfullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("mozfullscreenchange", toggleFullScreenMode, false);
 
+function ActualizarFormasPago(resp) {
+	var efectivo_EnCaja = Number(resp.Datos.EfectivoCierre) + Number(resp.Datos.IntBase);
+	const formasPago = [
+		{ clase: ".cerrarcaja-info__Efectivo", valor: efectivo_EnCaja },
+		{ clase: ".cerrarcaja-info__Transferencia", valor: resp.Datos.TranferenciaCierre },
+		{ clase: ".cerrarcaja-info__Tarjeta", valor: resp.Datos.TarjetaCierre },
+		{ clase: ".cerrarcaja-info__Vale", valor: resp.Datos.ValeCierre },
+		{ clase: ".cerrarcaja-info__Cheque", valor: resp.Datos.ChequeCierre },
+		{ clase: ".cerrarcaja-info__Consignacion", valor: resp.Datos.ConsignacionCierre },
+		{ clase: ".cerrarcaja-info__Domicilios", valor: resp.Datos.DomiciliosCierre },
+		{ clase: ".cerrarcaja-info__Bono", valor: resp.Datos.BonoCierre },
+		{ clase: ".cerrarcaja-info__VentaCredito", valor: resp.Datos.VentaCreditoCierre },
+		{ clase: ".cerrarcaja-info__Devoluciones", valor: resp.Datos.DevolucionesCierre },
+		{ clase: ".cerrarcaja-info__Otros", valor: resp.Datos.OtrosCierre }
+	];
+
+	// Recorre todas las formas de pago
+	formasPago.forEach(fp => {
+		const elemento = $(fp.clase);
+		const fila = elemento.closest(".cerrarcaja-info__fila");
+
+		// Asigna el valor formateado
+		elemento.text('$ ' + FormatoHgi.monto(fp.valor, ptro_gen_valor_decimales));
+
+		// Muestra u oculta según el valor
+		if (Number(fp.valor) === 0) {
+			fila.hide(); // Oculta la fila completa
+		} else {
+			fila.show(); // La muestra si tiene valor
+		}
+	});
+}
 
 window.addEventListener('resize', () => {
 	ajustarAlturaGridPorModoPantalla();
