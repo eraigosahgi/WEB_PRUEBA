@@ -1606,6 +1606,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
             }
 
+            $("#" + reporteKey + "_BtnGenerar").dxButton({ disabled: true });
+
+
             variablesDinamicas[reporteKey + '_GenerarReporte'](ordenJson, 20);
 
             /*sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');*/
@@ -1749,10 +1752,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     $('#wait').hide();
                     $("#" + reporteKey + "_loading-indicator").hide();
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
+                    $("#" + reporteKey + "_BtnGenerar").dxButton({ disabled: false });
                 }
             });
         } else {
-
+            $("#" + reporteKey + "_BtnGenerar").dxButton({ disabled: false });
             LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte ", 'btn btn-danger', 'Aceptar');
         }
 
@@ -1796,6 +1800,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
                     $("#" + reporteKey + "_loading-indicator").hide();
                     $('#wait').hide();
+                    $("#" + reporteKey + "_BtnGenerar").dxButton({ disabled: false });
                 }
             },
             error: function (error) {
@@ -1803,6 +1808,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 $('#wait').hide();
                 $("#" + reporteKey + "_loading-indicator").hide();
                 LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
+                $("#" + reporteKey + "_BtnGenerar").dxButton({ disabled: false });
             }
         });
 
