@@ -255,11 +255,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
         {
             try
             {
-                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-                DataTable datos_transacciones = new DataTable();
                 Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
-                datos_transacciones = ctrl_erp.GetTabla("TblTransacciones", PTransaccion);
+                DataTable datos_transacciones = new DataTable();
+
+                string sql = "Select IntCapturaTotal, IntPrecioUnitario, IntIvaIncluido, IntOrigenPrecioUnitario from TblTransacciones where IntIdTransaccion='" + PTransaccion + "'";
+                var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+                datos_transacciones = CMD.SelectSqlDataSet(sql, "TB1").Tables["TB1"];
 
                 string PstrUnidad = ctrl_erp.GetProductoCampoString(PstrProducto, "StrUnidad");
 

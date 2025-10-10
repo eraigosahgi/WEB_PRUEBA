@@ -162,6 +162,15 @@ namespace HGICtrlGeneral.Terceros
         }
 
         #region Consulta Control Generico
+
+        public class ObjGenericoTercero
+        {
+            public string Codigo { get; set; }
+            public string Descripcion { get; set; }
+            public string Dato1 { get; set; }
+            public Guid IdSeguridad { get; set; }
+        }
+
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
@@ -172,7 +181,7 @@ namespace HGICtrlGeneral.Terceros
 
             var datos = (from item in context.TblTerceros.AsNoTracking()
                          where item.IntTEstado == 1
-                         select new ObjComboTabla
+                         select new ObjGenericoTercero
                          {
                              Codigo = item.StrIdTercero,
                              Descripcion = item.StrNombre,

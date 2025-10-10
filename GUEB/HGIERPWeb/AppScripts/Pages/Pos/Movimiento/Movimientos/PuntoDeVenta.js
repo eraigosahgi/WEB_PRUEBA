@@ -3386,7 +3386,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 													setTimeout(function () {
 														detalle = options.data;
 														detalle.IntValorDescuento = data.component._parsedValue;
-
 														GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
 														$("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
 													}, 10);
@@ -3412,7 +3411,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 												setTimeout(function () {
 													detalle = options.data;
 													detalle.IntValorDescuento = data.component._parsedValue;
-
 													GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
 													$("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
 												}, 10);
@@ -12396,7 +12394,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 			const tpl = angular.element(
 				"<div style='min-height:100%; padding:10px'>" +
-				"<div ng-controller='DocumentosPagoController as vm' " +
+				"<div " +
 				"ng-include=\"'/Views/Pages/Administrativo/Movimientos/DocumentosPago.html'\"></div>" +
 				"</div>"
 			);
@@ -12441,7 +12439,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 			const tpl = angular.element(
 				"<div style='min-height:100%; padding:10px'>" +
-				"<div ng-controller='DocumentosPagoController as vm' " +
+				"<div " +
 				"ng-include=\"'/Views/Pages/Pos/Movimiento/Movimientos/ConsultaProductos.html'\"></div>" +
 				"</div>"
 			);

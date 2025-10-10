@@ -335,18 +335,18 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
                             }
                         }
                     },
-                    {
-                        location: "after",
-                        widget: "dxButton",
-                        visible: Agregar,
-                        options: {
-                            icon: "add", elementAttr: { title: "Nuevo" },
-                            onClick: function () {
-                                $rootScope.LimpiarDocumentoPago();
-                                DocumentosPagoIrAGestion();
+                        {
+                            location: "after",
+                            widget: "dxButton",
+                            visible: Agregar,
+                            options: {
+                                icon: "add", elementAttr: { title: "Nuevo" },
+                                onClick: function () {
+                                    $rootScope.LimpiarDocumentoPago();
+                                    DocumentosPagoIrAGestion();
+                                }
                             }
-                        }
-                    })
+                        })
                 },
                 onContentReady: function (e) {
                     if (existe_diferencia) {
@@ -816,20 +816,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             }
         }
     })
-
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Tercero",
-        Nombre: 'TxtDocumentosPago_Terceros',
-        urlapi: '/api/Terceros/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 8,
-        LargoCodigo: 12,
-        LargoTexto: 0,
-        Ocultar_Lista: true,
-    }
-    ).then(function (Datos) {
-        $scope.TxtDocumentosPago_Terceros = Datos;
-    });
 
     $("#TxtDocumentosPago_Banco").dxNumberBox({
         label: "Banco",
@@ -3459,9 +3445,12 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
         var Tercero = $("#txtDocumento_Pago_Tercero_cursor_" + registro_actual).val();
         if (Tercero != undefined) {
-            $("#TxtDocumentosPago_Terceros").dxSelectBox({ value: Tercero });
+            //$("#TxtDocumentosPago_Terceros").dxSelectBox({ value: Tercero });
+            $("#TxtDocumentosPago_Terceros").dxLookup({ value: Tercero });
         } else {
-            $("#TxtDocumentosPago_Terceros").dxSelectBox({ value: "" });
+            //$("#TxtDocumentosPago_Terceros").dxSelectBox({ value: "" });
+            $("#TxtDocumentosPago_Terceros").dxLookup({ value: "" });
+
         }
     }
 
@@ -3516,24 +3505,30 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 
 
-    SrvTerceros.ObtenerSinPermiso().then(function (data) {
-        $("#TxtDocumentosPago_Terceros").dxSelectBox({
-            label: "Tercero",
-            dataSource: new DevExpress.data.ArrayStore({
-                data: data,
-                key: "Codigo"
-            }),
-            displayExpr: "Descripcion",
-            valueExpr: "Codigo",
-            value: 0,
-            readOnly: true,
-            placeholder: ""
-        });
+    //SrvTerceros.ObtenerSinPermiso().then(function (data) {
+    //    $("#TxtDocumentosPago_Terceros").dxSelectBox({
+    //        label: "Tercero",
+    //        dataSource: new DevExpress.data.ArrayStore({
+    //            data: data,
+    //            key: "Codigo"
+    //        }),
+    //        displayExpr: "Descripcion",
+    //        valueExpr: "Codigo",
+    //        value: 0,
+    //        readOnly: true,
+    //        placeholder: ""
+    //    });
+    //});
+
+    CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "TxtDocumentosPago_Terceros", "Tercero", "StrIdTercero", "StrNombre");
+    $("#TxtDocumentosPago_Terceros").dxLookup({
+        label: "Tercero",
+        displayExpr: "StrNombre",
+        valueExpr: "StrIdTercero",
+        value: "",
+        readOnly: true,
+        placeholder: ""
     });
-
-
-    /////banco
-
 
     SrvFormasPago.ObtenerSinPermiso().then(function (data) {
         $("#TxtDocumentosPago_FPago").dxSelectBox({
