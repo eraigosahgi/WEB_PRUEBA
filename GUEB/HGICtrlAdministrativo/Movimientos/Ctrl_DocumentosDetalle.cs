@@ -154,6 +154,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
                             objeto_retorno = this.Add(objeto);
                         }
+                        else
+                        {
+                            throw new ApplicationException("No se pudo insertar el detalle");
+                        }
 
                     }
 
