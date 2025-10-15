@@ -42,14 +42,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConceptosNotasDIAN/Consultar")]
-		public HttpResponseMessage Consultar(int tipo_documento)
+		public HttpResponseMessage Consultar(int tipo_documento, bool validar_permiso = true)
 		{
 			try
 			{
 				//Metodo para actualizar el permiso según la aplicación
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, validar_permiso, Crud.Consultar, User);
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosNotasDIAN _conceptos = new HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosNotasDIAN(auth);
 

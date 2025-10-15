@@ -91,6 +91,14 @@ namespace HGICtrlAdministrativo.Movimientos
                     }
                 }
 
+                if (transaccion.IntRevCartera == 1)
+                {
+                    if (string.IsNullOrEmpty(objeto.IntTranAux))
+                    {
+                        objeto.IntTranAux = transaccion.StrTransaccionDef;
+                    }
+                }
+
                 objeto = Convertir(objeto, valida_pv);
 
                 if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1, new_doc_temp) == true)

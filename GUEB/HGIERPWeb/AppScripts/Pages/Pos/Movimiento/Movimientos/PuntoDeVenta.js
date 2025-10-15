@@ -8978,7 +8978,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             Desbloquear_Documento_NotasDIAN_PuntoVenta();
             // Habilita pestaña
             $("#tabs_PuntoDeVenta_Ubicacion").show();
-            SrvConceptosNotasDIAN.Obtener(datos.tipo_documento).then(function (data) {
+            SrvConceptosNotasDIAN.ObtenerSinPermiso(datos.tipo_documento).then(function (data) {
                 Actualiza_Maestro_Documento_NotasDIAN_PuntoVenta(data);
             });
         } else {
