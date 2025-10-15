@@ -32,6 +32,15 @@
         });
     }
 
+    this.ConsultaProductosConCampos = function (bodega) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarListaConCampos?bodega=' + bodega).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Obtener 
     this.ConsultarExistencia = function (codigo_producto, transaccion, bodega) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&transaccion=' + transaccion + '&bodega=' + bodega).then(function (response) {
