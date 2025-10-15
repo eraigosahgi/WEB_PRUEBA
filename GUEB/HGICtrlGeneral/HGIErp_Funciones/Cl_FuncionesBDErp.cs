@@ -6140,11 +6140,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				Strsql += "AND TblSaldosInv.IntAno = " + autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine;
 				Strsql += "AND TblSaldosInv.IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
 
-				if (obj_empresa.IntF6ProdutosSinSaldo == 0)
-				{
-					Strsql += "AND TblSaldosInv.IntCantidadFinal <> 0" + Environment.NewLine;
-				}
-
 				Strsql += "AND TblProductos.IntVigente <> 0" + Environment.NewLine;
 
 				if (obj_empresa.IntF8SoloBodega == 1)
@@ -6161,6 +6156,12 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				}
 
 				Strsql += "GROUP BY TblSaldosInv.StrProducto, TblSaldosInv.IntBodega" + Environment.NewLine;
+
+				if (obj_empresa.IntF6ProdutosSinSaldo == 0)
+				{
+					Strsql += "HAVING SUM(TblSaldosInv.IntCantidadFinal) > 0" + Environment.NewLine;
+				}
+
 				Strsql += "ORDER BY TblSaldosInv.StrProducto, TblSaldosInv.IntBodega" + Environment.NewLine;
 
 				return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
