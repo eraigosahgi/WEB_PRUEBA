@@ -6000,7 +6000,8 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			try
 			{
 
-				Strsql = "Select max(TblProductos.StrIdProducto) as Producto" + Environment.NewLine;
+				Strsql = "Select NEWID() as IdSeguridad" + Environment.NewLine;
+				Strsql += ",max(TblProductos.StrIdProducto) as Producto" + Environment.NewLine;
 				Strsql += ",MAX(TblProductos.StrDescripcion) as Descripcion" + Environment.NewLine;
 
 				//if (obj_empresa.BitProductoConsultaCodAlt)
