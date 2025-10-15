@@ -18,6 +18,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -1462,11 +1463,43 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             }
         }
 
-        #endregion
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ConsultarListaConCampos")]
+		public HttpResponseMessage ConsultarListaConCampos(string bodega)
+		{
+			try
+			{
+				if (string.IsNullOrWhiteSpace(bodega))
+					return Request.CreateResponse(HttpStatusCode.BadRequest, "Debe especificar la bodega.");
 
-        #region Ecommerce
+				ActualizarPermisoAplicacion();
 
-        [JwtAuthentication]
+				var auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+				var ctrl = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
+
+				var productos = ctrl.ConsultarConCampos(bodega);
+
+				return Request.CreateResponse(HttpStatusCode.OK, productos);
+			}
+			catch (TimeoutException)
+			{
+				return Request.CreateResponse(HttpStatusCode.RequestTimeout,
+					"La consulta tardó demasiado en responder.");
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError,
+					"Error inesperado: " + ex.Message);
+			}
+
+
+		}
+		#endregion
+
+		#region Ecommerce
+
+		[JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/ConsultarEcommerce")]
         public HttpResponseMessage ConsultarEcommerce(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, string descripcion_url_ecomerce = "*")

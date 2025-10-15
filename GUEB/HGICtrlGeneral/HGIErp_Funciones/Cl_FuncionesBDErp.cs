@@ -2,6 +2,7 @@
 using HGICtrlGeneral.Administracion;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Terceros;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.ManejoDatos;
@@ -5975,6 +5976,345 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 
 			return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+		}
+
+		public DataTable ConsultarProductosConCampos(TblEmpresas obj_empresa, string bodega)
+		{
+			string Strsql;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+			bool ConsultaCostoEnF6 = false;
+			bool UtilidadPonderada = false;
+
+			ObjAutenticacion auth = new ObjAutenticacion();
+			auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+			auth.bd_servidor = autenticacion.BD_Servidor;
+			auth.bd_nombre = autenticacion.BD_Nombre;
+			auth.bd_usuario = autenticacion.BD_Usuario;
+			auth.bd_clave = autenticacion.BD_Clave;
+			auth.app_codigo = autenticacion.App_Codigo;
+			auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+			auth.app_usuario = autenticacion.App_Usuario;
+			auth.modo_control_serial = 0;
+
+			Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+			try
+			{
+
+				Strsql = "Select max(TblProductos.StrIdProducto) as Producto" + Environment.NewLine;
+				Strsql += ",MAX(TblProductos.StrDescripcion) as Descripcion" + Environment.NewLine;
+
+				//if (obj_empresa.BitProductoConsultaCodAlt)
+				//{
+				Strsql += ",MAX(TblProductos.StrCodAlterno) as CodigoAlt" + Environment.NewLine;
+				//}
+
+				if (obj_empresa.IntInformacionXempresa == 0)
+				{
+					Strsql += "  ,MAX(TblSaldosInv.IntEmpresa) as Empresa" + Environment.NewLine;
+
+				}
+
+				Strsql += ",TblSaldosInv.IntBodega as Bodega" + Environment.NewLine;
+				Strsql += ",SUM(TblSaldosInv.IntCantidadFinal) as Cantidad" + Environment.NewLine;
+				Strsql += ",MAX(TblProductos.IntPrecio1) as Precio1" + Environment.NewLine;
+				Strsql += ",MAX(TblProductos.IntPrecio2) as Precio2" + Environment.NewLine;
+
+
+				//if (obj_empresa.IntF6TodasListas == 1)
+				//{
+				Strsql += ",MAX(TblProductos.IntPrecio3) as Precio3" + Environment.NewLine;
+				Strsql += ",MAX(TblProductos.IntPrecio4) as Precio4" + Environment.NewLine;
+				Strsql += ",MAX(TblProductos.IntPrecio5) as Precio5" + Environment.NewLine;
+				Strsql += ",MAX(TblProductos.IntPrecio6) as Precio6" + Environment.NewLine;
+				Strsql += ",MAX(TblProductos.IntPrecio7) as Precio7" + Environment.NewLine;
+				Strsql += ",MAX(TblProductos.IntPrecio8) as Precio8" + Environment.NewLine;
+				//}
+
+				switch (obj_empresa.StrF8Dato1)
+				{
+					case "Parametro1":
+
+						Strsql += ",Max(TblProdParametro1.StrDescripcion) as 'Campo1'" + Environment.NewLine;
+						break;
+
+					case "Costo":
+						Strsql += ",AVG(TblSaldosInv.intValorFinal) as 'Campo1'" + Environment.NewLine;
+						ConsultaCostoEnF6 = true;
+						break;
+
+					case "Ubicacion":
+						Strsql += ",MAX(TblMaximoMinimo.StrUbicacion) as 'Campo1'" + Environment.NewLine;
+						break;
+
+					case "Dato1":
+						Strsql += ",MAX(TblProductos.StrParam1) as 'Campo1'" + Environment.NewLine;
+						break;
+
+					case "Dato2":
+						Strsql += ",Max(TblProductos.StrParam2) as 'Campo1'" + Environment.NewLine;
+
+						break;
+
+						//case "Utilidad Ponderada":
+						//	//Cl_FuncionesBD.QryTmpProductos(Bodega);
+
+						//	if (obj_empresa.IntFormaCosteo == 0)
+						//	{
+						//		Strsql += ",CASE WHEN (MAX(TmpProductos.IntValorFinal) = 0) THEN 0 " + Environment.NewLine;
+						//		Strsql += "ELSE MAX((TblProductos.IntPrecio1 / NULLIF(TmpProductos.IntValorFinal,0)) - 1) END AS UtilidadPonderada" + Environment.NewLine;
+						//	}
+						//	else
+						//	{
+						//		Strsql += ",CASE WHEN MAX(TblProductos.IntPrecio1) = 0 THEN 0 " + Environment.NewLine;
+						//		Strsql += "ELSE MAX((TblProductos.IntPrecio1 - TmpProductos.IntValorFinal) / NULLIF(TblProductos.IntPrecio1,0)) END AS UtilidadPonderada" + Environment.NewLine;
+						//	}
+
+						//	ConsultaCostoEnF6 = true;
+						//	UtilidadPonderada = true;
+						//	break;
+				}
+
+				switch (obj_empresa.StrF8Dato2)
+				{
+					case "Dato1":
+						Strsql += ",MAX(TblProductos.StrParam1) as 'Campo2'" + Environment.NewLine;
+						break;
+
+					case "Dato2":
+						Strsql += ",MAX(TblProductos.StrParam2) as 'Campo2'" + Environment.NewLine;
+						break;
+
+					case "Dato3":
+						Strsql += ",MAX(TblProductos.StrParam3) as 'Campo2'" + Environment.NewLine;
+						break;
+
+					case "Dato4":
+						Strsql += ",MAX(TblProductos.StrParam4) as 'Campo2'" + Environment.NewLine;
+						break;
+
+					case "Utilidad":
+						Strsql += ",MAX(TblProductos.IntPorcentaje) as 'Campo2'" + Environment.NewLine;
+						break;
+
+					case "Ubicacion":
+						Strsql += ",MAX(TblMaximoMinimo.StrUbicacion) as 'Campo2'" + Environment.NewLine;
+						break;
+				}
+
+
+				if (ConsultaCostoEnF6)
+				{
+					Strsql += "FROM QrySaldosInv AS TblSaldosInv" + Environment.NewLine;
+				}
+				else
+				{
+					Strsql += "FROM QrySaldosInvCant AS TblSaldosInv" + Environment.NewLine;
+				}
+
+				Strsql += "INNER JOIN TblProductos ON TblSaldosInv.StrProducto = TblProductos.StrIdProducto" + Environment.NewLine;
+				Strsql += "INNER JOIN TblProdParametro1 ON TblProductos.StrPParametro1 = TblProdParametro1.StrIdPParametro1" + Environment.NewLine;
+				Strsql += "LEFT JOIN TblMaximoMinimo ON TblSaldosInv.StrProducto = TblMaximoMinimo.StrProducto " +
+						  "AND TblSaldosInv.IntBodega = TblMaximoMinimo.IntBodega" + Environment.NewLine;
+
+				if (UtilidadPonderada)
+				{
+					Strsql += "INNER JOIN TmpProductos ON TblSaldosInv.StrProducto = TmpProductos.StrProducto" + Environment.NewLine;
+				}
+
+				if (obj_empresa.IntInformacionXempresa == 1)
+				{
+					Strsql += "WHERE TblSaldosInv.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+				}
+				else
+				{
+					Strsql += "WHERE TblSaldosInv.IntEmpresa = TblSaldosInv.IntEmpresa" + Environment.NewLine;
+
+				}
+				string PLineas = PermisosExtras(5, 0, 0);
+				if (PLineas != "NO")
+				{
+					Strsql += "AND TblProductos.StrLinea IN(" + PLineas + ")" + Environment.NewLine;
+				}
+
+				Strsql += "AND TblSaldosInv.IntAno = " + autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine;
+				Strsql += "AND TblSaldosInv.IntPeriodo = " + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
+
+				if (obj_empresa.IntF6ProdutosSinSaldo == 0)
+				{
+					Strsql += "AND TblSaldosInv.IntCantidadFinal <> 0" + Environment.NewLine;
+				}
+
+				Strsql += "AND TblProductos.IntVigente <> 0" + Environment.NewLine;
+
+				if (obj_empresa.IntF8SoloBodega == 1)
+				{
+					Strsql += "AND TblSaldosInv.IntBodega = '" + bodega + "'" + Environment.NewLine;
+				}
+				else
+				{
+					string PBodegas = PermisosExtras(3, 0, 0);
+					if (PBodegas != "NO")
+					{
+						Strsql += "AND TblSaldosInv.IntBodega IN(" + PBodegas + ")" + Environment.NewLine;
+					}
+				}
+
+				Strsql += "GROUP BY TblSaldosInv.StrProducto, TblSaldosInv.IntBodega" + Environment.NewLine;
+				Strsql += "ORDER BY TblSaldosInv.StrProducto, TblSaldosInv.IntBodega" + Environment.NewLine;
+
+				return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+		public string PermisosExtras(int PTipo, int PTipoCampo, int PPerfil)
+		{
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario); ;
+
+			ObjAutenticacion auth = new ObjAutenticacion();
+			auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+			auth.bd_servidor = autenticacion.BD_Servidor;
+			auth.bd_nombre = autenticacion.BD_Nombre;
+			auth.bd_usuario = autenticacion.BD_Usuario;
+			auth.bd_clave = autenticacion.BD_Clave;
+			auth.app_codigo = autenticacion.App_Codigo;
+			auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+			auth.app_usuario = autenticacion.App_Usuario;
+			auth.modo_control_serial = 0;
+
+			Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+			DataTable dt;
+			string sql = "";
+			int i, n;
+			string ncampo = "";
+			string Valores = "";
+
+			// Si es string
+			if (PTipoCampo == 0)
+			{
+				ncampo = "StrValor as Valor";
+			}
+			else
+			{
+				ncampo = "IntValor as Valor";
+			}
+
+			// Opciones x Perfil
+			sql = "SELECT" + Environment.NewLine;
+			sql += "TblOpcExtrasXPerfil." + ncampo + Environment.NewLine;
+			sql += "FROM TblOpcExtrasXPerfil" + Environment.NewLine;
+			sql += "INNER JOIN TblUsuariosXPerfil ON TblOpcExtrasXPerfil.Perfil = TblUsuariosXPerfil.Perfil" + Environment.NewLine;
+			sql += "WHERE TblUsuariosXPerfil.Usuario='" + autenticacion.App_Usuario + "'" + Environment.NewLine;
+			sql += "And IntEmpresa=" + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+			sql += "And IntTipo=" + PTipo + Environment.NewLine;
+
+			switch (PPerfil)
+			{
+				case 0:
+					break;
+				case 1:
+					sql += "And TblOpcExtrasXPerfil.Activado = 1" + Environment.NewLine;
+					break;
+				case 2:
+					sql += "And TblOpcExtrasXPerfil.Editar = 1" + Environment.NewLine;
+					break;
+				case 3:
+					sql += "And TblOpcExtrasXPerfil.Ingresar = 1" + Environment.NewLine;
+					break;
+				case 4:
+					sql += "And TblOpcExtrasXPerfil.Eliminar = 1" + Environment.NewLine;
+					break;
+				case 5:
+					sql += "And TblOpcExtrasXPerfil.Anular = 1" + Environment.NewLine;
+					break;
+				case 6:
+					sql += "And TblOpcExtrasXPerfil.Imprimir = 1" + Environment.NewLine;
+					break;
+				case 7:
+					sql += "And TblOpcExtrasXPerfil.Gestion = 1" + Environment.NewLine;
+					break;
+				default:
+					break;
+			}
+
+			sql += "UNION" + Environment.NewLine;
+
+			// Opciones por usuario
+			sql += "SELECT" + Environment.NewLine;
+			sql += "TblOpcExtrasXUsuario." + ncampo + Environment.NewLine;
+			sql += "FROM TblOpcExtrasXUsuario" + Environment.NewLine;
+			sql += "WHERE Usuario='" + autenticacion.App_Usuario + "'" + Environment.NewLine;
+			sql += "And IntEmpresa=" + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+			sql += "And IntTipo=" + PTipo + Environment.NewLine;
+
+			switch (PPerfil)
+			{
+				case 0:
+					break;
+				case 1:
+					sql += "And TblOpcExtrasXUsuario.Activado = 1" + Environment.NewLine;
+					break;
+				case 2:
+					sql += "And TblOpcExtrasXUsuario.Editar = 1" + Environment.NewLine;
+					break;
+				case 3:
+					sql += "And TblOpcExtrasXUsuario.Ingresar = 1" + Environment.NewLine;
+					break;
+				case 4:
+					sql += "And TblOpcExtrasXUsuario.Eliminar = 1" + Environment.NewLine;
+					break;
+				case 5:
+					sql += "And TblOpcExtrasXUsuario.Anular = 1" + Environment.NewLine;
+					break;
+				case 6:
+					sql += "And TblOpcExtrasXUsuario.Imprimir = 1" + Environment.NewLine;
+					break;
+				case 7:
+					sql += "And TblOpcExtrasXUsuario.Gestion = 1" + Environment.NewLine;
+					break;
+				default:
+					break;
+			}
+
+			dt = Cmd.SelectSqlDataSet(sql, "TB1").Tables[0]; ;
+			n = (dt != null) ? dt.Rows.Count : 0;
+
+			if (n > 0)
+			{
+				for (i = 0; i < n; i++)
+				{
+					try
+					{
+						if (PTipoCampo == 0)
+						{
+							// String
+							Valores += "'" + Convert.ToString(dt.Rows[i]["Valor"]) + "',";
+						}
+						else
+						{
+							// Numérico
+							Valores += Convert.ToString(dt.Rows[i]["Valor"]) + ",";
+						}
+					}
+					catch (Exception ex)
+					{
+
+					}
+				}
+
+				// Quitar la última coma
+				Valores = Valores.Substring(0, Valores.Length - 1);
+			}
+			else
+			{
+				Valores = "NO";
+			}
+
+			return Valores;
 		}
 		#endregion
 
