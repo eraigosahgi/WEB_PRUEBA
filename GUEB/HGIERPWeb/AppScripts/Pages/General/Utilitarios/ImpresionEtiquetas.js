@@ -456,7 +456,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
 
         $("#ImpresionEtiquetasController #BtnCargar").dxButton({
             text: "Cargar vista previa",
-            type: "success",
+            type: "default",
             stylingMode: "contained",
             icon: "check",
             hint: "Procesar archivo y cargar vista previa",
@@ -692,7 +692,7 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
         // 4.4) Acción: Cargar detalle desde el servicio
         $("#ImpresionEtiquetasController #BtnConsultarDocumento").dxButton({
             text: "Consultar",
-            type: "success",
+            type: "default",
             icon: "search",
             stylingMode: "contained",
             onClick: function () {
@@ -2044,9 +2044,8 @@ app.controller('ImpresionEtiquetasController', function ImpresionEtiquetasContro
 
         // Botón auxiliar: carga por Línea/Grupo
         $("#ImpresionEtiquetasController #BtnCargarLineaGrupo").dxButton({
-            text: "Cargar (por Línea/Grupo)",
-            type: "normal",
-            stylingMode: "outlined",
+            text: "Cargar",
+            type: "default",
             onClick: function () {
                 try {
                     // Obtener valores de los controles

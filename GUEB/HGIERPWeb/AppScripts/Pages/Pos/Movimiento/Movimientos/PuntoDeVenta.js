@@ -8663,6 +8663,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox('instance').option('buttons')[0].options.visible = true;
         $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox('instance').repaint();
+
+        $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({ disabled: true })
     }
 
     function OcultaIndicadorEnRecibido() {
@@ -8672,6 +8674,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox('instance').option('buttons')[0].options.visible = false;
         $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox('instance').repaint();
+
+        $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({ disabled: false })
 
     }
 
@@ -11624,77 +11628,76 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         // Recibido
-        $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
-            {
-                readOnly: true,
-                //text: "Recibido",
-                value: data.Pagado,
-                format: {
-                    type: "fixedPoint",
-                    precision: ptro_gen_valor_decimales
-                },
-                inputAttr: {
-                    style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
-                },
-                buttons: [{
-                    name: "loader",
-                    location: "after",
-                    options: {
-                        stylingMode: "text",
-                        template: () =>
-                            $("<div>").dxLoadIndicator({
-                                width: 22,
-                                height: 22
-                            }),
-                        visible: false
-                    }
-                }]
-            });
+        $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox({
+            readOnly: true,
+            //text: "Recibido",
+            value: data.Pagado,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_valor_decimales
+            },
+            inputAttr: {
+                style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+            },
+            buttons: [{
+                name: "loader",
+                location: "after",
+                options: {
+                    stylingMode: "text",
+                    template: () =>
+                        $("<div>").dxLoadIndicator({
+                            width: 22,
+                            height: 22
+                        }),
+                    visible: false
+                }
+            }]
+        });
 
         valor_recibido = $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value;
 
         // Cambio
-        $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
-            {
-                readOnly: true,
-                //text: "Cambio",
-                value: valor_cambio,
-                format: {
-                    type: "fixedPoint",
-                    precision: ptro_gen_valor_decimales
-                },
-                inputAttr: {
-                    style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
-                },
-                buttons: [{
-                    name: "loader",
-                    location: "after",
-                    options: {
-                        stylingMode: "text",
-                        template: () =>
-                            $("<div>").dxLoadIndicator({
-                                width: 22,
-                                height: 22
-                            }),
-                        visible: false
-                    }
-                }]
-            });
+        $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({
+            readOnly: true,
+            //text: "Cambio",
+            value: valor_cambio,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_valor_decimales
+            },
+            inputAttr: {
+                style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+            },
+            buttons: [{
+                name: "loader",
+                location: "after",
+                options: {
+                    stylingMode: "text",
+                    template: () =>
+                        $("<div>").dxLoadIndicator({
+                            width: 22,
+                            height: 22
+                        }),
+                    visible: false
+                }
+            }]
+        });
 
         // Total
-        $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox(
-            {
-                readOnly: true,
-                //text: "Total Documento",
-                value: $('#PuntoDeVenta_Total').dxNumberBox("instance").option().value,
-                format: {
-                    type: "fixedPoint",
-                    precision: ptro_gen_valor_decimales
-                },
-                inputAttr: {
-                    style: "text-align: right; font-weight: bold; font-size: 1.3em;",
-                },
-            });
+        $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox({
+            readOnly: true,
+            //text: "Total Documento",
+            value: $('#PuntoDeVenta_Total').dxNumberBox("instance").option().value,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_valor_decimales
+            },
+            inputAttr: {
+                style: "text-align: right; font-weight: bold; font-size: 1.3em;",
+            },
+        });
+
+        $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({ disabled: false })
 
         function PagoIncompleto(aceptar) {
             if (aceptar) {
@@ -12320,7 +12323,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#txtPuntoDeVentaPagoPos_Detalle_Boton_1").hide();
         limpiarFila_PuntoDeVentaCapturaPago(true, tecla);
         imagen_de_carga = false;
-
         MuestraIndicadorEnRecibido();
 
         if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
@@ -12328,6 +12330,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 imagen_de_carga = true;
                 ConsultarDocumentosPagoPos(data);
                 ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, tecla);
+                if (tecla) {
+                    $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").focus();
+                }
             }).catch(function () {
                 OcultaIndicadorEnRecibido()
             });
