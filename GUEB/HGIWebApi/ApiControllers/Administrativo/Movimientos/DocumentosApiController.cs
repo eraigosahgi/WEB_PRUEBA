@@ -352,7 +352,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Documentos/TotalizarDocumento")]
-        public HttpResponseMessage TotalizarDocumento(Guid id_seguridad)
+        public HttpResponseMessage TotalizarDocumento(Guid id_seguridad, bool procesa_inv = true)
         {
             try
             {
@@ -408,7 +408,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 if (calcular)
                 {
                     Ctrl_Documentos Ctrl = new Ctrl_Documentos(auth);
-                    Ctrl.RecalcularValores(documento);
+                    Ctrl.RecalcularValores(documento, procesa_inv);
                     documento = _documento.ConsultarPorCodigo(id_seguridad);
                     var resultado = Convertir(documento, "", auth, true);
                     return Request.CreateResponse(HttpStatusCode.OK, resultado);

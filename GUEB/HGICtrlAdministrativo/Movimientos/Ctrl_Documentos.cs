@@ -2937,7 +2937,7 @@ namespace HGICtrlAdministrativo.Movimientos
         /// Recalcula los valores del detalle y totales del documento
         /// </summary>
         /// <param name="objeto"></param>
-        public void RecalcularValores(TblDocumentos objeto)
+        public void RecalcularValores(TblDocumentos objeto, bool procesa_inv = true)
         {
             if (objeto == null)
                 throw new ApplicationException("No se encontraron datos.");
@@ -2956,10 +2956,13 @@ namespace HGICtrlAdministrativo.Movimientos
             //{
             //    _detalle.Actualizar(item);
             //}
+            Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
 
             //Proceso Inventario
-            Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
-            Task envio = proceso_admin.ProcesosInventario("procesobtnhgi", objeto);
+            if (procesa_inv)
+            {
+                Task envio = proceso_admin.ProcesosInventario("procesobtnhgi", objeto); 
+            }
 
             //Proceso que hace ERP
             TotalesDocumento(ref objeto);

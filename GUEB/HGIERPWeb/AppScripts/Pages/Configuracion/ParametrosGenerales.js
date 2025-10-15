@@ -201,7 +201,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntCostoSaldoNegativo,
         Datos_IntInvUbicacion,
         Datos_IntValuacionInventario,
-        //Datos_IntCostoBodega,
         Datos_IntKardexAut,
         Datos_IntIncluyeDescuento,
         Datos_IntPorDivision,
@@ -232,7 +231,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntPesoLote,
         Datos_IntCostoLote,
         Datos_IntFactorLote,
-        Datos_IntFormatoTerceroPuntos;
+        Datos_IntFormatoTerceroPuntos,
+        Datos_IntCostoBodega;
+
 
 
 
@@ -3153,7 +3154,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
             $("#TxtParametrosGenerales_CostoSaldoNegativo").dxCheckBox({
                 //tabIndex: opcion_permiso + 1007,
-                text: '**Costo con Saldo Negativo**',
+                text: 'Costo con Saldo Negativo',
                 disabled: true,
                 value: datos.IntCostoSaldoNegativo,
                 onValueChanged: function (data) {
@@ -3206,22 +3207,22 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
-            //$("#TxtParametrosGenerales_CostoBodega").dxCheckBox({
-            //    //tabIndex: opcion_permiso + 1007,
-            //    text: '**Costo por Bodega**',
-            //    disabled: true,
-            //    value: datos.IntCostoBodega,
-            //    onValueChanged: function (data) {
-            //        if (data.value == true)
-            //            data.value = 1;
-            //        else
-            //            data.value = 0;
-            //        Datos_IntCostoBodega = data.value;
-            //    },
-            //    onContentReady: function (data) {
-            //        Datos_IntCostoBodega = datos.IntCostoBodega;
-            //    }
-            //});
+            $("#TxtParametrosGenerales_CostoBodega").dxCheckBox({
+                //tabIndex: opcion_permiso + 1007,
+                text: 'Costo por Bodega',
+                disabled: true,
+                value: datos.IntCostoBodega,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntCostoBodega = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntCostoBodega = datos.IntCostoBodega;
+                }
+            });
 
             $("#TxtParametrosGenerales_Costeo").dxRadioGroup({
                 items: datos_costeo,
@@ -6440,7 +6441,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_CostoSaldoNegativo").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_GenInv_IntInvUbicacion").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: false });
-            //$("#TxtParametrosGenerales_CostoBodega").dxCheckBox({ disabled: false });
+            $("#TxtParametrosGenerales_CostoBodega").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: false });
             $("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_PorDivision").dxCheckBox({ disabled: false });
@@ -7108,7 +7109,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_CostoSaldoNegativo").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_GenInv_IntInvUbicacion").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_Valuacion").dxRadioGroup({ disabled: true });
-            //$("#TxtParametrosGenerales_CostoBodega").dxCheckBox({ disabled: true });
+            $("#TxtParametrosGenerales_CostoBodega").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_Costeo").dxRadioGroup({ disabled: true });
             $("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_PorDivision").dxCheckBox({ disabled: true });
@@ -7531,7 +7532,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntCostoSaldoNegativo: Datos_IntCostoSaldoNegativo,
                 IntInvUbicacion: Datos_IntInvUbicacion,
                 IntValuacionInventario: Datos_IntValuacionInventario,
-                //IntCostoBodega: Datos_IntCostoBodega,
                 IntKardexAut: Datos_IntKardexAut,
                 IntIncluyeDescuentoEnCosto: Datos_IntIncluyeDescuento,
                 IntFormaCosteo: Datos_IntPorDivision,
@@ -7561,6 +7561,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntCostoLote: Datos_IntCostoLote,
                 IntFactorLote: Datos_IntFactorLote,
                 IntFormatoTerceroPuntos: Datos_IntFormatoTerceroPuntos,
+                IntCostoBodega: Datos_IntCostoBodega,
 
                 //Campos Defecto
                 TblTiposTerceroDef: txt_hgi_PG_TipoTercero,

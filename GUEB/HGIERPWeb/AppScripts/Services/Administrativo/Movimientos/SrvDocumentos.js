@@ -130,10 +130,11 @@
             });
         }
 
-        this.TotalizarDocumentoPOS = function (id_seguridad) {
+        this.TotalizarDocumentoPOS = function (id_seguridad, procesa_inv) {
             return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/TotalizarDocumento', {
                 params: {
-                    id_seguridad: id_seguridad
+                    id_seguridad: id_seguridad,
+                    procesa_inv: procesa_inv
                 },
                 headers: {
                     'X-HGI-Contexto': 'pos'

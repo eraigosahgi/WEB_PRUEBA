@@ -444,12 +444,12 @@ namespace HGICtrlAdministrativo.Movimientos
                         objeto.IntValorCosto = detalle.IntValorCosto;
                     }
 
-                    objeto.IntValorUnitarioW = 0;
-                    objeto.IntCostoAgregado = 0;
-                    objeto.IntSaldoI = 0;
-                    objeto.IntSaldoF = 0;
-                    objeto.IntVUSaldoI = 0;
-                    objeto.IntVUSaldoF = 0;
+                    //objeto.IntValorUnitarioW = 0;
+                    //objeto.IntCostoAgregado = 0;
+                    //objeto.IntSaldoI = 0;
+                    //objeto.IntSaldoF = 0;
+                    //objeto.IntVUSaldoI = 0;
+                    //objeto.IntVUSaldoF = 0;
                 }
 
                 objeto.StrCCosto = !string.IsNullOrWhiteSpace(detalle.StrCCosto) ? detalle.StrCCosto : "0";
