@@ -22,7 +22,6 @@ var documento_idControlProducto_PuntoVenta = "";
 var documento_detalle_activo_PuntoVenta = {};
 var documento_detalle_pendiente_PuntoVenta = [];
 var Datos_F4_Producto_PuntoVenta = [];
-var Datos_F6_Producto_PuntoVenta = [];
 var PuntoDeVenta_Datos_F4_Lotes = [];
 var PuntoDeVenta_Datos_F4_Tallas = [];
 var PuntoDeVenta_Datos_F4_Colores = [];
@@ -315,7 +314,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
     }
 
-    Datos_F6_Producto_PuntoVenta = [];
     txt_hgi_PuntoDeVenta_Transaccion = '';
     txt_hgi_PuntoDeVenta_Documento = null;
     configuracion_transaccion_puntoventa.temporal_usuario = null;
@@ -14269,232 +14267,91 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
     }
 
     $rootScope.PuntoDeVenta_ConsultarProductosF6 = function () {
-        $("#gridF6Productos_puntoDeVenta").dxDataGrid({
-            rowAlternationEnabled: true,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true,
-            focusedRowEnabled: true,
-            loadPanel: false,
-            keyExpr: "IdSeguridad",
-            filterRow: {
-                visible: true,
-                applyFilter: "auto"
-            },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 12
-            },
-            onToolbarPreparing: function (e) {
-                setTimeout(function () {
-                    //Envio el foco al filtro de busqueda
-                    $('#txtFiltroCodigoPuntoVenta_F6Producto').val("");
-                    var txtconId = $('#txtFiltroCodigoPuntoVenta_F6Producto');
-                    if (txtconId.length == 0) {
-                        $('#gridF6Productos_puntoDeVenta :input:first').attr('id', 'txtFiltroCodigoPuntoVenta_F6Producto');
-                    }
-
-                    ////*********Se agrega procedimiento para crear funciones de teclas en el grid
-                    $('#gridF6Productos_puntoDeVenta :input:eq(1)').focus();
-                    $('#gridF6Productos_puntoDeVenta :input:first').attr('id', 'txtFiltroCodigoPuntoVentaF6_');
-                    $('#gridF6Productos_puntoDeVenta :input:first').attr('tabindex', '1000000');
-                    $('#gridF6Productos_puntoDeVenta :input:eq(1)').attr('tabindex', '1000001');
-                    $('#gridF6Productos_puntoDeVenta :input:eq(1)').attr('id', 'txtFiltroDescripcionPuntoVentaF6_');
-                    $('#txtFiltroCodigoPuntoVentaF6_').attr('title', 'Para buscar por la descripción presione la tecla enter o la tecla Tab');
-                    $('#txtFiltroCodigoPuntoVentaF6_').keydown(function (event) {
-                        if (event.keyCode == 39) {
-                            $('#txtFiltroDescripcionPuntoVentaF6_').focus();
-                        }
-                        if (event.keyCode == 40) {
-                            $('#gridF6Productos_puntoDeVenta').dxDataGrid({ focusedRowIndex: 0 });
-                            $('#gridF6Productos_puntoDeVenta tr:eq(2)').focus();
-                        }
-                    });
-                    $('#txtFiltroDescripcionPuntoVentaF6_').keydown(function (event) {
-                        if (event.keyCode == 37) {
-                            $('#txtFiltroCodigoPuntoVentaF6_').focus();
-                        } if (event.keyCode == 40) {
-                            $('#gridF6Productos_puntoDeVenta').dxDataGrid({ focusedRowIndex: 0 });
-                            $('#gridF6Productos_puntoDeVenta tr:eq(2)').focus();
-                        }
-                    });
-                    $('#txtFiltroCodigoPuntoVentaF6_').focus(function () {
-                        $('#gridF6Productos_puntoDeVenta').dxDataGrid({ focusedRowIndex: -1 });
-                        foco_campo_actual_ = 'codigo';
-                    });
-                    $('#txtFiltroDescripcionPuntoVentaF6_').focus(function () {
-                        $('#gridF6Productos_puntoDeVenta').dxDataGrid({ focusedRowIndex: -1 });
-                        foco_campo_actual_ = 'descripcion';
-                    });
-
-                    $('#gridF6Productos_puntoDeVenta').dxDataGrid("instance").pageIndex(0);
-                    $('#gridF6Productos_puntoDeVenta').dxDataGrid("instance").option("focusedRowIndex", -1);
-                    $('#gridF6Productos_puntoDeVenta').dxDataGrid("instance").clearFilter();
-                }, 200);
-            },
-            onKeyDown: function (data) {
-                if (data.event.originalEvent.key == 'Enter') {
-                    Obtener_F4_Producto_PuntoVenta(CodigoProductoGlobal);
-                    $("#popup_productosF6_puntoVenta").dxPopup("instance").hide();
-                }
-            },
-            onFocusedRowChanged: function (e) {
-                try {
-                    CodigoProductoGlobal = e.row.data.Producto;
-                } catch (e) {
-                }
-            },
-            onRowDblClick: function (e) {
-                Obtener_F4_Producto_PuntoVenta(e.data.Producto);
-                $("#popup_productosF6_puntoVenta").dxPopup("instance").hide();
-            },
-        });
-
-        if (Datos_F6_Producto_PuntoVenta.length == 0) {
-            imagen_de_carga = false;
-            SrvProductos.ConsultaProductosConCampos(txt_hgi_PuntoDeVenta_Bodega).then(function (resp) {
-                imagen_de_carga = true;
-                Datos_F6_Producto_PuntoVenta = resp;
-                $("#gridF6Productos_puntoDeVenta").dxDataGrid({
-                    dataSource: resp.data,
-                    columns: [
-                        {
-                            caption: "Producto",
-                            dataField: "Producto"
-                        },
-                        {
-                            caption: "Descripción",
-                            dataField: "Descripcion"
-                        },
-                        {
-                            caption: "Código Alterno",
-                            dataField: "CodigoAlt",
-                            visible: resp.Param_CodigoAlterno
-                        },
-                        {
-                            caption: "Bodega",
-                            dataField: "Bodega"
-                        },
-                        {
-                            caption: "Cantidad",
-                            dataField: "Cantidad",
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_cantidad_decimales
-                            },
-                            inputAttr: {
-                                style: "text-align:right;",
-                            },
-                        },
-                        {
-                            caption: "Precio 1",
-                            dataField: "Precio1",
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_valor_decimales
-                            },
-                            inputAttr: {
-                                style: "text-align:right;",
-                            },
-                        },
-                        {
-                            caption: "Precio 2",
-                            dataField: "Precio2",
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_valor_decimales
-                            },
-                            inputAttr: {
-                                style: "text-align:right;",
-                            },
-                        },
-                        {
-                            caption: "Precio 3",
-                            dataField: "Precio3",
-                            visible: resp.Param_TodasLasLista,
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_valor_decimales
-                            },
-                            inputAttr: {
-                                style: "text-align:right;",
-                            },
-                        },
-                        {
-                            caption: "Precio 4",
-                            dataField: "Precio4",
-                            visible: resp.Param_TodasLasLista,
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_valor_decimales
-                            },
-                            inputAttr: {
-                                style: "text-align:right;",
-                            },
-                        },
-                        {
-                            caption: "Precio 5",
-                            dataField: "Precio5",
-                            visible: resp.Param_TodasLasLista,
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_valor_decimales
-                            },
-                            inputAttr: {
-                                style: "text-align:right;",
-                            },
-                        },
-                        {
-                            caption: "Precio 6",
-                            dataField: "Precio6",
-                            visible: resp.Param_TodasLasLista,
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_valor_decimales
-                            },
-                            inputAttr: {
-                                style: "text-align:right;",
-                            },
-                        },
-                        {
-                            caption: "Precio 7",
-                            dataField: "Precio7",
-                            visible: resp.Param_TodasLasLista,
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_valor_decimales
-                            },
-                            inputAttr: {
-                                style: "text-align:right;",
-                            },
-                        },
-                        {
-                            caption: "Precio 8",
-                            dataField: "Precio8",
-                            visible: resp.Param_TodasLasLista,
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_valor_decimales
-                            },
-                            inputAttr: {
-                                style: "text-align:right;",
-                            },
-                        },
-                        {
-                            caption: resp.Campo1Nombre,
-                            dataField: "Campo1"
-                        },
-                        {
-                            caption: resp.Campo2Nombre,
-                            dataField: "Campo2"
-                        }]
-                });
-            });
-        } else {
+        imagen_de_carga = false;
+        SrvProductos.ConsultaProductosConCampos(txt_hgi_PuntoDeVenta_Bodega).then(function (resp) {
+            imagen_de_carga = true;
             $("#gridF6Productos_puntoDeVenta").dxDataGrid({
-                dataSource: Datos_F6_Producto_PuntoVenta.data,
+                dataSource: resp.data,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                loadPanel: false,
+                keyExpr: "IdSeguridad",
+                filterRow: {
+                    visible: true,
+                    applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                paging: {
+                    pageSize: 12
+                },
+                onToolbarPreparing: function (e) {
+                    setTimeout(function () {
+                        //Envio el foco al filtro de busqueda
+                        $('#txtFiltroCodigoPuntoVenta_F6Producto').val("");
+                        var txtconId = $('#txtFiltroCodigoPuntoVenta_F6Producto');
+                        if (txtconId.length == 0) {
+                            $('#gridF6Productos_puntoDeVenta :input:first').attr('id', 'txtFiltroCodigoPuntoVenta_F6Producto');
+                        }
+
+                        ////*********Se agrega procedimiento para crear funciones de teclas en el grid
+                        $('#gridF6Productos_puntoDeVenta :input:eq(1)').focus();
+                        $('#gridF6Productos_puntoDeVenta :input:first').attr('id', 'txtFiltroCodigoPuntoVentaF6_');
+                        $('#gridF6Productos_puntoDeVenta :input:first').attr('tabindex', '1000000');
+                        $('#gridF6Productos_puntoDeVenta :input:eq(1)').attr('tabindex', '1000001');
+                        $('#gridF6Productos_puntoDeVenta :input:eq(1)').attr('id', 'txtFiltroDescripcionPuntoVentaF6_');
+                        $('#txtFiltroCodigoPuntoVentaF6_').attr('title', 'Para buscar por la descripción presione la tecla enter o la tecla Tab');
+                        $('#txtFiltroCodigoPuntoVentaF6_').keydown(function (event) {
+                            if (event.keyCode == 39) {
+                                $('#txtFiltroDescripcionPuntoVentaF6_').focus();
+                            }
+                            if (event.keyCode == 40) {
+                                $('#gridF6Productos_puntoDeVenta').dxDataGrid({ focusedRowIndex: 0 });
+                                $('#gridF6Productos_puntoDeVenta tr:eq(2)').focus();
+                            }
+                        });
+                        $('#txtFiltroDescripcionPuntoVentaF6_').keydown(function (event) {
+                            if (event.keyCode == 37) {
+                                $('#txtFiltroCodigoPuntoVentaF6_').focus();
+                            } if (event.keyCode == 40) {
+                                $('#gridF6Productos_puntoDeVenta').dxDataGrid({ focusedRowIndex: 0 });
+                                $('#gridF6Productos_puntoDeVenta tr:eq(2)').focus();
+                            }
+                        });
+                        $('#txtFiltroCodigoPuntoVentaF6_').focus(function () {
+                            $('#gridF6Productos_puntoDeVenta').dxDataGrid({ focusedRowIndex: -1 });
+                            foco_campo_actual_ = 'codigo';
+                        });
+                        $('#txtFiltroDescripcionPuntoVentaF6_').focus(function () {
+                            $('#gridF6Productos_puntoDeVenta').dxDataGrid({ focusedRowIndex: -1 });
+                            foco_campo_actual_ = 'descripcion';
+                        });
+
+                        $('#gridF6Productos_puntoDeVenta').dxDataGrid("instance").pageIndex(0);
+                        $('#gridF6Productos_puntoDeVenta').dxDataGrid("instance").option("focusedRowIndex", -1);
+                        $('#gridF6Productos_puntoDeVenta').dxDataGrid("instance").clearFilter();
+                    }, 200);
+                },
+                onKeyDown: function (data) {
+                    if (data.event.originalEvent.key == 'Enter') {
+                        Obtener_F4_Producto_PuntoVenta(CodigoProductoGlobal);
+                        $("#popup_productosF6_puntoVenta").dxPopup("instance").hide();
+                    }
+                },
+                onFocusedRowChanged: function (e) {
+                    try {
+                        CodigoProductoGlobal = e.row.data.Producto;
+                    } catch (e) {
+                    }
+                },
+                onRowDblClick: function (e) {
+                    Obtener_F4_Producto_PuntoVenta(e.data.Producto);
+                    $("#popup_productosF6_puntoVenta").dxPopup("instance").hide();
+                },
                 columns: [
                     {
                         caption: "Producto",
@@ -14507,7 +14364,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     {
                         caption: "Código Alterno",
                         dataField: "CodigoAlt",
-                        visible: Datos_F6_Producto_PuntoVenta.Param_CodigoAlterno
+                        visible: resp.Param_CodigoAlterno
                     },
                     {
                         caption: "Bodega",
@@ -14549,7 +14406,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     {
                         caption: "Precio 3",
                         dataField: "Precio3",
-                        visible: Datos_F6_Producto_PuntoVenta.Param_TodasLasLista,
+                        visible: resp.Param_TodasLasLista,
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales
@@ -14561,7 +14418,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     {
                         caption: "Precio 4",
                         dataField: "Precio4",
-                        visible: Datos_F6_Producto_PuntoVenta.Param_TodasLasLista,
+                        visible: resp.Param_TodasLasLista,
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales
@@ -14573,7 +14430,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     {
                         caption: "Precio 5",
                         dataField: "Precio5",
-                        visible: Datos_F6_Producto_PuntoVenta.Param_TodasLasLista,
+                        visible: resp.Param_TodasLasLista,
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales
@@ -14585,7 +14442,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     {
                         caption: "Precio 6",
                         dataField: "Precio6",
-                        visible: Datos_F6_Producto_PuntoVenta.Param_TodasLasLista,
+                        visible: resp.Param_TodasLasLista,
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales
@@ -14597,7 +14454,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     {
                         caption: "Precio 7",
                         dataField: "Precio7",
-                        visible: Datos_F6_Producto_PuntoVenta.Param_TodasLasLista,
+                        visible: resp.Param_TodasLasLista,
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales
@@ -14609,7 +14466,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                     {
                         caption: "Precio 8",
                         dataField: "Precio8",
-                        visible: Datos_F6_Producto_PuntoVenta.Param_TodasLasLista,
+                        visible: resp.Param_TodasLasLista,
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales
@@ -14619,15 +14476,15 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                         },
                     },
                     {
-                        caption: Datos_F6_Producto_PuntoVenta.Campo1Nombre,
+                        caption: resp.Campo1Nombre,
                         dataField: "Campo1"
                     },
                     {
-                        caption: Datos_F6_Producto_PuntoVenta.Campo2Nombre,
+                        caption: resp.Campo2Nombre,
                         dataField: "Campo2"
                     }]
             });
-        }
+        });
     }
 
     //Proceso que gestiona el producto seleccionado
