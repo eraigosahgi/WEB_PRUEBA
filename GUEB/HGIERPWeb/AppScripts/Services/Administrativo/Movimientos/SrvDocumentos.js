@@ -147,6 +147,23 @@
             });
         }
 
+        //Pausar documento y obtener temporal disponible
+        this.PausarDocumentoPOS = function (transaccion) {
+            return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/PausarDocumentoPOS', {
+                params: {
+                    transaccion: transaccion,
+                },
+                headers: {
+                    'X-HGI-Contexto': 'pos'
+                }
+            }).then(function (response) {
+                return response.data;
+            }, function (response) {
+                ErrorGeneral(response.data);
+                return $q.reject(response.data);
+            });
+        }
+
         //Ontener todos los Documentos sin permisos
         this.ObtenerSinPermiso = function () {
             return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/Consultar?valida_permiso=false').then(function (response) {

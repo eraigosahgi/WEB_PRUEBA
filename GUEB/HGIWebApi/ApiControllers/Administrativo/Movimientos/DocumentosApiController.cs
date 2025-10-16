@@ -426,6 +426,84 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         }
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/PausarDocumentoPOS")]
+        public HttpResponseMessage PausarDocumentoPOS(string transaccion)
+        {
+            try
+            {
+                if (Request.Headers.TryGetValues("X-HGI-Contexto", out vals))
+                {
+                    contexto = vals.FirstOrDefault();
+                    if (contexto == "pos")
+                    {
+                        ActualizarPermisoAplicacion(true);
+                    }
+                }
+                else
+                {
+                    ActualizarPermisoAplicacion();
+                }
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                int EmpresaActual = auth.App_Parametros.UsuarioCodigoEmpresa;
+                string UsuarioActual = auth.App_Usuario;
+
+                string StrSql = string.Empty;
+                StrSql += "DECLARE @Empresa INT = " + EmpresaActual + ";" + Environment.NewLine;
+                StrSql += "DECLARE @Usuario VARCHAR(50) = '" + UsuarioActual + "';" + Environment.NewLine;
+                StrSql += "DECLARE @Transaccion VARCHAR(50) = '" + transaccion + "';" + Environment.NewLine;
+
+                StrSql += ";WITH TemporalesUsuario AS" + Environment.NewLine;
+                StrSql += "(" + Environment.NewLine;
+                StrSql += "  SELECT ut.IntEmpresa, ut.StrUsuario, TRY_CAST(ut.StrTemporal AS INT) AS IntTemporal" + Environment.NewLine;
+                StrSql += "  FROM dbo.TblUsuariosTemporales ut" + Environment.NewLine;
+                StrSql += "  WHERE ut.IntEmpresa = @Empresa" + Environment.NewLine;
+                StrSql += "    AND ut.StrUsuario = @Usuario" + Environment.NewLine;
+                StrSql += "    AND TRY_CAST(ut.StrTemporal AS INT) IS NOT NULL" + Environment.NewLine;
+                StrSql += ")," + Environment.NewLine;
+
+                StrSql += "PendientesUsuario AS" + Environment.NewLine;
+                StrSql += "(" + Environment.NewLine;
+                StrSql += "  SELECT tu.IntEmpresa, tu.StrUsuario, tu.IntTemporal" + Environment.NewLine;
+                StrSql += "  FROM TemporalesUsuario tu" + Environment.NewLine;
+                StrSql += "  JOIN dbo.TblPendientes p" + Environment.NewLine;
+                StrSql += "    ON p.IntEmpresa   = tu.IntEmpresa" + Environment.NewLine;
+                StrSql += "   AND p.IntDocumento = tu.IntTemporal" + Environment.NewLine;
+                StrSql += ")" + Environment.NewLine;
+
+                StrSql += "SELECT TOP (1) pu.IntEmpresa, pu.StrUsuario, pu.IntTemporal AS IntDocumentoDisponible" + Environment.NewLine;
+                StrSql += "FROM PendientesUsuario pu" + Environment.NewLine;
+                StrSql += "WHERE NOT EXISTS (" + Environment.NewLine;
+                StrSql += "  SELECT 1 FROM dbo.TblDocumentos d" + Environment.NewLine;
+                StrSql += "  WHERE d.IntEmpresa   = pu.IntEmpresa" + Environment.NewLine;
+                StrSql += "    AND d.IntDocumento = pu.IntTemporal" + Environment.NewLine;
+                StrSql += "    AND d.IntTransaccion = @Transaccion" + Environment.NewLine;
+                StrSql += ")" + Environment.NewLine;
+                StrSql += "ORDER BY pu.IntTemporal DESC;" + Environment.NewLine;
+
+                try
+                {
+                    DataTable dt = new DataTable();
+                    var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, auth.App_Codigo, auth.App_Usuario);
+                    dt = CMD.SelectSqlDataSet(StrSql, "TB1").Tables["TB1"];
+
+                    return Request.CreateResponse(HttpStatusCode.OK, dt);
+                }
+                catch (Exception exception)
+                {
+                    throw new ApplicationException(exception.Message, exception.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]

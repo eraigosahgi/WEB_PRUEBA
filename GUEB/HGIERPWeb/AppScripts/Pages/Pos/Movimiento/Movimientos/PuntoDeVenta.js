@@ -1155,7 +1155,25 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     style: "background-color: #ededed;border-color: #ededed;margin-right: 1px;",
                 },
                 onClick() {
+                    SrvDocumentos.PausarDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion).then(function (resp) {
+                        if (resp && resp.length > 0) {
+                            txt_hgi_PuntoDeVenta_Documento = resp[0].IntDocumentoDisponible
+                            PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
 
+                            // Enfocar campo según configuraciones
+                            if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {                                
+                                setTimeout(function () {
+                                    $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus();
+                                }, 1000);
+                            } else {
+                                $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox("instance").focus()
+                            }
+
+
+                        } else {
+                            LoadSwalConfirm4('warning', 'Notificación', 'No hay temporales disponibles', 'btn btn-warning', 'Aceptar', abrirMisTemporales);
+                        }
+                    });
                 },
             },
         },
@@ -2064,6 +2082,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 store: detalle_en_blanco.detalles,
                 reshapeOnPush: true
             },
+            disabled: !data.habilitar_documento,
             keyExpr: 'IdSeguridad',
             height: 'auto',
             rowAlternationEnabled: true,
@@ -13153,11 +13172,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 //Cierro la vista modal
                                 popup_cerrarcaja.hide();
                                 limpiarmodalcierre();
-
                                 LoadSwalConfirm4('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', $rootScope.alertaNoDetalle);
-                                $rootScope.alertaNoDetalle = function () {
-                                    LoadSwalConfirm4('warning', 'Notificación', 'El documento no tiene datos.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
-                                }
                             } else {
                                 lista_rows.forEach(function (e) {
 
@@ -13195,8 +13210,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                                 //Cierro la vista modal
                                                 popup_cerrarcaja.hide();
                                                 limpiarmodalcierre();
-
-                                                LoadSwalConfirm3('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', imprimirMovimiento, "2640213", data.Datos.IdDetReg);
+                                                LoadSwalConfirm5('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', imprimirMovimiento, "2640213", data.Datos.IdDetReg);
                                             }
                                         });
                                     }
@@ -13894,6 +13908,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     function cerrarTabPuntoVenta() {
         $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
         salirPantallaCompleta();
+    }
+
+    $rootScope.alertaNoDetalle = function () {
+        LoadSwalConfirm4('warning', 'Notificación', 'El documento no tiene datos.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
+    }
+
+    function abrirMisTemporales() {
+        popup_misTemporales_puntoVenta.show()
     }
 
     // Consultar el estado de la caja por ID
