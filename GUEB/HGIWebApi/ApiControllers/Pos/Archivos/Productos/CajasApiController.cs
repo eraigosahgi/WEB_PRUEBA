@@ -356,112 +356,129 @@ namespace HGIWebApi.ApiControllers
 		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpGet]
-		public HttpResponseMessage ConsultarPorId(string StrIdCaja, bool valida_permiso = true)
+		public HttpResponseMessage ConsultarPorId(string StrIdCaja, bool valida_permiso = true, bool estado_caja = true)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				var resultado = new object();
 
-				Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
-				TblCajas datos = _ctrl.Consultar(StrIdCaja);
-
-				Ctrl_MovimientosCaja _ctrl_mov = new Ctrl_MovimientosCaja(auth);
-				TblMovimientosCaja movcaja = _ctrl_mov.Consultar(StrIdCaja);
-				Cl_FuncionesBDErp _bdErp = new Cl_FuncionesBDErp(auth);
-
-
-				Dictionary<string, decimal> totalesGrupo = _ctrl.GetTotalesxGrupo(StrIdCaja);
-
-				var listas = _ctrl.GetMovimientosxGrupo(StrIdCaja, 1);
-
-				Ctrl_Documentos _doc = new Ctrl_Documentos(auth);
-
-				datos.IntBase = totalesGrupo["baseTotal"];
-				datos.IntVentas = totalesGrupo["ventasTotal"];
-				datos.IntRecaudos = totalesGrupo["recuadosTotal"];
-				datos.IntRetiros = totalesGrupo["retirosTotal"];
-				datos.IntSaldo = (datos.IntBase + datos.IntVentas + datos.IntRecaudos + totalesGrupo["devolucionesTotal"]) - (totalesGrupo["VentaCredito"] + datos.IntRetiros);
-
-				var efectivosaldo = totalesGrupo["Efectivo"];
-
-				if (datos.IntEstado.Value)
+				if (estado_caja)
 				{
-					movcaja.IntBase = datos.IntBase;
-					movcaja.IntVentas = datos.IntVentas;
-					movcaja.IntRecaudos = datos.IntRecaudos;
-					movcaja.IntRetiros = datos.IntRetiros;
-					movcaja.IntSaldo = datos.IntSaldo;
+					Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+					TblCajas datos = _ctrl.Consultar(StrIdCaja);
 
-					_ctrl_mov.Edit(movcaja);
+					Ctrl_MovimientosCaja _ctrl_mov = new Ctrl_MovimientosCaja(auth);
+					TblMovimientosCaja movcaja = _ctrl_mov.Consultar(StrIdCaja);
+					Cl_FuncionesBDErp _bdErp = new Cl_FuncionesBDErp(auth);
+
+
+					Dictionary<string, decimal> totalesGrupo = _ctrl.GetTotalesxGrupo(StrIdCaja);
+
+					var listas = _ctrl.GetMovimientosxGrupo(StrIdCaja, 1);
+
+					Ctrl_Documentos _doc = new Ctrl_Documentos(auth);
+
+					datos.IntBase = totalesGrupo["baseTotal"];
+					datos.IntVentas = totalesGrupo["ventasTotal"];
+					datos.IntRecaudos = totalesGrupo["recuadosTotal"];
+					datos.IntRetiros = totalesGrupo["retirosTotal"];
+					datos.IntSaldo = (datos.IntBase + datos.IntVentas + datos.IntRecaudos + totalesGrupo["devolucionesTotal"]) - (totalesGrupo["VentaCredito"] + datos.IntRetiros);
+
+					var efectivosaldo = totalesGrupo["Efectivo"];
+
+					if (datos.IntEstado.Value)
+					{
+						movcaja.IntBase = datos.IntBase;
+						movcaja.IntVentas = datos.IntVentas;
+						movcaja.IntRecaudos = datos.IntRecaudos;
+						movcaja.IntRetiros = datos.IntRetiros;
+						movcaja.IntSaldo = datos.IntSaldo;
+
+						_ctrl_mov.Edit(movcaja);
+					}
+					else
+					{
+						var claves = totalesGrupo.Keys.ToList();
+						foreach (var clave in claves)
+						{
+							totalesGrupo[clave] = 0;
+						}
+
+						listas.Reset();
+						datos.IntBase = 0;
+						datos.IntVentas = 0;
+						datos.IntRecaudos = 0;
+						datos.IntRetiros = 0;
+						datos.IntSaldo = 0;
+					}
+
+					datos = _ctrl.Edit(datos);
+
+					var datosConvertidos = Convertir(datos);
+					var datosJson = JObject.FromObject(datosConvertidos);
+
+					datosJson["EfectivoSaldo"] = efectivosaldo;
+
+					//Valor por Grupos
+					datosJson["Efectivo"] = totalesGrupo["Efectivo"];
+					datosJson["Cheque"] = totalesGrupo["Cheque"];
+					datosJson["Transferencia"] = totalesGrupo["Transferencia"];
+					datosJson["Tarjeta"] = totalesGrupo["Tarjeta"];
+					datosJson["VentaCredito"] = totalesGrupo["VentaCredito"];
+					datosJson["Bono"] = totalesGrupo["Bono"];
+					datosJson["Vale"] = totalesGrupo["Vale"];
+					datosJson["Otros"] = totalesGrupo["Otros"];
+					datosJson["Consignacion"] = totalesGrupo["Consignacion"];
+					datosJson["Domicilios"] = totalesGrupo["Domicilios"];
+					datosJson["Devoluciones"] = totalesGrupo["Devoluciones"];
+					datosJson["RetirosEfectivo"] = totalesGrupo["retirosEfectivo"];
+					datosJson["EgresosTotal"] = totalesGrupo["EgresoTotal"];
+
+					//Información para el cierre de caja
+					datosJson["NotasDebito"] = totalesGrupo["notasDebitoTotal"];
+					datosJson["NotasCredito"] = totalesGrupo["notasCreditoTotal"];
+					datosJson["VentasCierre"] = totalesGrupo["VentasTotalCierre"];
+
+					datosJson["EfectivoCierre"] = totalesGrupo["EfectivoTotalCierre"];
+					datosJson["TranferenciaCierre"] = totalesGrupo["TransferenciaTotalCierre"];
+					datosJson["TarjetaCierre"] = totalesGrupo["TarjetaTotalCierre"];
+					datosJson["ValeCierre"] = totalesGrupo["ValeTotalCierre"];
+					datosJson["ChequeCierre"] = totalesGrupo["ChequeTotalCierre"];
+					datosJson["ConsignacionCierre"] = totalesGrupo["ConsignacionTotalCierre"];
+					datosJson["DomiciliosCierre"] = totalesGrupo["DomiciliosTotalCierre"];
+					datosJson["BonoCierre"] = totalesGrupo["BonoTotalCierre"];
+					datosJson["VentaCreditoCierre"] = totalesGrupo["VentaCreditoTotalCierre"];
+					datosJson["DevolucionesCierre"] = totalesGrupo["DevolucionesTotalCierre"];
+					datosJson["OtrosCierre"] = totalesGrupo["OtrosTotalCierre"];
+
+
+					datosJson["ListaVentas"] = JArray.FromObject(listas.Ventas);
+					datosJson["ListaRecaudos"] = JArray.FromObject(listas.Recaudos);
+					datosJson["ListaEgresos"] = JArray.FromObject(listas.Egresos);
+					datosJson["ListaDevoluciones"] = JArray.FromObject(listas.Devoluciones);
+
+					resultado = new
+					{
+						auth.App_Opcion_Usuario.Ingresar,
+						auth.App_Opcion_Usuario.Editar,
+						auth.App_Opcion_Usuario.Eliminar,
+						Datos = datosJson
+					};
 				}
 				else
 				{
-					var claves = totalesGrupo.Keys.ToList();
-					foreach (var clave in claves)
-					{
-						totalesGrupo[clave] = 0;
-					}
-
-					listas.Reset();
-					datos.IntBase = 0;
-					datos.IntVentas = 0;
-					datos.IntRecaudos = 0;
-					datos.IntRetiros = 0;
-					datos.IntSaldo = 0;
-				}
-
-				datos = _ctrl.Edit(datos);
-
-				var datosConvertidos = Convertir(datos);
-				var datosJson = JObject.FromObject(datosConvertidos);
-
-				datosJson["EfectivoSaldo"] = efectivosaldo;
-
-				//Valor por Grupos
-				datosJson["Efectivo"] = totalesGrupo["Efectivo"];
-				datosJson["Cheque"] = totalesGrupo["Cheque"];
-				datosJson["Transferencia"] = totalesGrupo["Transferencia"];
-				datosJson["Tarjeta"] = totalesGrupo["Tarjeta"];
-				datosJson["VentaCredito"] = totalesGrupo["VentaCredito"];
-				datosJson["Bono"] = totalesGrupo["Bono"];
-				datosJson["Vale"] = totalesGrupo["Vale"];
-				datosJson["Otros"] = totalesGrupo["Otros"];
-				datosJson["Consignacion"] = totalesGrupo["Consignacion"];
-				datosJson["Domicilios"] = totalesGrupo["Domicilios"];
-				datosJson["Devoluciones"] = totalesGrupo["Devoluciones"];
-				datosJson["RetirosEfectivo"] = totalesGrupo["retirosEfectivo"];
-				datosJson["EgresosTotal"] = totalesGrupo["EgresoTotal"];
-
-				//Información para el cierre de caja
-				datosJson["NotasDebito"] = totalesGrupo["notasDebitoTotal"];
-				datosJson["NotasCredito"] = totalesGrupo["notasCreditoTotal"];
-				datosJson["VentasCierre"] = totalesGrupo["VentasTotalCierre"];
-
-				datosJson["EfectivoCierre"] = totalesGrupo["EfectivoTotalCierre"];
-				datosJson["TranferenciaCierre"] = totalesGrupo["TransferenciaTotalCierre"];
-				datosJson["TarjetaCierre"] = totalesGrupo["TarjetaTotalCierre"];
-				datosJson["ValeCierre"] = totalesGrupo["ValeTotalCierre"];
-				datosJson["ChequeCierre"] = totalesGrupo["ChequeTotalCierre"];
-				datosJson["ConsignacionCierre"] = totalesGrupo["ConsignacionTotalCierre"];
-				datosJson["DomiciliosCierre"] = totalesGrupo["DomiciliosTotalCierre"];
-				datosJson["BonoCierre"] = totalesGrupo["BonoTotalCierre"];
-				datosJson["VentaCreditoCierre"] = totalesGrupo["VentaCreditoTotalCierre"];
-				datosJson["DevolucionesCierre"] = totalesGrupo["DevolucionesTotalCierre"];
-				datosJson["OtrosCierre"] = totalesGrupo["OtrosTotalCierre"];
-
-
-				datosJson["ListaVentas"] = JArray.FromObject(listas.Ventas);
-				datosJson["ListaRecaudos"] = JArray.FromObject(listas.Recaudos);
-				datosJson["ListaEgresos"] = JArray.FromObject(listas.Egresos);
-				datosJson["ListaDevoluciones"] = JArray.FromObject(listas.Devoluciones);
-
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = datosJson
-				};
+                    Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+                    TblCajas datos = _ctrl.Consultar(StrIdCaja);
+                    var datosConvertidos = Convertir(datos);
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = datosConvertidos
+                    };
+                }
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

@@ -33,6 +33,16 @@ app.service('SrvCajas', function ($http, $location, $q) {
         });
     }
 
+    // Obtener estado caja por ID sin movimientos
+    this.ConsultarSinMovimientos = function (idCaja) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cajas/ConsultarPorId?StrIdCaja=' + idCaja + '&valida_permiso=false&estado_caja=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     this.ObtenerAsignado = function (activas, estados) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cajas/ConsultarAsignado?activas=' + activas + '&estados=' + estados + '&valida_permiso=false').then(function (response) {
             return response.data;

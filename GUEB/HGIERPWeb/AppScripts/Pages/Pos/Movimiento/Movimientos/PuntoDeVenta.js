@@ -894,7 +894,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Obtener nombre caja
                 Datos_PuntoDeVenta_StrDescripcionCaja = $("#modalPuntoDeVenta_Caja").dxLookup("option", "text");
 
-                SrvCajas.ConsultarPorId(e.value).then(function (data) {
+                SrvCajas.ConsultarSinMovimientos(e.value).then(function (data) {
                     puntoDeVenta_turnoCaja = data.Datos.Intturno;
                     puntoDeVenta_valorTope = data.Datos.IntValorTope;
                     caja_permiteCierreSalgo = data.Datos.IntPermiteCierreSaldo;
