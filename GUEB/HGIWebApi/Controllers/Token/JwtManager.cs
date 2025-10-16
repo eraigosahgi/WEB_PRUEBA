@@ -125,6 +125,18 @@ namespace WebApi.Jwt
                         throw new ApplicationException("Es necesario cambiar la contraseña.");
                     }
 
+                    ///Esta validacion es para que no se cambie el aplicativo cuando se esta cambiando de periodo o empresa
+                    if (!string.IsNullOrEmpty(codigo_app))
+                    {
+                        try
+                        {
+                            datos_usuarios.IntUltAppAuth = Convert.ToInt16(codigo_app);
+                        }
+                        catch (Exception)
+                        {                            
+                        }
+                    }
+
                     if (datos_usuarios.IntUltAppAuth != null)
                     {
                         if ((datos_usuarios.IntUltAppAuth != authentication.App_Codigo) && !usuario_add)
