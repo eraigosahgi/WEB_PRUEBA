@@ -4257,6 +4257,8 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 GestionVistas.QryCartera(auth, BitEdadXFDoc, DiasBloqueo, BloqueoDiasXDependencia);
                 GestionVistas.QryCarGrupo(auth);
                 GestionVistas.QrySaldosInvCosto(auth);
+                GestionVistas.QrySaldosInv(auth);
+                
             }
             catch (Exception ex)
             {
