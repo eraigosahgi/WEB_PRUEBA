@@ -85,14 +85,14 @@
         padding: 0;
     }
 
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
-        border: none;
-        border-radius: 0;
-        background-color: transparent;
-        border-style: none !important;
-        text-align: right !important;
-    }
+        #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+        #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+            border: none;
+            border-radius: 0;
+            background-color: transparent;
+            border-style: none !important;
+            text-align: right !important;
+        }
 
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
@@ -509,40 +509,31 @@
 
     <div id="modal_Documento_Pedidos" class="modal fade" style="display: none;">
 
-        <div class="modal-dialog">
+        <div class="modal-dialog" style="width: 400px">
             <div class="modal-content">
                 <div id="EncabezadoModal" class="modal-header">
-                    <h5 style="margin-bottom: 10px;">CARGAR PEDIDO</h5>
+                    <h5 style="margin-bottom: 0px;">CARGAR PEDIDO</h5>
                     <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pedidos');">x</button>
                 </div>
 
-                <div>
+                <div class="card-body" style="padding-top: 0 !important;">
                     <hr />
-                    <div class="card-body">
-                        <div class="dx-field">
-                            <div class="dx-field-label">Transacción</div>
-                            <div class="dx-field-value">
-                                <div id="Documento_Transaccion_Pedido"></div>
-                            </div>
-                        </div>
-
-                        <div class="dx-field">
-                            <div class="dx-field-label">Documento inicial</div>
-                            <div class="dx-field-value">
-                                <div id="Documento_Inicial_Pedido"></div>
-                            </div>
-                        </div>
-
-                        <div id="summary_documento_pedido"></div>
-
-                        <div class="col-md-12 text-right">
-                            <div style="margin: 10px -10px; z-index:9999;">
-                                <div id="Btn_Documento_Pedido_Aceptar"></div>
-                                <div id="Btn_Documento_Pedido_Cancelar"></div>
-                            </div>
-                        </div>
+                    <div class="dx-field">
+                        <div class="editor_personalizado" id="Documento_Transaccion_Pedido"></div>
                     </div>
 
+                    <div class="dx-field">
+                        <div class="editor_personalizado" id="Documento_Inicial_Pedido"></div>
+                    </div>
+
+                    <div id="summary_documento_pedido"></div>
+
+                    <div class="text-right">
+                        <div style="margin-top: 10px; z-index: 9999;">
+                            <div id="Btn_Documento_Pedido_Cancelar"></div>
+                            <div id="Btn_Documento_Pedido_Aceptar"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -647,35 +638,29 @@
     <!-- Ventana modal Cargar documento -->
     <div id="modal_Documento_Carga" class="modal fade" style="display: none;">
 
-        <div class="modal-dialog">
+        <div class="modal-dialog" style="width: 400px">
             <div class="modal-content">
                 <div id="EncabezadoModal" class="modal-header">
-                    <h5 style="margin-bottom: 10px;">CARGAR DOCUMENTO</h5>
+                    <h5 style="margin-bottom: 0px;">CARGAR DOCUMENTO</h5>
                     <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Carga');">x</button>
-
                 </div>
 
-                <div>
+                <div class="card-body" style="padding-top: 0 !important;">
                     <hr />
-                    <div class="card-body">
-                        <div class="dx-field">
-                            <div class="dx-field-label">Transacción</div>
-                            <div class="dx-field-value">
-                                <div id="Documento_Transaccion_Carga"></div>
-                            </div>
-                        </div>
-                        <div class="dx-field">
-                            <div class="dx-field-label">Documento</div>
-                            <div class="dx-field-value">
-                                <div id="Documento_Carga"></div>
-                            </div>
-                        </div>
-                        <div id="summary_documento_carga"></div>
-                        <div class="col-md-12 text-right">
-                            <div style="margin-bottom:-10px; z-index:9999 ">
-                                <div id="Btn_Documento_Carga_Aceptar"></div>
-                                <div id="Btn_Documento_Carga_Cancelar"></div>
-                            </div>
+                    <div class="dx-field">
+                        <div class="editor_personalizado" id="Documento_Transaccion_Carga"></div>
+                    </div>
+
+                    <div class="dx-field">
+                        <div class="editor_personalizado" id="Documento_Carga"></div>
+                    </div>
+
+                    <div id="summary_documento_carga"></div>
+
+                    <div class="text-right">
+                        <div style="margin-bottom: 10px; z-index:9999 ">
+                            <div id="Btn_Documento_Carga_Cancelar"></div>
+                            <div id="Btn_Documento_Carga_Aceptar"></div>
                         </div>
                     </div>
 

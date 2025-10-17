@@ -1437,9 +1437,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     // Cargar lista Transacciones
     var AplicacionCodigo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
     if (AplicacionCodigo == 26) {
-        CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=1&valida_pv=true", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
+        CargarListaLookupCD("/api/Transacciones/ObtenerLista?tipo=1&valida_pv=true", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
     } else {
-        CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
+        CargarListaLookupCD("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
     }
     $("#Documento_Transaccion").dxLookup({
         label: "Transacciones",
@@ -2832,7 +2832,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     // Cargar lista Transacciones Referencia
     //var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
-    var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?tipo=1&valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
+    var listaLookupTransaccionR = CargarListaLookupCD("api/Transacciones/ObtenerLista?tipo=1&valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
     var listaDocumentoTransaccionR = $("#Documento_transaccion_ref").dxLookup({
         tabIndex: 8,
         dropDownOptions: {
@@ -11203,8 +11203,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     }
 
     // Transacción pedido
-    CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion_Pedido", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
+    CargarListaLookupCD("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion_Pedido", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
     $("#Documento_Transaccion_Pedido").dxLookup({
+        label: "Transacción",
         tabIndex: 2000,
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -11241,6 +11242,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     // Documento inicial
     $("#Documento_Inicial_Pedido").dxNumberBox({
+        label: "Documento Inicial",
         value: 0,
         tabIndex: 2001,
         inputAttr: {
@@ -11321,9 +11323,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
     });
 
-    CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion_Carga", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
+    CargarListaLookupCD("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion_Carga", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
+    $("#Documento_Transaccion_Carga").dxLookup({
+        tabIndex: 2000,
+        label: "Transacción",
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+    });
 
     $("#Documento_Carga").dxNumberBox({
+        label: "Documento",
         value: 0,
         tabIndex: 2001,
         inputAttr: {
