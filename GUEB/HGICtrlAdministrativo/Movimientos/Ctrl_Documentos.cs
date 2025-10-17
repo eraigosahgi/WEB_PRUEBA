@@ -37,6 +37,7 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
 using System.Data.Entity.SqlServer;
+using System.Net;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -1007,48 +1008,28 @@ namespace HGICtrlAdministrativo.Movimientos
         /// Obtiene documentos pendientes con detalle
         /// </summary>
         /// <returns>objetos</returns>
-        public List<TblDetalleDocumentos> ConsultarDocPendientes(string caja_documento)
+        public DataTable ConsultarDocPendientes(string caja_documento)
         {
-            //var datos = (from item in context.TblDocumentos
-            //             where context.TblPendientes
-            //                        .Where(p => p.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-            //                        .Select(p => p.IntDocumento)
-            //                        .Contains(item.IntDocumento)
-            //                    && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-            //                    && item.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo
-            //                    && item.IntPeriodo == this.autenticacion.App_Parametros.UsuarioPeriodo
-            //                    && context.TblDetalleDocumentos
-            //                        .Where(dd => dd.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-            //                        .Select(dd => dd.IntDocumento)
-            //                        .Contains(item.IntDocumento)
-            //                    && item.IntCaja == caja_documento
-            //             select item).Distinct().ToList();
+            string StrSql = String.Empty;
 
-            var documentosEnPendientes = context.TblPendientes
-                .Where(p => p.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-                .Select(p => p.IntDocumento)
-                .ToList();
+            StrSql = "SELECT d.IntDocumento, d.IntTransaccion, d.StrUsuarioGra" + Environment.NewLine +
+                "FROM dbo.TblDocumentos AS d" + Environment.NewLine +
+                "WHERE d.IntEmpresa = " + this.autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine +
+                "  AND d.IntAno = " + this.autenticacion.App_Parametros.UsuarioAnyo + Environment.NewLine +
+                "  AND d.IntPeriodo = " + this.autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine +
+                "  AND d.IntCaja = "+ caja_documento + Environment.NewLine +
+                "  AND EXISTS (" + Environment.NewLine +
+                "      SELECT 1" + Environment.NewLine +
+                "      FROM dbo.TblPendientes AS p" + Environment.NewLine +
+                "      WHERE p.IntEmpresa   = " + this.autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine +
+                "        AND p.IntDocumento = d.IntDocumento" + Environment.NewLine +
+                "  );";
 
-            var datos_Documentos = (from item in context.TblDocumentos
-                                    where documentosEnPendientes.Contains(item.IntDocumento)
-                                       && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                       && item.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo
-                                       && item.IntPeriodo == this.autenticacion.App_Parametros.UsuarioPeriodo
-                                       && item.IntCaja == caja_documento
-                                    select new
-                                    {
-                                        item.IntDocumento
-                                    }).ToList();
+            DataTable dt = new DataTable();
+            var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+            dt = CMD.SelectSqlDataSet(StrSql, "TB1").Tables["TB1"];
 
-            var idsDocumentos = datos_Documentos.Select(d => d.IntDocumento).ToList();
-
-            var datos_detalle = (from detalle in context.TblDetalleDocumentos
-                                 where idsDocumentos.Contains(detalle.IntDocumento)
-                                    && detalle.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                 group detalle by new { detalle.IntDocumento, detalle.IntTransaccion } into grupo
-                                 select grupo.FirstOrDefault()).ToList();
-
-            return datos_detalle;
+            return dt;
         }
 
 
@@ -2969,7 +2950,7 @@ namespace HGICtrlAdministrativo.Movimientos
             //Proceso Inventario
             if (procesa_inv)
             {
-                Task envio = proceso_admin.ProcesosInventario("procesobtnhgi", objeto); 
+                Task envio = proceso_admin.ProcesosInventario("procesobtnhgi", objeto);
             }
 
             //Proceso que hace ERP

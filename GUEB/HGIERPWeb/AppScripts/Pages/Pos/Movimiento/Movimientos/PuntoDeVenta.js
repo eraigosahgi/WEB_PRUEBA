@@ -1029,7 +1029,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     store: ListaTransacciones,
                 },
                 valueExpr: 'Codigo',
-                displayExpr: 'Descripcion',
+                displayExpr: function (item) {
+                    if (!item) {
+                        return '';
+                    }
+
+                    return `${item.Codigo} - ${item.Descripcion}`;
+                },
                 onValueChanged: function (e) {
                     // Obtener valor del campo
                     txt_hgi_PuntoDeVenta_Transaccion = e.value;
@@ -1161,7 +1167,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
 
                             // Enfocar campo según configuraciones
-                            if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {                                
+                            if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
                                 setTimeout(function () {
                                     $('#txtPuntoDeVenta_Detalle_Producto_cursor_1').focus();
                                 }, 1000);
@@ -1264,32 +1270,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 // Consultar documento
                 PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
-            }
-
-            // Abrir modal Cargar pedido
-            if (teclaPresionada == "F9") {
-                if (txt_hgi_PuntoDeVenta_Transaccion != "" && configuracion_transaccion_puntoventa.encabezado_maneja_pedido) {
-                    abrirModalNew('modal_Documento_Pedidos');
-
-                    // Limpiar campos modal
-                    Set_Documento_Transaccion_Pedido_PuntoVenta("");
-                    $("#Documento_Inicial_Pedido").dxNumberBox({ value: 0 });
-
-                    // Cargar valores campo
-                    Set_Documento_Transaccion_Pedido_PuntoVenta(configuracion_transaccion_puntoventa.encabezado_pedido_transaccion);
-
-                    imagen_de_carga = false;
-                    SrvTransacciones.ConsultarDocumentoConsecutivo(configuracion_transaccion_puntoventa.encabezado_pedido_transaccion).then(function (ultimo_consecutivo) {
-                        $("#Documento_Inicial_Pedido").dxNumberBox({
-                            value: ultimo_consecutivo
-                        });
-                    });
-
-                    // Enfocar campo Transacción pedido
-                    var indexTransPedido = $("#Documento_Transaccion_Pedido").dxLookup("instance").option().tabIndex;
-                    indexTransPedido = indexTransPedido - 1;
-                    envia_foco_al_siguiente_campo(indexTransPedido);
-                }
             }
 
             // Al presionar F8 abrir modal Cargar documento
@@ -1620,7 +1600,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     // Transacciones Referencia
-    CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "PuntoDeVenta_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", PuntoDeVenta_TabIndex);
+    CargarListaLookupCD("api/Transacciones/ObtenerLista?valida_permiso=false", "PuntoDeVenta_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", PuntoDeVenta_TabIndex);
     var PuntoDeVenta_TransaccionR = $("#PuntoDeVenta_transaccion_ref").dxLookup({
         //tabIndex: 8,
         dropDownOptions: {
@@ -6198,7 +6178,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             limpiarmodalMovimientos();
 
             // Transacción
-            CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=2", "Movimientos_Transaccion_puntoVenta", "Transacciones", "IntIdTransaccion", "StrDescripcion", 40000);
+            CargarListaLookupCD("/api/Transacciones/ObtenerLista?tipo=2", "Movimientos_Transaccion_puntoVenta", "Transacciones", "IntIdTransaccion", "StrDescripcion", 40000);
             $("#Movimientos_Transaccion_puntoVenta").dxLookup({
                 label: "Transacción",
                 placeholder: "",
@@ -6953,7 +6933,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     visible: true,
                     onClick: function (e) {
                         SrvDocumentos.ObtenerDocPendientesPOS(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
-                            if (res.Datos.length == 0) {
+                            if (res.length == 0) {
                                 if (caja_permiteCierreSalgo) {
                                     $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").saveEditData();
                                 } else {
@@ -6965,10 +6945,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                     }
                                 }
                             } else {
-                                var documentosPendientesInfo = res.Datos.map(function (doc) {
-                                    return '<strong>Transacción: </strong>' + doc.IntTransaccion + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Documento: </strong>' + doc.IntDocumento;
+                                var documentosPendientesInfo = res.map(function (doc) {
+                                    return '<strong>Transacción: </strong>' + doc.IntTransaccion + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Documento: </strong>' + doc.IntDocumento + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Usuario: </strong>' + doc.StrUsuarioGra;
                                 }).join('<hr style="margin-top: 3px !important; margin-bottom: 3px !important; width:60% !important">');
-                                LoadSwalBasic('warning', 'Notificación', 'Los siguientes documentos temporales se encuentran pendientes por gestionar. Favor revisar y finalizar estos documentos para poder realizar el cierre de esta caja.<br><br>' + documentosPendientesInfo, 'btn btn-warning', 'Aceptar');
+                                LoadSwalConfirm4('warning', 'Notificación', 'Los siguientes documentos temporales se encuentran pendientes por gestionar. Favor revisar y finalizar estos documentos para poder realizar el cierre de esta caja.<br><br>' + documentosPendientesInfo, 'btn btn-warning', 'Aceptar', abrirMisTemporales);
                             }
                         });
                     }
@@ -9851,112 +9831,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
     }
 
-    // Transacción pedido
-    CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion_Pedido", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
-    $("#Documento_Transaccion_Pedido").dxLookup({
-        tabIndex: 2000,
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        onValueChanged: function (e) {
-            // A function that is executed after slecct is changed.			
-            txt_hgi_PuntoDeVenta_Transaccion_Pedido = e.value;
-            var indexTransPedido = $("#Documento_Transaccion_Pedido").dxLookup("instance").option().tabIndex;
-
-            if (txt_hgi_PuntoDeVenta_Transaccion_Pedido == undefined || txt_hgi_PuntoDeVenta_Transaccion_Pedido == '') {
-
-                // Limpiar campos modal
-                Set_Documento_Transaccion_Pedido_PuntoVenta("");
-                $("#Documento_Inicial_Pedido").dxNumberBox({ value: 0 });
-
-                // Enfocar campo Transacción pedido
-                indexTransPedido = indexTransPedido - 1;
-                envia_foco_al_siguiente_campo(indexTransPedido);
-            } else {
-                $scope.TeclaEnterDocumentoTransaccionesPedidosCtrl(txt_hgi_PuntoDeVenta_Transaccion_Pedido);
-
-                // Enfocar siguiente campo
-                envia_foco_al_siguiente_campo(indexTransPedido);
-            }
-        },
-    }).dxValidator({
-        validationGroup: ValidarGestionDocumentoPedido,
-        validationRules: [{
-            type: "required",
-            message: "Debe seleccionar la transacción del Pedido"
-        }]
-    });
-
-    // Documento inicial
-    $("#Documento_Inicial_Pedido").dxNumberBox({
-        value: 0,
-        tabIndex: 2001,
-        inputAttr: {
-            style: "text-align:right;",
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionDocumentoPedido,
-        validationRules: [{
-            type: "required",
-            message: "Documento Requerido"
-        }, {
-            type: "range",
-            min: 0,
-            message: "Documento no Valido"
-        }]
-    });
-
-    $("#Btn_Documento_Pedido_Aceptar").dxButton({
-        text: "Aceptar",
-        type: "success",
-        tabIndex: 2002,
-        validationGroup: ValidarGestionDocumentoPedido,
-        onClick: function (e) {
-
-
-            //Proceso de Pedido
-            try {
-                var result = e.validationGroup.validate();
-                if (result.isValid) {
-                    if (configuracion_transaccion_puntoventa.encabezado_maneja_pedido) {
-                        var documento = $('#Documento_Inicial_Pedido').dxNumberBox("instance").option().value;
-                        LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + documento + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarEncabezadoPedido);
-                        cerrarModal('modal_Documento_Pedidos');
-                    }
-                }
-            } catch (e) {
-
-            }
-
-
-        },
-
-    });
-
-    $("#Btn_Documento_Pedido_Cancelar").dxButton({
-        text: "Cancelar",
-        type: "danger",
-        tabIndex: 2003,
-        validationGroup: ValidarGestionDocumentoPedido,
-        onClick: function (e) {
-            // Cerrar modal Cargar pedido
-            cerrarModal('modal_Documento_Pedidos');
-
-            // Enfocar campo Documento
-            PuntoDeVenta_Documento.focus();
-        },
-    });
-
     // Obtener tab index para el modal de Cargar documento
     let PuntoDeVenta_modalCargarDocumento_Index = codPermiso_PuntoDeVenta + "01";
     PuntoDeVenta_modalCargarDocumento_Index = parseInt(PuntoDeVenta_modalCargarDocumento_Index);
 
     // Cargar lista de transacciones
-    CargarListaLookup("/api/Transacciones/ObtenerLista?transaccion_tipo_pos=true", "PuntoDeVenta_ModalCargarDocumento_Transaccion", "Transacción", "IntIdTransaccion", "StrDescripcion", PuntoDeVenta_modalCargarDocumento_Index);
+    CargarListaLookupCD("/api/Transacciones/ObtenerLista?transaccion_tipo_pos=true", "PuntoDeVenta_ModalCargarDocumento_Transaccion", "Transacción", "IntIdTransaccion", "StrDescripcion", PuntoDeVenta_modalCargarDocumento_Index);
+    $("#PuntoDeVenta_ModalCargarDocumento_Transaccion").dxLookup({
+        tabIndex: PuntoDeVenta_modalCargarDocumento_Index,
+        label: "Transacción",
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+    });
 
     // Mostrar campo Documento
     $("#PuntoDeVenta_ModalCargarDocumento_Documento").dxNumberBox({
+        label: "Documento",
         value: 0,
         tabIndex: PuntoDeVenta_modalCargarDocumento_Index + 1,
         inputAttr: {
@@ -12553,7 +12445,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         hideOnOutsideClick: false,
         showCloseButton: true,
         onHidden(e) {
-            PuntoDeVenta_Documento.focus();
+            if ($("#popup_cerrarcaja_puntoVenta").is(":visible")) {
+                console.log("si hace foco")
+                $("#BtnConfirmarCerrarCajaMov_puntoVenta").focus()
+            } else {
+                PuntoDeVenta_Documento.focus();
+            }
         },
         onShown(e) {
             elimino_temporal = false
@@ -12791,7 +12688,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     const popup_cerrarcaja = $('#popup_cerrarcaja_puntoVenta').dxPopup({
         width: 950,
-        height: 360,
+        height: 380,
         container: '.content-wrapper',
         showTitle: true,
         title: 'Cierre caja',
@@ -12861,7 +12758,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     const popup_retirocaja = $('#popup_retirocaja_puntoVenta').dxPopup({
         width: 700,
-        height: 330,
+        height: 335,
         container: '.content-wrapper',
         showTitle: true,
         title: 'Retiro Parcial',
@@ -12986,7 +12883,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 reshapeOnPush: true,
                 pushAggregationTimeout: 100,
             },
-
             sorting: {
                 mode: 'multiple',
             },

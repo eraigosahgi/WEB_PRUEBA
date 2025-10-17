@@ -1609,20 +1609,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
 
-                List<TblDetalleDocumentos> documentos = _documento.ConsultarDocPendientes(caja_documento);
-
-                object resultado = new
-                {
-                    Datos = documentos.Select(doc => new
-                    {
-                        doc.IntTransaccion,
-                        doc.IntDocumento
-
-                    })
-                };
+                DataTable documentos = _documento.ConsultarDocPendientes(caja_documento);
 
                 //Respuesta
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK, documentos);
             }
             catch (Exception e)
             {

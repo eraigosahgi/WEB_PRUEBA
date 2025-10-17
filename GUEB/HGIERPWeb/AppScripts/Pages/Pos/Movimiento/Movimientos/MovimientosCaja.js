@@ -1115,7 +1115,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 					visible: true,
 					onClick: function (e) {
 						SrvDocumentos.ObtenerDocPendientes(Datos_MovimientosCaja_StrIdCaja).then(function (res) {
-							if (res.Datos.length === 0) {
+							if (res.length === 0) {
 								if (caja_permiteCierreSaldo) {
 									$("#gridDetalleCierre").dxDataGrid("instance").saveEditData();
 									var saldo = $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value;
@@ -1130,8 +1130,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 									}
 								}
 							} else {
-								var documentosPendientesInfo = res.Datos.map(function (doc) {
-									return '<strong>Transacción: </strong>' + doc.IntTransaccion + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Documento: </strong>' + doc.IntDocumento;
+								var documentosPendientesInfo = res.map(function (doc) {
+									return '<strong>Transacción: </strong>' + doc.IntTransaccion + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Documento: </strong>' + doc.IntDocumento + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Usuario: </strong>' + doc.StrUsuarioGra;
 								}).join('<hr style="margin-top: 3px !important; margin-bottom: 3px !important; width:60% !important">');
 								LoadSwalBasic('warning', 'Notificación', 'Los siguientes documentos temporales se encuentran pendientes por gestionar. Favor revisar y finalizar estos documentos para poder realizar el cierre de esta caja.<br><br>' + documentosPendientesInfo, 'btn btn-warning', 'Aceptar');
 							}
@@ -1847,7 +1847,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
 	const popup_abrircaja = $('#popup_abrircaja').dxPopup({
 		width: 700,
-		height: 330,
+		height: 335,
 		container: '.content-wrapper',
 		showTitle: true,
 		title: 'Abrir Caja',
@@ -1887,7 +1887,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
 	const popup_cerrarcaja = $('#popup_cerrarcaja').dxPopup({
 		width: 950,
-		height: 360,
+		height: 380,
 		container: '.content-wrapper',
 		showTitle: true,
 		title: 'Cierre de Caja',
@@ -1952,7 +1952,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
 	const popup_retirocaja = $('#popup_retirocaja').dxPopup({
 		width: 700,
-		height: 330,
+		height: 335,
 		container: '.content-wrapper',
 		showTitle: true,
 		title: 'Retiro Parcial',
