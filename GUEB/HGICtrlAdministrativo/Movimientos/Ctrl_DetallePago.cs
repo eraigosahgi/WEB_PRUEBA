@@ -182,6 +182,20 @@ namespace HGICtrlAdministrativo.Movimientos
                     throw new ApplicationException(string.Format("Documento {0} no existe para la transacción {1}, desea crearlo?", objeto.IntDocumento, objeto.IntTransaccion));
                 }
 
+                //Se agrega para realizar validación de permisos extras.
+                if (descarga == false)
+                {
+					Ctrl_ConceptosPago _ConceptosPago = new Ctrl_ConceptosPago(autenticacion);
+					List<TblConceptosPago> lista_conceptos = new List<TblConceptosPago>();
+
+                    lista_conceptos = _ConceptosPago.Consultar();
+
+					if (!lista_conceptos.Any(x => x.StrIdConceptoPago == objeto.StrConcepto))
+					{
+						throw new ApplicationException("No se pudo guardar el registro por que el concepto de pago no existe o no tiene permisos.");
+					}
+				}
+
                 //Ubico el registro mas alto y le sumamos uno para que tenga orden				
                 objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
                 objeto.StrTercero2 = (string.IsNullOrEmpty(objeto.StrTercero2)) ? "0" : objeto.StrTercero2;

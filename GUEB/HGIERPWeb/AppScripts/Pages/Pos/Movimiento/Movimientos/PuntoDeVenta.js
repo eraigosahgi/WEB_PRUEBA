@@ -3555,12 +3555,29 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 ValidarCodigoSucursal_PuntoDeVenta(indice);
                                 Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
                             },
+							onFocusOut: function (data) {
+								if (!$('#txtPuntoDeVenta_Detalle_Producto_cursor_1').val() == "") {
+									indice = options.row.rowIndex + 1;
+									ValidarCodigoSucursal_PuntoDeVenta(indice);
+									Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+								}
+							},
                             onKeyDown: function (data) {
                                 if (data.event.key == "F4") {
                                     documento_detalle_activo_PuntoVenta = options.data;
                                     PuntoDeVenta_AbrirModalDocumentoSucursales(options.row.rowIndex + 1, "");
                                     $rootScope.ConsultarSucursales_PuntoDeVenta();
                                 }
+
+								if (data.event.key == "Enter") {
+									var Sucursal = $('#txtPuntoDeVenta_Detalle_Sucursales_cursor_1').val();
+									if (Sucursal == undefined || Sucursal == "") {
+										data.event.preventDefault();
+                                        DevExpress.ui.notify("Debe seleccionar una sucursal.", 'warning', 3000);
+										$('#txtPuntoDeVenta_Detalle_Sucursales_cursor_1').focus();
+									}
+								}
+
                             },
                             buttons: [{
                                 name: "BtnDocumento_Detalle_Sucursal_1",
@@ -3615,12 +3632,27 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 ValidarCodigoCcosto_PuntoDeVenta(indice);
                                 Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
                             },
+                            onFocusOut: function (data) {
+                                if (!$('#txtPuntoDeVenta_Detalle_Ccosto_cursor_1').val() == "") {
+                                    indice = options.row.rowIndex + 1;
+                                    ValidarCodigoCcosto_PuntoDeVenta(indice);
+                                    Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+                                }
+                            },
                             onKeyDown: function (data) {
                                 if (data.event.key == "F4") {
                                     documento_detalle_activo_PuntoVenta = options.data;
                                     PuntoDeVenta_AbrirModalDocumentoCcosto(options.row.rowIndex + 1, "");
                                     $rootScope.ConsultarCcosto_PuntoDeVenta();
+                                }
 
+                                if (data.event.key == "Enter") {
+                                    var Ccosto = $('#txtPuntoDeVenta_Detalle_Ccosto_cursor_1').val();
+                                    if (Ccosto == undefined || Ccosto == "") {
+                                        data.event.preventDefault();
+                                        DevExpress.ui.notify("Debe seleccionar un centro de costos.", 'warning', 3000);
+                                        $('#txtPuntoDeVenta_Detalle_Ccosto_cursor_1').focus();
+                                    }
                                 }
                             },
                             buttons: [{
@@ -3676,12 +3708,37 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 ValidarCodigoSubCcosto_PuntoDeVenta(indice);
                                 Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
                             },
+                            onFocusOut: function (data) {
+                                if (!$('#txtPuntoDeVenta_Detalle_SubCcosto_cursor_1').val() == "") {
+                                    indice = options.row.rowIndex + 1;
+                                    ValidarCodigoSucursal_PuntoDeVenta(indice);
+                                    Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+                                }
+                            },
                             onKeyDown: function (data) {
                                 if (data.event.key == "F4") {
                                     documento_detalle_activo_PuntoVenta = options.data;
                                     PuntoDeVenta_AbrirModalDocumentoSubCcosto(options.row.rowIndex + 1, "");
                                     $rootScope.ConsultarSubCcosto_PuntoDeVenta();
 
+                                }
+
+                                if (data.event.key == "Enter") {
+                                    var SubCcosto = $('#txtPuntoDeVenta_Detalle_SubCcosto_cursor_1').val();
+                                    if (SubCcosto == undefined || SubCcosto == "") {
+                                        data.event.preventDefault();
+                                        DevExpress.ui.notify("Debe seleccionar un centro de costos.", 'warning', 3000);
+                                        $('#txtPuntoDeVenta_Detalle_SubCcosto_cursor_1').focus();
+                                    }
+                                }
+
+                                if (data.event.key == "Enter") {
+                                    var SubCcosto = $('#txtPuntoDeVenta_Detalle_SubCcosto_cursor_1').val();
+                                    if (SubCcosto == undefined || SubCcosto == "") {
+                                        data.event.preventDefault();
+                                        DevExpress.ui.notify("Debe seleccionar un sub centro de costos.", 'warning', 3000);
+                                        $('#txtPuntoDeVenta_Detalle_SubCcosto_cursor_1').focus();
+                                    }
                                 }
                             },
                             buttons: [{
@@ -5029,7 +5086,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             imagen_de_carga = false;
                             SrvOpcionesPorUsuario.ConsultarPorCodigo('26402130').then(function (resp) {
                                 imagen_de_carga = true;
-                                var modal_permisosUsuario = resp;
+                                var modal_permisosUsuario = resp; 
                                 // Validar si se obtuvieron permisos del usuario
                                 if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
                                     if (accion) {
@@ -5095,9 +5152,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         fila.StrSerie1 = "";
         fila.StrSerie2 = "";
         fila.StrSerie3 = "";
-        fila.StrSucursal = "0";
-        fila.StrCCosto = "0";
-        fila.StrSubCCosto = "0";
+		fila.StrSucursal = "";
+		fila.StrCCosto = "";
+		fila.StrSubCCosto = "";
         fila.CantidadMaxima = 0;
         fila.IdSeguridad = "";
 
@@ -5142,9 +5199,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#txtPuntoDeVenta_Detalle_Serie1_1").dxTextBox({ value: "" });
         $("#txtPuntoDeVenta_Detalle_Serie2_1").dxTextBox({ value: "" });
         $("#txtPuntoDeVenta_Detalle_Serie3_1").dxTextBox({ value: "" });
-        $("#txtPuntoDeVenta_Detalle_Sucursales_1").dxTextBox({ value: "0" }).dxValidator({ validationRules: [] });
-        $("#txtPuntoDeVenta_Detalle_Ccosto_1").dxTextBox({ value: "0" }).dxValidator({ validationRules: [] });
-        $("#txtPuntoDeVenta_Detalle_SubCcosto_1").dxTextBox({ value: "0" }).dxValidator({ validationRules: [] });
+		$("#txtPuntoDeVenta_Detalle_Sucursales_1").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
+		$("#txtPuntoDeVenta_Detalle_Ccosto_1").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
+		$("#txtPuntoDeVenta_Detalle_SubCcosto_1").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtPuntoDeVenta_Detalle_VrCosto_1").dxNumberBox({ value: 0 });
 
         detalle.IdSeguridad = "";
@@ -11540,73 +11597,73 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         // Recibido
         $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox({
-            readOnly: true,
-            //text: "Recibido",
-            value: data.Pagado,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-            inputAttr: {
-                style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
-            },
-            buttons: [{
-                name: "loader",
-                location: "after",
-                options: {
-                    stylingMode: "text",
-                    template: () =>
-                        $("<div>").dxLoadIndicator({
-                            width: 22,
-                            height: 22
-                        }),
-                    visible: false
-                }
-            }]
-        });
+                readOnly: true,
+                //text: "Recibido",
+                value: data.Pagado,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+                inputAttr: {
+                    style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                },
+                buttons: [{
+                    name: "loader",
+                    location: "after",
+                    options: {
+                        stylingMode: "text",
+                        template: () =>
+                            $("<div>").dxLoadIndicator({
+                                width: 22,
+                                height: 22
+                            }),
+                        visible: false
+                    }
+                }]
+            });
 
         valor_recibido = $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value;
 
         // Cambio
         $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({
-            readOnly: true,
-            //text: "Cambio",
-            value: valor_cambio,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-            inputAttr: {
-                style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
-            },
-            buttons: [{
-                name: "loader",
-                location: "after",
-                options: {
-                    stylingMode: "text",
-                    template: () =>
-                        $("<div>").dxLoadIndicator({
-                            width: 22,
-                            height: 22
-                        }),
-                    visible: false
-                }
-            }]
-        });
+                readOnly: true,
+                //text: "Cambio",
+                value: valor_cambio,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+                inputAttr: {
+                    style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                },
+                buttons: [{
+                    name: "loader",
+                    location: "after",
+                    options: {
+                        stylingMode: "text",
+                        template: () =>
+                            $("<div>").dxLoadIndicator({
+                                width: 22,
+                                height: 22
+                            }),
+                        visible: false
+                    }
+                }]
+            });
 
         // Total
         $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox({
-            readOnly: true,
-            //text: "Total Documento",
-            value: $('#PuntoDeVenta_Total').dxNumberBox("instance").option().value,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-            inputAttr: {
-                style: "text-align: right; font-weight: bold; font-size: 1.3em;",
-            },
-        });
+                readOnly: true,
+                //text: "Total Documento",
+                value: $('#PuntoDeVenta_Total').dxNumberBox("instance").option().value,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+                inputAttr: {
+                    style: "text-align: right; font-weight: bold; font-size: 1.3em;",
+                },
+            });
 
         $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({ disabled: false })
 
@@ -16033,8 +16090,8 @@ app.controller('PuntoDeVenta_F4SucursalesController', function PuntoDeVenta_F4Su
 
         if (SucursalExiste == false) {
             $('#txtPuntoDeVenta_Detalle_Sucursales_cursor_1').focus();
-            DevExpress.ui.notify("Sucursal no existe.", 'error', 3000);
-            $('#txtPuntoDeVenta_Detalle_Sucursal_cursor_1').val("")
+			DevExpress.ui.notify("Sucursal no existe o no tiene permisos.", 'error', 3000);
+			$('#txtPuntoDeVenta_Detalle_Sucursales_cursor_1').val("")
         }
 
         return true;
@@ -16174,7 +16231,7 @@ app.controller('PuntoDeVenta_F4CcostoController', function PuntoDeVenta_F4Ccosto
 
         if (CcostoExiste == false) {
             $('#txtPuntoDeVenta_Detalle_Ccosto_cursor_1').focus();
-            DevExpress.ui.notify("Centro de Costo no existe.", 'error', 3000);
+			DevExpress.ui.notify("Centro de Costo no existe o no tiene permisos.", 'error', 3000);
             $('#txtPuntoDeVenta_Detalle_Ccosto_cursor_1').val("")
         }
 
@@ -16310,7 +16367,7 @@ app.controller('PuntoDeVenta_F4SubCcostoController', function PuntoDeVenta_F4Sub
 
         if (SubCcostoExiste == false) {
             $('#txtPuntoDeVenta_Detalle_SubCcosto_cursor_1').focus();
-            DevExpress.ui.notify("Centro de Costo no existe.", 'error', 3000);
+			DevExpress.ui.notify("Centro de Costo no existe o no tiene permisos.", 'error', 3000);
             $('#txtPuntoDeVenta_Detalle_SubCcosto_cursor_1').val("")
         }
 
@@ -17519,7 +17576,7 @@ function ValidarCodigoColor_PuntoDeVenta(indice) {
 }
 
 function ValidarCodigoSucursal_PuntoDeVenta(indice) {
-    var Sucursal = $('#txtPuntoDeVenta_Detalle_Sucursal_cursor_1').val();
+	var Sucursal = $('#txtPuntoDeVenta_Detalle_Sucursales_cursor_1').val();
     if (Sucursal != undefined && Sucursal != "") {
         PuntoDeVenta_Obtener_F4_Sucursales(Sucursal);
     }
