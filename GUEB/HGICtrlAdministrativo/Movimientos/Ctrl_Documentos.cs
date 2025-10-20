@@ -1651,10 +1651,10 @@ namespace HGICtrlAdministrativo.Movimientos
                         throw new ApplicationException("Consecutivo Invalido");
                     }
 
-                    if (consecutivo != documento.IntDocumento && operacion == 2)
-                    {
-                        throw new ApplicationException("Accion no permitida con el documento por el control del consecutivo");
-                    }
+                    //if (consecutivo != documento.IntDocumento)
+                    //{
+                    //    throw new ApplicationException("Accion no permitida con el documento por el control del consecutivo");
+                    //}
 
                 }
 
