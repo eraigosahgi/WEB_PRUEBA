@@ -374,6 +374,10 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
 				//Consulta el estado de la caja para habilitar o no los botones
 				var estado = resp.Datos.IntEstado;
+
+				$('#txtMovimientosCaja_DatFechaC').dxDateBox({ value: resp.Datos.DatFechaC });
+				$('#txtMovimientosCaja_DatFechaA').dxDateBox({ value: resp.Datos.DatFechaA });
+
 				if (estado) {
 					$("#BtnAbrirCajaMov").dxButton({ disabled: true });
 					$("#BtnRetiroParcialMov").dxButton({ disabled: false });
@@ -1669,8 +1673,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 				{
 					caption: 'Fecha de apertura',
 					dataField: 'DatFechaA',
-					dataType: "date",
-					format: "yyyy-MM-dd",
+					dataType: "datetime",
+					format: "yyyy-MM-dd HH:mm", 
 				},
 				{
 					caption: 'Usuario de apertura',
@@ -1679,8 +1683,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 				{
 					caption: 'Fecha de cierre',
 					dataField: 'DatFechaC',
-					dataType: "date",
-					format: "yyyy-MM-dd",
+					dataType: "datetime",
+					format: "yyyy-MM-dd HH:mm", 
 				},
 				{
 					caption: 'Usuario de cierre',
