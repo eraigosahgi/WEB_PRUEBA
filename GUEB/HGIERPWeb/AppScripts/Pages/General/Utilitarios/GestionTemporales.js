@@ -10,13 +10,24 @@
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'IdSeguridad',
                     loadUrl: sessionStorage.getItem("RutaServicios") + '/api/GestionTemporales/ConsultarNew',
+                    loadParams: { select: "[ 'IdSeguridad', 'IntTransaccion', 'IntDocumento', 'StrTercero', 'DatFecha', 'IntValor', 'StrUsuarioGra', 'IntCaja']" },
                     onBeforeSend: function (method, ajaxOptions) {
 
-                        ajaxOptions.data.filter = "['IntDocumento','<', 0]"
+                        const filtros = [
+                            ["IntDocumento", "<", 0],
+                        ];
 
                         if (ajaxOptions.data.sort == '[{"selector":"IdSeguridad","desc":false}]') {
                             ajaxOptions.data.sort = "[{ 'selector': 'DatFecha', 'desc': true }]";
                         };
+
+                        if (ajaxOptions.data.filter != '' && ajaxOptions.data.filter != undefined) {
+                            filtros.push("and");
+                            filtros.push(JSON.parse(ajaxOptions.data.filter));
+                            ajaxOptions.data.filter = JSON.stringify(filtros);
+                        } else {
+                            ajaxOptions.data.filter = JSON.stringify(filtros);
+                        }
 
                         ajaxOptions.headers = {
                             'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -169,6 +180,10 @@
                     {
                         dataField: "StrUsuarioGra",
                         caption: "Usuario",
+                    },
+                    {
+                        dataField: "IntCaja",
+                        caption: "Caja",
                     },
                     {
                         caption: "Eliminar",

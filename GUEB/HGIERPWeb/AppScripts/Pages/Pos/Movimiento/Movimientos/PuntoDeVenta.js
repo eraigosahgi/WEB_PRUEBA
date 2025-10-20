@@ -12516,6 +12516,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'IdSeguridad',
                     loadUrl: sessionStorage.getItem("RutaServicios") + '/api/GestionTemporales/ConsultarNew',
+                    loadParams: { select: "[ 'IdSeguridad', 'IntTransaccion', 'IntDocumento', 'StrTercero', 'DatFecha', 'IntValor', 'StrUsuarioGra', 'IntCaja']" },
                     onBeforeSend: function (method, ajaxOptions) {
 
                         var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
@@ -12527,7 +12528,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             "and",
                             ["IntAno", "=", datos_usuario[0].IntAnoAd],
                             "and",
-                            ["IntPeriodo", "=", datos_usuario[0].IntPeriodoAd]
+                            ["IntPeriodo", "=", datos_usuario[0].IntPeriodoAd],
+                            "and",
+                            ["IntCaja", "=", Datos_PuntoDeVenta_StrIdCaja]
                         ];
 
 
@@ -12657,6 +12660,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                             txt_hgi_PuntoDeVenta_Documento = options.data.IntDocumento;
 
                                             popup_misTemporales_puntoVenta.hide();
+                                            popup_cerrarcaja.hide();
 
                                             ConsultarDocumento_MisTemporales(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento)
 
