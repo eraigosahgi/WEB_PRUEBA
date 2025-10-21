@@ -141,9 +141,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
                 TblDocPagos pago = _Pago.ConsultarPorCodigo(TblForPagos.IntTipoRecibo, TblForPagos.IntRecibo);
 
-                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-                obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                //obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
                 try
                 {
@@ -158,7 +158,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 pago = _Pago.Actualizar(pago);
 
                 //Generamos respuesta de la petición
-                var resultado = DocPagosApiController.Convertir(pago, "", auth, true, obj_variables_globales);
+                var resultado = DocPagosApiController.Convertir(pago, "", auth, true, null);
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -218,9 +218,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 Ctrl_DocPagos _Pago = new Ctrl_DocPagos(auth);
                 TblDocPagos pago = _Pago.ConsultarPorCodigo(detalle.IntTipoRecibo, detalle.IntRecibo);
 
-                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-                obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                //obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
                 try
                 {
@@ -235,7 +235,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 pago = _Pago.Actualizar(pago);
 
-                var resultado = DocPagosApiController.Convertir(pago, "", auth, true, obj_variables_globales);
+                var resultado = DocPagosApiController.Convertir(pago, "", auth, true, null);
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

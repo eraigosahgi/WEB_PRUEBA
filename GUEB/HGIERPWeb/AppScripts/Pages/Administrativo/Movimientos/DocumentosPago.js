@@ -568,6 +568,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             showTitle: true,
         },
         onValueChanged: function (e) {
+            $rootScope.LimpiarDocumentoPagoTrx();
             txt_hgi_DocumentosPago_Transaccion = e.value;
 
             // Validar campo vacío
@@ -764,7 +765,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                     //angular.element('#DocumentosGestionController').scope().ConsultarDocumentoCtrl();
                     Documento_impreso_pagos = false;
                     $("#wait2").hide();
-                }, 4000);
+                }, 100);
 
             }
         } catch (e) {
@@ -1343,6 +1344,41 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     $rootScope.LimpiarDocumentoPago = function () {
         txt_hgi_Documento_pago_idSeguridad = "";
         $("#TxtDocumentosPago_Transaccion").dxLookup({ value: "" }).dxValidator({ validationRules: [] });
+        $("#TxtDocumentosPago_Tercero").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#TxtDocumentosPago_Fecha").dxDateBox({ value: now });
+        $("#TxtDocumentosPago_F_Pago").dxDateBox({ value: now });
+        $("#TxtDocumentosPago_Documento").dxNumberBox({ value: "" });
+
+        $("#BtnAnularDocumentosPago").dxButton({ disabled: true });
+        $("#BtnGrabarDocumentosPago").dxButton({ disabled: false });
+        $("#BtnImprimirDocumentosPago").dxButton({ disabled: true });
+
+        $("#TxtDocumentosPago_Diferencia").dxNumberBox({
+            readOnly: true,
+            inputAttr: {
+                style: "background-color: white; color:black; text-align:right;"
+            },
+            value: 0
+        });
+
+        $("#TxtDocumentosPago_Pago").dxNumberBox({ value: 0 });
+        $("#TxtDocumentosPago_Observaciones").dxTextArea({ value: "" });
+        $("#TxtDocumentosPago_Banco").dxNumberBox({ value: 0 });
+        $("#gridCartera").dxDataGrid({ dataSource: "" });
+        $("#gridDocumentos_DetallePago").dxDataGrid({ dataSource: "" });
+        $("#gridMovimiento_Bancario").dxDataGrid({ dataSource: "" });
+
+        // Último documento
+        $("#lbl_documento_pago_ultimo_documento").text("");
+        consecutivo_transaccion = "";
+
+        // Totales
+        $('#Total').text("Total: $" + 0);
+        $('#TotalDetalle').text("Total: $" + 0);
+        $('#TotalBancoPagos').text("Total: $" + 0);
+    }
+
+    $rootScope.LimpiarDocumentoPagoTrx = function () {
         $("#TxtDocumentosPago_Tercero").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#TxtDocumentosPago_Fecha").dxDateBox({ value: now });
         $("#TxtDocumentosPago_F_Pago").dxDateBox({ value: now });
