@@ -1605,9 +1605,11 @@ Public Class FrmDocumentos
         CtrlForma.MBytPlazoDoc1 = TransaccionG.IntPlazoDoc
         Try
             TxtDocumento.Text = Documento
+            TransaccionG.IntTransaccionPedido = TransaccionG_IntTransaccionPedido
             CargarPedido(obj_variables_globales)
         Catch ex As Exception
             Mensaje = ex.Message
+            Throw New ApplicationException(ex.Message, ex.InnerException)
         End Try
         Documento = TxtDocumento.Text
 
