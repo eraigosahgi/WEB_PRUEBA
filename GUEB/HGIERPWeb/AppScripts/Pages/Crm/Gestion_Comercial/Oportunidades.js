@@ -68,10 +68,10 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Oportunidades/ConsultarGrid?otros_usuarios=' + otros_usuarios,
                 onBeforeSend: function (method, ajaxOptions) {
-			        ajaxOptions.headers = {
-			            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-			        };
-			    }
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
             }),
             "export": {
                 enabled: true,
@@ -132,18 +132,18 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                         }
                     }
                 },
-				{
-				    location: "after",
-				    widget: "dxButton",
-				    visible: Permisos_Oportunidades.Ingresar,
-				    options: {
-				        icon: "add", elementAttr: { title: "Nuevo" },
-				        onClick: function () {
-				            OportunidadesIrAGestion();
-				            $rootScope.nuevaOportunidades();
-				        }
-				    }
-				})
+                    {
+                        location: "after",
+                        widget: "dxButton",
+                        visible: Permisos_Oportunidades.Ingresar,
+                        options: {
+                            icon: "add", elementAttr: { title: "Nuevo" },
+                            onClick: function () {
+                                OportunidadesIrAGestion();
+                                $rootScope.nuevaOportunidades();
+                            }
+                        }
+                    })
             },
             onFocusedRowChanged: function (e) {
                 try {
@@ -153,21 +153,21 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                 }
             },
             columns: [
-			    {
-			        caption: "Gestión",
-			        width: 52,
-			        showInColumnChooser: false,
-			        allowExporting: false,
-			        cellTemplate: function (container, options) {
+                {
+                    caption: "Gestión",
+                    width: 52,
+                    showInColumnChooser: false,
+                    allowExporting: false,
+                    cellTemplate: function (container, options) {
 
-			            Editar = Permisos_Oportunidades.Editar;
-			            Eliminar = Permisos_Oportunidades.Eliminar;
+                        Editar = Permisos_Oportunidades.Editar;
+                        Eliminar = Permisos_Oportunidades.Eliminar;
 
-			            Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
-			            Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
+                        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+                        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
-						    .append(
+                        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                            .append(
                                 $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                     elementAttr: { title: "Editar" },
                                     onClick: function () {
@@ -175,8 +175,8 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                                         $rootScope.editarOportunidades(options.data);
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-					    .append(
+                            )
+                            .append(
                                 $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
                                     elementAttr: { title: "Eliminar" },
                                     elementAttr: { title: "Eliminar" },
@@ -185,15 +185,15 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                                         LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IdOportunidad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarOportunidades, options.data.IdOportunidad);
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-						    .append($(""))
-						    .appendTo(container);
-			        }
-			    },
-				{
-				    caption: 'Código',
-				    dataField: 'IdOportunidad'
-				},
+                            )
+                            .append($(""))
+                            .appendTo(container);
+                    }
+                },
+                {
+                    caption: 'Código',
+                    dataField: 'IdOportunidad'
+                },
                 {
                     caption: 'Nombre',
                     dataField: 'Nombre',
@@ -571,7 +571,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         Datos_Oportunidades_StrCrmParametro1,
         Datos_Oportunidades_StrCrmParametro2,
 
-		Proceso = "Nuevo";
+        Proceso = "Nuevo";
 
     var Datos_Oportunidades_Citas_Usuario = "",
         Datos_Oportunidades_Citas_Actividad = "",
@@ -585,23 +585,23 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     var ValidarGestionOportunidades = "ValidarGestionOportunidades";
 
     $("#validacion_Oportunidades").dxValidationSummary(
-	{
-	    validationGroup: ValidarGestionOportunidades
-	});
+        {
+            validationGroup: ValidarGestionOportunidades
+        });
 
     var ValidarCitasOportunidades = "ValidarCitasOportunidades";
 
     $("#validacion_Citas_Oportunidades").dxValidationSummary(
-	{
-	    validationGroup: ValidarCitasOportunidades
-	});
+        {
+            validationGroup: ValidarCitasOportunidades
+        });
 
     var ValidarCitasOportunidadesAct = "ValidarCitasOportunidadesAct";
 
     $("#validacion_Citas_Oportunidades_Act").dxValidationSummary(
-	{
-	    validationGroup: ValidarCitasOportunidadesAct
-	});
+        {
+            validationGroup: ValidarCitasOportunidadesAct
+        });
 
     // Código
     $('#txtOportunidades_IdOportunidad').dxTextBox({
@@ -618,10 +618,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IdOportunidad requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'IdOportunidad requerido(a)'
+                        },
                     ]
                 });
             }
@@ -634,10 +634,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Código requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Código requerido(a)'
+            },
         ]
     });
 
@@ -655,10 +655,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Nombre requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Nombre requerido(a)'
+                        },
                     ]
                 });
             }
@@ -666,10 +666,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Nombre requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Nombre requerido(a)'
+            },
         ]
     });
 
@@ -722,10 +722,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Prov. Actual requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Prov. Actual requerido(a)'
+                        },
                     ]
                 });
             }
@@ -733,10 +733,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Prov. Actual requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Prov. Actual requerido(a)'
+            },
         ]
     });
 
@@ -759,10 +759,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Prov. Competidor requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Prov. Competidor requerido(a)'
+                        },
                     ]
                 });
             }
@@ -770,10 +770,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Prov. Competidor requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Prov. Competidor requerido(a)'
+            },
         ]
     });
 
@@ -797,10 +797,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Usuario requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Usuario requerido(a)'
+                        },
                     ]
                 });
             }
@@ -808,10 +808,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Usuario requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Usuario requerido(a)'
+            },
         ]
     });
 
@@ -835,10 +835,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Estado requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Estado requerido(a)'
+                        },
                     ]
                 });
             }
@@ -846,10 +846,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Estado requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Estado requerido(a)'
+            },
         ]
     });
 
@@ -924,10 +924,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Cargo requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Cargo requerido(a)'
+                        },
                     ]
                 });
             }
@@ -935,10 +935,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Cargo requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Cargo requerido(a)'
+            },
         ]
     });
 
@@ -1051,10 +1051,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrCrmParametro1 requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'StrCrmParametro1 requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1062,10 +1062,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'StrCrmParametro1 requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'StrCrmParametro1 requerido(a)'
+            },
         ]
     });
 
@@ -1088,10 +1088,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrCrmParametro2 requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'StrCrmParametro2 requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1099,10 +1099,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'StrCrmParametro2 requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'StrCrmParametro2 requerido(a)'
+            },
         ]
     });
 
@@ -1120,10 +1120,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Email requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Email requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1131,20 +1131,20 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Email requerido(a)'
-        },
-        {
-            type: "email",
-            message: "Dirección de correo inválida"
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 0,
-            message: "El correo no puede ser mayor a 50 caracteres"
-        }
+            {
+                type: 'required',
+                message: 'Email requerido(a)'
+            },
+            {
+                type: "email",
+                message: "Dirección de correo inválida"
+            },
+            {
+                type: "stringLength",
+                max: 50,
+                min: 0,
+                message: "El correo no puede ser mayor a 50 caracteres"
+            }
         ]
     });
 
@@ -1167,10 +1167,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Vendedor requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Vendedor requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1178,10 +1178,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Vendedor requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Vendedor requerido(a)'
+            },
         ]
     });
 
@@ -1204,10 +1204,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fuente requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Fuente requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1215,10 +1215,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Fuente requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Fuente requerido(a)'
+            },
         ]
     });
 
@@ -1241,10 +1241,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Resultado requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Resultado requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1252,10 +1252,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Resultado requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Resultado requerido(a)'
+            },
         ]
     });
 
@@ -1278,10 +1278,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Causa requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Causa requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1289,10 +1289,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Causa requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Causa requerido(a)'
+            },
         ]
     });
 
@@ -1315,10 +1315,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Parametro1 requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Parametro1 requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1326,10 +1326,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Parametro1 requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Parametro1 requerido(a)'
+            },
         ]
     });
 
@@ -1352,10 +1352,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Parametro2 requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Parametro2 requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1363,10 +1363,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: 'required',
-            message: 'Parametro2 requerido(a)'
-        },
+            {
+                type: 'required',
+                message: 'Parametro2 requerido(a)'
+            },
         ]
     });
 
@@ -1436,33 +1436,21 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     $('#txtOportunidades_Observaciones').dxTextArea({
         label: "Observaciones",
-        tabIndex: codpermiso_Oportunidades + 17,
+        //tabIndex: codpermiso_Oportunidades + 17,
         height: 198,
         accessKey: 'Oportunidades_Observaciones',
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Oportunidades_Observaciones = data.value;
         },
-        onEnterKey: function (e) {
-
-            $("#Oportunidades_Tabs_General_link").removeClass("active");
-
-            $("#Oportunidades_Tabs_Interes_link").addClass("active");
-            $("#Oportunidades_Tabs_Interes_link").click();
-
-            $("#Oportunidades_Tabs_Citas_link").removeClass("active");
-
-            $("#txtOportunidades_Interes").dxTextBox("instance").focus();
-
-        }
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
-        {
-            type: "stringLength",
-            max: 2000,
-            message: "Las observaciones no pueden tener mas de 2000 caracteres"
-        }
+            {
+                type: "stringLength",
+                max: 2000,
+                message: "Las observaciones no pueden tener mas de 2000 caracteres"
+            }
         ]
     });
 
@@ -1481,10 +1469,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Código requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1495,10 +1483,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Nombre requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Nombre requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1552,20 +1540,20 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Email requerido(a)'
-                    },
-                    {
-                        type: "email",
-                        message: "Dirección de correo inválida"
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 0,
-                        message: "El correo no puede ser mayor a 50 caracteres"
-                    }
+                        {
+                            type: 'required',
+                            message: 'Email requerido(a)'
+                        },
+                        {
+                            type: "email",
+                            message: "Dirección de correo inválida"
+                        },
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 0,
+                            message: "El correo no puede ser mayor a 50 caracteres"
+                        }
                     ]
                 });
             }
@@ -1591,10 +1579,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Cargo requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Cargo requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1619,10 +1607,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Usuario requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Usuario requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1647,10 +1635,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Prov. Actual requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Prov. Actual requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1661,10 +1649,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fuente requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Fuente requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1675,10 +1663,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Vendedor requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Vendedor requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1689,10 +1677,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Parametro1 requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Parametro1 requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1703,10 +1691,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Parametro2 requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Parametro2 requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1717,10 +1705,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Prov. Competidor requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Prov. Competidor requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1745,10 +1733,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Estado requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Estado requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1759,10 +1747,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Resultado requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Resultado requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1773,10 +1761,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Causa requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'Causa requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1817,10 +1805,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrCrmParametro1 requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'StrCrmParametro1 requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1831,10 +1819,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrCrmParametro2 requerido(a)'
-                    },
+                        {
+                            type: 'required',
+                            message: 'StrCrmParametro2 requerido(a)'
+                        },
                     ]
                 });
             }
@@ -1915,23 +1903,57 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     // Cargar Citas
     function CargarGridCitas(Oportunidad) {
+        function enableEnterToAdvance(rootEl) {
+            const root = rootEl instanceof jQuery ? rootEl.get(0) : rootEl;
 
-        //$.ajax({
-        //    type: "GET",
-        //    url: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarOportunidad?oportunidad=' + Oportunidad + '&valida_permiso=false',
-        //    headers:
-        //    {
-        //        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-        //    },
-        //    success: function (data) {
-        //        pintarAgenda(data.Datos);
-        //    },
-        //}).fail(function (response) {
-        //    DevExpress.ui.notify(response, 'error', 3000);
-        //});
+            // limpia handler previo
+            if (root.__enterNavHandler) {
+                root.removeEventListener('keydown', root.__enterNavHandler, true);
+            }
+
+            // inputs + textarea + checkbox
+            const selector = 'input.dx-texteditor-input, textarea.dx-texteditor-input, .dx-checkbox';
+
+            const getFocusables = () =>
+                $(root)
+                    .find(selector)
+                    .filter(':visible')
+                    .filter(function () { return !this.disabled; });
+
+            const handler = function (ev) {
+                if (ev.key !== 'Enter') return;
+
+                // deja Enter como salto de línea dentro del TextArea
+                if ($(ev.target).closest('.dx-textarea').length) return;
+
+                // si un dropdown REALMENTE está abierto, deja que Enter seleccione/cierre
+                const $combo = $(ev.target).closest('[role="combobox"]'); // selectbox/lookup/datebox
+                if ($combo.length && $combo.attr('aria-expanded') === 'true') return;
+
+                ev.preventDefault();
+                ev.stopPropagation();
+
+                const $focusables = getFocusables();
+
+                // normaliza el elemento actual (input/textarea/checkbox)
+                const $current = $(ev.target).closest(selector);
+                let idx = $focusables.index($current);
+
+                idx = ev.shiftKey ? idx - 1 : idx + 1;
+
+                const $next = $focusables.eq(idx);
+                if ($next.length) {
+                    // asegúrate de que los checkbox puedan recibir foco
+                    if ($next.is('.dx-checkbox') && !$next.attr('tabindex')) $next.attr('tabindex', 0);
+                    $next.focus();
+                }
+            };
+
+            root.addEventListener('keydown', handler, true);
+            root.__enterNavHandler = handler;
+        }
 
 
-        
         $("#gridOportunidadesCitas").dxDataGrid({
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
@@ -1940,26 +1962,39 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/ActualizarNew',
                 deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/EliminarNew',
                 onBeforeSend: function (method, ajaxOptions) {
-    
-                    ajaxOptions.data.filter = "['Oportunidad','" + Oportunidad + "']"
-    
+
+                    if (ajaxOptions.data.sort == '[{"selector":"IdSeguridad","desc":false}]') {
+                        ajaxOptions.data.sort = "[{ 'selector': 'DatInicio', 'desc': true }]";
+                    };
+
+                    // Array para almacenar los filtros
+                    var filtros = [];
+
+                    filtros.push(["Oportunidad", "=", Oportunidad]);
+
+                    if (ajaxOptions.data.filter != '' && ajaxOptions.data.filter != undefined) {
+                        filtros.push("and");
+                        filtros.push(JSON.parse(ajaxOptions.data.filter));
+                        ajaxOptions.data.filter = JSON.stringify(filtros);
+                    } else {
+                        ajaxOptions.data.filter = JSON.stringify(filtros);
+                    }
+
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                     };
                 }
             }),
+            keyboardNavigation: {
+                enterKeyAction: 'moveFocus',
+                enterKeyDirection: 'row',
+                editOnKeyPress: false,
+            },
             sorting: {
                 mode: 'multiple',
             },
-            keyboardNavigation: {
-                enterKeyAction: 'startEdit',
-                enterKeyDirection: 'row',
-                editOnKeyPress: true,
-            },
-            //height: "187px",
             editing: {
-                mode: "row",
-                startEditAction: 'dblClick',
+                mode: "popup",
                 allowUpdating: true,
                 allowAdding: true,
                 allowDeleting: true,
@@ -1972,10 +2007,116 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
                     deleteRow: "Eliminar",
                     editRow: "Editar",
-                    saveAllChanges: "Salvar cambios",
-                    saveRowChanges: "Salvar",
+                    saveAllChanges: "Guardar cambios",
+                    saveRowChanges: "Guardar",
                     undeleteRow: "Recuperar",
                     validationCancelChanges: "Cancelar cambios"
+                },
+                popup: {
+                    showTitle: false,
+                    width: "auto",
+                    height: "auto",
+                    wrapperAttr: { class: "popup-citas" },
+                    onShown: function (e) {
+                        enableEnterToAdvance(e.component.content());
+                    },
+                    onHidden: function (e) {
+                        $(e.component.content()).off('keydown.enterNav');
+                    }
+                },
+                form: {
+                    labelLocation: "top", 
+                    showColonAfterLabel: false, 
+                    onContentReady: function (e) {
+                        $(e.element).addClass("form-citas");
+                        enableEnterToAdvance(e.element);
+                    },
+                    items: [{
+                        itemType: 'group',
+                        colCount: 2,
+                        colSpan: 2,
+                        items: [
+                            {
+                                dataField: 'StrActividad',
+                                label: { text: 'Actividad' },
+                                cssClass: 'on-border-label',
+                                editorOptions: {
+                                    placeholder: '',
+                                    showClearButton: false
+                                },
+                                validationRules: [{ type: 'required', message: 'Actividad es requerida' }]
+                            },
+                            {
+                                dataField: 'StrUsuario',
+                                label: { text: 'Usuario' },
+                                cssClass: 'on-border-label2',
+                                editorOptions: {
+                                    placeholder: '',
+                                    showClearButton: false,
+                                },
+                                validationRules: [{ type: 'required', message: 'Usuario es requerido' }]
+                            },
+                            {
+                                dataField: 'DatInicio',
+                                label: { text: 'Fecha Inicial', id: "label_fecha" },
+                                cssClass: 'on-border-label3',
+                                editorOptions: {
+                                    type: 'datetime',
+                                    showClearButton: false,
+                                },
+                                validationRules: [{ type: 'required', message: 'Fecha inicial es requerida' }]
+                            },
+                            {
+                                dataField: 'DatFinal',
+                                label: { text: 'Fecha Final' },
+                                cssClass: 'on-border-label4',
+                                editorOptions: {
+                                    type: 'datetime',
+                                    showClearButton: false
+                                }
+                            },
+                            {
+                                dataField: 'IntEstado',
+                                label: { text: 'Estado' },
+                                cssClass: 'on-border-label5',
+                                editorOptions: {
+                                    placeholder: '',
+                                    showClearButton: false
+                                },
+                                validationRules: [{ type: 'required', message: 'Estado es requerido' }]
+                            },
+                            {
+                                itemType: "group",
+                                colSpan: 1,
+                                colCount: 2,
+                                items: [
+                                    {
+                                        dataField: "BitRecordar",
+                                        cssClass: 'on-border-label',
+                                        editorType: "dxCheckBox",
+                                        label: { visible: false },
+                                        editorOptions: { text: "Recordar" }
+                                    },
+                                    {
+                                        dataField: "BitAgendar",
+                                        cssClass: 'on-border-label',
+                                        editorType: "dxCheckBox",
+                                        label: { visible: false },
+                                        editorOptions: { text: "Agendar" }
+                                    }
+                                ]
+                            },
+                            {
+                                label: { text: "Detalle" },
+                                cssClass: 'on-border-label6',
+                                dataField: 'StrObservaciones',
+                                editorType: 'dxTextArea',
+                                colSpan: 2,
+                                editorOptions: {
+                                    height: 100,
+                                }
+                            }]
+                    }],
                 },
             },
             rowAlternationEnabled: true,
@@ -1987,15 +2128,15 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             key: ["IdCita"],
             filterRow: {
                 visible: true,
-                //applyFilter: "auto"
             },
             headerFilter: {
                 visible: true
             },
-            // Insertar
-            onRowInserting: function (e) {
-                $("#gridOportunidadesCitas").dxDataGrid({ focusedRowKey: "" });
+            onInitNewRow: function (e) {
+                e.data.StrUsuario = Usuario_Actual;
+                e.data.DatInicio = new Date();
             },
+            // Insertar
             onRowInserted: function (e) {
                 DevExpress.ui.notify("Registro guardado", 'success', 3000);
             },
@@ -2007,32 +2148,9 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             onRowRemoved: function (e) {
                 DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
             },
-            onEditorPreparing(e) {
-    
-                if (e.parentType === 'dataRow' && e.dataField === "StrActividad") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrActividad', 'validationRules', [{ type: 'required', message: 'Actividad es requerida' }]);
-                }
-    
-                if (e.parentType === 'dataRow' && e.dataField === "StrUsuario") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrUsuario', 'validationRules', [{ type: 'required', message: 'Usuario es requerido' }]);
-                }
-    
-                if (e.parentType === 'dataRow' && e.dataField === "IntEstado") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('IntEstado', 'validationRules', [{ type: 'required', message: 'Estado es requerido' }]);
-                }
-    
-                if (e.parentType === 'dataRow' && e.dataField === "DatInicio") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatInicio', 'validationRules', [{ type: 'required', message: 'Fecha Inicial es requerido' }]);
-                }
-    
-                if (e.parentType === 'dataRow' && e.dataField === "DatFinal") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatFinal', 'validationRules', [{ type: 'required', message: 'Fecha Final es requerido' }]);
-                }
-            },
-    
             onToolbarPreparing: function (e) {
                 var dataGrid = e.component;
-    
+
                 e.toolbarOptions.items.unshift({
                     location: "after",
                     widget: "dxButton",
@@ -2044,7 +2162,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     }
                 })
             },
-    
+
             columns: [
                 {
                     caption: 'Actividad',
@@ -2064,9 +2182,11 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                                 filtros.push(["IntTipo", "=", 0]);
                                 filtros.push("or");
                                 filtros.push(["IntTipo", "=", 1]);
+
                                 ajaxOptions.data.filter = JSON.stringify(filtros);
                             },
                         }),
+                        placeholder: '',
                         valueExpr: 'StrIdActividad',
                         displayExpr: 'StrDescripcion',
                         searchExpr: ['StrIdActividad', 'StrDescripcion']
@@ -2078,13 +2198,14 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdUsuario',
-                            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Usuarios/ConsultarActivos',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Usuarios/ConsultarNew',
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                                 };
                             },
                         }),
+                        placeholder: '',
                         valueExpr: 'StrIdUsuario',
                         displayExpr: 'StrNombre',
                         searchExpr: ['StrIdUsuario', 'StrNombre']
@@ -2123,16 +2244,17 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     dataField: 'IntEstado',
                     lookup: {
                         dataSource: estados_citas,
+                        placeholder: '',
                         valueExpr: 'Codigo',
                         displayExpr: 'Descripcion',
                         searchExpr: ['Codigo', 'Descripcion']
                     },
                 },
-    
-    
+
+
             ]
         });
-        
+
     }
 
     function getRandomColor() {
@@ -2152,8 +2274,8 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         return color;
     }
 
-    function pintarAgenda(Datos) {    
-        
+    function pintarAgenda(Datos) {
+
         $('#agendaOportunidades').dxScheduler({
             timeZone: 'America/Bogota',
             adaptivityEnabled: true,
@@ -2173,20 +2295,20 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 var data = itemData.appointmentData;
                 var color = getRandomColor();
                 var html = "<div class='custom-appointment' style='padding: 5px 5px 5px 5px; display: flex; width:100%; align-items: center;'>" +
-                                "<div style='width: 30px; height: 30px; min-width: 30px; margin-right:10px; border-radius: 100%; background-color:" + color + "'></div>" +
-                                "<div>" +
-                                    "<div class='appointment-title' style='font-weight: bold;'>" + (data.text ? data.text.toUpperCase() : "") + "</div>" +
-                                    "<div class='appointment-time' style='display: flex'>" +
-                                        "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; font-style: italic; font-weight: bold;'>Inicio: </p>" + data.hora_inicio + " </div>" +
-                                        "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; margin-left: 3px; font-style: italic; font-weight: bold;'> - Fin: </p>" + data.hora_fin + "</div>" +
-                                    "</div>" +
-                                "</div>" +
-                                "<div style='margin-left:20px;'>" +
-                                    "<div class='appointment-title' style='font-weight: bold;'> Observaciones: </div>" +
-                                    "<p class='appointment-title' style='white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 900px;'>" + (data.observaciones ? data.observaciones : "") + "</p>" +
-                                "</div>" +
-                                "<a class='delete-appointment-btn dx-link dx-link-delete dx-icon-trash' data-id='" + data.id + "' style='margin-left: auto; scale: 1.5;'></a>" +
-                            "</div>";
+                    "<div style='width: 30px; height: 30px; min-width: 30px; margin-right:10px; border-radius: 100%; background-color:" + color + "'></div>" +
+                    "<div>" +
+                    "<div class='appointment-title' style='font-weight: bold;'>" + (data.text ? data.text.toUpperCase() : "") + "</div>" +
+                    "<div class='appointment-time' style='display: flex'>" +
+                    "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; font-style: italic; font-weight: bold;'>Inicio: </p>" + data.hora_inicio + " </div>" +
+                    "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; margin-left: 3px; font-style: italic; font-weight: bold;'> - Fin: </p>" + data.hora_fin + "</div>" +
+                    "</div>" +
+                    "</div>" +
+                    "<div style='margin-left:20px;'>" +
+                    "<div class='appointment-title' style='font-weight: bold;'> Observaciones: </div>" +
+                    "<p class='appointment-title' style='white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 900px;'>" + (data.observaciones ? data.observaciones : "") + "</p>" +
+                    "</div>" +
+                    "<a class='delete-appointment-btn dx-link dx-link-delete dx-icon-trash' data-id='" + data.id + "' style='margin-left: auto; scale: 1.5;'></a>" +
+                    "</div>";
                 $container.html(html);
                 $container.find('.delete-appointment-btn').on('click', function (e) {
                     e.stopPropagation();
@@ -2210,11 +2332,11 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             },
         });
         var Boton_AgregarCita = $('<div id="AgregarCita" class="dx-widget dx-button dx-button-mode-contained dx-button-success dx-button-has-text dx-button-has-icon" role="button" aria-label="Agregar" tabindex="-1"><div class="dx-button-content"><i class="dx-icon dx-icon-plus"></i><span class="dx-button-text">Agregar</span></div></div>')
-        .appendTo($("#agendaOportunidades .dx-toolbar-after"));
+            .appendTo($("#agendaOportunidades .dx-toolbar-after"));
         Boton_AgregarCita.on("click", function () {
             abrirModalCitas();
         });
-        
+
     };
 
     function abrirModalCitasActualizar(Datos_Cita) {
@@ -2387,11 +2509,11 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         }).dxValidator({
             validationGroup: ValidarCitasOportunidadesAct,
             validationRules: [
-            {
-                type: "stringLength",
-                max: 1000,
-                message: "Las observaciones no pueden tener mas de 1000 caracteres"
-            }
+                {
+                    type: "stringLength",
+                    max: 1000,
+                    message: "Las observaciones no pueden tener mas de 1000 caracteres"
+                }
             ]
         });
 
@@ -2409,10 +2531,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidadesAct,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Usuario es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Usuario es requerido(a)'
+                            },
                         ]
                     });
                 }
@@ -2423,10 +2545,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidadesAct,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Actividad es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Actividad es requerido(a)'
+                            },
                         ]
                     });
                 }
@@ -2437,10 +2559,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidadesAct,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Estado es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Estado es requerido(a)'
+                            },
                         ]
                     });
                 }
@@ -2451,10 +2573,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidadesAct,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Fecha Inicial es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Fecha Inicial es requerido(a)'
+                            },
                         ]
                     });
                 }
@@ -2465,10 +2587,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidadesAct,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Fecha Final es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Fecha Final es requerido(a)'
+                            },
                         ]
                     });
                 }
@@ -2513,13 +2635,13 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         $(".txtOportunidades_Citas_Observaciones").dxTextArea({ value: "" }).dxValidator({ validationRules: [] });
 
         Datos_Oportunidades_Citas_Usuario = Usuario_Actual,
-        Datos_Oportunidades_Citas_Actividad = Valores_Defecto.TblActividadDef,
-        Datos_Oportunidades_Citas_Estado = 3,
-        Datos_Oportunidades_Citas_FechaI = fecha_actual,
-        Datos_Oportunidades_Citas_FechaF = fecha_actual,
-        Datos_Oportunidades_Citas_Recordar = false,
-        Datos_Oportunidades_Citas_Agendar = true,
-        Datos_Oportunidades_Citas_Observaciones = "";
+            Datos_Oportunidades_Citas_Actividad = Valores_Defecto.TblActividadDef,
+            Datos_Oportunidades_Citas_Estado = 3,
+            Datos_Oportunidades_Citas_FechaI = fecha_actual,
+            Datos_Oportunidades_Citas_FechaF = fecha_actual,
+            Datos_Oportunidades_Citas_Recordar = false,
+            Datos_Oportunidades_Citas_Agendar = true,
+            Datos_Oportunidades_Citas_Observaciones = "";
 
         $('.validation-summary-errors').remove();
     };
@@ -2691,11 +2813,11 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         }).dxValidator({
             validationGroup: ValidarCitasOportunidades,
             validationRules: [
-            {
-                type: "stringLength",
-                max: 1000,
-                message: "Las observaciones no pueden tener mas de 1000 caracteres"
-            }
+                {
+                    type: "stringLength",
+                    max: 1000,
+                    message: "Las observaciones no pueden tener mas de 1000 caracteres"
+                }
             ]
         });
 
@@ -2712,10 +2834,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidades,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Usuario es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Usuario es requerido(a)'
+                            },
                         ]
                     });
                 }
@@ -2726,10 +2848,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidades,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Actividad es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Actividad es requerido(a)'
+                            },
                         ]
                     });
                 }
@@ -2740,10 +2862,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidades,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Estado es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Estado es requerido(a)'
+                            },
                         ]
                     });
                 }
@@ -2754,10 +2876,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidades,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Fecha Inicial es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Fecha Inicial es requerido(a)'
+                            },
                         ]
                     });
                 }
@@ -2768,10 +2890,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         validationGroup: ValidarCitasOportunidades,
                         //VERIFICAR LAS VALIDACIONES DEL CAMPO
                         validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Fecha Final es requerido(a)'
-                        },
+                            {
+                                type: 'required',
+                                message: 'Fecha Final es requerido(a)'
+                            },
                         ]
                     });
                 }

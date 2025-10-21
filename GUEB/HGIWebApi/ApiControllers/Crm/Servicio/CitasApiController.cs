@@ -98,7 +98,10 @@ namespace HGIWebApi.ApiControllers
 
                 newRegistro.Oportunidad = param_filtro;
 
-                JsonConvert.PopulateObject(values, newRegistro);
+                JsonConvert.PopulateObject(values, newRegistro, new JsonSerializerSettings
+                {
+                    DateTimeZoneHandling = DateTimeZoneHandling.Local
+                });
 
                 //Guardamos registro
                 _ctrl.Insertar(newRegistro);

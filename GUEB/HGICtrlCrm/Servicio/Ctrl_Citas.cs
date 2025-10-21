@@ -233,7 +233,6 @@ namespace HGICtrlCrm
                 if (objeto.StrObservaciones == null)
                     objeto.StrObservaciones = "";
 
-
                 //Se crea lista de parametros	
                 List<SqlParameter> sql_parametros = new List<SqlParameter>()
                 {
@@ -246,7 +245,7 @@ namespace HGICtrlCrm
                     new SqlParameter("@StrParametro1", objeto.StrParametro1),
                     new SqlParameter("@IntEvento", objeto.IntEvento),
                     new SqlParameter("@DatInicio", objeto.DatInicio),
-                    new SqlParameter("@DatFinal", objeto.DatFinal),
+                    new SqlParameter("@DatFinal", (object)objeto.DatFinal ?? DBNull.Value),
                     new SqlParameter("@IntEstado", objeto.IntEstado),
                     new SqlParameter("@IntClasificacion", objeto.IntClasificacion),
                     new SqlParameter("@BitAgendar", objeto.BitAgendar),
@@ -273,6 +272,7 @@ namespace HGICtrlCrm
                 + "IntClasificacion = @IntClasificacion, "
                 + "BitAgendar = @BitAgendar, "
                 + "BitTodoDia = @BitTodoDia, "
+                + "BitRecordar = @BitRecordar, "
                 + "BitVolverRecordar = @BitVolverRecordar, "
                 + "StrObservaciones = @StrObservaciones, "
                 + "StrUsuarioCreo = @StrUsuarioCreo, "

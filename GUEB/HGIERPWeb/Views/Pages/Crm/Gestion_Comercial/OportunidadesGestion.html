@@ -54,6 +54,102 @@
         #AgregarCita:hover {
             background-color: #2b9d2b !important;
         }
+
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label.dx-field-item,
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label2.dx-field-item,
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label3.dx-field-item,
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label4.dx-field-item,
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label5.dx-field-item,
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label6.dx-field-item {
+        position: relative !important;
+        margin-top: 10px !important;
+    }
+
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label .dx-field-item-label {
+        position: absolute !important;
+        top: -10px;
+        left: 6px;
+        background-color: white !important;
+        padding: 0 3px;
+        z-index: 999;
+    }
+
+    @media (max-width: 767px) {
+        .dx-popup-wrapper.popup-citas .form-citas .on-border-label2 .dx-field-item-label {
+            position: absolute !important;
+            top: 0px;
+            left: 6px;
+            background-color: white !important;
+            padding: 0 3px;
+            z-index: 999;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .dx-popup-wrapper.popup-citas .form-citas .on-border-label2 .dx-field-item-label {
+            position: absolute !important;
+            top: -10px;
+            left: 21px;
+            background-color: white !important;
+            padding: 0 3px;
+            z-index: 999;
+        }
+    }
+
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label3 .dx-field-item-label {
+        position: absolute !important;
+        top: 0px;
+        left: 6px;
+        background-color: white !important;
+        padding: 0 3px;
+        z-index: 999;
+    }
+
+    @media (max-width: 767px) {
+        .dx-popup-wrapper.popup-citas .form-citas .on-border-label4 .dx-field-item-label {
+            position: absolute !important;
+            top: 0px;
+            left: 6px;
+            background-color: white !important;
+            padding: 0 3px;
+            z-index: 999;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .dx-popup-wrapper.popup-citas .form-citas .on-border-label4 .dx-field-item-label {
+            position: absolute !important;
+            top: 0px;
+            left: 21px;
+            background-color: white !important;
+            padding: 0 3px;
+            z-index: 999;
+        }
+    }
+
+
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label5 .dx-field-item-label {
+        position: absolute !important;
+        top: 0px;
+        left: 6px;
+        background-color: white !important;
+        padding: 0 3px;
+        z-index: 999;
+    }
+
+    .dx-popup-wrapper.popup-citas .form-citas .on-border-label6 .dx-field-item-label {
+        position: absolute !important;
+        top: 0px;
+        left: 6px;
+        background-color: white !important;
+        padding: 0 3px;
+        z-index: 999;
+    }
+
+    .dx-popup-wrapper.popup-citas .form-citas .dx-field-item-required-mark {
+        display: none;
+    }
+    
 </style>
 
 <div class="demo-container" ng-app="app" ng-controller="GestionOportunidadesController">
@@ -245,7 +341,7 @@
             <div id="validacion_Oportunidades"></div>
 
             <div class="dx-field">
-                <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                <div class="col-md-12 text-right" style="z-index: 9; margin-top: 5px; margin-bottom: 5px;">
                     <div id="BtnCancelarOportunidades"></div>
                     <div id="BtnGuardarOportunidades"></div>
                 </div>
@@ -394,7 +490,7 @@
                 </div>
 
                 <div class="dx-field">
-                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-top: 5px; margin-bottom: 5px;">
                         <div id="BtnActualizarCitasOportunidades"></div>
                         <div class="BtnCancelarCitasOportunidades"></div>
                     </div>
