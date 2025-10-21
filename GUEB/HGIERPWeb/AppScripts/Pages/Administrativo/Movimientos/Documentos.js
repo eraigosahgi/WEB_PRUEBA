@@ -1517,26 +1517,30 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         // Abrir modal Cargar pedido
         if (data.key == "F9") {
             if (txt_hgi_Documento_Transaccion != "" && configuracion_transaccion_documento.encabezado_maneja_pedido) {
-                abrirModal('modal_Documento_Pedidos');
+                if (txt_hgi_Documento == "" && !configuracion_transaccion_documento.maneja_consecutivo) {
+                    DevExpress.ui.notify("Debe ingresar el documento para descargar el pedido", 'error', 3000);
+                } else {
+                    abrirModal('modal_Documento_Pedidos');
 
-                // Limpiar campos modal
-                Set_Documento_Transaccion_Pedido("");
-                $("#Documento_Inicial_Pedido").dxNumberBox({ value: 0 });
+                    // Limpiar campos modal
+                    Set_Documento_Transaccion_Pedido("");
+                    $("#Documento_Inicial_Pedido").dxNumberBox({ value: 0 });
 
-                // Cargar valores campo
-                Set_Documento_Transaccion_Pedido(configuracion_transaccion_documento.encabezado_pedido_transaccion);
+                    // Cargar valores campo
+                    Set_Documento_Transaccion_Pedido(configuracion_transaccion_documento.encabezado_pedido_transaccion);
 
-                imagen_de_carga = false;
-                SrvTransacciones.ConsultarDocumentoConsecutivo(configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (ultimo_consecutivo) {
-                    $("#Documento_Inicial_Pedido").dxNumberBox({
-                        value: ultimo_consecutivo
+                    imagen_de_carga = false;
+                    SrvTransacciones.ConsultarDocumentoConsecutivo(configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (ultimo_consecutivo) {
+                        $("#Documento_Inicial_Pedido").dxNumberBox({
+                            value: ultimo_consecutivo
+                        });
                     });
-                });
 
-                // Enfocar campo Transacción pedido
-                var indexTransPedido = $("#Documento_Transaccion_Pedido").dxLookup("instance").option().tabIndex;
-                indexTransPedido = indexTransPedido - 1;
-                envia_foco_al_siguiente_campo(indexTransPedido);
+                    // Enfocar campo Transacción pedido
+                    var indexTransPedido = $("#Documento_Transaccion_Pedido").dxLookup("instance").option().tabIndex;
+                    indexTransPedido = indexTransPedido - 1;
+                    envia_foco_al_siguiente_campo(indexTransPedido);
+                }
             }
         }
 
