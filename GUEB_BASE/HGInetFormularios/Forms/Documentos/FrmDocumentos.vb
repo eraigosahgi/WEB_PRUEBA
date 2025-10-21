@@ -1682,7 +1682,7 @@ Public Class FrmDocumentos
 
                 End If
             End If
-            If Cargo Then
+            If Cargo And IdAplicativo < 23 Then
                 'actualiza los valores del detalle con el recalculo segun la paramatrizacion de la transaccion si es factura electronica
                 '
                 'If TransaccionFacturaE Then
