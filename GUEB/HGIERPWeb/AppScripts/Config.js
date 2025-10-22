@@ -897,7 +897,10 @@ function LoadSwalConfirm5(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boto
 
 function LoadSwalMensajeValidaciones(mensaje_alerta) {
 	document.getElementById("lblValidacion").innerHTML = mensaje_alerta;
-	$('#ModalValidaciones').modal();
+	$('#ModalValidaciones').modal({
+		backdrop: 'static',
+		keyboard: false
+	}).modal('show');
 }
 
 function CerrarMensajeValidaciones() {
