@@ -925,7 +925,7 @@ Public Class Cl_FuncionesGenerales
 			End If
 
 			'Se agrega para que al insertar un pago desde el punto de venta tome la caja 
-			If PDocPagos.IntCaja <> 0 Then
+			If PDocPagos.IntCaja <> "0" Then
 				NroEstacion = PDocPagos.IntCaja
 			End If
 

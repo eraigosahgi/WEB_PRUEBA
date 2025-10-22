@@ -26306,7 +26306,7 @@ Public Class Cl_FuncionesBD
 	''' <param name="PUsuarioGra">usuario de grabación</param>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Shared Function CrearDocPagos(ByVal PEmpresa As Integer, ByVal PAno As Integer, ByVal PPeriodo As Integer, ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PTercero As String, ByVal PCaja As Integer, ByVal PDependencia As String, ByVal PMoneda As String, ByVal PFecha As String, ByVal PFechaPago As String, ByVal PIntPosFechado As Long, ByVal PPago As Double, ByVal PObservaciones As String, ByVal PBeneficiario As String, ByVal PUsuarioGra As String, ByVal CodSeguridad As Guid, ByVal ParametroDoc As String, ByVal PVendedor As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
+	Public Shared Function CrearDocPagos(ByVal PEmpresa As Integer, ByVal PAno As Integer, ByVal PPeriodo As Integer, ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PTercero As String, ByVal PCaja As String, ByVal PDependencia As String, ByVal PMoneda As String, ByVal PFecha As String, ByVal PFechaPago As String, ByVal PIntPosFechado As Long, ByVal PPago As Double, ByVal PObservaciones As String, ByVal PBeneficiario As String, ByVal PUsuarioGra As String, ByVal CodSeguridad As Guid, ByVal ParametroDoc As String, ByVal PVendedor As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim Strsql As String
 		Strsql = "Insert into TblDocPagos(IntEmpresa,IntTipoRecibo,IntRecibo,IntAno,IntPeriodo,StrTercero,IntCaja,StrUsuarioGra,Impresiones,IdSeguridad,StrParametroDoc,StrVendedor)" & vbCrLf
 		Strsql += "Select " & PEmpresa & vbCrLf
