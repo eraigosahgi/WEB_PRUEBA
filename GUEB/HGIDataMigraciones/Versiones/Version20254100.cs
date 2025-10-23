@@ -49,13 +49,6 @@ namespace HGIDataMigraciones
 		                CONSTRAINT [PK_TblOutBox] PRIMARY KEY CLUSTERED 
 		                ([IdSeguridad] ASC	)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
                 END";
-
-
-            /********** CASO 809215 - Nueva Tabla TblBalanzaCOM  **********/
-
-
-
-
             return sql;
         }
 
