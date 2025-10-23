@@ -1107,4 +1107,10 @@
   <data name="PosGestionTemporales" xml:space="preserve">
     <value>2640620</value>
   </data>
+  <data name="PosDian" xml:space="preserve">
+    <value>26402111</value>
+  </data>
+  <data name="PosDianPuntoVenta" xml:space="preserve">
+    <value>26402131</value>
+  </data>
 </root>

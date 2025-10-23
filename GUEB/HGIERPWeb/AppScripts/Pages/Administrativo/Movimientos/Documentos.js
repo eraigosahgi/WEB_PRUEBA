@@ -994,11 +994,55 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 var ValidarGestionDocumentoDetalle = "ValidarGestionDocumentoDetalle";
 var formImprimirDocsLote = "formImprimirDocsLote";
+var Muestra_BtnDian = false;
 
 //Controlador de gestión del documento(Crear, Editar)
-app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros) {
+app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvOpcionesPorUsuario) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    var AplicacionCodigo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
+    Muestra_BtnDian = false;
+
+    if (AplicacionCodigo == 26) {
+        imagen_de_carga = false;
+        SrvOpcionesPorUsuario.ConsultarPorCodigo('26402111').then(function (resp) {
+            imagen_de_carga = true;
+            var modal_permisosUsuario = resp;
+            // Validar si se obtuvieron permisos del usuario
+            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                // Validar si el usuario tiene permisos de consulta saldos inventario
+                if (modal_permisosUsuario[0].Activado == true) {
+                    Muestra_BtnDian = true;
+                } else {
+                    Muestra_BtnDian = false;
+                }
+            } else {
+                Muestra_BtnDian = false;
+            }
+        }).catch(function (data) {
+            Muestra_BtnDian = false;
+        });
+
+    } else {
+        imagen_de_carga = false;
+        SrvOpcionesPorUsuario.ConsultarPorCodigo('23102114').then(function (resp) {
+            imagen_de_carga = true;
+            var modal_permisosUsuario = resp;
+            // Validar si se obtuvieron permisos del usuario
+            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                // Validar si el usuario tiene permisos de consulta saldos inventario
+                if (modal_permisosUsuario[0].Activado == true) {
+                    Muestra_BtnDian = true;
+                } else {
+                    Muestra_BtnDian = false;
+                }
+            } else {
+                Muestra_BtnDian = false;
+            }
+        }).catch(function (data) {
+            Muestra_BtnDian = false;
+        });
+    }
 
     crea_maestro_documento = Valores_Defecto.IntCreaMaestroPV;
     Documento_tipoIdentificacion_defecto = Valores_Defecto.StrTerTipoIdDef;
@@ -1435,9 +1479,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     LimpiarDocumentoIngreso();
 
     // Cargar lista Transacciones
-    var AplicacionCodigo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
     if (AplicacionCodigo == 26) {
         CargarListaLookupCD("/api/Transacciones/ObtenerLista?tipo=1&valida_pv=true", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
+
     } else {
         CargarListaLookupCD("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
     }
@@ -7166,7 +7210,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             } else {
                 $("#BtnDian").dxDropDownButton({
                     items: opciones_btndian,
-                    visible: true
+                    visible: Muestra_BtnDian
+
                 });
             }
 
@@ -7400,14 +7445,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     text: "DIAN",
                     disabled: false,
                     items: opciones_btndian2,
-                    visible: true
+                    visible: Muestra_BtnDian
                 });
             } else {
                 $("#BtnDian").dxDropDownButton({
                     text: "DIAN",
                     disabled: false,
                     items: opciones_btndian,
-                    visible: true
+                    visible: Muestra_BtnDian
                 });
             }
         }
@@ -8973,7 +9018,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             try {
                 SrvDocumentos.RecalcularValores(txt_hgi_Documento_idSeguridad).then(function (data) {
 
-                    SrvDocumentosElectronicos.Enviar_FE(list_doc_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
+                    SrvDocumentosElectronicos.Enviar_List_FE_Doc(list_doc_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
                         if (data[0].Enviado == true) {
                             DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
                             sessionStorage.setItem("DocEdit", txt_hgi_Documento_idSeguridad);

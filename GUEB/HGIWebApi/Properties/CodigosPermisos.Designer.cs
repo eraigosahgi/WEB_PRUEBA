@@ -2050,6 +2050,24 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 26402111.
+        /// </summary>
+        internal static string PosDian {
+            get {
+                return ResourceManager.GetString("PosDian", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 26402131.
+        /// </summary>
+        internal static string PosDianPuntoVenta {
+            get {
+                return ResourceManager.GetString("PosDianPuntoVenta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2640135.
         /// </summary>
         internal static string PosDocParametro1 {

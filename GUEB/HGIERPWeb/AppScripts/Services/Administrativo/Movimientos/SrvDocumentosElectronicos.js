@@ -26,6 +26,27 @@
 		});
 	}
 
+	this.Enviar_List_FE_Pos = function (list_doc_idSeguridad, codigo_transaccion) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/Enviar_List_FE_Pos?id_transaccion=' + codigo_transaccion, data: list_doc_idSeguridad, method: 'Put' }).then(function (response) {
+			//return $http.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/Enviar_List_FE?list_doc_idSeguridad=' + list_doc_idSeguridad + '&id_transaccion=' + codigo_transaccion,data: datos, method: 'Put' ).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.Enviar_List_FE_Doc = function (list_doc_idSeguridad, codigo_transaccion) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/Enviar_List_FE_Doc?id_transaccion=' + codigo_transaccion, data: list_doc_idSeguridad, method: 'Put' }).then(function (response) {
+			//return $http.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/Enviar_List_FE?list_doc_idSeguridad=' + list_doc_idSeguridad + '&id_transaccion=' + codigo_transaccion,data: datos, method: 'Put' ).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+
+	}
+
 
 	//Obtiene el objeto documento para luego enviar a la previsualización
 	this.ObtenerDocumento = function (id_documento, id_transaccion) {

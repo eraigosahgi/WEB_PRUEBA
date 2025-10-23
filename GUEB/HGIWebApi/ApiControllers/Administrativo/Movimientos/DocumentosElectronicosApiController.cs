@@ -28,11 +28,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		private string CodigoOpcion = CodigosPermisos.FacturaE;
 		private string CodigoOpcionAdquiriente = CodigosPermisos.AdquirienteFE;
+        private string CodigoOpcionDIAN = CodigosPermisos.DIAN;
 
-		/// <summary>
-		/// actualiza el permiso según la aplicación actual del Token
-		/// </summary>
-		private void ActualizarPermisoAplicacion()
+
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
 		{
 			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
@@ -42,11 +44,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				case 26:
 					CodigoOpcion = CodigosPermisos.PosFacturaE;//Permiso POS
 					CodigoOpcionAdquiriente = CodigosPermisos.PosAdquirienteFE;//Permiso POS
-					break;
+                    CodigoOpcionDIAN = CodigosPermisos.PosDian;//Permiso POS
+                    break;
 				default:
 					CodigoOpcion = CodigosPermisos.FacturaE; //Permiso administrativo
 					CodigoOpcionAdquiriente = CodigosPermisos.AdquirienteFE;
-					break;
+                    CodigoOpcionDIAN = CodigosPermisos.DIAN;
+
+                    break;
 			}
 		}
 
@@ -166,12 +171,141 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		/// <summary>
-		/// Método para envió de documentos a facturación electronica, con validación de tipo de documento electrónico
+		/// Proceso de envio manual para documento aplicativos 23 y 26
 		/// </summary>
-		/// <param name="id_transaccion">código de la transacción del documento</param>
-		/// <param name="doc_idSeguridad">id de seguridad del documento</param>
+		/// <param name="id_transaccion"></param>
+		/// <param name="list_doc_idSeguridad"></param>
 		/// <returns></returns>
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/DocumentosElectronicos/Enviar_List_FE_Doc")]
+        public HttpResponseMessage Enviar_List_FE_Doc(string id_transaccion, List<Guid> list_doc_idSeguridad)
+        {
+
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionDIAN, true, Crud.Consultar, User);
+
+                Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
+
+                List<TblFacturaE> documentos = _documento.Enviar_FE(list_doc_idSeguridad, id_transaccion);
+
+
+                //Generamos respuesta de la petición
+                //Resultado de validación con permisos
+                var resultado = documentos.Select(d => new
+                {
+                    d.IntEnviar,
+                    d.IntTransaccion,
+                    d.IntDocumento,
+                    d.TblDocumentos.DatFecha,
+                    d.DatFechaProceso,
+                    d.DatFechaEnvio,
+                    d.TblDocumentos.StrTercero,
+                    d.TblDocumentos.TblTerceros.StrNombre,
+                    d.TblDocumentos.TblTerceros.StrMailFE,
+                    d.Strmensaje,
+                    d.TblDocumentos.IntNeto,
+                    d.IdSeguridad,
+                    d.IntProceso,
+                    d.IntEstado,
+                    descripcion_estado = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.IntEstado)),
+                    d.StrRutaPDF,
+                    d.StrRutaXML,
+                    d.StrUrlAuditoria,
+                    Enviado = (d.IntProceso > 7 && d.IntProceso < 92 || d.IntEstado > EstadoFacturaE.Recibido.GetHashCode()) ? true : false,
+                    Permiso = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                    }
+                });
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        /// <summary>
+        /// Proceso de envio manual a la dian para punto de venta
+        /// </summary>
+        /// <param name="id_transaccion"></param>
+        /// <param name="list_doc_idSeguridad"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/DocumentosElectronicos/Enviar_List_FE_Pos")]
+        public HttpResponseMessage Enviar_List_FE_Pos(string id_transaccion, List<Guid> list_doc_idSeguridad)
+        {
+
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.PosDianPuntoVenta, true, Crud.Consultar, User);
+
+                Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
+
+                List<TblFacturaE> documentos = _documento.Enviar_FE(list_doc_idSeguridad, id_transaccion);
+
+
+                //Generamos respuesta de la petición
+                //Resultado de validación con permisos
+                var resultado = documentos.Select(d => new
+                {
+                    d.IntEnviar,
+                    d.IntTransaccion,
+                    d.IntDocumento,
+                    d.TblDocumentos.DatFecha,
+                    d.DatFechaProceso,
+                    d.DatFechaEnvio,
+                    d.TblDocumentos.StrTercero,
+                    d.TblDocumentos.TblTerceros.StrNombre,
+                    d.TblDocumentos.TblTerceros.StrMailFE,
+                    d.Strmensaje,
+                    d.TblDocumentos.IntNeto,
+                    d.IdSeguridad,
+                    d.IntProceso,
+                    d.IntEstado,
+                    descripcion_estado = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.IntEstado)),
+                    d.StrRutaPDF,
+                    d.StrRutaXML,
+                    d.StrUrlAuditoria,
+                    Enviado = (d.IntProceso > 7 && d.IntProceso < 92 || d.IntEstado > EstadoFacturaE.Recibido.GetHashCode()) ? true : false,
+                    Permiso = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                    }
+                });
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        /// <summary>
+        /// Método para envió de documentos a facturación electronica, con validación de tipo de documento electrónico
+        /// </summary>
+        /// <param name="id_transaccion">código de la transacción del documento</param>
+        /// <param name="doc_idSeguridad">id de seguridad del documento</param>
+        /// <returns></returns>
+        [JwtAuthentication]
 		[HttpPut]
 		[Route("api/DocumentosElectronicos/Enviar_FE")]
 		public HttpResponseMessage Enviar_List_FE(string id_transaccion, string doc_idSeguridad, int formato_FE = 0)

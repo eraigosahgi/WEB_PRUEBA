@@ -302,6 +302,7 @@ var Datos_Supervisor_Pass,
 
 var Editar_Encabezado_PuntoDeVenta = false;
 var revirtiendo = false;
+var Muestra_BtnDian_PuntoDeVenta = false;
 
 // Controlador de gestión de Punto de venta
 app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $compile, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales, SrvFormasPago, SrvMovimientosCaja, SrvOpcionesPorUsuario, SrvDenominaciones, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvListaGenerica, SrvDocPagos) {
@@ -1012,6 +1013,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
         }).catch(function (data) {
             Editar_Encabezado_PuntoDeVenta = false;
+        });
+
+        SrvOpcionesPorUsuario.ConsultarPorCodigo('26402131').then(function (resp) {
+            imagen_de_carga = true;
+            var modal_permisosUsuario = resp;
+            // Validar si se obtuvieron permisos del usuario
+            if (modal_permisosUsuario && modal_permisosUsuario.length > 0) {
+                // Validar si el usuario tiene permisos de consulta saldos inventario
+                if (modal_permisosUsuario[0].Activado == true) {
+                    Muestra_BtnDian_PuntoDeVenta = true;
+                } else {
+                    Muestra_BtnDian_PuntoDeVenta = false;
+                }
+            } else {
+                Muestra_BtnDian_PuntoDeVenta = false;
+            }
+        }).catch(function (data) {
+            Muestra_BtnDian_PuntoDeVenta = false;
         });
     }
 
@@ -1926,7 +1945,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     } else {
                         $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                             items: opciones_btndian,
-                            visible: true,
+                            visible: Muestra_BtnDian_PuntoDeVenta,
                             disabled: false
                         });
                     }
@@ -1956,7 +1975,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         } else {
                             $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                                 items: opciones_btndian,
-                                visible: true,
+                                visible: Muestra_BtnDian_PuntoDeVenta,
                                 disabled: false
                             });
                         }
@@ -7598,7 +7617,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             } else {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian,
-                    visible: true,
+                    visible: Muestra_BtnDian_PuntoDeVenta,
                     disabled: false
                 });
             }
@@ -7816,13 +7835,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             if (data.facturae.IntEstado == 0) {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian2,
-                    visible: true,
+                    visible: Muestra_BtnDian_PuntoDeVenta,
                     disabled: !data.habilitar_btndian
                 });
             } else {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian,
-                    visible: true,
+                    visible: Muestra_BtnDian_PuntoDeVenta,
                     disabled: false
                 });
             }
@@ -8918,7 +8937,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //Actualizar Documento antes de enviar a la DIAN
             try {
                 SrvDocumentos.RecalcularValoresPOS(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
-                    SrvDocumentosElectronicos.Enviar_FE(list_doc_idSeguridad, txt_hgi_PuntoDeVenta_Transaccion).then(function (data) {
+                    SrvDocumentosElectronicos.Enviar_List_FE_Pos(list_doc_idSeguridad, txt_hgi_PuntoDeVenta_Transaccion).then(function (data) {
                         if (data[0].Enviado == true) {
                             // Obtener ruta archivo PDF
                             let rutaArchivoPDF = data[0].StrRutaPDF;

@@ -815,6 +815,7 @@ namespace HGICtrlGeneral.Usuarios
 
         public List<string> codigos_excluidos = new List<string>
         {
+            "23102114",
             "2310531",
             "2420531",
             "2530531",
@@ -826,6 +827,7 @@ namespace HGICtrlGeneral.Usuarios
             "26402134",
             "26402135",
             "26402136",
+            "26402111",
             "2810531"
         };
 
