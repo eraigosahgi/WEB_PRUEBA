@@ -759,7 +759,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 				});
 
 				$('.AbrirCaja_DocRef').dxTextBox({
-					label: "Docuemnto Ref",
+					label: "Documento Ref",
 					tabIndex: 402125,
 					onValueChanged: function (data) {
 						Datos_MovimientosCaja_Detalle_DocRef = data.value;
