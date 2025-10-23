@@ -1150,6 +1150,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     // Documento
     const PuntoDeVenta_Documento = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({
         value: 0,
+        //min: configuracion_transaccion_puntoventa.empresa_maneja_temporales ? undefined : 1,
         label: 'Documento',
         inputAttr: {
             'aria-label': 'Documento',
@@ -7631,10 +7632,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             } catch (e) { }
 
             try {
-                setTimeout(function () {
-                    ConsultarDetalleProductos_PuntoVenta(data);
-                    ConsultarCargaProductos_PuntoVenta(data);
-                }, 100);
+                if (!data.consecutivo_manual) {
+                    setTimeout(function () {
+                        ConsultarDetalleProductos_PuntoVenta(data);
+                        ConsultarCargaProductos_PuntoVenta(data);
+                    }, 100);
+                }
+				else {
+                    setTimeout(() => {
+                        $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox("instance").focus();
+                    }, 200);
+
+				}
             } catch (e) { }
 
 
@@ -7706,6 +7715,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 envia_foco_al_siguiente_campo(indexdocnew);
                 setTimeout(function () { envia_foco_al_siguiente_campo(indexdocnew); }, 1000);
             });
+
+            if (typeof data === "string" && data.toLowerCase().includes("consecutivo")) {
+                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox("instance").focus();
+            }
         });
     }
 

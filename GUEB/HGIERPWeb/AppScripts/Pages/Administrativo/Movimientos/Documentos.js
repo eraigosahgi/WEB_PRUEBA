@@ -1533,6 +1533,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
                 // Enfocar siguiente campo
                 //envia_foco_al_siguiente_campo(indexTransaccion);
+
             }
         },
     });
@@ -1543,6 +1544,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     $("#txtDocumento").keydown(function (data) {
         // 
         if (data.key == "Enter") {
+			//if (!configuracion_transaccion_documento.maneja_consecutivo) {
+			var valor = parseInt($("#txtDocumento").val());
+			if (valor < 0 || isNaN(valor)) {
+				DevExpress.ui.notify("El número de documento debe ser mayor o igual a 0", 'error', 3000);
+				$("#txtDocumento").val('');
+				return;
+			}
+			//}
+
             $("#BtnGuardarDocumento").dxButton({ disabled: false });
             $("#BtnImprimirDocumento").dxButton({ disabled: false });
             $("#BtnEliminarDocumento").dxButton({ disabled: false });
@@ -1742,8 +1752,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 CargarListaLookup("/api/Vinculados/ConsultarNew?tercero=" + txt_hgi_Documento_Tercero + "&valida_permiso=false", "Documento_Dependencia", "", "IntIdVinculado", "StrNombre");
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -2636,8 +2648,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterDocumentoDependenciaCtrl(txt_hgi_Documento_Dependencia);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -2670,12 +2684,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
                 // Enfocar Vendedor
                 listaDocumentoVendedor.focus();
+
             } else {
                 $scope.TeclaEnterDocumentoVendedorCtrl(txt_hgi_Documento_Vendedor);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -2708,8 +2725,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero_RefCia);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -2746,8 +2765,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterDocumentoBodegaCtrl(txt_hgi_Documento_Bodega);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -2785,8 +2806,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 //$scope.TeclaEnterDocumentoBodegaCtrl(txt_hgi_Documento_Bodega_D);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -2813,8 +2836,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 mostrar_btn_cargar_pedido();
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
         onClosed: function (e) {
             var index = $("#Documento_Pedido").dxLookup("instance").option().tabIndex;
@@ -2912,8 +2937,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterDocumentoTransaccionAuxCtrl(txt_hgi_Documento_transaccion_ref);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -3006,8 +3033,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterCboDocumentoClaseCtrl(txt_hgi_Documento_CboDocumentoClase);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -3175,8 +3204,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterDocumentoSucursalCtrl(txt_hgi_Documento_Sucursal);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -3214,8 +3245,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 //$scope.TeclaEnterDocumentoCcostoCtrl(txt_hgi_Documento_Ccosto);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -3252,8 +3285,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 //$scope.TeclaEnterDocumentoSubCcostoCtrl(txt_hgi_Documento_SubCcosto);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -3285,8 +3320,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterDocumentoMonedaCtrl(txt_hgi_Documento_Moneda);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -3311,8 +3348,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterDocumentoNotasDIANCtrl(txt_hgi_Documento_NotasDIAN);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     }).dxValidator({
         validationGroup: ValidarGestionDocumento,
@@ -3420,8 +3459,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 TeclaEnterDocumento("Documento_IntervaloCuotas");
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
         onClosed: function (e) {
             var index = $("#Documento_IntervaloCuotas").dxLookup("instance").option().tabIndex;
@@ -3460,8 +3501,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 TeclaEnterDocumento("Documento_FormasPagoDIAN");
             }
 
+			if (e.event) {
             // Enfocar siguiente campo
             envia_foco_al_siguiente_campo(index);
+			}
         },
         onClosed: function (e) {
             TeclaEnterDocumento("Documento_FormasPagoDIAN");
@@ -3491,8 +3534,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterDocumento_Cpto_Doc_AdicionalCtrl(txt_hgi_Documento_CptoDocAdicional);
             }
 
+			if (e.event) {
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
+			}
         },
     });
 
@@ -5587,8 +5632,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                                 }
                                             }, 10);
                                         }
+                                    }   
                                     }
-                                }
                             });
                         })
                     }
@@ -7222,7 +7267,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
             $("#txtDocumento").val(data.IntDocumento);
             try {
+				if (!data.consecutivo_manual) {
                 ConsultarDetalleProductos(data);
+				}
             } catch (e) { }
 
             try {
@@ -7233,11 +7280,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 ValidaTopeUVT(data.IntSubtotal);
             } catch (e) { }
 
+			if (!data.consecutivo_manual) {
             setTimeout(function () {
+					console.log("Foco Grid")
                 $('input[accesskey="codigo_producto"]:last').focus();
             }, 500);
+			}
+			else {
+				$('#Documento_Tercero').dxLookup("instance").focus();
+			}
 
-
+		}).catch(function (error) {
+			if (typeof error === "string" && error.toLowerCase().includes("consecutivo")) {
+				$("#txtDocumento").val("");
+				txt_hgi_Documento = "";
+			}
         });
     }
 
@@ -10144,7 +10201,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     ConfigurarIndexDocumento();
 
                     var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
-                    envia_foco_al_siguiente_campo(indexTransacciones);
+					//envia_foco_al_siguiente_campo(indexTransacciones);
 
                     //Coloco el tab de General activo--se debe validar ya que aun tiene un pequeño detalle
                     $("#tabs_documento_Ubicacion").removeClass("active");
@@ -10160,7 +10217,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     $("#tabs_documento_General").addClass("active");
                     $("#tabs_documento_content_General").addClass("active");
                     $('#tabs_documento_General').click();
+
+					if (documento_maneja_consecutivo) {
                     $('#Documento_Tercero').focus();
+					}
+					else {
+						setTimeout(function () {
+							$('#txtDocumento').focus();
+						}, 100);
+					}
 
                 });
             }
