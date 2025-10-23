@@ -692,7 +692,7 @@ namespace HGIDataMigraciones
                 if (Convert.ToInt16(dt_empresa.Rows[0]["IntProcesaPEntradas"]) == 0 || Convert.ToInt16(dt_empresa.Rows[0]["IntValuacionInventario"]) == 1)
                     Strsql += ",TblDocumentos.DatFechaGra Desc" + Environment.NewLine;
 
-               Strsql += ",TblTransacciones.IntTipoTransaccion Desc" + Environment.NewLine;
+                Strsql += ",TblTransacciones.IntTipoTransaccion Desc" + Environment.NewLine;
                 Strsql += ",TblDocumentos.IntTransaccion Desc" + Environment.NewLine;
                 Strsql += ",TblDocumentos.IntDocumento  Desc" + Environment.NewLine;
                 Strsql += ",TblDetalleDocumentos.StrSerie Desc" + Environment.NewLine;
@@ -2168,7 +2168,10 @@ namespace HGIDataMigraciones
             }
         }
 
-
+        /// <summary>
+        /// Script para gestión QrySaldoPedidos
+        /// </summary>
+        /// <param name="auth"></param>
         public static void QrySaldoPedidos(ObjAutenticacion auth)
         {
             string StrSql = string.Empty;
@@ -2298,7 +2301,10 @@ namespace HGIDataMigraciones
             }
         }
 
-
+        /// <summary>
+        /// Script para gestión QryMovimientosCaja
+        /// </summary>
+        /// <param name="auth"></param>
         public static void QryMovimientosCaja(ObjAutenticacion auth)
         {
             string Strsql = string.Empty;
@@ -2307,61 +2313,27 @@ namespace HGIDataMigraciones
             {
                 Cl_Version.EstablecerConfiguracionRegional();
 
-                Strsql = @"Select 1 as Total
-                        ,Sum(TblDetalleMovCaja.IntValor) as Valor
-                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 0 THEN TblDetalleMovCaja.IntValor ELSE 0 END) AS Base
-                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 1 THEN TblDetalleMovCaja.IntValor ELSE 0 END) AS Retiros
-                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 2 THEN TblDetalleMovCaja.IntValor ELSE 0 END) AS Cierre
-                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 4 THEN 0 ELSE 0 END) AS Recaudos
-                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 3 THEN 0 ELSE 0 END) AS Ventas
-                        ,TblDetalleMovCaja.IdDetReg as IdDetReg
-                        ,TblDetalleMovCaja.IntIdRegCaja as IntIdRegCaja
-                        ,TblDetalleMovCaja.DatFecha as DatFecha
-                        ,TblMovimientosCaja.StrIdCaja as StrCaja
-                        ,TblMovimientosCaja.DatFechaA as DatFechaA
-                        ,'0' as StrProducto
-                        ,TblMovimientosCaja.IntEstado
-
-                        FROM QryDocumentosTurno as TblDetalleMovCaja
-                        Inner Join TblMovimientosCaja On TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja
-                         Where IntIdRegistroCaja > 0
-                        GROUP BY TblDetalleMovCaja.IdDetReg 
-                        ,TblDetalleMovCaja.IntIdRegCaja 
-                        ,TblDetalleMovCaja.DatFecha 
-                        ,TblMovimientosCaja.StrIdCaja 
-                        ,TblMovimientosCaja.DatFechaA 
-                        ,TblMovimientosCaja.IntEstado 
-                        Union all
-
-                        Select 1 as Total
-                        ,Sum(TblDetalleMovCaja.IntValor) as Valor
-                        ,0 AS Base
-                        ,0 AS Retiros
-                        ,0 AS Cierre
-                        ,0 AS Recaudos
-                        ,Sum(CASE TblDetalleMovCaja.IntTipo When 3 THEN (TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento + TblDetalleDocumentos.IntValorIva) ELSE 0 END) AS Ventas
-
-                        ,TblDetalleMovCaja.IdDetReg as IdDetReg
-                        ,TblDetalleMovCaja.IntIdRegCaja as IntIdRegCaja
-                        ,TblDetalleMovCaja.DatFecha as DatFecha
-                        ,TblMovimientosCaja.StrIdCaja as StrCaja
-                        ,TblMovimientosCaja.DatFechaA as DatFechaA
-                        ,TblDetalleDocumentos.StrProducto as StrProducto
-                        ,TblMovimientosCaja.IntEstado 
-
-                        FROM QryDocumentosTurno as TblDetalleMovCaja
-                        Inner Join TblMovimientosCaja On TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja
-                        INNER JOIN TblDocumentos ON TblMovimientosCaja.IntIdRegistroCaja = TblDocumentos.IntTurno
-                        INNER JOIN TblDetalleDocumentos On TblDocumentos.IntEmpresa = TblDetalleDocumentos.IntEmpresa And TblDocumentos.IntTransaccion = TblDetalleDocumentos.IntTransaccion And TblDocumentos.IntDocumento = TblDetalleDocumentos.IntDocumento
-                        Where TblDetalleMovCaja.IntTipo = 3
-                        and IntIdRegistroCaja > 0
-                        GROUP BY TblDetalleMovCaja.IdDetReg
-                        ,TblDetalleMovCaja.IntIdRegCaja 
-                        ,TblDetalleMovCaja.DatFecha 
-                        ,TblMovimientosCaja.StrIdCaja 
-                        ,TblMovimientosCaja.DatFechaA 
-                        ,TblDetalleDocumentos.StrProducto
-                        ,TblMovimientosCaja.IntEstado ";
+                Strsql = @"SELECT        1 AS Reg, Sum(TblDetalleMovCaja.IntValor) AS Valor, Sum(CASE TblDetalleMovCaja.IntTipo WHEN 0 THEN TblDetalleMovCaja.IntValor ELSE 0 END) AS Base, 
+                         Sum(CASE TblDetalleMovCaja.IntTipo WHEN 1 THEN TblDetalleMovCaja.IntValor ELSE 0 END) AS Retiros, Sum(CASE TblDetalleMovCaja.IntTipo WHEN 2 THEN TblDetalleMovCaja.IntValor ELSE 0 END) AS Cierre, 
+                         Sum(CASE TblDetalleMovCaja.IntTipo WHEN 4 THEN 0 ELSE 0 END) AS Recaudos, Sum(CASE TblDetalleMovCaja.IntTipo WHEN 3 THEN 0 ELSE 0 END) AS Ventas, TblDetalleMovCaja.IdDetReg AS IdDetReg, 
+                         TblDetalleMovCaja.IntIdRegCaja AS IntIdRegCaja, TblDetalleMovCaja.DatFecha AS DatFecha, TblMovimientosCaja.StrIdCaja AS StrCaja, TblMovimientosCaja.DatFechaA AS DatFechaA, '0' AS StrProducto, 
+                         TblMovimientosCaja.IntEstado
+                         FROM            QryDocumentosTurno AS TblDetalleMovCaja INNER JOIN
+                                                 TblMovimientosCaja ON TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja
+                         WHERE        IntIdRegistroCaja > 0
+                         GROUP BY TblDetalleMovCaja.IdDetReg, TblDetalleMovCaja.IntIdRegCaja, TblDetalleMovCaja.DatFecha, TblMovimientosCaja.StrIdCaja, TblMovimientosCaja.DatFechaA, TblMovimientosCaja.IntEstado
+                         UNION ALL
+                         SELECT        2 AS Reg, Sum(TblDetalleMovCaja.IntValor) AS Valor, 0 AS Base, 0 AS Retiros, 0 AS Cierre, 0 AS Recaudos, 
+                                                 Sum(CASE TblDetalleMovCaja.IntTipo WHEN 3 THEN (TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento + TblDetalleDocumentos.IntValorIva) ELSE 0 END) AS Ventas, 
+                                                 TblDetalleMovCaja.IdDetReg AS IdDetReg, TblDetalleMovCaja.IntIdRegCaja AS IntIdRegCaja, TblDetalleMovCaja.DatFecha AS DatFecha, TblMovimientosCaja.StrIdCaja AS StrCaja, TblMovimientosCaja.DatFechaA AS DatFechaA, 
+                                                 TblDetalleDocumentos.StrProducto AS StrProducto, TblMovimientosCaja.IntEstado
+                         FROM            QryDocumentosTurno AS TblDetalleMovCaja INNER JOIN
+                                                 TblMovimientosCaja ON TblDetalleMovCaja.IntIdRegCaja = TblMovimientosCaja.IntIdRegistroCaja INNER JOIN
+                                                 TblDocumentos ON TblMovimientosCaja.IntIdRegistroCaja = TblDocumentos.IntTurno INNER JOIN
+                                                 TblDetalleDocumentos ON TblDocumentos.IntEmpresa = TblDetalleDocumentos.IntEmpresa AND TblDocumentos.IntTransaccion = TblDetalleDocumentos.IntTransaccion AND 
+                                                 TblDocumentos.IntDocumento = TblDetalleDocumentos.IntDocumento
+                         WHERE        TblDetalleMovCaja.IntTipo = 3 AND IntIdRegistroCaja > 0
+                         GROUP BY TblDetalleMovCaja.IdDetReg, TblDetalleMovCaja.IntIdRegCaja, TblDetalleMovCaja.DatFecha, TblMovimientosCaja.StrIdCaja, TblMovimientosCaja.DatFechaA, TblDetalleDocumentos.StrProducto, TblMovimientosCaja.IntEstado";
 
                 Cl_FuncionesBD.ActualizaConsulta("QryMovimientosCaja", Strsql, conexion_sql);
             }
@@ -2372,6 +2344,109 @@ namespace HGIDataMigraciones
             }
         }
 
+        /// <summary>
+        /// Script para gestión QryCuadreCaja
+        /// </summary>
+        /// <param name="auth"></param>
+        public static void QryCuadreCaja(ObjAutenticacion auth)
+        {
+            string Strsql = string.Empty;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+            try
+            {
+                Cl_Version.EstablecerConfiguracionRegional();
+
+                Strsql = @"SELECT   1 as Reg,     TblDetalleMovCaja1.IntFormaPago, TblMovimientosCaja.StrIdCaja AS StrCaja, TblDetalleMovCaja.StridUsuario AS StrUsuario, TblDetalleMovCaja.DatFecha, '0' AS IntTransaccion, 0 AS IntDocumento, 
+                         CASE WHEN TblDetalleMovCaja.IntTipo = 0 THEN Sum(TblDetalleMovCaja.IntValor) ELSE 0 END AS Base, 0 AS Ventas, 0 AS Pagos, 0 AS Cambio, 0 AS Recaudos, 0 AS Egresos, 
+                         CASE WHEN TblDetalleMovCaja.IntTipo = 1 THEN sum(TblDetalleMovCaja.IntValor) ELSE 0 END AS Retiros
+                         FROM            TblMovimientosCaja INNER JOIN
+                                                 TblDetalleMovCaja ON TblMovimientosCaja.IntIdRegistroCaja = TblDetalleMovCaja.IntIdRegCaja INNER JOIN
+                                                 TblDetalleMovCaja1 ON TblDetalleMovCaja.IdDetReg = TblDetalleMovCaja1.IdDetReg
+                         GROUP BY TblDetalleMovCaja.IntTipo, TblDetalleMovCaja1.IntFormaPago, TblMovimientosCaja.StrIdCaja, TblDetalleMovCaja.StridUsuario, TblDetalleMovCaja.DatFecha, TblDetalleMovCaja.IntDocumento
+                         UNION ALL
+                         SELECT   2 as Reg,     TblDocumentosPago.IntForPago AS IntFormaPago, TblDocumentos.IntCaja AS StrCaja, TblDocumentos.StrUsuarioGra AS StrUsuario, TblDocumentos.DatFecha, TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento, 
+                                                 0 AS Base, (TblDocumentos.IntTotal * TblTransacciones.IntOperacionDoc) AS Ventas, (TblDocumentosPago.IntValor * TblTransacciones.IntOperacionDoc) AS Pagos, 
+                                                 (TblDocumentos.IntCambio * TblTransacciones.IntOperacionDoc) AS Cambio, 0 AS Recaudos, 0 AS Egresos, 0 AS Retiros
+                         FROM            TblDocumentosPago INNER JOIN
+                                                 TblDocumentos ON TblDocumentosPago.IntDocumento = TblDocumentos.IntDocumento AND TblDocumentosPago.IntTransaccion = TblDocumentos.IntTransaccion AND 
+                                                 TblDocumentosPago.IntEmpresa = TblDocumentos.IntEmpresa INNER JOIN
+                                                 TblFormasdepago ON TblDocumentosPago.IntForPago = TblFormasdepago.IntidFormaPago INNER JOIN
+                                                 TblTransacciones ON TblDocumentosPago.IntTransaccion = TblTransacciones.IntIdTransaccion AND TblDocumentosPago.IntEmpresa = TblTransacciones.IntEmpresa
+                         UNION ALL
+                         SELECT   3 as Reg,     TblForPagos.IntForPago AS IntFormaPago, TblMovimientosCaja.StrIdCaja AS StrCaja, TblDocPagos.StrUsuarioGra AS StrUsuario, TblDocPagos.DatFechaPago AS DatFecha, TblDocPagos.IntTipoRecibo, 
+                                                 TblDocPagos.IntRecibo AS IntDocumento, 0 AS Base, 0 AS Ventas, 0 AS Pagos, 0 AS Cambio, SUM(CASE WHEN TblTransacciones.IntCuadre = 1 THEN TblForPagos.IntValor ELSE 0 END) AS Recaudos, 
+                                                 SUM(CASE WHEN TblTransacciones.IntCuadre = - 1 THEN TblForPagos.IntValor ELSE 0 END) AS Egresos, 0 AS Retiros
+                         FROM            TblForPagos INNER JOIN
+                                                 TblDocPagos ON TblForPagos.IntEmpresa = TblDocPagos.IntEmpresa AND TblForPagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo AND TblForPagos.IntRecibo = TblDocPagos.IntRecibo INNER JOIN
+                                                 TblTransacciones ON TblDocPagos.IntEmpresa = TblTransacciones.IntEmpresa AND TblDocPagos.IntTipoRecibo = TblTransacciones.IntIdTransaccion INNER JOIN
+                                                 TblMovimientosCaja ON TblForPagos.IntTurno = TblMovimientosCaja.IntIdRegistroCaja
+                         WHERE        TblForPagos.IntTurno > 0
+                         GROUP BY TblForPagos.IntForPago, TblMovimientosCaja.StrIdCaja, TblDocPagos.StrUsuarioGra, TblDocPagos.DatFechaPago, TblDocPagos.IntTipoRecibo, TblDocPagos.IntRecibo";
+
+                Cl_FuncionesBD.ActualizaConsulta("QryCuadreCaja", Strsql, conexion_sql);
+            }
+            catch (Exception exception)
+            {
+                string datos_validacion = string.Format("Mensaje QryCuadreCaja: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+                Almacenar(datos_validacion, auth.empresa_identificacion);
+            }
+        }
+
+        /// <summary>
+        /// Script para gestión QrySaldoPedidosIng
+        /// </summary>
+        /// <param name="auth"></param>
+        public static void QrySaldoPedidosIng(ObjAutenticacion auth)
+        {
+            string Strsql = string.Empty;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+            try
+            {
+                Cl_Version.EstablecerConfiguracionRegional();
+
+                DataTable dt_empresa = GestionPermisos.ObtenerEmpresaUsuario(auth);
+
+                Strsql = @"SELECT TblDetalleDocumentos.IntEmpresa
+                        ,TblDocumentos.IntAno
+                        ,TblDocumentos.IntPeriodo
+                        ,TblDetalleDocumentos.IntTransaccion
+                        ,TblDetalleDocumentos.IntDocumento
+                        ,TblDetalleDocumentos.IntBodega
+                        ,TblDetalleDocumentos.StrVinculado";
+
+                //,TblDetalleDocumentos.StrVendedor
+                Strsql += @",TblDetalleDocumentos.StrProducto
+                        ,TblDetalleDocumentos.Intid
+                        ,TblDetalleDocumentos.StrLote
+                        ,TblDetalleDocumentos.StrTalla
+                        ,TblDetalleDocumentos.StrColor
+                        ,TblDetalleDocumentos.StrSerie";
+
+                //820451 - Se tenía IntCantidadDoc, se cambia para que muestre el valor cuando se tenga Menudeo
+                Strsql += @",TblDetalleDocumentos.IntCantidad as IntPedido";
+
+                //,TblDetalleDocumentos.IntValorUnitario
+                Strsql += @",TblDetalleDocumentos.IntValorUnitario
+                        ,TblDetalleDocumentos.IntPorDescuento";
+
+                bool IntPedidosXDctoRef = Convert.ToBoolean(dt_empresa.Rows[0]["IntPedidosXDctoRef"]);
+
+                if (IntPedidosXDctoRef)
+                    Strsql += @",TblDocumentos.intdocRef as IntDocumentoRef";
+                else
+                    Strsql += @",0 as IntDocumentoRef";
+
+                Strsql += @"FROM TblTransacciones INNER JOIN (TblDocumentos INNER JOIN TblDetalleDocumentos ON (TblDocumentos.IntDocumento = TblDetalleDocumentos.IntDocumento) AND (TblDocumentos.IntTransaccion = TblDetalleDocumentos.IntTransaccion) AND (TblDocumentos.IntEmpresa = TblDetalleDocumentos.IntEmpresa)) ON (TblTransacciones.IntEmpresa = TblDocumentos.IntEmpresa) AND (TblTransacciones.IntIdTransaccion = TblDocumentos.IntTransaccion)
+                        Where TblTransacciones.IntTipoPedido= 1 or TblTransacciones.IntTipoPedido= 4";
+
+                Cl_FuncionesBD.ActualizaConsulta("QrySaldoPedidosIng", Strsql, conexion_sql);
+            }
+            catch (Exception exception)
+            {
+                string datos_validacion = string.Format("Mensaje QrySaldoPedidosIng: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+                Almacenar(datos_validacion, auth.empresa_identificacion);
+            }
+        }
 
     }
 }

@@ -1317,5 +1317,270 @@ namespace HGIDataMigraciones
             Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
         }
 
+
+        /// <summary>
+		/// Procedimiento almacenado Sp_ProcesarDatosOutbox (POS WEB)
+        /// Este proceso es para el trabajo en modo desconectado, mediante el cual, se realiza la gestión de datos en las diferentes tablas del sistema.
+		/// </summary>
+		/// <param name="auth"></param>
+        public static void Sp_ProcesarDatosOutbox(ObjAutenticacion auth)
+        {
+            string Sql = "";
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+            //Elimina el SP 
+            Sql = @"IF OBJECT_ID('dbo.Sp_ProcesarDatosOutbox', 'P') IS NOT NULL
+				BEGIN
+					DROP PROCEDURE dbo.Sp_ProcesarDatosOutbox;
+				END";
+
+            Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
+
+            //Crear el SP
+            Sql = @"/*
+                ALTER DATABASE PRUEBA_OUTBOX SET COMPATIBILITY_LEVEL = 130; -> cambio en nivel de compatibilidad para uso de JSON nativo con OPENJSON y JSON_VALUE 2016
+
+                LISTADOS Y VARIABLES
+                *** CÓDIGOS PROCESOS: según campo IntTipoEvento:
+                      (1)POST (INSERT: IdSeguridad = IdSeguridadRegistro)
+                      (2)PUT (UPDATE por IdSeguridad = IdSeguridadRegistro)
+                      (3)DELETE (DELETE por IdSeguridad = IdSeguridadRegistro)
+                *** CÓDIGOS ESTADOS: (0)Pendiente - (-1)Error - (1)En Proceso - (2)OK
+                *** @CantLote: cantidad de registros a procesar por lote (por defecto 200)
+                *** @SchemaName: esquema de las tablas destino (por defecto 'dbo')
+
+                CONSIDERACIONES
+                *** Consulta los registros con IntEstadoRegistro = 0 para procesarlos
+                *** Actualiza los registros a 1 (en proceso) antes del cursor para evitar dobles procesos.
+                *** Al finalizar el proceso actualiza el estado de cada registro (2)OK, (-1)Error y almacena cualquier novedad en caso de ser necesario.
+                *** Repite hasta que no haya más registros IntEstadoRegistro = 0
+                */
+                ALTER PROCEDURE dbo.Sp_ProcesarDatosOutbox
+                  @CantLote int = 200,
+                  @SchemaName sysname = N'dbo'
+                AS
+                BEGIN
+                  SET NOCOUNT ON;
+                  SET XACT_ABORT OFF;
+
+                  DECLARE @Round int = 0;
+
+                  DECLARE @FechaActual datetime2(3) = SYSUTCDATETIME();
+
+                  /*Reserva un lote de datos (marca con estado en-proceso) para evitar procesamientos duplicados*/
+                  DECLARE @EnProceso TABLE (IdSeguridad uniqueidentifier PRIMARY KEY);
+
+                  ;WITH Lote AS (
+                    SELECT TOP (@CantLote) *
+                    FROM dbo.TblOutBox WITH (ROWLOCK, READPAST, UPDLOCK)
+                    WHERE IntEstadoRegistro = 0
+                    ORDER BY DatFechaRegistro, IdSeguridad
+                  )
+                  UPDATE Lote
+                     SET IntEstadoRegistro = 1,
+                         DatFechaSync      = @FechaActual,
+                         StrLog = ISNULL(StrLog,'') + CONCAT(@FechaActual, ' | INICIO | Lote en PROCESO', CHAR(13), CHAR(10))
+                  OUTPUT inserted.IdSeguridad INTO @EnProceso;
+
+                  /*Define el cursor solo para el lote marcado con estado 1 (En proceso)*/
+                  DECLARE @IdOutbox uniqueidentifier,
+                          @Tipo smallint,
+                          @Tabla varchar(100),
+                          @Nivel smallint,
+                          @IdSeguridadRegistro uniqueidentifier,
+                          @Json nvarchar(max),
+                          @Origen varchar(50),
+                          @FechaReg datetime,
+                          @Log varchar(max);
+
+                  DECLARE curOutbox CURSOR FAST_FORWARD FOR
+                    SELECT IdSeguridad, IntTipoEvento, StrTabla, IntNivelTabla,
+                           IdSeguridadRegistro, CAST(StrDatosTabla AS nvarchar(max)),
+                           StrOrigen, DatFechaRegistro, StrLog
+                    FROM dbo.TblOutBox
+                    WHERE IdSeguridad IN (SELECT IdSeguridad FROM @EnProceso)
+                    ORDER BY DatFechaRegistro, IdSeguridad;
+
+                  OPEN curOutbox;
+                  FETCH NEXT FROM curOutbox INTO @IdOutbox, @Tipo, @Tabla, @Nivel, @IdSeguridadRegistro, @Json, @Origen, @FechaReg, @Log;
+
+                  WHILE @@FETCH_STATUS = 0
+                  BEGIN
+                    BEGIN TRY
+                      DECLARE @TablaDestino nvarchar(258) = QUOTENAME(@SchemaName) + N'.' + QUOTENAME(@Tabla);
+                      DECLARE @ColsInsert   nvarchar(max) = N'';
+                      DECLARE @ValsInsert   nvarchar(max) = N'';
+                      DECLARE @SetUpdate    nvarchar(max) = N'';
+                      DECLARE @TieneCols    bit;
+                      DECLARE @sql          nvarchar(max) = N'';
+                      DECLARE @params       nvarchar(max) = N'@pIdSeguridadRegistro uniqueidentifier, @pJson nvarchar(max)';
+
+                      IF @Tipo NOT IN (1,2,3)
+                        THROW 51000, 'IntTipoEvento inválido (1:POST - 2:PUT - 3:DELETE).', 1;
+
+                        /*Valida la existencia de la tabla de origen*/
+                      IF NOT EXISTS (SELECT 1 FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id
+                                     WHERE s.name=@SchemaName AND t.name=@Tabla)
+                        THROW 51001, 'La tabla de destino no existe.', 1;
+
+                        /* Valida la existencia del campo IdSeguridad en la tabla de destino */
+                      IF NOT EXISTS (SELECT 1 FROM sys.columns c
+                                     JOIN sys.tables t ON t.object_id=c.object_id
+                                     JOIN sys.schemas s ON s.schema_id=t.schema_id
+                                     WHERE s.name=@SchemaName AND t.name=@Tabla AND c.name='IdSeguridad')
+                        THROW 51002, 'La tabla de destino no contiene el campo IdSeguridad.', 1;
+
+                      /*Construye dinámicamente el WITH de OPENJSON*/
+                      DECLARE @meta TABLE (
+                        ColName    sysname,
+                        TypeName   sysname,
+                        max_length int,
+                        precision  int,
+                        scale      int
+                      );
+
+                      INSERT INTO @meta
+                      SELECT c.name, ty.name, c.max_length, c.precision, c.scale
+                      FROM sys.columns c
+                      JOIN sys.tables t  ON t.object_id=c.object_id
+                      JOIN sys.schemas s ON s.schema_id=t.schema_id
+                      JOIN sys.types  ty ON ty.user_type_id=c.user_type_id
+                      WHERE s.name=@SchemaName AND t.name=@Tabla AND c.name<>'IdSeguridad';
+
+                      SELECT @TieneCols = CASE WHEN EXISTS(SELECT 1 FROM @meta) THEN 1 ELSE 0 END;
+
+                      /*Construye las expresiones por columna*/
+                      IF @TieneCols = 1
+                      BEGIN
+                        ;WITH x AS (
+                          SELECT
+                            m.ColName,
+                            m.TypeName,
+                            m.max_length,
+                            m.precision,
+                            m.scale,
+                            CASE
+                              WHEN m.ColName LIKE 'Str%' THEN SUBSTRING(m.ColName,4,4000)
+                              WHEN m.ColName LIKE 'Int%' THEN SUBSTRING(m.ColName,4,4000)
+                              WHEN m.ColName LIKE 'Dat%' THEN SUBSTRING(m.ColName,4,4000)
+                              WHEN m.ColName LIKE 'Dec%' THEN SUBSTRING(m.ColName,4,4000)
+                              WHEN m.ColName LIKE 'Bit%' THEN SUBSTRING(m.ColName,4,4000)
+                              WHEN m.ColName LIKE 'Id%'  THEN SUBSTRING(m.ColName,3,4000)
+                              ELSE m.ColName
+                            END AS KeyNoPref
+                          FROM @meta m
+                        ),
+                        expr_raw AS (
+                        /* Tipos de datos de los campos */
+                          SELECT
+                            ColName,
+                            CASE
+                              WHEN TypeName IN ('varchar','char')
+                                THEN 'TRY_CONVERT(' + TypeName + '(' + CASE WHEN max_length<0 THEN 'max' ELSE CONVERT(varchar(10),max_length) END + '), COALESCE(JSON_VALUE(@pJson, ''$.' + KeyNoPref + '''), JSON_VALUE(@pJson, ''$.' + ColName + ''')))'
+                              WHEN TypeName IN ('nvarchar','nchar')
+                                THEN 'TRY_CONVERT(' + TypeName + '(' + CASE WHEN max_length<0 THEN 'max' ELSE CONVERT(varchar(10),max_length/2) END + '), COALESCE(JSON_VALUE(@pJson, ''$.' + KeyNoPref + '''), JSON_VALUE(@pJson, ''$.' + ColName + ''')))'
+                              WHEN TypeName IN ('varbinary')
+                                THEN 'TRY_CONVERT(varbinary(' + CASE WHEN max_length<0 THEN 'max' ELSE CONVERT(varchar(10),max_length) END + '), COALESCE(JSON_VALUE(@pJson, ''$.' + KeyNoPref + '''), JSON_VALUE(@pJson, ''$.' + ColName + ''')))'
+                              WHEN TypeName IN ('decimal','numeric')
+                                THEN 'TRY_CONVERT(' + TypeName + '(' + CONVERT(varchar(10),precision) + ',' + CONVERT(varchar(10),scale) + '), COALESCE(JSON_VALUE(@pJson, ''$.' + KeyNoPref + '''), JSON_VALUE(@pJson, ''$.' + ColName + ''')))'
+                              WHEN TypeName IN ('int','bigint','smallint','tinyint','float','real')
+                                THEN 'TRY_CONVERT(' + TypeName + ', COALESCE(JSON_VALUE(@pJson, ''$.' + KeyNoPref + '''), JSON_VALUE(@pJson, ''$.' + ColName + ''')))'
+                              WHEN TypeName IN ('datetime','datetime2','smalldatetime','date','time')
+                                THEN 'TRY_CONVERT(' + CASE WHEN TypeName='datetime' THEN 'datetime' WHEN TypeName='smalldatetime' THEN 'smalldatetime' WHEN TypeName='date' THEN 'date' WHEN TypeName='time' THEN 'time' ELSE 'datetime2(3)' END +
+                                     ', COALESCE(JSON_VALUE(@pJson, ''$.' + KeyNoPref + '''), JSON_VALUE(@pJson, ''$.' + ColName + ''')))'
+                              WHEN TypeName IN ('uniqueidentifier')
+                                THEN 'TRY_CONVERT(uniqueidentifier, COALESCE(JSON_VALUE(@pJson, ''$.' + KeyNoPref + '''), JSON_VALUE(@pJson, ''$.' + ColName + ''')))'
+                              WHEN TypeName IN ('bit')
+                                THEN 'TRY_CONVERT(bit, COALESCE(JSON_VALUE(@pJson, ''$.' + KeyNoPref + '''), JSON_VALUE(@pJson, ''$.' + ColName + ''')))'
+                              ELSE
+                                'TRY_CONVERT(' + TypeName + ', COALESCE(JSON_VALUE(@pJson, ''$.' + KeyNoPref + '''), JSON_VALUE(@pJson, ''$.' + ColName + ''')))'
+                            END AS Expr
+                          FROM x
+                        ),
+                        expr AS (
+                          SELECT ColName, Expr,
+                                 ROW_NUMBER() OVER (PARTITION BY ColName ORDER BY ColName) AS rn
+                          FROM expr_raw
+                        )
+                        SELECT
+                          @ColsInsert =
+                            STUFF((SELECT ', '+QUOTENAME(ColName)
+                                   FROM expr WHERE rn = 1
+                                   FOR XML PATH(''),TYPE).value('.','nvarchar(max)'),1,2,''),
+                          @ValsInsert =
+                            STUFF((SELECT ', '+Expr
+                                   FROM expr WHERE rn = 1
+                                   FOR XML PATH(''),TYPE).value('.','nvarchar(max)'),1,2,''),
+                          @SetUpdate =
+                            STUFF((SELECT ', '+'T.'+QUOTENAME(ColName)+' = COALESCE('+Expr+', T.'+QUOTENAME(ColName)+')'
+                                   FROM expr WHERE rn = 1
+                                   FOR XML PATH(''),TYPE).value('.','nvarchar(max)'),1,2,'');
+                      END
+
+                     /*Ejecuta los procesos según el campo IntTipoEvento*/
+                      IF @Tipo = 1
+                      /*POST: Inserta datos; los demás datos son tomados desde el campo StrDatosTabla (json)*/
+                      BEGIN
+                        IF @TieneCols = 1 AND LEN(@ColsInsert) > 0 AND LEN(@ValsInsert) > 0
+                          SET @sql = N'INSERT INTO ' + @TablaDestino + N' (IdSeguridad, ' + @ColsInsert + N') ' + N'SELECT @pIdSeguridadRegistro, ' + @ValsInsert + N';';
+                        ELSE
+                          SET @sql = N'INSERT INTO ' + @TablaDestino + N' (IdSeguridad) VALUES (@pIdSeguridadRegistro);';
+                      END
+                      ELSE IF @Tipo = 2
+                      /*PUT: Actualiza por IdSeguridad = @pIdSeguridadRegistro*/
+                      BEGIN
+                        IF @TieneCols = 1 AND LEN(@SetUpdate) > 0
+                          SET @sql = N'UPDATE T SET ' + @SetUpdate + N'
+                                      FROM ' + @TablaDestino + N' AS T
+                                      WHERE T.IdSeguridad = @pIdSeguridadRegistro;';
+                        ELSE
+                          SET @sql = N'/* PUT sin columnas: no-op */ SELECT 1;';
+                      END
+                      ELSE IF @Tipo = 3
+                      /*DELETE: Elimina por IdSeguridad*/
+                      BEGIN
+                        SET @sql = N'DELETE FROM ' + @TablaDestino + N' WHERE IdSeguridad = @pIdSeguridadRegistro;';
+                      END
+
+                      /*Ejecuta los procesos y registra los resultados*/
+                      BEGIN TRAN;
+                      EXEC sp_executesql @sql, @params,
+                           @pIdSeguridadRegistro = @IdSeguridadRegistro,
+                           @pJson                = @Json;
+                      COMMIT TRAN;
+
+                      UPDATE dbo.TblOutBox
+                         SET IntEstadoRegistro = 2,
+                             DatFechaSync      = SYSUTCDATETIME(),
+                             StrLog = ISNULL(StrLog,'') + CONCAT(SYSUTCDATETIME(),' | OK | Tipo=',@Tipo,' Tabla=',@Tabla,
+                                                                 ' IdReg=',CONVERT(varchar(36),@IdSeguridadRegistro), CHAR(13),CHAR(10))
+                       WHERE IdSeguridad = @IdOutbox;
+                    END TRY
+                    BEGIN CATCH
+                      IF XACT_STATE() <> 0 ROLLBACK TRAN;
+
+                      DECLARE @Err nvarchar(4000) = CONCAT('ERROR ',ERROR_NUMBER(),' (',ERROR_SEVERITY(),'/',ERROR_STATE(),') ',
+                                                           ISNULL(ERROR_PROCEDURE(),''),' L',ERROR_LINE(),': ',ERROR_MESSAGE());
+                      UPDATE dbo.TblOutBox
+                         SET IntEstadoRegistro = -1,
+                             DatFechaSync      = SYSUTCDATETIME(),
+                             StrLog = ISNULL(StrLog,'') + CONCAT(
+                               SYSUTCDATETIME(),' | ERROR | ', @Err, CHAR(13),CHAR(10),
+                               'SQL>> ', LEFT(@sql, 500), CHAR(13),CHAR(10))
+                       WHERE IdSeguridad = @IdOutbox;
+                    END CATCH;
+
+                    FETCH NEXT FROM curOutbox INTO @IdOutbox, @Tipo, @Tabla, @Nivel, @IdSeguridadRegistro, @Json, @Origen, @FechaReg, @Log;
+                  END
+
+                  CLOSE curOutbox;
+                  DEALLOCATE curOutbox;
+                END
+                GO";
+
+            Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
+        }
+
+
     }
 }

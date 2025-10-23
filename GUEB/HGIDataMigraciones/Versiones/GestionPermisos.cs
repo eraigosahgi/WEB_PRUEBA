@@ -1667,7 +1667,7 @@ namespace HGIDataMigraciones
                 //script += GestionPermisoBD(23, "23102111", "Trasladar", "BtnTrasladar", "Trasladar", 3, "Traslado de Documentos", "231021", 1, 0);
                 //script += GestionPermisoBD(23, "23102112", "Recibir", "BtnRecibir", "Recibir", 3, "Recibir el Documento", "231021", 1, 0);
                 //script += GestionPermisoBD(23, "23102113", "Terminar", "BtnTerminar", "Terminar", 3, "Indica que terminó el proceso", "231021", 1, 0);
-                script += GestionPermisoBD(23, "23102114", "DIAN", "BtnDIAN", "DIAN", -1, "Envia Documento A la DIAN", "231021", 1, 0, "icon-primitive-dot");
+                script += GestionPermisoBD(23, "23102114", "DIAN", "BtnDIAN", "Ppal", -1, "Envia Documento A la DIAN", "231021", 1, 0);
                 //script += GestionPermisoBD(23, "23102115", "Imprimir Lote", "CmdImprimirLote", "Imprimir Lote", 2, "Imprime un rango de documentos", "231021", 1, 0);
                 script += GestionPermisoBD(23, "2310212", "Pagos", "MPagos", "Ppal", 1, "Pago de Documentos", "231021", 1, 1, "icon-credit-card", "DocumentosPago");
                 //script += GestionPermisoBD(23, "2310213", "Causaciones", "MCausaciones", "Ppal", 1, "Causaciones", "231021", 1, 1, "fas fa-file-invoice-dollar", "Causaciones");
@@ -2559,12 +2559,12 @@ namespace HGIDataMigraciones
                 script += GestionPermisoBD(26, "26402", "Movimiento", "Movimiento", "Ppal", 1, "", "26", 0, 1, "icon-primitive-dot");
                 script += GestionPermisoBD(26, "264021", "Movimientos", "Movimientos", "Ppal", 1, "Movimientos", "26402", 0, 1, "icon-primitive-dot");
                 script += GestionPermisoBD(26, "2640211", "Documentos", "MDocumentos", "Ppal", 1, "Movimiento de Documentos", "264021", 1, 1, "fas fa-file-invoice-dollar", "Documentos");
-                script += GestionPermisoBD(26, "26402111", "DIAN", "BtnDIAN", "DIAN", 1, "Envia Documento A la DIAN", "2640211", 1, 0, "icon-primitive-dot");
+                script += GestionPermisoBD(26, "26402111", "DIAN", "BtnDIAN", "Ppal", -1, "Envia Documento A la DIAN", "2640211", 1, 0);
                 script += GestionPermisoBD(26, "2640212", "Movimientos de Caja", "MMovCaja", "Ppal", 1, "Movimientos de Caja", "264021", 1, 0, "icon-typewriter", "MovimientosDeCaja");
                 script += GestionPermisoBD(26, "2640213", "Punto de Venta", "MPtoVenta", "Ppal", 1, "Punto de Venta", "264021", 1, 0, "icon-screen3", "PuntoDeVenta");
 
                 script += GestionPermisoBD(26, "26402130", "Punto de Venta - Detalle", "MPtoVentaDetalle", "Ppal", 1, "Punto de Venta - Detalle", "2640213", 1, 0);
-                script += GestionPermisoBD(26, "26402131", "DIAN", "BtnDIAN", "Ppal", 3, "Envia Documento A la DIAN", "2640213", 1, 0);
+                script += GestionPermisoBD(26, "26402131", "DIAN", "BtnDIAN", "Ppal", 1, "Envia Documento A la DIAN", "2640213", 1, 0);
                 script += GestionPermisoBD(26, "26402132", "Saldos Inventario", "SaldosInventario", "Ppal", 3, "Saldos Inventarios", "2640213", 1, 0);
                 script += GestionPermisoBD(26, "26402133", "Detalle de Caja", "CmdDetallECaja", "Ppal", 3, "Detalle de Caja", "2640213", 1, 0);
                 script += GestionPermisoBD(26, "26402134", "Recaudos", "CmdRecaudos", "Ppal", 3, "Recaudos", "2640213", 1, 0);
