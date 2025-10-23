@@ -1355,7 +1355,7 @@ namespace HGIDataMigraciones
                 *** Al finalizar el proceso actualiza el estado de cada registro (2)OK, (-1)Error y almacena cualquier novedad en caso de ser necesario.
                 *** Repite hasta que no haya más registros IntEstadoRegistro = 0
                 */
-                ALTER PROCEDURE dbo.Sp_ProcesarDatosOutbox
+                CREATE PROCEDURE dbo.Sp_ProcesarDatosOutbox
                   @CantLote int = 200,
                   @SchemaName sysname = N'dbo'
                 AS

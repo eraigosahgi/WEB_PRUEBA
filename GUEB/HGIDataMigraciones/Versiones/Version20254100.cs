@@ -30,23 +30,31 @@ namespace HGIDataMigraciones
 
 
                 /**************************************** TABLA PARA GESTIÓN OUTBOX ****************************************/
-                CREATE TABLE [dbo].[TblOutBox](
-	            [IdSeguridad] [uniqueidentifier] NOT NULL,
-	            [DatFechaRegistro] [datetime] NOT NULL,
-	            [StrOrigen] [varchar](50) NOT NULL,	
-	            [IntTipoEvento] [smallint] NOT NULL,
-	            [StrTabla] [varchar](100) NOT NULL,
-	            [IntNivelTabla] [smallint] NOT NULL,
-	            [IdSeguridadRegistro] [uniqueidentifier] NOT NULL,
-	            [StrDatosTabla] [varchar](max) NULL,	
-	            [DatFechaSync] [datetime] NULL,
-	            [StrLog] [varchar](max) NULL,
-	            [IntEstadoRegistro] [smallint] NOT NULL,
-             CONSTRAINT [PK_TblOutBox] PRIMARY KEY CLUSTERED 
-            (
-	            [IdSeguridad] ASC
-            )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-            ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]";
+                IF not exists
+                (SELECT * FROM INFORMATION_SCHEMA.TABLES
+                WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblOutBox')
+                    BEGIN
+		                CREATE TABLE TblOutBox(
+		                IdSeguridad Uniqueidentifier NOT NULL,
+		                DatFechaRegistro DateTime NOT NULL,
+		                StrOrigen Varchar(50) NOT NULL,	
+		                IntTipoEvento smallint NOT NULL,
+		                StrTabla Varchar(100) NOT NULL,
+		                IntNivelTabla smallint NOT NULL,
+		                IdSeguridadRegistro Uniqueidentifier NOT NULL,
+		                StrDatosTabla varchar(max) NULL,	
+		                DatFechaSync datetime NULL,
+		                StrLog Varchar(max) NULL,
+		                IntEstadoRegistro smallint NOT NULL,
+		                CONSTRAINT [PK_TblOutBox] PRIMARY KEY CLUSTERED 
+		                ([IdSeguridad] ASC	)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+                END";
+
+
+            /********** CASO 809215 - Nueva Tabla TblBalanzaCOM  **********/
+
+
+
 
             return sql;
         }
