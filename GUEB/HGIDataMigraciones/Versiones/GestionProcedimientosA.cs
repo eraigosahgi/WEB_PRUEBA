@@ -1575,8 +1575,7 @@ namespace HGIDataMigraciones
 
                   CLOSE curOutbox;
                   DEALLOCATE curOutbox;
-                END
-                GO";
+                END";
 
             Cl_Funciones.EjecutaInstruccion(Sql, 1, conexion_sql);
         }
