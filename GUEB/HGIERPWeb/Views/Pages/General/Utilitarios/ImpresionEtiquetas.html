@@ -193,6 +193,18 @@
 						.ie-panel {
 							margin-top: 0;
 						}
+
+						/* Alinear las acciones al fondo y emparejar alturas entre paneles */
+						#ImpresionEtiquetasController .ie-panel {
+							display: flex;
+							flex-direction: column;
+						}
+						#ImpresionEtiquetasController .ie-panel-actions {
+							margin-top: auto;
+							padding-top: 6px;
+						}
+
+						/* Layout vertical para Línea/Grupo: sin columnas 50/50 */
 					</style>
  
  				<div id="TabPanelImpresionEtiquetas"></div>
@@ -235,15 +247,13 @@
  									<div class="editor_personalizado" id="TxtFormatoEtiqueta_Plano"></div>
  								</div>
  							</div>
- 
- 							<!-- Acciones de proceso (alineadas a la derecha en esta mitad) -->
+
  							<div class="d-flex justify-content-end align-items-center ie-actions" style="margin-top: 8px;">
  								<div id="BtnCancelar"></div>
  								<div class="ml-2" id="BtnCargar"></div>
  							</div>
  						</div>
  
- 						<!-- Mantener la grilla y botón de imprimir como están -->
  						<div class="col-md-12" style="margin-top: 12px;">
  							<div id="GridVistaPreviaPlano" class="ie-grid"></div>
  						</div>
@@ -336,8 +346,11 @@
                                         <div class="dx-field ie-lookup-space" style="margin-top: 22px !important;">
                                             <div class="editor_personalizado" id="TxtProducto_Manual"></div>
                                         </div>
-                                        <div class="dx-field ie-lookup-space" style="display: none;">
+                                        <div class="dx-field ie-lookup-space" style="display: none; margin-top: 22px !important;">
                                             <div class="editor_personalizado" id="TxtProductoLookup_Manual"></div>
+                                        </div>
+                                        <div class="ie-panel-actions d-flex justify-content-end">
+                                            <div id="BtnCargarProducto_Etiquetas"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -348,12 +361,12 @@
                                         <label class="font-weight-semibold d-block">Búsqueda por Línea/Grupo</label>
                                         <div class="ie-doc-divider"></div>
                                         <div class="dx-field ie-lookup-space">
-                                            <div class="editor_personalizado" id="TxtLinea_Manual"></div>
+                                            <div class="editor_personalizado" id="TxtLinea_Manual"  style="margin: 12px 0"></div>
                                         </div>
                                         <div class="dx-field ie-lookup-space">
-                                            <div class="editor_personalizado" id="TxtGrupo_Manual"></div>
+                                            <div class="editor_personalizado" id="TxtGrupo_Manual"  style="margin: 12px 0"></div>
                                         </div>
-                                        <div class="d-flex justify-content-end" style="margin-top: 8px;">
+                                        <div class="ie-panel-actions d-flex justify-content-end">
                                             <div id="BtnCargarLineaGrupo"></div>
                                         </div>
                                     </div>
