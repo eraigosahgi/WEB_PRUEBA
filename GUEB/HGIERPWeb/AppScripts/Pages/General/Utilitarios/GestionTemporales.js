@@ -10,7 +10,6 @@
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'IdSeguridad',
                     loadUrl: sessionStorage.getItem("RutaServicios") + '/api/GestionTemporales/ConsultarNew',
-                    loadParams: { select: "[ 'IdSeguridad', 'IntTransaccion', 'IntDocumento', 'StrTercero', 'DatFecha', 'IntValor', 'StrUsuarioGra', 'IntCaja']" },
                     onBeforeSend: function (method, ajaxOptions) {
 
                         const filtros = [

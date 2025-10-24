@@ -8961,7 +8961,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             onShown(e) {
                 $("#PG_GenerarTemporales_Cantidad").dxNumberBox({
                     min: 0,
-                    max: 50,
+
                     tabIndex: 47145801,
                     label: "Cantidad",
                     value: '',
@@ -8969,6 +8969,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         type: "fixedPoint",
                         precision: 0
                     },
+                    onValueChanged(e) {
+                        if (e.value > 50) {
+                            e.component.option("value", 50);
+                            DevExpress.ui.notify("Solo se permite generar máximo 50", "warning", 3000);
+                        }
+                        if (e.value < 0) {
+                            e.component.option("value", 0);
+                            DevExpress.ui.notify("El mínimo es 0", "warning", 3000);
+                        }
+                    }
+                }).dxValidator({
+                    validationRules: [
+                        { type: "range", min: 0, max: 50, message: "Solo se permite máximo el valor 50" }
+                    ]
                 });
 
                 $("#Btn_GenerarTemporales_Aceptar").dxButton({
