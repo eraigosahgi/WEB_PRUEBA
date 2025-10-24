@@ -826,15 +826,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-2">
-                                            <div class="dx-field">
-                                                <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntTiempoTareas"></div>
-                                            </div>
-                                            <div class="dx-field">
-                                                <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntDiasCopia"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-6">
                                             <label class="font-weight-semibold">Documentos</label>
                                             <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                             <div class="row">
@@ -852,6 +844,16 @@
                                                 <div class="col-md-6">
 
                                                 </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-show="Edicion>1">
+                                        <div class="col-md-2">
+                                            <div class="dx-field">
+                                                <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntTiempoTareas"></div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div class="editor_personalizado" id="TxtParametrosGenerales_General_IntDiasCopia"></div>
                                             </div>
                                         </div>
                                     </div>
@@ -1425,27 +1427,33 @@
                                     </div>
                                     <br />
 
-                                    <label class="font-weight-semibold" ng-show="Edicion>1">Balanza</label>
-                                    <div class="dropdown-divider" ng-show="Edicion>1" style="margin: 0 0 12px;"></div>
+                                    <div class="row">
+                                        <label class="font-weight-semibold" ng-show="Edicion>1">Balanza</label>
+                                        <div class="dropdown-divider" ng-show="Edicion>1" style="margin: 0 0 12px;"></div>
+                                        <div class="col-md-12">
+                                            <label class="font-weight-semibold" ng-show="Edicion>1">Puerto Serial</label>
+                                            <div class="dropdown-divider" ng-show="Edicion>1" style="margin: 0 0 12px;"></div>
 
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanza"></div>
-                                    </div>
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanza"></div>
+                                            </div>
 
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanzaBs"></div>
-                                    </div>
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanzaBs"></div>
+                                            </div>
 
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanzaBDatos"></div>
-                                    </div>
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanzaBDatos"></div>
+                                            </div>
 
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanzaParidad"></div>
-                                    </div>
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanzaParidad"></div>
+                                            </div>
 
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanzaBParada"></div>
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="editor_personalizado" id="TxtParametrosGenerales_Pos_IntPBalanzaBParada"></div>
+                                            </div>
+                                        </div>
                                     </div>
 
                                 </div>

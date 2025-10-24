@@ -5627,15 +5627,22 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
+            Datos_intMesesEliminacionAu = datos.IntMesesEliminacionAu
             $("#txtParametrosGenerales_GenMaestros_intMesesEliminacionAu").dxLookup({
-                items: datos_ParGen_intMesesEliminacionAu,
+                dataSource: new DevExpress.data.ArrayStore({
+                    key: "Codigo",
+                    data: datos_ParGen_intMesesEliminacionAu
+                }),
+                valueExpr: "Codigo",
+                displayExpr: "Descripcion",
                 value: datos.IntMesesEliminacionAu,
                 disabled: true,
                 width: 50,
                 searchEnabled: false,
                 cancelButtonText: 'X',
                 dropDownOptions: {
-                    showTitle: false,
+                    hideOnOutsideClick: true,
+                    showTitle: false
                 },
                 onValueChanged: function (data) {
                     Datos_intMesesEliminacionAu = data.value;
@@ -6218,7 +6225,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }),
                 displayExpr: "Descripcion",
                 valueExpr: "Codigo",
-                label: "Paridad",
+                label: "Bit de parada",
                 dropDownOptions: {
                     hideOnOutsideClick: true,
                     showTitle: true,
@@ -9524,8 +9531,13 @@ var ListaCampo2F6 = [
     { Codigo: 6, Descripcion: 'Ubicacion', },
 ];
 
-var datos_ParGen_intMesesEliminacionAu = [
-    1, 2, 3, 4, 5, 6
+const datos_ParGen_intMesesEliminacionAu = [
+    { Codigo: 1, Descripcion: '1', },
+    { Codigo: 2, Descripcion: '2', },
+    { Codigo: 3, Descripcion: '3', },
+    { Codigo: 4, Descripcion: '4', },
+    { Codigo: 5, Descripcion: '5', },
+    { Codigo: 6, Descripcion: '6', },
 ];
 
 //var datos_ParGen_IntPhTerceroAux = [
