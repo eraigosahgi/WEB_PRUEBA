@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+
+
+namespace HGInetBiometria
+{
+    public class UsuarioHuella
+    {
+        public int IndexHuella { get; set; }
+
+        public int LongitudHuella { get; set; }
+
+        public string B64Huella { get; set; }
+    }
+}
+

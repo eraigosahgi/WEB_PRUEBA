@@ -1,0 +1,193 @@
+<?xml version="1.0" standalone="yes"?>
+<DataSetDetalleDoc xmlns="http://tempuri.org/DataSetDetalleDoc.xsd">
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1001</Documento>
+    <Producto>COD001</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>1</Cantidad>
+    <VrUnitario>0</VrUnitario>
+    <VrTotal>1000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 1</ProductoDes>
+    <CodigoLinea>01</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 1</LineaDescripcion>
+    <CodigoGrupo>01</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 1</GrupoDescripcion>
+    <CodigoClase>01</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 1</ClaseDescripcion>
+    <CodigoTipo>01</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 1</TipoDescripcion>
+  </DetalleDoc>
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1001</Documento>
+    <Producto>COD002</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>2</Cantidad>
+    <VrUnitario>2000</VrUnitario>
+    <VrTotal>4000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 2</ProductoDes>
+    <CodigoLinea>01</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 1</LineaDescripcion>
+    <CodigoGrupo>01</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 1</GrupoDescripcion>
+    <CodigoClase>01</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 1</ClaseDescripcion>
+    <CodigoTipo>01</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 1</TipoDescripcion>
+  </DetalleDoc>
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1002</Documento>
+    <Producto>COD003</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>3</Cantidad>
+    <VrUnitario>3000</VrUnitario>
+    <VrTotal>9000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 3</ProductoDes>
+    <CodigoLinea>01</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 1</LineaDescripcion>
+    <CodigoGrupo>01</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 1</GrupoDescripcion>
+    <CodigoClase>01</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 1</ClaseDescripcion>
+    <CodigoTipo>01</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 1</TipoDescripcion>
+  </DetalleDoc>
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1002</Documento>
+    <Producto>COD004</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>4</Cantidad>
+    <VrUnitario>4000</VrUnitario>
+    <VrTotal>16000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 4</ProductoDes>
+    <CodigoLinea>02</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 2</LineaDescripcion>
+    <CodigoGrupo>02</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 2</GrupoDescripcion>
+    <CodigoClase>02</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 2</ClaseDescripcion>
+    <CodigoTipo>02</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 2</TipoDescripcion>
+  </DetalleDoc>
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1001</Documento>
+    <Producto>COD005</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>5</Cantidad>
+    <VrUnitario>5000</VrUnitario>
+    <VrTotal>25000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 5</ProductoDes>
+    <CodigoLinea>02</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 2</LineaDescripcion>
+    <CodigoGrupo>02</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 2</GrupoDescripcion>
+    <CodigoClase>02</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 2</ClaseDescripcion>
+    <CodigoTipo>02</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 2</TipoDescripcion>
+  </DetalleDoc>
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1001</Documento>
+    <Producto>COD006</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>6</Cantidad>
+    <VrUnitario>6000</VrUnitario>
+    <VrTotal>36000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 6</ProductoDes>
+    <CodigoLinea>02</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 2</LineaDescripcion>
+    <CodigoGrupo>02</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 2</GrupoDescripcion>
+    <CodigoClase>02</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 2</ClaseDescripcion>
+    <CodigoTipo>02</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 2</TipoDescripcion>
+  </DetalleDoc>
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1001</Documento>
+    <Producto>COD007</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>7</Cantidad>
+    <VrUnitario>7000</VrUnitario>
+    <VrTotal>49000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 7</ProductoDes>
+    <CodigoLinea>03</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 3</LineaDescripcion>
+    <CodigoGrupo>03</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 3</GrupoDescripcion>
+    <CodigoClase>03</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 3</ClaseDescripcion>
+    <CodigoTipo>03</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 3</TipoDescripcion>
+  </DetalleDoc>
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1001</Documento>
+    <Producto>COD008</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>8</Cantidad>
+    <VrUnitario>8000</VrUnitario>
+    <VrTotal>64000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 8</ProductoDes>
+    <CodigoLinea>03</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 3</LineaDescripcion>
+    <CodigoGrupo>03</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 3</GrupoDescripcion>
+    <CodigoClase>03</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 3</ClaseDescripcion>
+    <CodigoTipo>03</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 3</TipoDescripcion>
+  </DetalleDoc>
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1001</Documento>
+    <Producto>COD009</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>9</Cantidad>
+    <VrUnitario>9000</VrUnitario>
+    <VrTotal>81000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 9</ProductoDes>
+    <CodigoLinea>03</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 3</LineaDescripcion>
+    <CodigoGrupo>03</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 3</GrupoDescripcion>
+    <CodigoClase>03</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 3</ClaseDescripcion>
+    <CodigoTipo>03</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 3</TipoDescripcion>
+  </DetalleDoc>
+  <DetalleDoc>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1001</Documento>
+    <Producto>COD0010</Producto>
+    <Unidad>Und</Unidad>
+    <Cantidad>10</Cantidad>
+    <VrUnitario>71500</VrUnitario>
+    <VrTotal>715000</VrTotal>
+    <ProductoDes>PRODUCTO DE PRUEBA 10</ProductoDes>
+    <CodigoLinea>03</CodigoLinea>
+    <LineaDescripcion>Linea Prueba 3</LineaDescripcion>
+    <CodigoGrupo>03</CodigoGrupo>
+    <GrupoDescripcion>Grupo Prueba 3</GrupoDescripcion>
+    <CodigoClase>03</CodigoClase>
+    <ClaseDescripcion>Clase Prueba 3</ClaseDescripcion>
+    <CodigoTipo>03</CodigoTipo>
+    <TipoDescripcion>Tipo Prueba 3</TipoDescripcion>
+  </DetalleDoc>
+</DataSetDetalleDoc>

@@ -1,0 +1,492 @@
+Imports FworkHgi
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> Partial Class FrmInformes
+
+#Region "Código generado por el Diseñador de Windows Forms "
+    <System.Diagnostics.DebuggerNonUserCode()> Public Sub New()
+        MyBase.New()
+        'Llamada necesaria para el Diseñador de Windows Forms.
+        InitializeComponent()
+    End Sub
+    'Form reemplaza a Dispose para limpiar la lista de componentes.
+    <System.Diagnostics.DebuggerNonUserCode()> Protected Overloads Overrides Sub Dispose(ByVal Disposing As Boolean)
+        If Disposing Then
+            If Not components Is Nothing Then
+                components.Dispose()
+            End If
+        End If
+        MyBase.Dispose(Disposing)
+    End Sub
+    'Requerido por el Diseñador de Windows Forms
+    Private components As System.ComponentModel.IContainer
+    'NOTA: el Diseñador de Windows Forms necesita el siguiente procedimiento
+    'Se puede modificar mediante el Diseñador de Windows Forms.
+    'No lo modifique con el editor de código.
+    <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmInformes))
+        Me.HgiNavegar1 = New FworkHgi.HgiNavegar()
+        Me.ColorFondo3 = New Dna2.Forms.ColorWithAlpha()
+        Me.ColorFondo4 = New Dna2.Forms.ColorWithAlpha()
+        Me.XtraTabControl1 = New FworkHgi.HgiTab()
+        Me.Registro = New DevExpress.XtraTab.XtraTabPage()
+        Me.PanelPpal = New Dna2.Forms.AlphaGradientPanel()
+        Me.HgiLabel4 = New FworkHgi.HgiLabel()
+        Me.TxtLineaAV = New FworkHgi.HgiText()
+        Me.SpnDigitos = New FworkHgi.HgiSpn()
+        Me.HgiLabel3 = New FworkHgi.HgiLabel()
+        Me.TxtFormato = New FworkHgi.HgiText()
+        Me.LblBase = New FworkHgi.HgiLabel()
+        Me.HgiLabel2 = New FworkHgi.HgiLabel()
+        Me.HgiLabel1 = New FworkHgi.HgiLabel()
+        Me.HgiTextDescripcion = New FworkHgi.HgiText()
+        Me.HgiText1 = New FworkHgi.HgiText()
+        Me.Detalle = New DevExpress.XtraTab.XtraTabPage()
+        Me.HgiGrid1 = New FworkHgi.HgiGrid()
+        Me.RepositoryItemCheckEdit1 = New DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit()
+        Me.RepositoryItemTimeEdit1 = New DevExpress.XtraEditors.Repository.RepositoryItemTimeEdit()
+        Me.DxErrorProvider1 = New DevExpress.XtraEditors.DXErrorProvider.DXErrorProvider()
+        Me.PanelTitulo = New Dna2.Forms.AlphaGradientPanel()
+        Me.LblTitulo = New DevExpress.XtraEditors.LabelControl()
+        CType(Me.XtraTabControl1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.XtraTabControl1.SuspendLayout()
+        Me.Registro.SuspendLayout()
+        Me.PanelPpal.SuspendLayout()
+        CType(Me.TxtLineaAV.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.SpnDigitos.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.TxtFormato.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.HgiTextDescripcion.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.HgiText1.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Detalle.SuspendLayout()
+        CType(Me.HgiGrid1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RepositoryItemCheckEdit1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RepositoryItemTimeEdit1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.DxErrorProvider1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.PanelTitulo.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'HgiNavegar1
+        '
+        Me.HgiNavegar1.BackColor = System.Drawing.Color.Transparent
+        Me.HgiNavegar1.Location = New System.Drawing.Point(6, 271)
+        Me.HgiNavegar1.MaximumSize = New System.Drawing.Size(520, 63)
+        Me.HgiNavegar1.MinimumSize = New System.Drawing.Size(520, 39)
+        Me.HgiNavegar1.Name = "HgiNavegar1"
+        Me.HgiNavegar1.Size = New System.Drawing.Size(520, 63)
+        Me.HgiNavegar1.TabIndex = 2
+        '
+        'ColorFondo3
+        '
+        Me.ColorFondo3.Alpha = 255
+        Me.ColorFondo3.Color = System.Drawing.SystemColors.Control
+        Me.ColorFondo3.Parent = Nothing
+        '
+        'ColorFondo4
+        '
+        Me.ColorFondo4.Alpha = 255
+        Me.ColorFondo4.Color = System.Drawing.SystemColors.Control
+        Me.ColorFondo4.Parent = Nothing
+        '
+        'XtraTabControl1
+        '
+        Me.XtraTabControl1.HeaderLocation = DevExpress.XtraTab.TabHeaderLocation.Right
+        Me.XtraTabControl1.Location = New System.Drawing.Point(6, 42)
+        Me.XtraTabControl1.LookAndFeel.UseWindowsXPTheme = True
+        Me.XtraTabControl1.Name = "XtraTabControl1"
+        Me.XtraTabControl1.SelectedTabPage = Me.Registro
+        Me.XtraTabControl1.Size = New System.Drawing.Size(529, 229)
+        Me.XtraTabControl1.TabIndex = 1
+        Me.XtraTabControl1.TabPages.AddRange(New DevExpress.XtraTab.XtraTabPage() {Me.Registro, Me.Detalle})
+        Me.XtraTabControl1.TabStop = False
+        '
+        'Registro
+        '
+        Me.Registro.Appearance.PageClient.BackColor = System.Drawing.Color.Gainsboro
+        Me.Registro.Appearance.PageClient.Options.UseBackColor = True
+        Me.Registro.Controls.Add(Me.PanelPpal)
+        Me.Registro.Name = "Registro"
+        Me.Registro.Size = New System.Drawing.Size(500, 223)
+        Me.Registro.Tag = -1
+        Me.Registro.Text = "Registro"
+        '
+        'PanelPpal
+        '
+        Me.PanelPpal.BackColor = System.Drawing.Color.Transparent
+        Me.PanelPpal.Border = True
+        Me.PanelPpal.BorderColor = System.Drawing.SystemColors.ActiveBorder
+        Me.PanelPpal.ContentPadding = New System.Windows.Forms.Padding(0)
+        Me.PanelPpal.Controls.Add(Me.HgiLabel4)
+        Me.PanelPpal.Controls.Add(Me.TxtLineaAV)
+        Me.PanelPpal.Controls.Add(Me.SpnDigitos)
+        Me.PanelPpal.Controls.Add(Me.HgiLabel3)
+        Me.PanelPpal.Controls.Add(Me.TxtFormato)
+        Me.PanelPpal.Controls.Add(Me.LblBase)
+        Me.PanelPpal.Controls.Add(Me.HgiLabel2)
+        Me.PanelPpal.Controls.Add(Me.HgiLabel1)
+        Me.PanelPpal.Controls.Add(Me.HgiTextDescripcion)
+        Me.PanelPpal.Controls.Add(Me.HgiText1)
+        Me.PanelPpal.CornerRadius = 20
+        Me.PanelPpal.Corners = CType((((Dna2.Forms.Corner.TopLeft Or Dna2.Forms.Corner.TopRight) _
+            Or Dna2.Forms.Corner.BottomLeft) _
+            Or Dna2.Forms.Corner.BottomRight), Dna2.Forms.Corner)
+        Me.PanelPpal.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelPpal.Gradient = True
+        Me.PanelPpal.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical
+        Me.PanelPpal.GradientOffset = 1.0!
+        Me.PanelPpal.GradientSize = New System.Drawing.Size(0, 0)
+        Me.PanelPpal.GradientWrapMode = System.Drawing.Drawing2D.WrapMode.Tile
+        Me.PanelPpal.Grayscale = False
+        Me.PanelPpal.Image = Nothing
+        Me.PanelPpal.ImageAlpha = 75
+        Me.PanelPpal.ImagePadding = New System.Windows.Forms.Padding(5)
+        Me.PanelPpal.ImagePosition = Dna2.Forms.ImagePosition.BottomRight
+        Me.PanelPpal.ImageSize = New System.Drawing.Size(48, 48)
+        Me.PanelPpal.Location = New System.Drawing.Point(0, 0)
+        Me.PanelPpal.Name = "PanelPpal"
+        Me.PanelPpal.Rounded = True
+        Me.PanelPpal.Size = New System.Drawing.Size(500, 223)
+        Me.PanelPpal.TabIndex = 0
+        '
+        'HgiLabel4
+        '
+        Me.HgiLabel4.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.HgiLabel4.Appearance.Options.UseFont = True
+        Me.HgiLabel4.Location = New System.Drawing.Point(5, 90)
+        Me.HgiLabel4.MinimumSize = New System.Drawing.Size(0, 20)
+        Me.HgiLabel4.Name = "HgiLabel4"
+        Me.HgiLabel4.P_Defecto = CType(0, Byte)
+        Me.HgiLabel4.P_Edicion = 1
+        Me.HgiLabel4.Size = New System.Drawing.Size(41, 20)
+        Me.HgiLabel4.TabIndex = 8
+        Me.HgiLabel4.Text = "Linea AV"
+        Me.HgiLabel4.TextAlign = System.Drawing.ContentAlignment.BottomLeft
+        '
+        'TxtLineaAV
+        '
+        Me.TxtLineaAV.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
+        Me.TxtLineaAV.EnterMoveNextControl = True
+        Me.TxtLineaAV.Location = New System.Drawing.Point(76, 90)
+        Me.TxtLineaAV.MinimumSize = New System.Drawing.Size(0, 20)
+        Me.TxtLineaAV.Name = "TxtLineaAV"
+        Me.TxtLineaAV.P_Defecto = CType(1, Byte)
+        Me.TxtLineaAV.P_Edicion = 1
+        Me.TxtLineaAV.P_HgiNavegar = Me.HgiNavegar1
+        Me.TxtLineaAV.P_Muestra = True
+        Me.TxtLineaAV.P_Tabla = ""
+        Me.TxtLineaAV.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TxtLineaAV.Properties.Appearance.Options.UseFont = True
+        Me.TxtLineaAV.Properties.Appearance.Options.UseTextOptions = True
+        Me.TxtLineaAV.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
+        Me.TxtLineaAV.Properties.AppearanceReadOnly.Options.UseTextOptions = True
+        Me.TxtLineaAV.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
+        Me.TxtLineaAV.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
+        Me.TxtLineaAV.Size = New System.Drawing.Size(51, 20)
+        Me.TxtLineaAV.TabIndex = 9
+        Me.TxtLineaAV.TipoDato = FworkHgi.HgiText.TipoDatos.Texto
+        '
+        'SpnDigitos
+        '
+        Me.SpnDigitos.EditValue = New Decimal(New Integer() {0, 0, 0, 0})
+        Me.SpnDigitos.Location = New System.Drawing.Point(76, 46)
+        Me.SpnDigitos.Name = "SpnDigitos"
+        Me.SpnDigitos.Properties.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
+        Me.SpnDigitos.Size = New System.Drawing.Size(35, 20)
+        Me.SpnDigitos.TabIndex = 5
+        '
+        'HgiLabel3
+        '
+        Me.HgiLabel3.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.HgiLabel3.Appearance.Options.UseFont = True
+        Me.HgiLabel3.Location = New System.Drawing.Point(5, 68)
+        Me.HgiLabel3.MinimumSize = New System.Drawing.Size(0, 20)
+        Me.HgiLabel3.Name = "HgiLabel3"
+        Me.HgiLabel3.P_Defecto = CType(0, Byte)
+        Me.HgiLabel3.P_Edicion = 1
+        Me.HgiLabel3.Size = New System.Drawing.Size(40, 20)
+        Me.HgiLabel3.TabIndex = 6
+        Me.HgiLabel3.Text = "Formato"
+        Me.HgiLabel3.TextAlign = System.Drawing.ContentAlignment.BottomLeft
+        '
+        'TxtFormato
+        '
+        Me.TxtFormato.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
+        Me.TxtFormato.EnterMoveNextControl = True
+        Me.TxtFormato.Location = New System.Drawing.Point(76, 68)
+        Me.TxtFormato.MinimumSize = New System.Drawing.Size(0, 20)
+        Me.TxtFormato.Name = "TxtFormato"
+        Me.TxtFormato.P_Defecto = CType(1, Byte)
+        Me.TxtFormato.P_Edicion = 1
+        Me.TxtFormato.P_HgiNavegar = Me.HgiNavegar1
+        Me.TxtFormato.P_Muestra = True
+        Me.TxtFormato.P_Tabla = ""
+        Me.TxtFormato.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TxtFormato.Properties.Appearance.Options.UseFont = True
+        Me.TxtFormato.Properties.Appearance.Options.UseTextOptions = True
+        Me.TxtFormato.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
+        Me.TxtFormato.Properties.AppearanceReadOnly.Options.UseTextOptions = True
+        Me.TxtFormato.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
+        Me.TxtFormato.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
+        Me.TxtFormato.Size = New System.Drawing.Size(51, 20)
+        Me.TxtFormato.TabIndex = 7
+        Me.TxtFormato.TipoDato = FworkHgi.HgiText.TipoDatos.Texto
+        '
+        'LblBase
+        '
+        Me.LblBase.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LblBase.Appearance.Options.UseFont = True
+        Me.LblBase.Location = New System.Drawing.Point(5, 43)
+        Me.LblBase.MinimumSize = New System.Drawing.Size(0, 20)
+        Me.LblBase.Name = "LblBase"
+        Me.LblBase.P_Defecto = CType(0, Byte)
+        Me.LblBase.P_Edicion = 1
+        Me.LblBase.Size = New System.Drawing.Size(32, 20)
+        Me.LblBase.TabIndex = 4
+        Me.LblBase.Text = "Digitos"
+        Me.LblBase.TextAlign = System.Drawing.ContentAlignment.BottomLeft
+        '
+        'HgiLabel2
+        '
+        Me.HgiLabel2.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.HgiLabel2.Appearance.Options.UseFont = True
+        Me.HgiLabel2.Location = New System.Drawing.Point(5, 4)
+        Me.HgiLabel2.MinimumSize = New System.Drawing.Size(0, 20)
+        Me.HgiLabel2.Name = "HgiLabel2"
+        Me.HgiLabel2.P_Defecto = CType(0, Byte)
+        Me.HgiLabel2.P_Edicion = 1
+        Me.HgiLabel2.Size = New System.Drawing.Size(33, 20)
+        Me.HgiLabel2.TabIndex = 0
+        Me.HgiLabel2.Text = "&Código"
+        Me.HgiLabel2.TextAlign = System.Drawing.ContentAlignment.BottomLeft
+        '
+        'HgiLabel1
+        '
+        Me.HgiLabel1.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.HgiLabel1.Appearance.Options.UseFont = True
+        Me.HgiLabel1.Location = New System.Drawing.Point(5, 25)
+        Me.HgiLabel1.MinimumSize = New System.Drawing.Size(0, 20)
+        Me.HgiLabel1.Name = "HgiLabel1"
+        Me.HgiLabel1.P_Defecto = CType(0, Byte)
+        Me.HgiLabel1.P_Edicion = 1
+        Me.HgiLabel1.Size = New System.Drawing.Size(54, 20)
+        Me.HgiLabel1.TabIndex = 2
+        Me.HgiLabel1.Text = "&Descripción"
+        Me.HgiLabel1.TextAlign = System.Drawing.ContentAlignment.BottomLeft
+        '
+        'HgiTextDescripcion
+        '
+        Me.HgiTextDescripcion.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
+        Me.HgiTextDescripcion.EnterMoveNextControl = True
+        Me.HgiTextDescripcion.Location = New System.Drawing.Point(76, 25)
+        Me.HgiTextDescripcion.MinimumSize = New System.Drawing.Size(0, 20)
+        Me.HgiTextDescripcion.Name = "HgiTextDescripcion"
+        Me.HgiTextDescripcion.P_Defecto = CType(0, Byte)
+        Me.HgiTextDescripcion.P_Edicion = 1
+        Me.HgiTextDescripcion.P_HgiNavegar = Me.HgiNavegar1
+        Me.HgiTextDescripcion.P_Muestra = True
+        Me.HgiTextDescripcion.P_Tabla = ""
+        Me.HgiTextDescripcion.Properties.Appearance.BackColor = System.Drawing.Color.White
+        Me.HgiTextDescripcion.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.HgiTextDescripcion.Properties.Appearance.ForeColor = System.Drawing.Color.Black
+        Me.HgiTextDescripcion.Properties.Appearance.Options.UseBackColor = True
+        Me.HgiTextDescripcion.Properties.Appearance.Options.UseFont = True
+        Me.HgiTextDescripcion.Properties.Appearance.Options.UseForeColor = True
+        Me.HgiTextDescripcion.Properties.Appearance.Options.UseTextOptions = True
+        Me.HgiTextDescripcion.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
+        Me.HgiTextDescripcion.Properties.AppearanceFocused.BackColor = System.Drawing.Color.AliceBlue
+        Me.HgiTextDescripcion.Properties.AppearanceFocused.ForeColor = System.Drawing.Color.Black
+        Me.HgiTextDescripcion.Properties.AppearanceFocused.Options.UseBackColor = True
+        Me.HgiTextDescripcion.Properties.AppearanceFocused.Options.UseForeColor = True
+        Me.HgiTextDescripcion.Properties.AppearanceReadOnly.BackColor = System.Drawing.Color.White
+        Me.HgiTextDescripcion.Properties.AppearanceReadOnly.ForeColor = System.Drawing.Color.Gray
+        Me.HgiTextDescripcion.Properties.AppearanceReadOnly.Options.UseBackColor = True
+        Me.HgiTextDescripcion.Properties.AppearanceReadOnly.Options.UseForeColor = True
+        Me.HgiTextDescripcion.Properties.AppearanceReadOnly.Options.UseTextOptions = True
+        Me.HgiTextDescripcion.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
+        Me.HgiTextDescripcion.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
+        Me.HgiTextDescripcion.Properties.ValidateOnEnterKey = True
+        Me.HgiTextDescripcion.Size = New System.Drawing.Size(387, 20)
+        Me.HgiTextDescripcion.TabIndex = 3
+        Me.HgiTextDescripcion.TipoDato = FworkHgi.HgiText.TipoDatos.Texto
+        '
+        'HgiText1
+        '
+        Me.HgiText1.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
+        Me.HgiText1.EnterMoveNextControl = True
+        Me.HgiText1.Location = New System.Drawing.Point(76, 4)
+        Me.HgiText1.MinimumSize = New System.Drawing.Size(0, 20)
+        Me.HgiText1.Name = "HgiText1"
+        Me.HgiText1.P_Defecto = CType(0, Byte)
+        Me.HgiText1.P_Edicion = 1
+        Me.HgiText1.P_HgiNavegar = Me.HgiNavegar1
+        Me.HgiText1.P_Muestra = True
+        Me.HgiText1.P_Tabla = "TblInforme"
+        Me.HgiText1.Properties.Appearance.BackColor = System.Drawing.Color.White
+        Me.HgiText1.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.HgiText1.Properties.Appearance.ForeColor = System.Drawing.Color.Black
+        Me.HgiText1.Properties.Appearance.Options.UseBackColor = True
+        Me.HgiText1.Properties.Appearance.Options.UseFont = True
+        Me.HgiText1.Properties.Appearance.Options.UseForeColor = True
+        Me.HgiText1.Properties.Appearance.Options.UseTextOptions = True
+        Me.HgiText1.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
+        Me.HgiText1.Properties.AppearanceFocused.BackColor = System.Drawing.Color.AliceBlue
+        Me.HgiText1.Properties.AppearanceFocused.ForeColor = System.Drawing.Color.Black
+        Me.HgiText1.Properties.AppearanceFocused.Options.UseBackColor = True
+        Me.HgiText1.Properties.AppearanceFocused.Options.UseForeColor = True
+        Me.HgiText1.Properties.AppearanceReadOnly.BackColor = System.Drawing.Color.White
+        Me.HgiText1.Properties.AppearanceReadOnly.ForeColor = System.Drawing.Color.Gray
+        Me.HgiText1.Properties.AppearanceReadOnly.Options.UseBackColor = True
+        Me.HgiText1.Properties.AppearanceReadOnly.Options.UseForeColor = True
+        Me.HgiText1.Properties.AppearanceReadOnly.Options.UseTextOptions = True
+        Me.HgiText1.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near
+        Me.HgiText1.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
+        Me.HgiText1.Properties.ValidateOnEnterKey = True
+        Me.HgiText1.Size = New System.Drawing.Size(38, 20)
+        Me.HgiText1.TabIndex = 1
+        Me.HgiText1.TipoDato = FworkHgi.HgiText.TipoDatos.Texto
+        '
+        'Detalle
+        '
+        Me.Detalle.Controls.Add(Me.HgiGrid1)
+        Me.Detalle.Name = "Detalle"
+        Me.Detalle.Size = New System.Drawing.Size(500, 223)
+        Me.Detalle.Tag = -1
+        Me.Detalle.Text = "Detalle"
+        '
+        'HgiGrid1
+        '
+        Me.HgiGrid1.Adicionar = True
+        Me.HgiGrid1.AutoGuardar = False
+        Me.HgiGrid1.CamposAnt = True
+        Me.HgiGrid1.Defecto = True
+        Me.HgiGrid1.DesactivarEvento = True
+        Me.HgiGrid1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.HgiGrid1.EmbeddedNavigator.Text = "Barra de despalzamiento"
+        Me.HgiGrid1.Location = New System.Drawing.Point(0, 0)
+        Me.HgiGrid1.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat
+        Me.HgiGrid1.LookAndFeel.UseDefaultLookAndFeel = False
+        Me.HgiGrid1.MuestraGrupo = False
+        Me.HgiGrid1.MuestraTitulo = False
+        Me.HgiGrid1.Name = "HgiGrid1"
+        Me.HgiGrid1.P_Edicion = 1
+        Me.HgiGrid1.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.RepositoryItemCheckEdit1, Me.RepositoryItemTimeEdit1})
+        Me.HgiGrid1.Size = New System.Drawing.Size(500, 223)
+        Me.HgiGrid1.SoloLectura = True
+        Me.HgiGrid1.SoloLecturaW = False
+        Me.HgiGrid1.TabIndex = 0
+        Me.HgiGrid1.TeclaMaestro = False
+        Me.HgiGrid1.Titulo = Nothing
+        Me.HgiGrid1.ValidaCeros = True
+        '
+        'RepositoryItemCheckEdit1
+        '
+        Me.RepositoryItemCheckEdit1.AutoHeight = False
+        Me.RepositoryItemCheckEdit1.Name = "RepositoryItemCheckEdit1"
+        '
+        'RepositoryItemTimeEdit1
+        '
+        Me.RepositoryItemTimeEdit1.AutoHeight = False
+        Me.RepositoryItemTimeEdit1.Buttons.AddRange(New DevExpress.XtraEditors.Controls.EditorButton() {New DevExpress.XtraEditors.Controls.EditorButton()})
+        Me.RepositoryItemTimeEdit1.Name = "RepositoryItemTimeEdit1"
+        '
+        'DxErrorProvider1
+        '
+        Me.DxErrorProvider1.ContainerControl = Me
+        '
+        'PanelTitulo
+        '
+        Me.PanelTitulo.BackColor = System.Drawing.Color.Transparent
+        Me.PanelTitulo.Border = True
+        Me.PanelTitulo.BorderColor = System.Drawing.SystemColors.ActiveBorder
+        Me.PanelTitulo.ContentPadding = New System.Windows.Forms.Padding(0)
+        Me.PanelTitulo.Controls.Add(Me.LblTitulo)
+        Me.PanelTitulo.CornerRadius = 20
+        Me.PanelTitulo.Corners = CType((((Dna2.Forms.Corner.TopLeft Or Dna2.Forms.Corner.TopRight) _
+            Or Dna2.Forms.Corner.BottomLeft) _
+            Or Dna2.Forms.Corner.BottomRight), Dna2.Forms.Corner)
+        Me.PanelTitulo.Gradient = True
+        Me.PanelTitulo.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical
+        Me.PanelTitulo.GradientOffset = 1.0!
+        Me.PanelTitulo.GradientSize = New System.Drawing.Size(0, 0)
+        Me.PanelTitulo.GradientWrapMode = System.Drawing.Drawing2D.WrapMode.Tile
+        Me.PanelTitulo.Grayscale = False
+        Me.PanelTitulo.Image = Nothing
+        Me.PanelTitulo.ImageAlpha = 75
+        Me.PanelTitulo.ImagePadding = New System.Windows.Forms.Padding(5)
+        Me.PanelTitulo.ImagePosition = Dna2.Forms.ImagePosition.BottomRight
+        Me.PanelTitulo.ImageSize = New System.Drawing.Size(48, 48)
+        Me.PanelTitulo.Location = New System.Drawing.Point(6, 1)
+        Me.PanelTitulo.Name = "PanelTitulo"
+        Me.PanelTitulo.Rounded = True
+        Me.PanelTitulo.Size = New System.Drawing.Size(529, 35)
+        Me.PanelTitulo.TabIndex = 0
+        '
+        'LblTitulo
+        '
+        Me.LblTitulo.Location = New System.Drawing.Point(183, 10)
+        Me.LblTitulo.Name = "LblTitulo"
+        Me.LblTitulo.Size = New System.Drawing.Size(66, 13)
+        Me.LblTitulo.TabIndex = 0
+        Me.LblTitulo.Text = "LabelControl1"
+        '
+        'FrmInformes
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(556, 337)
+        Me.Controls.Add(Me.HgiNavegar1)
+        Me.Controls.Add(Me.PanelTitulo)
+        Me.Controls.Add(Me.XtraTabControl1)
+        Me.Cursor = System.Windows.Forms.Cursors.Default
+        Me.HelpButton = True
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
+        Me.Location = New System.Drawing.Point(4, 23)
+        Me.MinimumSize = New System.Drawing.Size(16, 248)
+        Me.Name = "FrmInformes"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
+        Me.Tag = "AInformes"
+        Me.Text = "Titulo"
+        CType(Me.XtraTabControl1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.XtraTabControl1.ResumeLayout(False)
+        Me.Registro.ResumeLayout(False)
+        Me.PanelPpal.ResumeLayout(False)
+        Me.PanelPpal.PerformLayout()
+        CType(Me.TxtLineaAV.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.SpnDigitos.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.TxtFormato.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.HgiTextDescripcion.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.HgiText1.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Detalle.ResumeLayout(False)
+        CType(Me.HgiGrid1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RepositoryItemCheckEdit1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RepositoryItemTimeEdit1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.DxErrorProvider1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.PanelTitulo.ResumeLayout(False)
+        Me.PanelTitulo.PerformLayout()
+        Me.ResumeLayout(False)
+
+    End Sub
+    'Friend WithEvents HgiDataSet As Hgi.HgiDataSet
+    'Friend WithEvents TblAreasTableAdapter As Hgi.HgiDataSetTableAdapters.TblAreasTableAdapter
+    Public WithEvents ColorFondo3 As Dna2.Forms.ColorWithAlpha
+    Public WithEvents ColorFondo4 As Dna2.Forms.ColorWithAlpha
+    Public WithEvents XtraTabControl1 As FworkHgi.HgiTab
+    Public WithEvents Detalle As DevExpress.XtraTab.XtraTabPage
+    Friend WithEvents HgiGrid1 As FworkHgi.HgiGrid
+    Public WithEvents Registro As DevExpress.XtraTab.XtraTabPage
+    Friend WithEvents DxErrorProvider1 As DevExpress.XtraEditors.DXErrorProvider.DXErrorProvider
+    Public WithEvents HgiNavegar1 As FworkHgi.HgiNavegar
+    Public WithEvents PanelTitulo As Dna2.Forms.AlphaGradientPanel
+    Public WithEvents LblTitulo As DevExpress.XtraEditors.LabelControl
+    Public WithEvents PanelPpal As Dna2.Forms.AlphaGradientPanel
+    Friend WithEvents HgiTextDescripcion As FworkHgi.HgiText
+    Public WithEvents HgiText1 As FworkHgi.HgiText
+    Friend WithEvents RepositoryItemCheckEdit1 As DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit
+    Friend WithEvents RepositoryItemTimeEdit1 As DevExpress.XtraEditors.Repository.RepositoryItemTimeEdit
+    Friend WithEvents HgiLabel1 As FworkHgi.HgiLabel
+    Friend WithEvents HgiLabel2 As FworkHgi.HgiLabel
+    Friend WithEvents LblBase As FworkHgi.HgiLabel
+    Friend WithEvents HgiLabel3 As FworkHgi.HgiLabel
+    Friend WithEvents TxtFormato As FworkHgi.HgiText
+    Friend WithEvents SpnDigitos As FworkHgi.HgiSpn
+    Friend WithEvents HgiLabel4 As FworkHgi.HgiLabel
+    Friend WithEvents TxtLineaAV As FworkHgi.HgiText
+#End Region
+End Class
